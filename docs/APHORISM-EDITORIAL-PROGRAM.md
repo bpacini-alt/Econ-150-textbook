@@ -7,7 +7,7 @@
 
 ## Current publication status — November 27, 2026
 
-Econ #218 and Learning #173 and #182 are merged. Chapters 20–26 now contain **33 published aphorism cards** across the two books; all **28 minimum two-card slots** are filled. Learning 24 has an optional third card. Images cover 13 of 14 chapters; Econ 25 is the only remaining chapter-anchor image. No approved aphorism placement in this range is pending merge. This count does not mean the full chapter-by-chapter audits are complete.
+Econ #218 and Learning #173 and #182 are merged. Chapters 20–26 now contain **32 published aphorism cards** across the two books; all **28 minimum two-card slots** are filled. (November 28, 2026: Learning #194 reworded the Learning 23 Boring card as Benjamin's paraphrase and moved Packer in Learning 24 from a card to an in-text quotation; see the Learning `docs/APHORISM-BANK.md` entries for that date.) Images cover 13 of 14 chapters; Econ 25 is the only remaining chapter-anchor image. No approved aphorism placement in this range is pending merge. This count does not mean the full chapter-by-chapter audits are complete.
 
 The latest chapter changes were the Learning 21–22 reorganization in [Learning #182](https://github.com/bpacini-alt/edcor-310-textbook/pull/182). The [candidate bank](APHORISM-CANDIDATE-BANK.md#learning-21-22-reorganization--november-26-2026) records the card wording and placements; the [coverage tracker](APHORISM-COVERAGE-TRACKER.md#chapters-20-26-placement-status--november-27-2026) gives the current counts.
 
