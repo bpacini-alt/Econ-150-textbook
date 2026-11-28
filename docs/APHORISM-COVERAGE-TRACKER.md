@@ -22,12 +22,12 @@
 | EDCOR 20 | 2 | 0 | Motivational harm and Montessori. |
 | EDCOR 21 | 2 | 0 | “Clear their path, but make them climb” and Willingham’s residue of thought; placements after Learning #185 (How the Brain Learns, Part I). |
 | EDCOR 22 | 3 | 0 | At the ceiling: Willingham’s “brain is not designed for thinking,” Greene, and “Lend them your systems”; placements after Learning #185 (Part II). |
-| EDCOR 23 | 2 | 0 | Boring and Hawking. |
-| EDCOR 24 | 3 | 0 | Visual learning, good teaching, and Packer; merged #173. |
+| EDCOR 23 | 2 | 0 | Boring (now Benjamin's paraphrase, "Intelligence is whatever intelligence tests are testing.") and Hawking; Learning #194. |
+| EDCOR 24 | 2 | 0 | Good teaching and visual learning. Packer became an in-text quotation in Learning #194. |
 | EDCOR 25 | 2 | 0 | Boser–McDaniels and Feynman. |
 | EDCOR 26 | 2 | 0 | Palmer and the paired D&C excerpts; merged #173. |
 
-**Aphorism totals:** **33 published cards** across 14 chapters; **28/28 minimum slots filled**. Learning 24 has an optional third card. These are placement counts, not a claim that every chapter has completed a full editorial audit.
+**Aphorism totals:** **32 published cards** across 14 chapters; **28/28 minimum slots filled**. These are placement counts, not a claim that every chapter has completed a full editorial audit.
 
 ### Chapter-anchor image status for the same range
 
