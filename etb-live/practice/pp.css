@@ -70,6 +70,11 @@ button:disabled { cursor: default; opacity: .55; }
 .pp-choice[aria-pressed="true"] { border: 2px solid var(--pp-accent); background: var(--pp-accent-soft); }
 .pp-choice.pp-is-right { border: 2px solid var(--pp-good); background: var(--pp-good-soft); }
 .pp-choice.pp-is-wrong { border: 2px solid var(--pp-bad); background: var(--pp-bad-soft); }
+.pp-choice.pp-is-missed { border: 2px solid var(--pp-focus); background: var(--pp-accent-soft); }
+.pp-multiselect-choices .pp-choice:disabled { opacity: 1; }
+.pp-item-context { white-space: pre-line; border-left: 4px solid var(--pp-accent); }
+.pp-choice-status { display: block; margin-top: 5px; font-size: 12px; font-weight: 750; }
+.pp-option-why { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; }
 .pp-feedback { border-radius: 10px; padding: 12px 14px; margin: 10px 0; background: var(--pp-good-soft); border-left: 4px solid var(--pp-good); }
 .pp-feedback.pp-bad { background: var(--pp-bad-soft); border-left-color: var(--pp-bad); }
 .pp-feedback p { margin: 4px 0 0; }
