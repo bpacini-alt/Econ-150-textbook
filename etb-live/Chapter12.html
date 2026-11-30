@@ -777,7 +777,51 @@ Start checkpoint
 </div>
 </div>
 <!-- (5) CONCEPT 2 -->
-<div class="etb-concept">
+<!-- PRECISE PRACTICE: concept 1, built by practice-engines/tools/embed_practice.py --><style>
+.etb .pp-panel{border:1px solid #cbdde6;border-top:3px solid #316f86;border-radius:12px;background:#fff;margin:2rem 0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.etb .pp-panel>summary{cursor:pointer;list-style:none;padding:13px 15px;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+.etb .pp-panel>summary::-webkit-details-marker{display:none}
+.etb .pp-panel>summary:focus-visible{outline:3px solid #19759b;outline-offset:2px;border-radius:10px}
+.etb .pp-kicker{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#316f86;display:block}
+.etb .pp-name{font-size:16px;font-weight:700;color:#1a3a5c}
+.etb .pp-toggle{font-size:13px;font-weight:650;color:#236d87;white-space:nowrap}
+.etb .pp-panel[open] .pp-name{display:none}
+.etb .pp-panel[open] .pp-toggle .pp-show,.etb .pp-panel:not([open]) .pp-toggle .pp-hide{display:none}
+.etb .pp-frame{display:block;width:100%;border:0;height:460px;border-radius:0 0 12px 12px}
+.etb .pp-own{font-size:12.5px;margin:0;padding:6px 15px 12px}.etb .pp-own a{color:#236d87}
+.etb .pp-ready{border:2px solid #1a3a5c;border-radius:12px;background:#fff;margin:2rem 0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.etb .pp-ready-head{padding:13px 15px 0}
+.etb .pp-ready-head p{margin:4px 0 0;font-size:14px;line-height:1.5;color:#40576a}
+.etb .pp-frq-lock{display:none;border:1px dashed #b7791f;background:#fff8e8;border-radius:10px;padding:12px 14px;margin:1rem 0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#3d3420}
+.etb .pp-frq-lock button{font:inherit;font-weight:650;margin-top:6px;padding:6px 12px;border-radius:8px;border:1px solid #b7791f;background:#fff;color:#6b4a12;cursor:pointer}
+.etb .pp-frq-locked .pp-frq-lock{display:block}
+.etb .pp-frq-locked .etb-frq{display:none}
+</style><script>
+(function () {
+  if (window.ppHost) return; window.ppHost = true;
+  var KEY = "pp-frq-open:" + location.pathname;
+  function wrap() { return document.getElementById("pp-frq-wrap"); }
+  function early() { try { return localStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+  function setLocked(locked) { var w = wrap(); if (w) w.classList.toggle("pp-frq-locked", locked); }
+  var unlocked = false;
+  function init() {
+    setLocked(!(early() || unlocked));
+    var btn = document.getElementById("pp-frq-early");
+    if (btn) btn.addEventListener("click", function () { try { localStorage.setItem(KEY, "1"); } catch (e) {} setLocked(false); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+  addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data) return;
+    var d = e.data, frames = document.querySelectorAll("iframe.pp-frame"), mine = null;
+    for (var i = 0; i < frames.length; i++) if (frames[i].contentWindow === e.source) mine = frames[i];
+    if (!mine) return;
+    if (d.kind === "etb-precise-height") { var h = Number(d.height); if (h >= 200 && h < 12000) mine.style.height = (h + 8) + "px"; }
+    if (d.kind === "etb-precise-unlock-frq") { unlocked = true; setLocked(false); }
+    if (d.kind === "etb-precise-relock-frq") { unlocked = false; setLocked(!early()); }
+    if (d.kind === "etb-precise-go-frq" && wrap()) { setLocked(false); wrap().scrollIntoView({ behavior: "smooth", block: "start" }); }
+  });
+})();
+</script><details class="pp-panel"><summary><span><span class="pp-kicker">Practice · Concept 1</span><span class="pp-name">Factor Markets and Derived Demand</span></span><span class="pp-toggle"><span class="pp-show">Open practice ▸</span><span class="pp-hide">Close ▴</span></span></summary><iframe class="pp-frame" title="Practice: Factor Markets and Derived Demand" src="practice/precise-practice.html?bank=econ-150-ch12&amp;embed=1&amp;concept=1" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><p class="pp-own"><a href="practice/precise-practice.html?bank=econ-150-ch12&amp;concept=1" target="_blank" rel="noopener">Open this practice in its own tab</a></p></details><!-- /PRECISE PRACTICE --><div class="etb-concept">
 <div class="etb-slbl">
 Major concept 2 · What one more worker adds
 </div>
@@ -1349,7 +1393,7 @@ Start checkpoint
 </div>
 </div>
 <!-- (5) CONCEPT 3 -->
-<div class="etb-concept">
+<!-- PRECISE PRACTICE: concept 2, built by practice-engines/tools/embed_practice.py --><details class="pp-panel"><summary><span><span class="pp-kicker">Practice · Concept 2</span><span class="pp-name">Marginal Product and Marginal Revenue Product</span></span><span class="pp-toggle"><span class="pp-show">Open practice ▸</span><span class="pp-hide">Close ▴</span></span></summary><iframe class="pp-frame" title="Practice: Marginal Product and Marginal Revenue Product" src="practice/precise-practice.html?bank=econ-150-ch12&amp;embed=1&amp;concept=2" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><p class="pp-own"><a href="practice/precise-practice.html?bank=econ-150-ch12&amp;concept=2" target="_blank" rel="noopener">Open this practice in its own tab</a></p></details><!-- /PRECISE PRACTICE --><div class="etb-concept">
 <div class="etb-slbl">
 Major concept 3 · Hire until it stops paying
 </div>
@@ -1798,7 +1842,7 @@ Start checkpoint
 </div>
 </div>
 <!-- (5) CONCEPT 4 -->
-<div class="etb-concept">
+<!-- PRECISE PRACTICE: concept 3, built by practice-engines/tools/embed_practice.py --><details class="pp-panel"><summary><span><span class="pp-kicker">Practice · Concept 3</span><span class="pp-name">The Hiring Rule: MRP = MRC</span></span><span class="pp-toggle"><span class="pp-show">Open practice ▸</span><span class="pp-hide">Close ▴</span></span></summary><iframe class="pp-frame" title="Practice: The Hiring Rule: MRP = MRC" src="practice/precise-practice.html?bank=econ-150-ch12&amp;embed=1&amp;concept=3" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><p class="pp-own"><a href="practice/precise-practice.html?bank=econ-150-ch12&amp;concept=3" target="_blank" rel="noopener">Open this practice in its own tab</a></p></details><!-- /PRECISE PRACTICE --><div class="etb-concept">
 <div class="etb-slbl">
 Major concept 4 · The price of time
 </div>
@@ -2395,7 +2439,7 @@ Start checkpoint
 </div>
 </div>
 <!-- (5) CONCEPT 5 -->
-<div class="etb-concept">
+<!-- PRECISE PRACTICE: concept 4, built by practice-engines/tools/embed_practice.py --><details class="pp-panel"><summary><span><span class="pp-kicker">Practice · Concept 4</span><span class="pp-name">Capital, Interest, and Investment</span></span><span class="pp-toggle"><span class="pp-show">Open practice ▸</span><span class="pp-hide">Close ▴</span></span></summary><iframe class="pp-frame" title="Practice: Capital, Interest, and Investment" src="practice/precise-practice.html?bank=econ-150-ch12&amp;embed=1&amp;concept=4" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><p class="pp-own"><a href="practice/precise-practice.html?bank=econ-150-ch12&amp;concept=4" target="_blank" rel="noopener">Open this practice in its own tab</a></p></details><!-- /PRECISE PRACTICE --><div class="etb-concept">
 <div class="etb-slbl">
 Major concept 5 · Land Is Fixed. Buildings Aren't.
 </div>
@@ -3012,7 +3056,7 @@ Start checkpoint
 </div>
 </div>
 <!-- (6) ON THE EXAM -->
-<div class="etb-exam">
+<!-- PRECISE PRACTICE: concept 5, built by practice-engines/tools/embed_practice.py --><details class="pp-panel"><summary><span><span class="pp-kicker">Practice · Concept 5</span><span class="pp-name">Land and Economic Rent</span></span><span class="pp-toggle"><span class="pp-show">Open practice ▸</span><span class="pp-hide">Close ▴</span></span></summary><iframe class="pp-frame" title="Practice: Land and Economic Rent" src="practice/precise-practice.html?bank=econ-150-ch12&amp;embed=1&amp;concept=5" loading="lazy" sandbox="allow-scripts allow-same-origin"></iframe><p class="pp-own"><a href="practice/precise-practice.html?bank=econ-150-ch12&amp;concept=5" target="_blank" rel="noopener">Open this practice in its own tab</a></p></details><!-- /PRECISE PRACTICE --><!-- PRECISE PRACTICE: readiness check, built by practice-engines/tools/embed_practice.py --><div class="pp-ready"><iframe class="pp-frame" title="Chapter readiness check" src="practice/precise-practice.html?bank=econ-150-ch12&amp;embed=1&amp;concept=ready" sandbox="allow-scripts allow-same-origin"></iframe></div><!-- /PRECISE PRACTICE --><div class="etb-exam">
 <div class="etb-exam-head">
 <span class="etb-exam-badge">
 On the exam
@@ -3262,7 +3306,7 @@ Missed it
 </details>
 </div>
 <!-- FRQ CAPSTONE -->
-<div class="etb-frq">
+<div id="pp-frq-wrap"><!-- PRECISE PRACTICE: FRQ lock --><div class="pp-frq-lock" role="note">The FRQ opens when you finish the readiness check above.<br><button type="button" id="pp-frq-early">Show the FRQ now</button></div><!-- /PRECISE PRACTICE --><div class="etb-frq">
 <span class="etb-frq-badge">
 Capstone · free response
 </span>
@@ -3726,7 +3770,7 @@ This would have caught me
 </ul>
 </div>
 </details>
-</div>
+</div></div><!-- /pp-frq-wrap -->
 </div>
 <div class="etb-hwx hwr-cpwrap">
 <div class="hw">
