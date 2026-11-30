@@ -32,9 +32,11 @@
 
       if (st.cur == null || st.cur >= items.length) newItem();
       else {
-        const expected = optionOrder(items[st.cur]);
-        if (!st.ord || st.ord.some((v, i) => v !== expected[i])) {
-          st.ord = expected;
+        const n = items[st.cur].options.length;
+        const fixed = items[st.cur].shuffle_options === false || (items[st.cur].figure && items[st.cur].figure.kind === "panels");
+        if (!Array.isArray(st.ord) || st.ord.length !== n || new Set(st.ord).size !== n ||
+            !st.ord.every((v, i) => Number.isInteger(v) && v >= 0 && v < n && (!fixed || v === i))) {
+          st.ord = optionOrder(items[st.cur]);
           ctx.save();
         }
       }
@@ -59,7 +61,11 @@
         h += '<div class="pp-actions"><button type="button" class="pp-primary" id="pp-go"' + (!st.checked && st.picked == null ? " disabled" : "") + ">" +
           (st.checked ? "Next question" : "Check answer") + "</button></div>";
         host.innerHTML = h;
-        host.querySelectorAll("[data-opt]").forEach((b) => (b.onclick = () => { st.picked = Number(b.dataset.opt); ctx.save(); draw(); }));
+        host.querySelectorAll("[data-opt]").forEach((b) => (b.onclick = () => {
+          if (st.checked) return;
+          st.picked = Number(b.dataset.opt); ctx.save(); draw();
+          host.querySelector('[data-opt="' + st.picked + '"]').focus();
+        }));
         host.querySelector("#pp-go").onclick = () => {
           if (!st.checked) {
             st.checked = true;
@@ -69,7 +75,8 @@
               misc: [it.option_misconceptions && it.option_misconceptions[st.picked]]
             });
             ctx.count(); ctx.save(); draw();
-            if (st.picked === it.answer) {
+            host.querySelector("#pp-go").focus();
+            if (st.picked === it.answer && activity.pause_after_check !== true) {
               const itemIndex = st.cur;
               advanceTimer = setTimeout(() => {
                 if (st.cur !== itemIndex || !st.checked) return;

@@ -205,10 +205,11 @@
     sort: "Sort every card into its best category, then check the whole board.",
     match: "Match each term to its meaning. Matched pairs disappear.",
     detective: "You are the teacher. Grade each student: A is complete and correct, A− is true but missing something essential, F has a fundamental error.",
-    quick: "Choose quickly, but read carefully. Use the arrow keys or tap a button.",
+    quick: "Choose an answer. Use the arrow keys or tap a button, and take the time you need.",
     compare: "Choose which option has more elastic demand. Use the keys or tap A or B.",
     calc: "Work each problem, then check. Turn on the formula, hints, or a worked example whenever you want them.",
     choice: "Choose the best answer, then check your reasoning.",
+    multiselect: "Select every correct option, then check. You need every correct option and no others. Read the feedback before continuing.",
     tiles: "Build the statement from the tiles. Use only the tiles that belong; order doesn't matter unless the prompt says so."
   };
   const TIER_LABELS = { 1: "Foundations", 2: "Apply", 3: "AP-style", 4: "Review" };
@@ -334,17 +335,17 @@
     return root.PP_BANKS[id];
   };
 
-  PP.boot = async () => {
+  PP.boot = async (defaults = {}) => {
     const params = new URLSearchParams(location.search);
     if (embedded) document.documentElement.classList.add("pp-embedded");
     const rootEl = document.getElementById("pp-root");
     watchHeight(rootEl);
     try {
-      const bankId = params.get("bank");
+      const bankId = params.get("bank") || defaults.bank;
       const bank = await PP.loadBank(bankId);
       PP.configureData(bank);
       const store = makeStore("pp:" + bankId + ":" + (bank.storage_version || 1));
-      const which = params.get("concept") || "1";
+      const which = params.get("concept") || defaults.concept || "1";
       if (which === "ready") {
         if (!PP.mountReadiness) throw new Error("Readiness module missing");
         await PP.mountReadiness(rootEl, bank, store);
