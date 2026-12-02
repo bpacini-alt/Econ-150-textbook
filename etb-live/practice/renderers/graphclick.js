@@ -94,6 +94,9 @@
     return g;
   }
 
+  // Shared with renderers/solvegraph.js, which uses the same click targets.
+  PP.graphTargets = { frame, hits };
+
   PP.register("graphclick", {
     render(host, activity, ctx) {
       const st = ctx.state;
