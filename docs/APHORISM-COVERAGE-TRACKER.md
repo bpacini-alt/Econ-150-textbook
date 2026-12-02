@@ -4,7 +4,10 @@
 **Scope:** The 52 numbered chapters: Econ 150 Chapters 1–26 and EDCOR 310 Chapters 1–26.  
 **Decision record:** The [cross-book candidate bank](APHORISM-CANDIDATE-BANK.md) keeps wording, source, and chapter-placement decisions. This file tracks per-chapter coverage and review status.
 
-**Current target authority:** Benjamin set the two-per-chapter goal on November 18, 2026. This tracker governs current coverage planning and supersedes older one-or-two guidance in the editorial archive; those files remain the record of prior wording, sources, and decisions.
+**Current target authority:** Benjamin set the two-per-chapter goal on November 18, 2026. This tracker governs detailed aphorism coverage and supersedes older one-or-two guidance in the editorial archive; those files remain the record of prior wording, sources, and decisions.
+
+**Chapter-status location:** Use the [shared textbook chapter quality tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md) for the current completion status across both books. This file remains the detailed aphorism record for exact wording, counts, placement, and history. The chapter tracker summarizes the current count as a dated snapshot and applies the approved target: two placed aphorisms per chapter; a third is optional.
+
 
 ## Chapters 20–26 placement status — November 27, 2026
 
