@@ -266,3 +266,32 @@ button.pp-mx-ring { border-radius: 999px; }
   .pp-mx-cell { min-width: 0; padding: 4px; }
   .pp-mx-cell .pp-mx-pay, .pp-matrix th { font-size: 13px; }
 }
+
+/* Solve the Whole Graph (renderers/solvegraph.js) */
+.pp-sg-intro { margin: 6px 0 0; }
+.pp-sg-stages { flex-wrap: wrap; margin-top: 8px; }
+.pp-sg-wrap { display: grid; gap: 12px; }
+.pp-sg-main { min-width: 0; }
+.pp-sg-side { min-width: 0; }
+.pp-sg-count { margin: 4px 0 6px; }
+.pp-sg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pp-sg-task { min-height: 40px; padding: 6px 10px; font-size: 14px; text-align: left; display: flex; gap: 6px; align-items: center; width: 100%; }
+.pp-sg-icon { display: inline-flex; justify-content: center; align-items: center; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--pp-line-strong); font-size: 12px; font-weight: 800; flex: none; }
+.pp-sg-task.pp-sg-on { border: 2px solid var(--pp-accent); background: var(--pp-accent-soft); font-weight: 650; }
+.pp-sg-task.pp-sg-solved .pp-sg-icon { background: var(--pp-good); border-color: var(--pp-good); color: #fff; }
+.pp-sg-task.pp-sg-shown .pp-sg-icon { background: var(--pp-warn-soft); border-color: #b7791f; color: #7a5212; }
+.pp-sg-task.pp-sg-solved, .pp-sg-task.pp-sg-shown { color: var(--pp-muted); }
+.pp-sg-num { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.pp-sg-num input { width: 130px; padding: 8px; border-radius: 8px; border: 1px solid var(--pp-line-strong); min-height: 44px; }
+.pp-sg-help { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.pp-sg-showme { font-size: 14px; }
+.pp-feedback.pp-sg-shown { background: var(--pp-warn-soft); border-left-color: #b7791f; }
+.pp-sg-next { margin-top: 12px; }
+@media (min-width: 680px) {
+  .pp-sg-wrap { grid-template-columns: minmax(0, 1fr) 210px; align-items: start; }
+  .pp-sg-list { flex-direction: column; flex-wrap: nowrap; }
+}
+@media (max-width: 679px) {
+  .pp-sg-side { order: -1; }
+  .pp-sg-list li { flex: 1 1 calc(50% - 6px); }
+}
