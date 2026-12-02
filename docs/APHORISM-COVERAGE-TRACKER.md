@@ -4,30 +4,33 @@
 **Scope:** The 52 numbered chapters: Econ 150 Chapters 1–26 and EDCOR 310 Chapters 1–26.  
 **Decision record:** The [cross-book candidate bank](APHORISM-CANDIDATE-BANK.md) keeps wording, source, and chapter-placement decisions. This file tracks per-chapter coverage and review status.
 
-**Current target authority:** Benjamin set the two-per-chapter goal on November 18, 2026. This tracker governs current coverage planning and supersedes older one-or-two guidance in the editorial archive; those files remain the record of prior wording, sources, and decisions.
+**Current target authority:** As of December 2, 2026, the working range is one or two approved, well-fitting aphorisms per numbered chapter. A chapter may have one when a second line would be weak or redundant; add a second when it contributes distinct value. A third is occasional and the maximum is three. This supersedes the two-card minimum below; the dated two-card notes remain historical records.
+
+**Chapter-status location:** Use the [shared textbook chapter quality tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md) for current completion status across both books. This file remains the detailed record of exact wording, counts, placement, and history. The master summarizes counts as dated snapshots and applies the current 1–2 target, with a distinct occasional third allowed and three as the ceiling.
+
 
 ## Chapters 20–26 placement status — November 27, 2026
 
 **Verified November 27, 2026** against the current chapter sources. The status includes merged Econ #218 and Learning #173 and #182. The earlier Econ #216 / Learning #171 placements are also published. This table counts live Key aphorism cards; it does not claim the full editorial audit is complete.
 
-| Chapter | Published cards | Gap to 2 | Current status / next step |
+| Chapter | Published cards | Current target status | Current status / next step |
 | --- | ---: | ---: | --- |
-| ECON 20 | 2 | 0 | Ambulance and Sowell. |
-| ECON 21 | 2 | 0 | Demand curve and restricted output. |
-| ECON 22 | 3 | 0 | Entry barriers, Stigler, rent-seeking. |
-| ECON 23 | 2 | 0 | Chamberlin and Levitt; #218 merged. |
-| ECON 24 | 3 | 0 | Dixit–Nalebuff, Smith, cartel. |
-| ECON 25 | 2 | 0 | Two Thaler excerpts and the model/person framing. |
-| ECON 26 | 3 | 0 | Wants, Simon, abundance / soul. |
-| EDCOR 20 | 2 | 0 | Motivational harm and Montessori. |
-| EDCOR 21 | 2 | 0 | “Clear their path, but make them climb” and Willingham’s residue of thought; placements after Learning #185 (How the Brain Learns, Part I). |
-| EDCOR 22 | 3 | 0 | At the ceiling: Willingham’s “brain is not designed for thinking,” Greene, and “Lend them your systems”; placements after Learning #185 (Part II). |
-| EDCOR 23 | 2 | 0 | Boring (now Benjamin's paraphrase, "Intelligence is whatever intelligence tests are testing.") and Hawking; Learning #194. |
-| EDCOR 24 | 2 | 0 | Good teaching and visual learning. Packer became an in-text quotation in Learning #194. |
-| EDCOR 25 | 2 | 0 | Boser–McDaniels and Feynman. |
-| EDCOR 26 | 2 | 0 | Palmer and the paired D&C excerpts; merged #173. |
+| ECON 20 | 2 | Target met | Ambulance and Sowell. |
+| ECON 21 | 2 | Target met | Demand curve and restricted output. |
+| ECON 22 | 3 | At occasional maximum of 3 | Entry barriers, Stigler, rent-seeking. |
+| ECON 23 | 2 | Target met | Chamberlin and Levitt; #218 merged. |
+| ECON 24 | 3 | At occasional maximum of 3 | Dixit–Nalebuff, Smith, cartel. |
+| ECON 25 | 2 | Target met | Two Thaler excerpts and the model/person framing. |
+| ECON 26 | 3 | At occasional maximum of 3 | Wants, Simon, abundance / soul. |
+| EDCOR 20 | 2 | Target met | Motivational harm and Montessori. |
+| EDCOR 21 | 2 | Target met | “Clear their path, but make them climb” and Willingham’s residue of thought; placements after Learning #185 (How the Brain Learns, Part I). |
+| EDCOR 22 | 3 | At occasional maximum of 3 | At the ceiling: Willingham’s “brain is not designed for thinking,” Greene, and “Lend them your systems”; placements after Learning #185 (Part II). |
+| EDCOR 23 | 2 | Target met | Boring (now Benjamin's paraphrase, "Intelligence is whatever intelligence tests are testing.") and Hawking; Learning #194. |
+| EDCOR 24 | 2 | Target met | Good teaching and visual learning. Packer became an in-text quotation in Learning #194. |
+| EDCOR 25 | 2 | Target met | Boser–McDaniels and Feynman. |
+| EDCOR 26 | 2 | Target met | Palmer and the paired D&C excerpts; merged #173. |
 
-**Aphorism totals:** **32 published cards** across 14 chapters; **28/28 minimum slots filled**. These are placement counts, not a claim that every chapter has completed a full editorial audit.
+All 14 chapters listed above have at least one live card; four currently list three and are at the occasional maximum. These are placement counts, not a claim that every chapter has completed a full editorial audit.
 
 ### Chapter-anchor image status for the same range
 
@@ -46,19 +49,21 @@
 
 ## Historical full-book snapshot — November 18, 2026
 
-Plan for **two approved, well-fitting aphorisms per chapter**, with a **third allowed when it adds a distinct useful idea**. The ceiling is three.
+At that time, the planning target was **two approved, well-fitting aphorisms per chapter**, with a **third allowed when it added a distinct useful idea**. The ceiling was three. The counts and gaps below are historical and do not define current completion.
 
 - **Live cards found:** 24, across 14 chapters.
-- **Chapters currently at the two-card minimum:** 8/52 (15%).
-- **Minimum target slots filled:** 22/104 (21%); **82 slots remain**. Third cards do not fill another chapter's second slot.
+- **Chapters with two cards under the former minimum:** 8/52 (15%).
+- **Former two-card slots filled:** 22/104 (21%); **82 historical slots remained**. Third cards did not fill another chapter's second slot under that rule.
 - **Full chapter audits completed:** 0/52. Live cards are an inventory count, not proof that the full chapter or every card has completed review.
 - **Review statuses:** 0 Approved, 8 Needs review, 44 Unverified.
 
-The count scans each current `etb-live` chapter page for labeled **Key aphorism** cards. It excludes lines mentioned in prose and approved wording that has not been placed. The target-slot percentage measures how many of the planned two-per-chapter slots currently have a live card; it is not an approval percentage.
+The count scans each current `etb-live` chapter page for labeled **Key aphorism** cards. It excludes lines mentioned in prose and approved wording that has not been placed. Those historical target-slot figures measure the former two-per-chapter plan; they are not current completion criteria or approval percentages.
 
 ## Historical chapter ledger — November 18, 2026
 
-| Chapter | Live cards | Gap to 2 | Review status | Current note / next step |
+The gaps below refer to the former two-card minimum. Use the shared chapter tracker for current completion status.
+
+| Chapter | Live cards | Gap to 2 (historical) | Review status | Historical note / next step |
 | --- | ---: | ---: | --- | --- |
 | ECON 1 · Thinking Like An Economist | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
 | ECON 2 · Consumer Choice | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
