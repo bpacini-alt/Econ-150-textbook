@@ -21,6 +21,78 @@ Canvas New Quizzes banks have a separate [bank quality tracker](https://github.c
 - **Teaching strategy:** EDCOR-only workstream. Target one practical, chapter-specific teaching strategy per chapter; a second or third is optional when meaningfully distinct, with a maximum of three. Econ is marked not applicable.
 - **Canvas crosswalk:** record related bank(s) in the bank tracker. This crosswalk does not merge Canvas banks into textbook practice.
 
+## Component quality profile
+
+Rate each component separately from its completion check. These ratings use the same 1–4 scale but are not added together or substituted for the whole-chapter 90-point review below. Use `NR` until the component has been inspected; use `N/A` for the EDCOR teaching-strategy facet in Econ. The Precise Practice rating is specific to textbook practice and does not score Canvas quiz banks.
+
+### Proposed component anchors
+
+| Component | 1 — Weak | 2 — Developing | 3 — Sound | 4 — Strong |
+|---|---|---|---|---|
+| Mental anchor image | Misleading, inaccurate, or no useful link to the central idea | Related to the chapter but generic, confusing, or weak as a memory cue | Accurate and memorable; points to a central model or relationship | Distinctive and compact; supports durable recall and helps students apply the central idea |
+| Aphorisms | Inaccurate or likely to reinforce a misconception | Generally accurate but vague, generic, or hard to recall | Accurate, concise, memorable, and tied to a key distinction or claim | Especially memorable and precise; useful for retrieval or transfer beyond the sentence itself |
+| Textbook Precise Practice | Misaligned, materially incorrect, or feedback/interaction undermines learning | Some alignment, but notable gaps in coverage, size, scaffolding, variety, or feedback | Aligned to the chapter, sufficiently sized under the Precise Practice standard, varied, and supported by useful feedback | Integrated and well-scaffolded; builds retrieval and application with strong coverage, variety, and explanatory feedback |
+| Reading-level calibration | Often difficult to follow or terminology/background knowledge is unsupported | Uneven; some sections are over- or under-calibrated for first-year college | Clear, rigorous, and appropriate for first-year college readers, with terms and background knowledge supported | Fluent and engaging while preserving rigor; complex ideas are scaffolded without unnecessary reading burden |
+| EDCOR teaching strategy | Vague or impractical; teacher action, learner action, or goal is unclear | Plausible, but the learner task, evidence, or chapter connection needs work | Practical and chapter-specific; teacher and learner actions, learning goal, and check for impact are clear | High-utility and adaptable; makes a strong evidence-informed move easy to enact and assess |
+
+Do not average component scores into a pass/fail result. Record the evidence, review date, and next action; a single serious weakness may still require revision.
+
+| ID | Chapter | Anchor image (1–4) | Aphorisms (1–4) | Precise Practice (1–4) | Reading level (1–4) | EDCOR strategy (1–4) | Evidence / review date |
+|---|---|---:|---:|---:|---:|---:|---|
+| ECON-01 | [Econ 01 — Thinking Like an Economist](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter1.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-02 | [Econ 02 — Consumer Choice](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter2.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-03 | [Econ 03 — Supply and Demand I: The Price System](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter3.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-04 | [Econ 04 — Supply and Demand II: Shifts, Shocks, and Price Controls](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter4.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-05 | [Econ 05 — Trade, Specialization, and Efficiency](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter5.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-06 | [Econ 06 — Welfare Analysis](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter6.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-07 | [Econ 07 — Intervention Distortions I: Taxes, Subsidies, and Incidence](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter7.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-08 | [Econ 08 — Gains from Trade: The Case for International Cooperation](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter8.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-09 | [Econ 09 — Firm Model I: Costs](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter9.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-10 | [Econ 10 — Firm Model II: Short-Run Decisions](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter10.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-11 | [Econ 11 — Firm Model III: Long-Run Decisions](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter11.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-12 | [Econ 12 — Factor Markets](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter12.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-13 | [Econ 13 — Labor Markets and Discrimination](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter13.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-14 | [Econ 14 — Unit Capstone: The Free Market Prescription for Poverty](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter14.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-15 | [Econ 15 — Elasticity](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter15.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-16 | [Econ 16 — Institutions](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter16.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-17 | [Econ 17 — Market Failures I: Externalities](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter17.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-18 | [Econ 18 — Market Failures II: The Tragedy of the Commons](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter18.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-19 | [Econ 19 — Market Failures III: Taxes, Subsidies, and Incentives](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter19.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-20 | [Econ 20 — Unit Capstone: The Economics of Healthcare](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter20.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-21 | [Econ 21 — Market Power I: Monopoly](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter21.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-22 | [Econ 22 — Market Power II: Addressing Market Power](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter22.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-23 | [Econ 23 — Imperfect Competition I: Monopolistic Competition](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter23.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-24 | [Econ 24 — Imperfect Competition II: Oligopoly, Cartels, and Collusion](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter24.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-25 | [Econ 25 — Behavioral Economics](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter25.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| ECON-26 | [Econ 26 — The Case for (and Limits of) Markets](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter26.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| EDCOR-01 | [EDCOR 01 — The Purpose of Education](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter1.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-02 | [EDCOR 02 — Cognitive Biases](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter2.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-03 | [EDCOR 03 — An Introduction to Empiricism](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter3.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-04 | [EDCOR 04 — Evidence-Based Practice](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter4.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-05 | [EDCOR 05 — Statistical Significance](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter5.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-06 | [EDCOR 06 — Practical Significance](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter6.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-07 | [EDCOR 07 — Mental Health](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter7.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-08 | [EDCOR 08 — Positive Psychology](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter8.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-09 | [EDCOR 09 — Parenting](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter9.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-10 | [EDCOR 10 — Child Development](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter10.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-11 | [EDCOR 11 — Constructivism](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter11.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-12 | [EDCOR 12 — Social Learning Theory](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter12.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-13 | [EDCOR 13 — Adolescent Development and Moral Foundations](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter13.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-14 | [EDCOR 14 — Identity and Identity Formation](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter14.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-15 | [EDCOR 15 — Personality Theory](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter15.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-16 | [EDCOR 16 — Agency and Self-Belief](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter16.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-17 | [EDCOR 17 — Anthropology & Culture](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter17.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-18 | [EDCOR 18 — Belonging, Social Structure & Tribalism](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter18.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-19 | [EDCOR 19 — Extrinsic Motivation & Behaviorism](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter19.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-20 | [EDCOR 20 — Intrinsic Motivation](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter20.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-21 | [EDCOR 21 — Executive Function and ADHD](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter21.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-22 | [EDCOR 22 — Attention, Memory, and Cognitive Load](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter22.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-23 | [EDCOR 23 — Intelligence & IQ](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter23.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-24 | [EDCOR 24 — Learner Differences](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter24.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-25 | [EDCOR 25 — The Research-to-Practice Gap](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter25.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| EDCOR-26 | [EDCOR 26 — The Grand Adventure, Reprise](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter26.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
+| ECON-00 (supplement) | [Econ 0 — Algebra Review](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter0.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+| EDCOR-OPEN (supplement) | [EDCOR opening — How to Get the Most Out of This Book!](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/how-to-get-the-most-out-of-this-book.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
 ## Whole-chapter quality scorecard
 
 Use the existing [Chapter Quality Manual](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/CHAPTER-QUALITY-PASS.md). It rates each dimension from 1–4 and converts ratings to the 90-point total using the manual's weights. The current manual excludes practice/learning design from the numerical score while its framework is still being developed; practice status remains visible in the checklist and should not be mistaken for a zero score. Keep the dimension profile, total, publication status, revision scale, and likely payoff together when a review is performed. Serious publication blockers override a high total.
