@@ -143,13 +143,15 @@
       function submitNumber(t, raw) {
         st.entry = raw;
         const v = parseNumber(raw);
-        if (Number.isNaN(v)) { st.msg = "Enter a number."; st.good = null; ctx.save(); return draw(); }
+        const refocus = () => { const el = host.querySelector("#pp-sg-in"); if (el) el.focus(); };
+        if (Number.isNaN(v)) { st.msg = "Enter a number."; st.good = null; ctx.save(); draw(); return refocus(); }
         const right = Math.abs(v - t.answer.value) <= t.answer.tolerance + 1e-9;
         const err = right ? null : (t.common_errors || []).find((e) => Math.abs(v - e.value) <= e.tolerance + 1e-9);
         ctx.record(item(), { key: item().id + "#" + key(t), correct: right,
           resp: Object.assign(base(t), { raw: PP.clip(raw, 24), value: v, error: err ? err.label : null }), misc: [err && err.misconception] });
         if (right) return finish(t, "solved");
         wrong(t, err ? err.feedback : null);
+        refocus();
       }
 
       function showMe(t) {
@@ -233,10 +235,11 @@
           h += '<div class="pp-choices" role="group" aria-label="Answer choices">' + st.ord.map((i) =>
             '<button type="button" class="pp-choice' + (st.tried.includes(i) ? " pp-is-wrong" : "") + '" data-opt="' + i + '"' + (st.tried.includes(i) ? " disabled" : "") + ">" + esc(t.options[i]) + "</button>").join("") + "</div>";
         } else if (open && t.kind === "number") {
-          h += '<form class="pp-sg-num" autocomplete="off"><label class="pp-sr" for="pp-sg-in">' + esc(t.label) + "</label>" +
+          // Not a <form>: the books embed practice in a sandboxed iframe without allow-forms, where submit never fires.
+          h += '<div class="pp-sg-num"><label class="pp-sr" for="pp-sg-in">' + esc(t.label) + "</label>" +
             (t.prefix ? '<span aria-hidden="true">' + esc(t.prefix) + "</span>" : "") +
-            '<input id="pp-sg-in" inputmode="decimal" value="' + esc(st.entry || "") + '">' +
-            (t.unit ? "<span>" + esc(t.unit) + "</span>" : "") + '<button type="submit" class="pp-primary">Check</button></form>';
+            '<input id="pp-sg-in" inputmode="decimal" autocomplete="off" value="' + esc(st.entry || "") + '">' +
+            (t.unit ? "<span>" + esc(t.unit) + "</span>" : "") + '<button type="button" class="pp-primary" id="pp-sg-check">Check</button></div>';
         } else if (live) {
           h += '<p class="pp-tiny pp-muted pp-gc-help">Click or tap the graph. Keyboard: focus the graph, move the crosshair with the arrow keys (Shift for bigger steps), and press Enter.</p>';
         }
@@ -282,8 +285,12 @@
           });
         }
         host.querySelectorAll("[data-opt]").forEach((b) => (b.onclick = () => submitChoice(t, Number(b.dataset.opt))));
-        const form = host.querySelector(".pp-sg-num");
-        if (form) form.onsubmit = (e) => { e.preventDefault(); submitNumber(t, form.querySelector("input").value); };
+        const inp = host.querySelector("#pp-sg-in");
+        if (inp) {
+          host.querySelector("#pp-sg-check").onclick = () => submitNumber(t, inp.value);
+          inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); submitNumber(t, inp.value); } };
+          inp.oninput = () => { st.entry = inp.value; };
+        }
         const show = host.querySelector("#pp-sg-show");
         if (show) show.onclick = () => showMe(t);
         host.querySelectorAll("[data-task]").forEach((b) => (b.onclick = () => {
