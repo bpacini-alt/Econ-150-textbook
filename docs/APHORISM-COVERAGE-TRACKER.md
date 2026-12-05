@@ -9,6 +9,15 @@
 **Chapter-status location:** Use the [shared textbook chapter quality tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md) for current completion status across both books. This file remains the detailed record of exact wording, counts, placement, and history. The master summarizes counts as dated snapshots and applies the current 1–2 target, with a distinct occasional third allowed and three as the ceiling.
 
 
+## Chapters 1–2 placement status — December 5, 2026
+
+Both chapters were revised and merged on December 5 ([Learning #209](https://github.com/bpacini-alt/edcor-310-textbook/pull/209), [#210](https://github.com/bpacini-alt/edcor-310-textbook/pull/210)). Exact wording and sources are in the [candidate bank](APHORISM-CANDIDATE-BANK.md).
+
+| Chapter | Published cards | Current target status | Current status / next step |
+| --- | ---: | ---: | --- |
+| EDCOR 1 | 3 | At occasional maximum of 3 | Bloom paraphrase (“Almost every child can succeed…”), Willingham (“Thinking well requires knowing facts.”), Hercules. |
+| EDCOR 2 | 3 | At occasional maximum of 3 | Haidt (“Reason is the press secretary of the emotions.”), “You can't see your own blind spots.”, Lewis (jungles and deserts). |
+
 ## Chapters 20–26 placement status — November 27, 2026
 
 **Verified November 27, 2026** against the current chapter sources. The status includes merged Econ #218 and Learning #173 and #182. The earlier Econ #216 / Learning #171 placements are also published. This table counts live Key aphorism cards; it does not claim the full editorial audit is complete.
@@ -91,8 +100,8 @@ The gaps below refer to the former two-card minimum. Use the shared chapter trac
 | ECON 24 · Imperfect Competition II: Oligopoly, Cartels, and Collusion | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
 | ECON 25 · Behavioral Economics | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
 | ECON 26 · The Case for (and Limits of) Markets | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
-| EDCOR 1 · The Purpose of Education | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
-| EDCOR 2 · Cognitive Biases | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
+| EDCOR 1 · The Purpose of Education | 3 | 0 | Placed | December 5, 2026: Bloom paraphrase, Willingham, and Hercules cards placed with the chapter revision (Learning #209); at the occasional maximum of 3. |
+| EDCOR 2 · Cognitive Biases | 3 | 0 | Placed | December 5, 2026: Haidt, blind spots, and Lewis cards placed with the chapter revision (Learning #210); at the occasional maximum of 3. |
 | EDCOR 3 · Introduction to Empiricism | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
 | EDCOR 4 · Evidence-Based Practice | 0 | 2 | Needs review | Wording is approved, but placement and full chapter fit remain open. |
 | EDCOR 5 · Statistical Significance | 0 | 2 | Unverified | No full chapter audit recorded; assume current wording is acceptable while review is pending. |
