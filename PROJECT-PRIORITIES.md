@@ -168,27 +168,13 @@ Current working direction: explore student-choice practice with optional test-ou
 
 The immediate goal is not to standardize every chapter. It is to learn from a few careful pilots, then decide what deserves to scale.
 
-### Priority 2 companion — Standard retrieval practice (both books, recorded November 9, 2026)
+### Priority 2 companion — Retrieval practice and misconception cards (both books, decided December 5, 2026)
 
-**Benjamin's direction:** This is important to tackle in both books. Optimize for quality of recall: students recall over and over again. Keep it simple, clear, and direct.
+**Benjamin's decision:** replaces the November 9 draft ("Standard retrieval practice"). The full standard, with examples and the research behind it, is in the [retrieval and misconception standard](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/RETRIEVAL-AND-MISCONCEPTION-STANDARD.md). Per-chapter status is in the [master chapter tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md#retrieval-boxes-and-misconception-cards).
 
-**The problem:** Many Retrieval Practice boxes are really quick application checks. Those are useful, but they serve a different purpose from recalling an idea from memory.
-
-**The work:**
-
-1. Create one standard form for both books. Benjamin approves it after seeing it in one chapter from each book.
-2. Apply it to every chapter in both books.
-3. Keep good application questions, labeled as Quick Checks, so they aren't lost.
-4. Build in repeated recall, so students meet the same ideas again later in the chapter and in later chapters.
-
-**Starting draft of the form (not yet approved):**
-
-- **Name it:** "What is the word for ___?"
-- **Explain it:** "Explain in your own words the meaning of ___."
-- Students answer from memory first, then open the answer.
-- Each prompt asks for one idea.
-
-**Related:** The audio player item under "Known problems" (try first, pause, then hear the answer) should use the same form.
+1. **Fold the Retrieval Practice boxes into the chapter practice.** A chapter's boxes come off the page only when its Tier 1 practice includes deliberate retrieval, where students come up with the answer before they see it. Matching and recognition alone aren't enough. A way for students to produce or type answers still has to be developed in the practice engine.
+2. **Rebuild the misconception boxes as cards:** **Fact** (blue) beside **Common mistake** (red), then **Why it's wrong** and a **Rule of thumb** underneath. Always open, about 60–90 words, at most one per concept. The order follows *The Debunking Handbook 2020*.
+3. **Roll out chapter by chapter, as chapters are revised.** Learning Chapter 1 is first. Decide about the rest of both books once the approach has proven itself.
 
 ### Priority 2 — Make every chapter practice-rich
 
@@ -446,6 +432,8 @@ Full details, costs, and file-size limits are in `audio/README.md` under "Stage 
 **Priority:** Medium. It matters for students who study by listening, but the wording and timing are a design decision, and the change has to land in both books at once.
 
 **Status:** On hold (October 29, 2026). Benjamin likes the direction but wants to think the change through before approving the wording and pause lengths.
+
+**Update (December 5, 2026):** Retrieval Practice boxes are being folded into the chapter practice as chapters are revised (see "Retrieval practice and misconception cards" above), so this item will mostly apply to Quick Checks. The new misconception cards are always open; the player should read them in full.
 
 ### Both books: Pop-up definitions can't be opened by keyboard (recorded October 30, 2026)
 
