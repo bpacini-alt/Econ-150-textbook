@@ -90,6 +90,8 @@ Every pull request gets a Cloudflare preview. A few minutes after you push, Clou
 
 Anything students read should be clear and simple, in a plain human voice. Use AI-cadence constructions sparingly: reveal pairs, drumroll setups, strings of fragments, punchy pairs, "not this, but that."
 
+**Titles and headings use Title Case** (every concept title and every h2, h3 and h4 in a chapter). Eyebrows are exempt, except that an eyebrow in the italic line under a concept title (`etb-deck`) shows as typed and stays in sentence case. After adding or editing headings, run `python3 build/title_case_headings.py --check`; if it lists any, run it without `--check` to fix them. It only adds capitals and never changes wording. Both textbook repositories carry identical copies of the tool.
+
 ## Open decision
 
 The two books are built differently (see "How this book is built"). Benjamin has not yet decided whether to make them match. Until he does, follow each repository's own method and don't convert one to the other.
