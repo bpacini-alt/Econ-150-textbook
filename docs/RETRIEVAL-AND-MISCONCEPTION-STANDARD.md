@@ -1,0 +1,109 @@
+# Retrieval practice and misconception cards: the standard for both books
+
+**Decided by Benjamin on December 5, 2026.** This standard replaces the November 9 draft ("Standard retrieval practice") in both priorities lists. It applies to Econ 150 and The Science of Learning (EDCOR 310).
+
+**Chapter status:** the [master chapter tracker](TEXTBOOK-CHAPTER-QUALITY-TRACKER.md#retrieval-boxes-and-misconception-cards) records which chapters have been converted.
+
+## How we roll it out
+
+- **Only as chapters are revised.** Don't sweep either book. Convert a chapter when it's next being reviewed and improved, and record it in the master tracker.
+- **First chapter: Learning Chapter 1**, inside the Learning Chapter 1–2 work already under way (textbook PRs #207, #208, and #214; practice-engines PR #149).
+- **Book-wide later.** Once the approach has worked in a few chapters and Benjamin is happy with it, decide whether to convert the rest of both books.
+
+## Decision 1: fold the Retrieval Practice boxes into the chapter practice
+
+The end-of-concept Retrieval Practice boxes come off the page. Their job moves into each concept's practice panel. This cuts clutter, and Tier 1 practice is already retrieval: students pull an idea from memory and get feedback.
+
+**The condition.** A chapter's boxes come out only when its practice does deliberate retrieval in Tier 1. Matching games and recognition aren't enough on their own. Every concept's Tier 1 should include at least one round where students have to come up with the answer before they see it. The engine doesn't fully do this yet (see "Still to develop" below). Until a chapter's practice meets the condition, its boxes stay.
+
+**When converting a chapter:**
+
+1. Harvest the box prompts worth keeping into the bank, word for word or as parallels.
+2. Learning's longer scenario prompts become Tier 2–3 application items. They're good higher-order practice, so they shouldn't be lost.
+3. Put the "explain it in your own words" step into Tier 1 in whatever form the engine supports by then.
+4. Remove the boxes from the page in the same textbook pull request that embeds the practice. Never leave a chapter with neither.
+5. Check that the readiness check's spiral review covers the earlier ideas the chapter depends on. This replaces the "look back" prompts we had considered for the boxes.
+
+### Still to develop: students producing answers
+
+Benjamin liked the research on explaining in your own words and wants it in the practice. Options to build and test in the engine:
+
+- **Think first, then choose.** The prompt appears alone; students form an answer, then reveal the choices. This is close to the hybrid format Park (2005) tested.
+- **Short typed recall** for a single term or number, with accepted spellings and aliases.
+- **Explain, then check.** Students type a short explanation, then check it against 2–3 key points. This matters because students overrate their own answers when they compare them with a full paragraph, and key-point checklists reduce that.
+
+Anything typed stays in the student's browser. The engine's data rules record no free text ([INTERACTION-DATA.md](https://github.com/bpacini-alt/practice-engines/blob/main/docs/INTERACTION-DATA.md)).
+
+## Decision 2: misconception cards (Fact / Common mistake / Why it's wrong / Rule of thumb)
+
+The misconception boxes stay but are rebuilt. The current boxes show the wrong idea in red and hide the correction behind a click, so a student who skims sees only the myth. The new card follows the order in *The Debunking Handbook 2020*: the fact, a warning that a myth is coming, why the myth is wrong, and the fact again.
+
+### Layout
+
+- **Fact** (blue, left on a computer, top on a phone). One sentence with some punch. It's the line we most want students to keep, so it gets slightly heavier type than the myth.
+- **Common mistake** (red, beside the fact). The myth in the words students actually use, stated once. The label is the warning.
+- **Why it's wrong** (full width, below). Two or three sentences: why the myth feels right, then where it breaks. This explanation does most of the work.
+- **Rule of thumb** (full width, last). Something students can do with the fact the next time they meet a question. Where possible, tie it to an earlier chapter's rule so the card also works as review.
+
+The card is always open, with no accordion. Aim for 60–90 words in all.
+
+### Rules for writing them
+
+- At most one card per concept, and only where students really hold the misconception.
+- Use the labels exactly: **Fact**, **Common mistake**, **Why it's wrong**, **Rule of thumb**.
+- The fact and the rule of thumb must be accurate on their own. A student who reads only those two lines should leave with the right idea.
+- Contested questions (for example, Econ 20's "obviously single-payer or obviously the free market," or Learning 16's growth mindset) need care. The fact can be "the evidence doesn't settle this." Some may not belong in a card at all; decide when revising the chapter.
+- Each card also becomes a practice item: the myth as a wrong choice, with feedback that explains the error. Practice-engines PR #134 (misconception clarifiers) is related.
+
+### Styling
+
+Build one shared stylesheet with the first pilot, the same way the aphorism boxes work: identical copies in both repositories, changed in matching pull requests, and no per-chapter styles. The build should link it from every page.
+
+### Examples
+
+These show the approved form. Final wording is settled when each chapter is revised.
+
+**Econ 3: demand vs. quantity demanded**
+- **Fact:** A price change can't shift its own demand curve. It only slides buyers along it.
+- **Common mistake:** "When the price drops and people buy more, demand went up."
+- **Why it's wrong:** It feels like demand rose, because people are buying more. But "demand rose" means buyers want more at every price, for some reason other than price, like higher incomes. A lower price just moves buyers to a new point on the same curve.
+- **Rule of thumb:** Own price changed? Move along the curve. Anything else changed? Shift it.
+
+**Econ 8: who pays a tariff**
+- **Fact:** An American tariff is mostly paid by Americans.
+- **Common mistake:** "Tariffs make other countries pay."
+- **Why it's wrong:** American importers pay the tax, not foreign governments. Foreign sellers can often sell somewhere else, so they don't have to cut their prices much. American buyers have fewer options, so the cost lands on them. A tariff can still hurt foreign producers by shrinking their sales here, but that isn't the same as paying it.
+- **Rule of thumb:** To find who really pays a tax, ask which side has a harder time getting away from it. (This is Chapter 7's incidence rule.)
+- *Before publishing:* the current box cites evidence from the 2018–19 and 2025 tariffs. Check the 2025 claim before it's used anywhere.
+
+**Learning 3: correlation**
+- **Fact:** Two things moving together doesn't tell you which one is driving.
+- **Common mistake:** "These two things are strongly correlated, so one must cause the other."
+- **Why it's wrong:** A correlation fits three stories. X could cause Y. Y could cause X: stronger students may get placed in smaller classes. Or something else could drive both: wealthier districts can afford smaller classes and also tend to have higher scores. The numbers look the same in all three.
+- **Rule of thumb:** Before you say X causes Y, ask two questions. Could Y cause X? Could something else cause both?
+
+**Learning 11: correcting misconceptions**
+- **Fact:** A wrong idea doesn't leave just because the right one shows up.
+- **Common mistake:** "If a student has a misconception, just show them the correct information and it will replace the wrong one."
+- **Why it's wrong:** Both ideas can sit in memory side by side, and the old one often wins because it's familiar. Learning styles prove the point with teachers themselves: many have heard the research and still believe it.
+- **Rule of thumb:** Show students where the old idea breaks, then have them practice using the new one.
+
+## Discussed but not decided
+
+These came up on December 5 and are still open. Don't build them without a decision.
+
+- **Credit for practice.** Students tend to skip optional practice. One idea: Top Hat pre-class quizzes draw a few items from the chapter's Tier 1 practice, word for word or as parallels.
+- **"What you'll need" warm-up** at the start of each chapter, and **carry-forward lists** of the ideas later chapters depend on.
+- **Audio.** The player's try-first-then-answer item (in both priorities lists) was written for Retrieval Practice boxes. As boxes come out, it applies to Quick Checks, and the player should read misconception cards in full.
+
+## Research behind the decisions
+
+- Retrieval works with real textbook chapters, and questions after sections and at the end of the chapter both help; doing both helped most ([Uner & Roediger, 2018](https://doi.org/10.1016/j.jarmac.2017.09.002)).
+- Practice should match the kind of thinking the test asks for. Fact-only quizzes didn't improve higher-order test performance; higher-order and mixed quizzes did ([Agarwal, 2019](https://remix.berklee.edu/faculty-works/11)). In middle-school science, application quizzes raised both definition and application exam scores ([McDaniel et al., 2013](https://profiles.wustl.edu/en/publications/quizzing-in-middle-school-science-successful-transfer-performance/)).
+- Classroom quizzing has a medium average effect (g ≈ 0.5), larger with matched format and material and with corrective feedback ([Yang et al., 2021](https://www.pubmed.gov/33683913/)).
+- Writing an answer beats recalling it silently, especially for definitions ([Tauber et al., 2018](https://profiles.wustl.edu/en/publications/does-covert-retrieval-benefit-learning-of-key-term-definitions/); [Rivers, Northern, & Tauber, 2025](https://link.springer.com/article/10.1007/s10648-025-10040-4)).
+- Students overrate their own recalled definitions; checking against key points reduces that ([Dunlosky, Hartwig, Rawson, & Lipko, 2011](https://www.bohrium.com/paper-details/improving-college-students-evaluation-of-text-learning-using-idea-unit-standards/811757475983261697-5727)).
+- In classrooms, multiple-choice and short-answer quizzing often perform about equally ([Cambridge Handbook of Cognition and Education, ch. 19](https://www.cambridge.org/core/books/cambridge-handbook-of-cognition-and-education/multiplechoice-and-shortanswer-quizzing-on-equal-footing-in-the-classroom/21FC37C4A8E0EAEDAFF233EA684D8FE2)). A try-first hybrid did a little better than plain multiple choice ([Learning Scientists summary of Park, 2005](https://learningscientists.org/learning-scientists-podcast/2017/9/20/episode-3-bite-size-research-on-retrieval-practice-formats)).
+- Students learn far more per activity done than per page read ([Koedinger et al., 2015](https://www.doi.org/10.1145/2724660.2724681)), but on their own they mostly reread ([Karpicke, Butler, & Roediger, 2009](https://pubmed.ncbi.nlm.nih.gov/19358016/)). When embedded questions count for points, most students try before revealing the answer ([Yuen et al., 2016](https://www.zybooks.com/?p=10321)).
+- Refutation texts help (g = 0.41 across 44 comparisons) ([Schroeder & Kucera, 2022](https://link.springer.com/article/10.1007/s10648-021-09656-z)).
+- Debunking order: fact, warn about the myth, explain the fallacy, fact again ([The Debunking Handbook 2020](https://sciencelearning.umd.edu/files/2020/10/DebunkingHandbook2020.pdf)).

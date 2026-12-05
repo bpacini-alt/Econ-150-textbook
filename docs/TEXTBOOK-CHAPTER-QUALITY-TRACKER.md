@@ -19,6 +19,7 @@ Canvas New Quizzes banks have a separate [bank quality tracker](https://github.c
 - **Textbook Precise Practice:** build practice for every numbered chapter, inspect it in its embedded context, and record quality/coverage/feedback follow-up. Use the [Precise Practice design agreement](https://github.com/bpacini-alt/practice-engines/blob/main/docs/PRECISE-PRACTICE-ASSESSMENT-DESIGN.md) and [bank-size standard](https://github.com/bpacini-alt/practice-engines/blob/main/docs/BANK-SIZE-STANDARD.md). Those size rules apply to textbook practice, not Canvas banks.
 - **Reading level:** review each chapter for first-year college students; retain formula scores as diagnostics only and record a human judgment with evidence.
 - **Teaching strategy:** EDCOR-only workstream. Target one practical, chapter-specific teaching strategy per chapter; a second or third is optional when meaningfully distinct, with a maximum of three. Econ is marked not applicable.
+- **Retrieval boxes and misconception cards:** when a chapter is revised, fold its Retrieval Practice boxes into the chapter practice and rebuild its misconception boxes as Fact / Common mistake / Why it's wrong / Rule of thumb cards. Follow the [retrieval and misconception standard](RETRIEVAL-AND-MISCONCEPTION-STANDARD.md) and record progress in [the table below](#retrieval-boxes-and-misconception-cards).
 - **Canvas crosswalk:** record related bank(s) in the bank tracker. This crosswalk does not merge Canvas banks into textbook practice.
 
 ## Component quality profile
@@ -93,6 +94,74 @@ Do not average component scores into a pass/fail result. Record the evidence, re
 | EDCOR-26 | [EDCOR 26 — The Grand Adventure, Reprise](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/chapter26.html) | NR | NR | NR | NR | NR | Evidence not yet recorded |
 | ECON-00 (supplement) | [Econ 0 — Algebra Review](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/Chapter0.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
 | EDCOR-OPEN (supplement) | [EDCOR opening — How to Get the Most Out of This Book!](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/how-to-get-the-most-out-of-this-book.html) | NR | NR | NR | NR | N/A | Evidence not yet recorded |
+## Retrieval boxes and misconception cards
+
+Added December 5, 2026. Follow the [retrieval and misconception standard](RETRIEVAL-AND-MISCONCEPTION-STANDARD.md). Convert chapters only as they're revised; don't sweep either book.
+
+For each chapter, the work is done when:
+
+1. **Retrieval:** every concept's Tier 1 practice includes deliberate retrieval (students come up with the answer before seeing it), the good box prompts are harvested into the bank, and the Retrieval Practice boxes are gone from the page. Boxes stay until the practice meets that condition.
+2. **Misconceptions:** each real misconception (at most one per concept) is a Fact / Common mistake / Why it's wrong / Rule of thumb card, and each one also has a practice item with explanatory feedback.
+
+The counts are the boxes on the page as of December 5, 2026 (243 Retrieval Practice boxes and 69 misconception boxes in the chapters below). Update a row when its chapter is converted: set the counts left to 0, and link the pull requests.
+
+| ID | Retrieval boxes left | Misconception boxes left | Status |
+|---|---:|---:|---|
+| ECON-01 | 4 | 1 | Not started; convert when the chapter is next revised |
+| ECON-02 | 4 | 2 | Not started; convert when the chapter is next revised |
+| ECON-03 | 5 | 2 | Not started; convert when the chapter is next revised |
+| ECON-04 | 3 | 1 | Not started; convert when the chapter is next revised |
+| ECON-05 | 3 | 1 | Not started; convert when the chapter is next revised |
+| ECON-06 | 3 | 2 | Not started; convert when the chapter is next revised |
+| ECON-07 | 5 | 1 | Not started; convert when the chapter is next revised |
+| ECON-08 | 5 | 4 | Not started; convert when the chapter is next revised |
+| ECON-09 | 5 | 0 | Not started; convert when the chapter is next revised |
+| ECON-10 | 4 | 1 | Not started; convert when the chapter is next revised |
+| ECON-11 | 6 | 6 | Not started; convert when the chapter is next revised |
+| ECON-12 | 5 | 1 | Not started; convert when the chapter is next revised |
+| ECON-13 | 6 | 1 | Not started; convert when the chapter is next revised |
+| ECON-14 | 6 | 0 | Not started; convert when the chapter is next revised |
+| ECON-15 | 1 | 0 | Not started; convert when the chapter is next revised |
+| ECON-16 | 3 | 1 | Not started; convert when the chapter is next revised |
+| ECON-17 | 2 | 5 | Not started; convert when the chapter is next revised |
+| ECON-18 | 1 | 4 | Not started; convert when the chapter is next revised |
+| ECON-19 | 1 | 4 | Not started; convert when the chapter is next revised |
+| ECON-20 | 1 | 5 | Not started; convert when the chapter is next revised |
+| ECON-21 | 0 | 0 | Nothing to convert on the page; check practice meets the Tier 1 rule when next revised |
+| ECON-22 | 2 | 1 | Not started; convert when the chapter is next revised |
+| ECON-23 | 4 | 1 | Not started; convert when the chapter is next revised |
+| ECON-24 | 3 | 1 | Not started; convert when the chapter is next revised |
+| ECON-25 | 2 | 1 | Not started; convert when the chapter is next revised |
+| ECON-26 | 7 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-01 | 7 | 1 | **First pilot.** In progress in the Learning Chapter 1–2 work (textbook PRs #207, #208, #214; engine PR #149) |
+| EDCOR-02 | 4 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-03 | 5 | 2 | Not started; convert when the chapter is next revised |
+| EDCOR-04 | 6 | 3 | Not started; convert when the chapter is next revised |
+| EDCOR-05 | 4 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-06 | 4 | 2 | Not started; convert when the chapter is next revised |
+| EDCOR-07 | 6 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-08 | 0 | 0 | Nothing to convert on the page; check practice meets the Tier 1 rule when next revised |
+| EDCOR-09 | 8 | 2 | Not started; convert when the chapter is next revised |
+| EDCOR-10 | 4 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-11 | 6 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-12 | 5 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-13 | 5 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-14 | 5 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-15 | 6 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-16 | 6 | 4 | Not started; convert when the chapter is next revised |
+| EDCOR-17 | 6 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-18 | 5 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-19 | 7 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-20 | 6 | 1 | Not started; convert when the chapter is next revised |
+| EDCOR-21 | 5 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-22 | 8 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-23 | 7 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-24 | 8 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-25 | 8 | 0 | Not started; convert when the chapter is next revised |
+| EDCOR-26 | 8 | 0 | Not started; convert when the chapter is next revised |
+| ECON-00 (supplement) | 0 | 0 | Nothing to convert on the page; check practice meets the Tier 1 rule when next revised |
+| EDCOR-OPEN (supplement) | 3 | 2 | Not started; convert when the chapter is next revised |
+
 ## Whole-chapter quality scorecard
 
 Use the existing [Chapter Quality Manual](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/CHAPTER-QUALITY-PASS.md). It rates each dimension from 1–4 and converts ratings to the 90-point total using the manual's weights. The current manual excludes practice/learning design from the numerical score while its framework is still being developed; practice status remains visible in the checklist and should not be mistaken for a zero score. Keep the dimension profile, total, publication status, revision scale, and likely payoff together when a review is performed. Serious publication blockers override a high total.
@@ -234,6 +303,7 @@ A research box is **optional**, not a required component. Evidence quality, accu
 - **Aphorism wording, placement details, and history:** [Aphorism Coverage Tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/APHORISM-COVERAGE-TRACKER.md); the master holds the chapter-level snapshot and completion status.
 - **EDCOR teaching-strategy candidates and source notes:** [Teaching Strategy Tracker](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/TEACHING-STRATEGY-TRACKER.md); this master owns per-chapter completion.
 - **Precise Practice design and item artifacts:** see the linked design agreement and bank-size standard. The older [practice-bank inventory](https://github.com/bpacini-alt/practice-engines/blob/main/docs/PRACTICE-BANK-INVENTORY.md) is a dated prototype/artifact handoff, not a current chapter completion ledger.
+- **Retrieval and misconception conversion rules and examples:** [Retrieval and misconception standard](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/RETRIEVAL-AND-MISCONCEPTION-STANDARD.md); this master owns per-chapter status.
 - **Canvas New Quizzes item status:** generated course-level `canvas-banks/<course>/TRACKER.md` files. **Canvas bank-level readiness and rating:** the separate bank quality tracker.
 
 ## Research basis and design notes
