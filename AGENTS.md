@@ -35,7 +35,7 @@ The website is econ.benjaminpacini.com, served by Cloudflare directly from the `
 | `etb-live/images/` | Chapter images, copied from EdTechBooks and kept at the same paths the pages use (`/images/content_images/…`) | Yes |
 | `etb-live/navigation.js` | The Previous / Home / Next bar | Yes |
 | `etb-live/index.html`, `etb-live/contents/index.html` | The cover and the table of contents, **generated** by `build/build_front.py` | **Never by hand.** Edit the units and chapter titles in `build/build_front.py`; each chapter's subtitle comes from its own title card. |
-| `build/build_front.py` | Builds the cover, the contents page, `etb-live/assets/book.css`, `etb-live/assets/cover.jpg`, and the semester review page `etb-live/review.html` | Yes |
+| `build/build_front.py` | Sets each chapter's reading time (see "Reading times" below), then builds the cover, the contents page, `etb-live/assets/book.css`, `etb-live/assets/cover.jpg`, and the semester review page `etb-live/review.html` | Yes |
 | `etb-live/review.html` | This semester's exam reviews, at `/review`. **Generated** by `build/build_front.py` from its `SEMESTER` and `REVIEWS` settings, which also put a "This semester" box on the contents page. At the end of a term, set `SEMESTER = None` and rerun: the box disappears and `/review` says nothing is posted. The review pages (`unit-2-review*.html`, built with `practice-engines/tools/embed_review_page.py`) stay in the repository for next time. | **Never by hand.** Edit `SEMESTER` and `REVIEWS` in `build/build_front.py`. |
 | `etb-live/assets/` | Copies of the audio player and report button placed by `wrap_pages.py` | **Never by hand.** Edit `audio/player/` or `feedback/` and rerun the script. |
 | `build/wrap_pages.py` | Adds the page header, the audio player, and the Report a problem button to each chapter | Yes |
@@ -47,7 +47,7 @@ The website is econ.benjaminpacini.com, served by Cloudflare directly from the `
 
 After adding a chapter, changing the player, or editing anything in `menus/`, run `python3 build/wrap_pages.py` from the repository root and commit the result in the same pull request.
 
-After adding or renaming a chapter, or changing a chapter's subtitle, run `python3 build/build_front.py` as well, so the contents page matches.
+After adding or renaming a chapter, changing a chapter's subtitle, or editing a chapter's text, run `python3 build/build_front.py` as well, so the contents page and the reading times match.
 
 ## Private prose editor
 
@@ -76,6 +76,10 @@ The editor changes only page text. It keeps every style, script, and link the pa
 - **Joy reading menus:** `menus/build_menu.py`, `menus/joy-menu.css`, and `menus/joy-menu.js` are identical in both repositories and change in matching pull requests. Each repository keeps its own menu data (`menus/joy-of-learning.json` in EDCOR 310, `menus/joy-of-econ.json` here in Econ 150). See `menus/README.md`.
 - **Key aphorism boxes:** `aphorism/etb-aphorism.css` (the box styles) and `aphorism/check_aphorisms.py` (a warnings-only check each build runs) are identical in both repositories and change in matching pull requests. The builds copy the stylesheet into the published assets folder and link it from every page; chapters don't carry their own copies of the box styles. Every box is labeled **Key aphorism** (or **Key aphorisms** for an end-of-chapter list of several), and each recap line must match a card in the same chapter. Which lines are approved is recorded in the cross-book aphorism program in this repository (`docs/APHORISM-EDITORIAL-PROGRAM.md` and `docs/APHORISM-CANDIDATE-BANK.md`).
 - **Front pages:** `frontmatter/frontmatter.py` draws both books' cover, contents, and About pages from one design. Both repositories carry identical copies; change it in matching pull requests. Each book passes its own titles, chapters, and colors from its build script (EDCOR 310: `build/build_site.py`; Econ 150: `build/build_front.py`). Never edit the generated pages by hand.
+- **Reading times:** `build/reading_time.py` sets the "~ N min read" on every chapter's title card. Both repositories carry identical copies; change it in matching pull requests. The rule: count the text the Listen button reads, divide by 180 words a minute, and round to the nearest 5 minutes. Never type a reading time by hand. Each book's build (EDCOR 310: `build/build_site.py`; Econ 150: `build/build_front.py`) updates any card that is out of date, then draws the contents page from the cards.
+  - **After editing a chapter,** run `python3 build/reading_time.py --check`. If it lists the chapter, run the build and commit the new time with the edit.
+  - **Private editor saves** skip the build, so a chapter edited there keeps its old time until the next build. The check catches it.
+  - **Keep it in step with the player:** if the Listen button's skip list (`SKIP` in `audio/player/etb-audio.js`) changes, change `SKIP_CLASSES` in `reading_time.py` to match.
 - **Covers:** the full-size EdTechBooks cover is archived at `etb-live/cover.png`. The web version, cleaned up for the new site, is `build/cover-web.png`.
 
 ## Known Cloudflare behavior

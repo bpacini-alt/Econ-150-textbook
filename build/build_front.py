@@ -11,6 +11,7 @@ identical). This script supplies Econ 150's own data and colors.
 
 The units and chapter titles below are the book's table of contents; edit them here.
 Each chapter's subtitle is read from its own title card, so a subtitle is fixed in the chapter.
+Each chapter's reading time is set by build/reading_time.py before the contents page is drawn.
 
 Run from the repository root:  python3 build/build_front.py
 """
@@ -25,6 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "etb-live"
 sys.path.insert(0, str(ROOT / "frontmatter"))
 import frontmatter  # noqa: E402  (shared with EDCOR 310)
+sys.path.insert(0, str(ROOT / "build"))
+import reading_time  # noqa: E402  (shared with EDCOR 310; sets every "~ N min read")
 
 BOOK = {
     "title": "Principles of Microeconomics",
@@ -164,6 +167,11 @@ def subtitle(file):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", m.group(1)))).strip() if m else ""
 
 
+def read_minutes(file):
+    """The chapter's reading time, as its title card now shows it."""
+    return reading_time.stated((SITE / file).read_text(encoding="utf-8"))
+
+
 def build_cover_image():
     im = Image.open(ROOT / "build" / "cover-web.png").convert("RGB")
     w = 600
@@ -174,6 +182,9 @@ def build_cover_image():
 
 
 def main():
+    # Reading times first: rewrite any title card whose "~ N min read" no longer fits the chapter,
+    # so the chapters and the contents page agree. The rule is in build/reading_time.py.
+    reading_time.report(reading_time.update_pages(reading_time.pages(SITE)), ROOT, write=True)
     width, height = build_cover_image()
     n_chapters = sum(len(chs) for _, _, chs in UNITS)
     units = []
@@ -182,17 +193,19 @@ def main():
         units.append({
             "roman": roman, "kicker": f"Unit {i} · Chapters {min(nums)}–{max(nums)}", "title": title,
             "hook": HOOKS.get(roman, ""), "outcomes": [],
-            "chapters": [{"n": str(n), "t": t, "s": subtitle(f"Chapter{n}.html"), "m": "", "href": f"/Chapter{n}.html",
+            "chapters": [{"n": str(n), "t": t, "s": subtitle(f"Chapter{n}.html"),
+                          "m": f"{read_minutes(f'Chapter{n}.html')} min", "href": f"/Chapter{n}.html",
                           "divider": DIVIDERS.get(n, "")}
                          for n, t in chs],
         })
+    hours = round(sum(read_minutes(f"Chapter{n}.html") for _, _, chs in UNITS for n, _ in chs) / 60)
     book = dict(BOOK)
     book.update({
         "footer_html": [f"© 2026 {html.escape(BOOK['byline'].split(',')[0])}.", f"{BOOK['course']} · {BOOK['school']}"],
         "cover": {"src": "/assets/cover.jpg", "width": width, "height": height, "alt": BOOK["cover_alt"]},
         "theme": THEME,
-        "stats": f"{n_chapters} chapters in {len(units)} units · free and open",
-        "contents_sub": f"{n_chapters} chapters in {len(units)} units",
+        "stats": f"{n_chapters} chapters in {len(units)} units · about {hours} hours of reading · free and open",
+        "contents_sub": f"{n_chapters} chapters in {len(units)} units, about {hours} hours of reading",
         "count": str(n_chapters),
         "front": [{"n": n, "t": t, "s": subtitle(f), "m": "", "href": "/" + f} for n, t, f in FRONT],
         "units": units,
