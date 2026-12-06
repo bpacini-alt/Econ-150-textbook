@@ -247,3 +247,54 @@ A concept's foundational bank is adequate for a strong pilot when:
 2. Pilot the aphorism AI feedback rubric on a small response corpus.
 3. Refine the four foundational engines; test accessibility and delayed transfer.
 4. Build a chapter-level pattern gallery and minimal spiral/dashboard proof of concept only after quality is established.
+
+## Textbook reader and practice analytics brainstorm
+
+**Working notes for both books, December 6, 2026.** The central question is what happens when a student encounters a concept, gets stuck, seeks help, and tries again. Preserve a wide range of possible signals for later discussion. The first-semester proposal is to use reading activity descriptively and base homework evidence on submitted practice and written work. Completion rules, collection scope, and rollout timing are open decisions.
+
+Reader pilots: [Learning Chapters 1–2](https://github.com/bpacini-alt/edcor-310-textbook/pull/224) and [Econ Chapters 0–1](https://github.com/bpacini-alt/Econ-150-textbook/pull/277).
+
+### Reading, navigation, and help
+
+| What we might observe | What it could help us learn |
+| --- | --- |
+| Time a chapter is open, visible time with recent interaction, visible quiet time, and audio playback time | How students divide a chapter into sittings, where they pause, and how different definitions of active time change our conclusions. |
+| Which sections entered the viewport, stayed visible, were passed over quickly, or were revisited | Which parts students have an opportunity to encounter and where they tend to stop or look back. |
+| Entry through the contents drawer, search, a direct chapter link, Practice, or feedback on a missed item | Whether students use a chapter as a lesson, a reference, or a place to get unstuck. |
+| Returns later in the day, on a later day, before a quiz, or directly after feedback | How spacing, rereading, and targeted review relate to performance on a fresh question. |
+| Mental-anchor image visible, context opened, or image revisited | Who encountered the anchor. A later prompt about its meaning can test recall and application. |
+| Worked example opened, graph manipulated, callout expanded, definition revisited, or resource followed | What students reach for when they need help. A related question can show whether the help coincides with better performance. |
+| Listen, text-only, and Focus mode selection or switching, audio start and resume, embedded media progress where available | Which options students use and where particular chapters or devices make them more valuable. |
+| Search with no results, results opened, repeated searches, and resource links followed | What students have trouble finding and where search, labels, or resources need work. Start with result counts and destinations. |
+| Broken links, loading errors, ratings, bug reports, or an optional “I’m stuck” or “this helped” response | Whether a trouble spot is worth reviewing for wording, teaching, assessment, or technical problems. |
+
+Keep time categories separate so different thresholds can be tested later. Quiet visible time includes plausible reading and thinking as well as time away. Section exposure measures an opportunity to read. Audio is a separate signal and can continue while a tab is hidden. [Page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API) · [Viewport intersection](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) · [Time-on-task estimation study](https://doi.org/10.18608/jla.2015.23.6)
+
+### Practice, feedback, and later learning
+
+| What we might observe | What it could help us learn |
+| --- | --- |
+| Item shown, started, submitted, or abandoned, plus concept, item version, tier, response time, and outcome | Where students encounter friction and whether a pattern belongs to one item version or appears across examples. |
+| First answer, distractor or misconception tag, optional confidence, same-item retry, and first attempt on a fresh variant | Which misconceptions persist, how students use feedback on a retry, and whether improvement carries over to a new example. |
+| Hint or explanation opened, linked section revisited, and next item attempted | Which forms of help students seek and how they do afterward. |
+| Tier changes, blocked versus mixed practice, Readiness Check streaks and restarts, and decisions to move on | How students respond to challenge and where they resume or get stuck. |
+| Written response attempted, rubric opened, self-check or revision completed, and possible later rubric result | Whether students can explain their reasoning and improve it after self-review. Timing and progress records can use milestones without storing response text by default. |
+| Pacini’s Mini Paninis earned, balance opened, and practice that follows | Whether the reward is associated with trying fresh or harder items, persisting, or sticking to familiar tasks. |
+| Fresh retrieval prompts days later, transfer examples in later chapters, or matching quiz items if a future connection is approved | Which concepts students retain and can apply in a new context. |
+
+The Learning pilot already produces browser events with concept, item version, tier, attempt, correctness, response timing, and misconception tags when available. Reuse that event stream as the starting point for any future persistence work. [Practice event recorder in the Learning pilot](https://github.com/bpacini-alt/edcor-310-textbook/blob/379a613b10bf7c538bed763070a1cc17f7283ae4/etb-live/practice/pp-core.js)
+
+### First reports and questions to test
+
+1. **Concept recovery.** For each concept, report the most common first mistake, what students did next, and how they did on the next fresh item. Include the count with a follow-up attempt so the result is interpretable.
+2. **Revision candidates.** Look for a recurring mistake across multiple items alongside repeated visits to a relevant passage. Inspect the wording of both the passage and the items before deciding what to revise.
+3. **Placement and help.** Explore embedded versus tab-based practice and what students do after opening examples, hints, or feedback. Consider comparing students with similar starting errors and testing a change in placement for a few concepts. Students who choose to seek help can differ in prior understanding and difficulty.
+4. **Mental anchors and spacing.** Try a brief delayed recall or transfer prompt and see whether outcomes vary with exposure, revisits, or spacing. Use a small cohort to choose questions for follow-up across terms.
+5. **Student progress export.** Explore a by-concept record of submitted practice, revisions, and later successes that a student and instructor could review together at the end of the semester.
+
+### First capture proposal and decisions to revisit
+
+- Start with chapter visits, section exposure and revisits, reading mode changes, deliberate opens of examples and resources, and the existing practice events. Use compact summaries per visit or section for time and coverage.
+- Use stable book, chapter, section, concept, and item IDs and record content versions. Keep enough sequence information to connect a missed item, the help used, and the next fresh attempt across visits. Use an event ID if submissions are synced so retries can be deduplicated.
+- Use a pseudonymous learner key for analysis. Keep the identity link private for progress recovery and authorized individual exports. Decide access, student notice, and retention together with any decision to collect or persist student records.
+- Revisit confidence prompts, search details, media events, written-work evidence, quiz linkage, and experiments once the first reports clarify which questions are worth pursuing.
