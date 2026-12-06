@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textbook callout studies</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #1a3a5c;
+  --ink: #202e37;
+  --quiet: #4b5a66;
+  background: #fafbf8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1rem/1.65 Georgia, "Times New Roman", serif;
+  overflow-wrap: anywhere;
+}
+main {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2.6rem);
+}
+.masthead {
+  padding: 1.25rem 0 0.95rem;
+  border-top: 4px solid var(--navy);
+}
+h1 {
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.12;
+  margin: 0.2rem 0 0.6rem;
+}
+h2 { color: var(--navy); font-size: 1.35rem; line-height: 1.25; margin: 0 0 0.55rem; }
+p { margin: 0 0 0.7rem; }
+.masthead p:last-child { max-width: 64ch; }
+.eyebrow, .label, .source, .term, .placement { font-family: system-ui, sans-serif; }
+.eyebrow, .label {
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.eyebrow, .placement { color: var(--quiet); }
+.placement { font-size: 0.79rem; margin-top: 0.55rem; }
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+section { margin: 1.45rem 0 0; }
+.box {
+  --fill: #fff;
+  --edge: #d6dce2;
+  --accent: #354b62;
+  --body: #253540;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--fill);
+  color: var(--body);
+  padding: clamp(0.9rem, 2.8vw, 1.25rem);
+}
+.box h3 {
+  font: 700 1.18rem/1.25 Georgia, "Times New Roman", serif;
+  margin: 0.2rem 0 0.65rem;
+}
+.box .label { color: var(--accent); margin-bottom: 0.25rem; }
+.box p:last-child { margin-bottom: 0; }
+.box dl { margin: 0.75rem 0 0; }
+.box dt { color: var(--accent); font-size: 0.79rem; font-weight: 730; margin-top: 0.65rem; }
+.box dd { margin: 0.15rem 0 0; }
+.gospel {
+  --fill: #eef4fb;
+  --edge: #cad9e9;
+  --accent: #1a3a5c;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 9px 9px 0;
+}
+.gospel .source { border-top: 1px solid var(--edge); padding-top: 0.5rem; margin-top: 0.8rem; }
+.note {
+  --fill: #fff7e4;
+  --edge: #ead2a0;
+  --accent: #704907;
+  --body: #3b2d20;
+  border-top: 4px solid #aa7314;
+}
+.case {
+  --fill: #fff;
+  --edge: #c8d2dc;
+  --accent: #465662;
+}
+.case .question { margin-top: 0.75rem; border-top: 1px solid var(--edge); padding-top: 0.6rem; }
+.research {
+  --fill: #f5f0fe;
+  --edge: #b89dd4;
+  --accent: #6d4aaa;
+  --body: #33254c;
+}
+.research .label {
+  display: inline-block;
+  color: #fff;
+  background: var(--accent);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+.source { font-size: 0.79rem; }
+.research .source { margin-top: 0.75rem; }
+a { color: #1a3a5c; text-underline-offset: 0.18em; }
+.research a { color: #53368c; }
+a:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.prose {
+  border-top: 1px solid #d6dedb;
+  padding-top: 1rem;
+  max-width: 720px;
+}
+.prose .body { font-size: 1.04rem; }
+@media (max-width: 700px) { .pair { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<header class="masthead">
+  <p class="eyebrow">The Science of Learning · Econ 150</p>
+  <h1>Four callout designs</h1>
+  <p>Compare the proposed visual treatments and the job each one does. The last example shows an evidence note folded into ordinary prose.</p>
+</header>
+
+<section aria-labelledby="perspectives">
+  <h2 id="perspectives">Perspective and caution</h2>
+  <div class="pair">
+    <div>
+      <aside class="box gospel" aria-labelledby="weak-things">
+        <p class="label">Gospel Lens</p>
+        <h3 id="weak-things">Weak Things Made Strong</h3>
+        <p>Moroni feared that readers would mock his weakness in writing. The Lord answered that weak things can become strong through humility, faith, and grace. That promise invites us to see the student who struggles as someone still becoming. In class, it can mean keeping a worthwhile goal in view and giving the student a way to try again.</p>
+        <p class="source"><a href="https://www.churchofjesuschrist.org/study/scriptures/bofm/ether/12?id=p23-p27&amp;lang=eng#p23">Ether 12:23–27</a></p>
+      </aside>
+      <p class="placement">Learning 1 · A named scripture and a connection to the chapter’s argument.</p>
+    </div>
+    <div>
+      <aside class="box note" aria-labelledby="binding-ceiling">
+        <p class="label">Important Note</p>
+        <h3 id="binding-ceiling">When a Price Ceiling Binds</h3>
+        <p>In this model, a legal maximum creates a shortage when it sits <em>below</em> the price that would otherwise clear the market. At or above that price, buyers and sellers can still trade at the market-clearing price.</p>
+      </aside>
+      <p class="placement">Econ 4 · A condition that changes what students should predict.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="case-evidence">
+  <h2 id="case-evidence">One topic, two ways to teach it</h2>
+  <div class="pair">
+    <div>
+      <aside class="box case" aria-labelledby="two-renters">
+        <p class="label">Case Study</p>
+        <h3 id="two-renters">Two Renters in the Same City</h3>
+        <p>A city caps rents for certain apartments below the level they would otherwise reach. Mia already rents one of those apartments. Luis has accepted a job in the city and needs to find a place to live.</p>
+        <p class="question"><strong>Your task.</strong> How could the policy affect Mia and Luis differently? Name one assumption your answer depends on.</p>
+      </aside>
+      <p class="placement">Fictional scenario · Students use a model to reason through a decision.</p>
+    </div>
+    <div>
+      <aside class="box research" aria-labelledby="sf-rent-study">
+        <p class="label">Research Study</p>
+        <h3 id="sf-rent-study">What Happened in San Francisco?</h3>
+        <dl>
+          <dt class="term">What they compared</dt>
+          <dd>San Francisco extended rent control to older small apartment buildings in 1994. Researchers compared the newly covered buildings and their tenants with similar, newer buildings and tenants that remained exempt.</dd>
+          <dt class="term">What they found</dt>
+          <dd>Covered tenants were more likely to stay at their addresses. The study estimated that affected landlords provided about 15 percent fewer rental units than they otherwise would have.</dd>
+          <dt class="term">What the result applies to</dt>
+          <dd>The estimate reflects the buildings covered by that policy in San Francisco.</dd>
+        </dl>
+        <p class="source"><a href="https://doi.org/10.1257/aer.20181289">Diamond, McQuade, and Qian (2019)</a></p>
+      </aside>
+      <p class="placement">Econ 4 · Students connect a finding to the comparison that supports it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="prose" aria-labelledby="evidence-prose">
+  <h2 id="evidence-prose">An evidence note in prose</h2>
+  <p class="body">San Francisco’s 1994 rent-control expansion made covered tenants more likely to stay at their addresses. The comparison tells us about renters in the small apartment buildings covered by that expansion. The effect of a policy in another city will depend in part on which buildings it covers and how landlords can respond.</p>
+  <p class="source"><a href="https://doi.org/10.1257/aer.20181289">Diamond, McQuade, and Qian (2019)</a></p>
+</section>
+</main>
+</body>
+</html>
