@@ -69,7 +69,8 @@ export async function handleReport(request, env) {
   if (request.method !== 'POST') return json(405, { error: 'method' });
   const origin = request.headers.get('Origin');
   if (origin && origin !== new URL(request.url).origin) return json(403, { error: 'origin' });
-  if (!env.GITHUB_TOKEN) return json(503, { error: 'not_configured' });
+  const preview = env.REPORT_PREVIEW_MODE === 'true';
+  if (!preview && !env.GITHUB_TOKEN) return json(503, { error: 'not_configured' });
 
   const raw = await request.text();
   if (raw.length > MAX_BODY) return json(413, { error: 'too_large' });
@@ -84,6 +85,7 @@ export async function handleReport(request, env) {
   for (const [key, max] of Object.entries(LIMITS)) r[key] = clean(data[key], max);
   if (r.details.length < 3) return json(400, { error: 'details' });
 
+  if (preview) return json(200, { ok: true, preview: true });
   const issue = makeIssue(r);
   const gh = await fetch(`${env.GITHUB_API || 'https://api.github.com'}/repos/${REPO}/issues`, {
     method: 'POST',

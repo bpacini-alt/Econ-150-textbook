@@ -183,6 +183,14 @@
     }
 
     function mount() {
+      var readerButton = document.querySelector("[data-reader-rate]");
+      if (readerButton) {
+        if (rate === readerButton) return;
+        if (rate && rate.parentNode) rate.remove();
+        rate = readerButton;
+        rate.addEventListener("click", open);
+        return;
+      }
       var target = document.querySelector(".etb-nav-inner");
       if (!target) return;
       if (rate && rate.parentNode === target) return;
@@ -306,7 +314,7 @@
     }
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount);
     setTimeout(function () {
-      if (!document.querySelector(".etb-nav-inner")) {
+      if (!document.querySelector(".etb-nav-inner, [data-reader-rate]")) {
         var fallback = document.createElement("button");
         fallback.type = "button";
         fallback.className = "etb-page-rating-fallback";

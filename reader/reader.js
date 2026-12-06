@@ -1,0 +1,523 @@
+/* Shared chapter reader, used on the four pilot pages. */
+(() => {
+  const config = document.currentScript.dataset;
+  const chapter = document.querySelector('.etb');
+  const card = chapter?.querySelector('.etb-title-card');
+  if (!card) return;
+
+  const root = document.documentElement;
+  const layout = document.createElement('div');
+  const controls = document.createElement('template');
+  controls.innerHTML = `
+<header class="topbar">
+<div class="header-start">
+<button type="button" class="action" id="outline-toggle" aria-label="Reader navigation" aria-controls="outline" aria-expanded="true" title="Reader navigation"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg></button>
+<span class="brand"></span>
+</div>
+<nav class="tabs" aria-label="Reader views">
+<a href="#textbook" data-view-link="textbook" aria-current="page">Textbook</a>
+<a href="#practice" data-view-link="practice">Practice</a>
+<a href="#resources" data-view-link="resources">Resources</a>
+</nav>
+<div class="tools">
+<button type="button" class="feedback-action" aria-label="Report a problem" title="Report a problem" data-reader-report=""><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2M9 3l1 1m5-1-1 1M4 8l3.5 2.5M4 13h3.5M4 18l3.5-2m9-5.5L20 8m-3.5 5H20m-3.5 3 3.5 2M12 11v8"></path></svg><span class="feedback-label" aria-hidden="true">Report</span></button>
+<button type="button" class="feedback-action" aria-label="Rate this page" title="Rate this page" data-reader-rate=""><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span class="feedback-label" aria-hidden="true">Rate</span></button>
+<button type="button" class="feedback-action" id="search-toggle" aria-label="Search this chapter" title="Search this chapter"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
+<button type="button" id="panini-toggle" data-open-dialog="paninis" aria-haspopup="dialog" aria-controls="paninis" aria-label="Pacini’s Mini Paninis" title="Pacini’s Mini Paninis"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 6.6 7a4 4 0 0 1 2.8-1.1h7.2a4 4 0 0 1 3.8 2.8l.6 1.8H3ZM8 9l1.5-1.5M11.5 9 13 7.5M15 9l1.5-1.5M3 13.3l3 1.1 3-1.1 3 1.1 3-1.1 3 1.1 3-1.1M3.5 16.8h17v.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-.4Z"></path></svg></button>
+<button type="button" id="settings-toggle" data-open-dialog="settings" aria-label="Reader settings" title="Reader settings">Aa</button>
+</div>
+<div class="read-progress" aria-hidden="true"><span></span></div>
+</header>
+<aside class="outline" id="outline" aria-label="Reader navigation">
+<a class="book-back" href="https://econ.benjaminpacini.com/contents/index.html"><img class="book-thumbnail" alt="" width="44" height="56"><span class="book-back-label"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg> Book contents</span></a>
+<p class="side-unit"></p>
+<h2 class="side-title"></h2>
+<p class="side-label">In this chapter</p>
+<ul></ul>
+<div class="book-links"></div>
+</aside>
+<dialog class="settings" id="settings" aria-labelledby="settings-title">
+<div class="dialog-head"><h2 id="settings-title">Reader Settings</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close reader settings">×</button></div>
+<label>Text size <input id="text-size" aria-label="Text size" type="range" min="15" max="26" value="18"><output for="text-size">18 px</output></label>
+<label>Font <select id="font" aria-label="Font"><option value="book">Book default</option><option value="sans">Sans serif</option><option value="mono">Monospace</option></select></label>
+<label>Theme <select id="theme" aria-label="Theme"><option value="day">Day</option><option value="night">Night</option><option value="sepia">Sepia</option><option value="cyan">Cyan</option></select></label>
+<label><input id="contrast" type="checkbox"> High contrast</label>
+<label><input id="focus-mode" type="checkbox" aria-describedby="focus-description"> Focus mode</label>
+<p class="setting-hint" id="focus-description">Hides videos and practice panels and turns callout boxes into plain text.</p>
+<div class="settings-text-only" data-text-only-setting hidden>
+<p class="setting-hint" id="text-only-description">Opens a separate view of the chapter’s text.</p>
+</div>
+<button type="button" class="dialog-done" data-close-dialog>Done</button>
+</dialog>
+<dialog id="search" aria-labelledby="search-title">
+<div class="dialog-head"><h2 id="search-title">Search This Chapter</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close chapter search">×</button></div>
+<input class="search-input" type="search" aria-label="Search chapter text" placeholder="Search for a term or section">
+<p class="search-status" aria-live="polite" hidden></p>
+<ul class="search-results"></ul>
+</dialog>
+<dialog id="paninis" aria-labelledby="paninis-title">
+<div class="dialog-head"><h2 id="paninis-title">Pacini’s Mini Paninis</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close Mini Paninis">×</button></div>
+<p class="panini-balance"><span>Balance</span><output data-panini-balance aria-label="Mini Panini balance">0</output></p>
+<p class="progress-summary">Earn 1, 2, or 3 Mini Paninis for a correct concept-practice answer in Tiers 1, 2, or 3. Every two incorrect answers cost 3 Mini Paninis.</p>
+<table class="paninis-counts"><thead><tr><th scope="col">Tier</th><th scope="col">Correct</th><th scope="col">Incorrect</th></tr></thead><tbody>
+<tr><th scope="row">Tier 1</th><td data-tier-right="1">0</td><td data-tier-wrong="1">0</td></tr>
+<tr><th scope="row">Tier 2</th><td data-tier-right="2">0</td><td data-tier-wrong="2">0</td></tr>
+<tr><th scope="row">Tier 3</th><td data-tier-right="3">0</td><td data-tier-wrong="3">0</td></tr>
+</tbody></table>
+</dialog>  `;
+  const setup = controls.content;
+  const header = setup.querySelector('.topbar');
+  const drawer = setup.querySelector('#outline');
+  const settings = setup.querySelector('#settings');
+  const search = setup.querySelector('#search');
+  const wallet = setup.querySelector('#paninis');
+  const views = header.querySelectorAll('[data-view-link]');
+  const chapterLabel = card.querySelector('.etb-title-main, h1, h2');
+  const formerUnit = card.querySelector('.etb-title-unit');
+  const metadata = card.querySelector('.etb-title-meta');
+  const readingTime = [...(metadata?.children || [])]
+    .map(item => item.textContent.trim()).find(item => /\d+\s+min read/i.test(item));
+  const chapterNumber = config.chapter;
+  const narrow = matchMedia('(max-width: 850px)');
+  const motion = matchMedia('(min-width:34rem) and (min-height:28rem) and (prefers-reduced-motion:no-preference)');
+  const originalEdit = document.querySelector('.etb-author-edit, .etb-site-nav a[href^="/editor/"]');
+
+  header.querySelector('.brand').textContent = config.bookTitle;
+  drawer.querySelector('.book-thumbnail').src = '/assets/cover.jpg';
+  drawer.querySelector('.book-back').href = '/contents/';
+  drawer.querySelector('.side-unit').textContent = formerUnit?.textContent.trim() || '';
+  drawer.querySelector('.side-title').textContent = `Chapter ${chapterNumber} · ${chapterLabel?.textContent.trim() || config.chapterTitle}`;
+  for (const [url, label] of [[config.previous, '← Previous chapter'], [config.next, 'Next chapter →']]) {
+    if (url) drawer.querySelector('.book-links').append(link(label, url));
+  }
+  if (originalEdit) {
+    originalEdit.className = 'reader-edit';
+    drawer.append(originalEdit);
+  }
+
+  const summary = document.createElement('div');
+  summary.className = 'etb-title-unit';
+  const number = document.createElement('span');
+  number.textContent = `Chapter ${chapterNumber}`;
+  summary.append(number);
+  if (readingTime && /min/.test(readingTime)) {
+    const estimate = document.createElement('span');
+    estimate.className = 'chapter-reading-time';
+    estimate.textContent = readingTime.replace(/^~\s+/, '~');
+    summary.append(estimate);
+  }
+  if (formerUnit) formerUnit.replaceWith(summary);
+  else card.prepend(summary);
+  metadata?.remove();
+  if (chapterLabel && chapterLabel.tagName !== 'H1') {
+    const heading = document.createElement('h1');
+    heading.className = chapterLabel.className;
+    heading.classList.add('etb-title-main');
+    heading.replaceChildren(...chapterLabel.childNodes);
+    chapterLabel.replaceWith(heading);
+  }
+
+  const opening = document.createElement('figure');
+  opening.className = 'reader-banner';
+  const banner = document.createElement('div');
+  banner.className = 'chapter-banner read-anchor';
+  banner.id = 'chapter-opening';
+  const opener = chapter.querySelector('img[src*="chapter-anchors/"]');
+  const originalFigure = opener?.closest('figure');
+  const pair = originalFigure?.closest('.etb-mental-anchor-pair');
+  const caption = originalFigure?.querySelector('figcaption');
+  card.before(opening);
+  banner.append(card);
+  opening.append(banner);
+  if (opener) {
+    const imageFrame = document.createElement('div');
+    imageFrame.className = 'chapter-banner-art';
+    opener.removeAttribute('style');
+    opener.loading = 'eager';
+    imageFrame.append(opener);
+    banner.append(imageFrame);
+    if (caption) {
+      caption.removeAttribute('style');
+      opening.append(caption);
+      const captionWords = caption.textContent.trim().split(/\s+/).filter(Boolean).length;
+      if (captionWords > 45) console.warn(`Chapter ${chapterNumber} image context: ${captionWords} words. Review for length.`);
+    }
+    originalFigure?.remove();
+    if (pair) {
+      const returned = pair.querySelector('figure');
+      if (returned) {
+        returned.removeAttribute('style');
+        returned.classList.add('reader-banner', 'chapter-return');
+        chapter.querySelector('.etb-hook')?.after(returned);
+      }
+      pair.remove();
+    }
+  }
+  chapter.id = 'textbook';
+  chapter.classList.add('reader');
+  chapter.before(layout);
+  layout.className = 'workspace';
+  const stack = document.createElement('div');
+  stack.className = 'view-stack';
+  layout.append(drawer, stack);
+  stack.append(chapter);
+  layout.before(header);
+  layout.after(settings, search, wallet);
+  root.classList.add('reader-enabled');
+  root.dataset.book = config.book;
+
+  function link(label, url) {
+    const a = document.createElement('a');
+    a.textContent = label;
+    a.href = url;
+    return a;
+  }
+
+  function outlineItem(title, element, id) {
+    if (!element) return;
+    element.id ||= id;
+    element.classList.add('read-anchor');
+    const li = document.createElement('li');
+    li.append(link(title, '#' + element.id));
+    drawer.querySelector('ul').append(li);
+  }
+  outlineItem('Chapter Opening', banner, 'chapter-opening');
+  outlineItem('The Big Picture', chapter.querySelector('.etb-bigidea'), 'big-picture');
+  const concepts = [...chapter.querySelectorAll('.etb-concept')].flatMap((node, index) => {
+    const title = node.querySelector('h2,h3')?.textContent.trim();
+    if (!title) return [];
+    outlineItem(`${index + 1}. ${title}`, node, `concept-${index + 1}`);
+    return [{node, title}];
+  });
+
+  function pane(id, label) {
+    const section = document.createElement('section');
+    section.id = id;
+    section.className = 'panel';
+    section.hidden = true;
+    const h = document.createElement('h1');
+    h.textContent = label;
+    section.append(h);
+    stack.append(section);
+    return section;
+  }
+
+  function panel(parent, heading) {
+    const section = document.createElement('section');
+    section.className = 'panel-block';
+    const h = document.createElement('h2');
+    h.textContent = heading;
+    section.append(h);
+    parent.append(section);
+    return section;
+  }
+
+  const practice = pane('practice', `Chapter ${chapterNumber} Practice`);
+  const resources = pane('resources', `Chapter ${chapterNumber} Resources`);
+  const resourceColumns = document.createElement('div');
+  resourceColumns.className = 'cards';
+  resources.append(resourceColumns);
+  const videos = [...chapter.querySelectorAll('.etb-learnmore :is(.etb-video,.etb-yt)')].flatMap(video => {
+    const title = video.querySelector('.etb-yt-title')?.textContent.trim();
+    const youtubeId = video.querySelector('[data-youtube-id]')?.dataset.youtubeId;
+    const href = video.querySelector('a[href]')?.href || (youtubeId && 'https://www.youtube.com/watch?v=' + encodeURIComponent(youtubeId));
+    return title && href ? [link(title, href)] : [];
+  });
+  const examples = [...chapter.querySelectorAll('.etb-worked')].flatMap((example, index) => {
+    const title = example.querySelector('.etb-worked-title')?.textContent.trim();
+    if (!title) return [];
+    example.id ||= `worked-example-${index + 1}`;
+    example.classList.add('read-anchor');
+    return [link(title, '#' + example.id)];
+  });
+  for (const [name, items] of [['Videos', videos], ['Worked Examples', examples]]) {
+    if (!items.length) continue;
+    const ul = document.createElement('ul');
+    ul.className = 'resource-list';
+    for (const item of items) {
+      const li = document.createElement('li');
+      li.append(item);
+      ul.append(li);
+    }
+    panel(resourceColumns, name).append(ul);
+  }
+  if (!videos.length && !examples.length) {
+    const notes = chapter.querySelector('.etb-references');
+    if (notes) {
+      notes.id ||= 'references';
+      panel(resourceColumns, 'Sources').append(link('Sources and References', '#' + notes.id));
+    } else {
+      const empty = document.createElement('p');
+      empty.textContent = 'This chapter’s figures and examples are in the textbook.';
+      resources.append(empty);
+    }
+  }
+
+  const practiceList = panel(practice, 'Concept Checks');
+  const list = document.createElement('ul');
+  list.className = 'practice-list';
+  practiceList.append(list);
+  const selection = document.createElement('div');
+  selection.className = 'etb reader-practice-selection read-anchor';
+  practice.append(selection);
+  const panels = [...chapter.querySelectorAll('details.pp-panel, .pp-ready')].filter(node => node.querySelector('iframe'));
+  let activePanel = null;
+  function restorePractice() {
+    if (!activePanel) return;
+    activePanel.marker.replaceWith(activePanel.node);
+    activePanel = null;
+  }
+
+  for (const [index, node] of panels.entries()) {
+    const title = node.querySelector('.pp-name')?.textContent.trim() || 'Readiness Check';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = title;
+    const li = document.createElement('li');
+    li.append(button);
+    list.append(li);
+    button.addEventListener('click', () => {
+      if (activePanel?.node !== node) {
+        restorePractice();
+        const marker = document.createComment('original practice position ' + index);
+        node.before(marker);
+        selection.append(node);
+        activePanel = {node, marker};
+      }
+      if (node.matches('details')) node.open = true;
+      selection.scrollIntoView({block:'start'});
+    });
+  }
+  if (!panels.length) {
+    const empty = document.createElement('p');
+    empty.textContent = 'Use the self-checks in the chapter.';
+    practiceList.append(empty);
+  }
+  const frq = chapter.querySelector('#pp-frq-wrap, .etb-frq');
+  if (frq) {
+    frq.id ||= 'free-response';
+    frq.classList.add('read-anchor');
+    const li = document.createElement('li');
+    li.append(link('Free-Response Practice', '#' + frq.id));
+    list.append(li);
+  }
+
+  addEventListener('message', event => {
+    if (!frq || !activePanel || event.origin !== location.origin ||
+        event.source !== activePanel.node.querySelector('iframe')?.contentWindow ||
+        event.data?.kind !== 'etb-precise-go-frq') return;
+    openTarget(frq.id);
+  });
+
+  const stats = panel(practice, 'Practice Progress');
+  practice.insertBefore(stats, practiceList);
+  const progressSummary = document.createElement('p');
+  progressSummary.className = 'progress-summary';
+  const walletButton = document.createElement('button');
+  walletButton.className = 'dialog-done';
+  walletButton.type = 'button';
+  walletButton.textContent = 'Pacini’s Mini Paninis';
+  walletButton.addEventListener('click', () => wallet.showModal());
+  stats.append(progressSummary, walletButton);
+  const statsKey = `textbook-reader-progress:${config.book}:${chapterNumber}`;
+  const scores = [1, 2, 3].map(() => ({right:0, wrong:0}));
+  try {
+    const saved = JSON.parse(localStorage.getItem(statsKey));
+    for (const [i, score] of scores.entries()) {
+      if (saved?.[i]) Object.assign(score, saved[i]);
+    }
+  } catch {}
+  function showScores() {
+    let points = 0;
+    let misses = 0;
+    let total = 0;
+    for (const [i, score] of scores.entries()) {
+      points += (i + 1) * score.right;
+      misses += score.wrong;
+      total += score.right + score.wrong;
+      wallet.querySelector(`[data-tier-right="${i + 1}"]`).textContent = score.right;
+      wallet.querySelector(`[data-tier-wrong="${i + 1}"]`).textContent = score.wrong;
+    }
+    wallet.querySelector('[data-panini-balance]').textContent = points - 3 * Math.floor(misses / 2);
+    progressSummary.textContent = total === 1 ? '1 scored answer on this device.' : `${total} scored answers on this device.`;
+  }
+  const observed = new WeakSet();
+  function watchAttempts(frame) {
+    if (new URL(frame.src, location.href).origin !== location.origin) return;
+    let engine;
+    try { engine = frame.contentWindow.PP; } catch { return; }
+    if (!engine?.recordEvent || observed.has(engine)) return;
+    observed.add(engine);
+    const record = engine.recordEvent;
+    engine.recordEvent = function (...args) {
+      const event = record.apply(this, args);
+      const score = scores[Number(event?.tier) - 1];
+      if (score && typeof event.correct === 'boolean' && Number(event.concept) > 0) {
+        score[event.correct ? 'right' : 'wrong']++;
+        try { localStorage.setItem(statsKey, JSON.stringify(scores)); } catch {}
+        showScores();
+      }
+      return event;
+    };
+  }
+  for (const node of panels) {
+    const frame = node.querySelector('iframe');
+    frame.addEventListener('load', () => watchAttempts(frame));
+    watchAttempts(frame);
+  }
+  showScores();
+
+  const drawerToggle = header.querySelector('#outline-toggle');
+  const settingsToggle = header.querySelector('#settings-toggle');
+  const focus = settings.querySelector('#focus-mode');
+  const size = settings.querySelector('#text-size');
+  const font = settings.querySelector('#font');
+  const theme = settings.querySelector('#theme');
+  const contrast = settings.querySelector('#contrast');
+  const preferenceKey = 'textbook-reader-settings';
+  function setDrawer(open) {
+    drawer.hidden = !open;
+    document.body.dataset.outline = open ? 'open' : 'closed';
+    drawerToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  function applySettings() {
+    root.style.setProperty('--reader-size', `${size.value}px`);
+    const fonts = {sans:'Arial, sans-serif',mono:'monospace'};
+    if (fonts[font.value]) root.style.setProperty('--reader-font', fonts[font.value]);
+    else root.style.removeProperty('--reader-font');
+    root.dataset.theme = theme.value;
+    root.dataset.contrast = String(contrast.checked);
+    settings.querySelector('output').value = `${size.value} px`;
+    try { localStorage.setItem(preferenceKey, JSON.stringify([size.value,font.value,theme.value,contrast.checked,focus.checked])); } catch {}
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(preferenceKey));
+    if (Array.isArray(saved)) [size.value,font.value,theme.value,contrast.checked,focus.checked] = saved;
+  } catch {}
+  applySettings();
+
+  function showView(view, scroll = true) {
+    if (view !== 'practice') restorePractice();
+    chapter.hidden = view !== 'textbook';
+    practice.hidden = view !== 'practice';
+    resources.hidden = view !== 'resources';
+    document.body.dataset.view = view === 'textbook' && focus.checked ? 'focus' : view;
+    for (const a of views) {
+      if (a.dataset.viewLink === view) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    }
+    header.querySelector('.read-progress').hidden = chapter.hidden;
+    if (scroll) window.scrollTo(0, 0);
+    if (narrow.matches || (view === 'textbook' && focus.checked)) setDrawer(false);
+    paintScroll();
+  }
+  function openTarget(id) {
+    const target = document.getElementById(id);
+    if (!target || !chapter.contains(target)) return;
+    showView('textbook', false);
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView();
+    for (const a of drawer.querySelectorAll('li a')) {
+      if (a.hash === '#' + id) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  function navigate() {
+    const id = location.hash.slice(1);
+    if (!id || ['textbook','practice','resources'].includes(id)) showView(id || 'textbook');
+    else openTarget(id);
+  }
+  addEventListener('hashchange', navigate);
+  for (const a of views) a.addEventListener('click', event => {
+    if (a.hash === location.hash) { event.preventDefault(); showView(a.dataset.viewLink); }
+  });
+  drawerToggle.addEventListener('click', () => setDrawer(drawer.hidden));
+  narrow.addEventListener('change', () => setDrawer(!narrow.matches && document.body.dataset.view !== 'focus'));
+  setDrawer(!narrow.matches);
+  settings.addEventListener('input', applySettings);
+  focus.addEventListener('change', () => {
+    if (chapter.hidden) return;
+    showView('textbook', false);
+    if (!focus.checked && !narrow.matches) setDrawer(true);
+  });
+  for (const b of header.querySelectorAll('[data-open-dialog]')) b.addEventListener('click', () => {
+    document.getElementById(b.dataset.openDialog)?.showModal();
+  });
+  for (const b of document.querySelectorAll('[data-close-dialog]')) b.addEventListener('click', () => b.closest('dialog')?.close());
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || drawer.hidden || document.querySelector('dialog[open],.etb-rv:not([hidden])')) return;
+    if (event.target.closest('.etb-rv,.efb-overlay,.etb-page-rating-overlay')) return;
+    setDrawer(false);
+    drawerToggle.focus();
+  });
+  function placeTextOnly() {
+    const button = card.querySelector('.etb-textonly');
+    if (!button) return;
+    const slot = settings.querySelector('[data-text-only-setting]');
+    const row = button.parentElement;
+    slot.prepend(button);
+    slot.hidden = false;
+    button.setAttribute('aria-describedby','text-only-description');
+    if (!row.childElementCount) row.remove();
+    button.addEventListener('click', () => {
+      if (settings.open) settings.close();
+      settingsToggle.focus({preventScroll:true});
+    }, {capture:true});
+  }
+  placeTextOnly();
+
+  const input = search.querySelector('input');
+  const results = search.querySelector('.search-results');
+  const searchStatus = search.querySelector('.search-status');
+  function find() {
+    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const matches = concepts.filter(({node}) => {
+      const text = node.textContent.toLowerCase().replace(/\s+/g, ' ');
+      return terms.every(term => text.includes(term));
+    });
+    results.replaceChildren();
+    for (const {node,title} of matches) {
+      const li = document.createElement('li');
+      const a = link(title, '#' + node.id);
+      a.addEventListener('click', event => {
+        search.close();
+        if (a.hash === location.hash) { event.preventDefault(); openTarget(node.id); }
+      });
+      li.append(a);
+      results.append(li);
+    }
+    searchStatus.hidden = matches.length > 0;
+    searchStatus.textContent = matches.length ? '' : 'No matching chapter sections.';
+  }
+  header.querySelector('#search-toggle').addEventListener('click', () => {
+    find();
+    search.showModal();
+    input.focus();
+  });
+  input.addEventListener('input', find);
+
+  let pending = false;
+  function paintScroll() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const bodyHeight = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      header.querySelector('.read-progress span').style.transform = `scaleX(${Math.min(1, scrollY / bodyHeight)})`;
+      if (!opener) return;
+      const overlap = Math.max(0, header.getBoundingClientRect().bottom - banner.getBoundingClientRect().top);
+      const offset = motion.matches && document.body.dataset.view === 'textbook'
+        ? Math.min(overlap / 2, opener.offsetHeight / 2, 320) : 0;
+      opener.style.transform = offset ? `translateY(${offset}px)` : '';
+    });
+  }
+  addEventListener('scroll', paintScroll, {passive:true});
+  motion.addEventListener('change', paintScroll);
+  new ResizeObserver(() => {
+    root.style.setProperty('--header-height', header.offsetHeight + 'px');
+    paintScroll();
+  }).observe(header);
+  navigate();
+})();

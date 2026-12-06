@@ -40,6 +40,10 @@ PLAYER = ROOT / "audio" / "player"
 ASSETS = SITE / "assets"
 BOOK = "Econ 150"
 SKIP = {"index.html"}  # already a complete page
+READER_PILOT = {
+    "Chapter0.html": (0, "", "/Chapter1.html"),
+    "Chapter1.html": (1, "/Chapter0.html", "/Chapter2.html"),
+}
 
 HEAD_END = "<!-- /ETB PAGE HEADER -->"
 FOOT_START = "<!-- ETB PAGE FOOTER -->"
@@ -135,6 +139,9 @@ def main():
     # Key aphorism boxes; aphorism/etb-aphorism.css is the one place to style them (shared with EDCOR 310).
     shutil.copyfile(ROOT / "aphorism" / "etb-aphorism.css", ASSETS / "etb-aphorism.css")
 
+    for name in ("reader.js", "reader.css"):
+        shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
+
     titles = {c["file"]: c["title"] for c in json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["chapters"]}
     wrapped, skipped = 0, []
     for page in sorted(SITE.glob("*.html")):
@@ -155,6 +162,13 @@ def main():
             page_id = page.stem.lower()
             rating = f'<!-- PAGE RATING START -->\n<div class="etb-page-rating-config" data-page-rating data-book="econ-150" data-page="{page_id}" hidden></div>\n<!-- /PAGE RATING -->'
         rendered = HEADER.format(title=html.escape(f"{title} · {BOOK}")) + body + rating + FOOTER
+        if page.name in READER_PILOT:
+            number, previous, next_page = READER_PILOT[page.name]
+            short_title = html.escape(title.split(": ", 1)[-1], quote=True)
+            reader = (f'<script src="/assets/reader.js" defer data-book="econ" '
+                      f'data-book-title="The Science of Human Flourishing" data-chapter="{number}" '
+                      f'data-chapter-title="{short_title}" data-previous="{previous}" data-next="{next_page}"></script>')
+            rendered = rendered.replace("</head>", '<link rel="stylesheet" href="/assets/reader.css">\n' + reader + "\n</head>", 1)
         if page.name in titles and body.strip():
             edit_path = urllib.parse.quote("etb-live/" + page.name, safe="/")
             edit_link = f'<a class="etb-author-edit" href="/editor/?book=econ-150&amp;path={edit_path}">Edit</a>'
