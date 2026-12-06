@@ -298,3 +298,9 @@ The Learning pilot already produces browser events with concept, item version, t
 - Use stable book, chapter, section, concept, and item IDs and record content versions. Keep enough sequence information to connect a missed item, the help used, and the next fresh attempt across visits. Use an event ID if submissions are synced so retries can be deduplicated.
 - Use a pseudonymous learner key for analysis. Keep the identity link private for progress recovery and authorized individual exports. Decide access, student notice, and retention together with any decision to collect or persist student records.
 - Revisit confidence prompts, search details, media events, written-work evidence, quiz linkage, and experiments once the first reports clarify which questions are worth pursuing.
+
+### Signed-out reminder when account recording is available
+
+- Save reading and practice activity to the course record only while the student is signed in. Keep the textbook and practice available to guests. Ratings and bug reports remain their own deliberate submissions.
+- Try a dismissible reminder after **30 seconds of visible reading** once the reader confirms the visitor is signed out. If the visitor starts practice sooner, show the reminder before their first attempt. Show it once per guest browser session across chapter navigation.
+- **Suggested copy:** “You’re using the textbook as a guest. Your course record only includes reading and practice you do while signed in.” Offer **Sign in** and **Continue as guest**.
