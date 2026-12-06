@@ -6,8 +6,9 @@ Each build runs it on its chapter folder. It only warns; it never stops a build.
   python3 aphorism/check_aphorisms.py etb-live
 
 Warns when:
-  - a box's label isn't "Key aphorism" (one line) or "Key aphorisms" (a list of several);
-  - a line in a chapter's end-of-chapter recap doesn't match any aphorism card in that chapter;
+  - an individual card's label isn't "Key aphorism";
+  - a separate end-of-chapter aphorism recap list remains (that component is retired);
+  - a recap line doesn't match any aphorism card in that chapter;
   - a chapter carries its own copy of the aphorism box styles (they live in aphorism/etb-aphorism.css).
 """
 import html
@@ -33,11 +34,16 @@ def check(folder):
         if "etb-aphorism-label" not in s:
             continue
         name = page.name
+        recaps = RECAP.findall(s)
+        if recaps:
+            warnings.append(f"{name}: end-of-chapter aphorism recap list is no longer part of the standard design; remove it")
+        recap_labels = {text(label) for label, _ in recaps}
         for label in LABEL.findall(s):
-            if text(label) not in ("Key aphorism", "Key aphorisms"):
-                warnings.append(f'{name}: label "{text(label)}" should be "Key aphorism" or "Key aphorisms"')
+            label_text = text(label)
+            if label_text != "Key aphorism" and not (label_text == "Key aphorisms" and label_text in recap_labels):
+                warnings.append(f'{name}: label "{label_text}" should be "Key aphorism"')
         cards = {text(c) for c in CARD.findall(s)}
-        for label, items in RECAP.findall(s):
+        for label, items in recaps:
             lines = [text(li) for li in re.findall(r"<li>(.*?)</li>", items, re.S)]
             if len(lines) > 1 and text(label) != "Key aphorisms":
                 warnings.append(f'{name}: a recap of {len(lines)} lines should be labeled "Key aphorisms"')
