@@ -11,6 +11,10 @@ Econ #218 and Learning #173 and #182 are merged. Chapters 20–26 now contain **
 
 The latest chapter changes were the Learning 21–22 reorganization in [Learning #182](https://github.com/bpacini-alt/edcor-310-textbook/pull/182). The [candidate bank](APHORISM-CANDIDATE-BANK.md#learning-21-22-reorganization--november-26-2026) records the card wording and placements; the [coverage tracker](APHORISM-COVERAGE-TRACKER.md#chapters-20-26-placement-status--november-27-2026) gives the current counts.
 
+## Current presentation standard — December 6, 2026
+
+Keep the individual **Key aphorism** cards beside the ideas they express. Do not add a separate end-of-chapter **Key aphorisms** recap list; it repeats the approved cards. This supersedes the earlier direction to place a recap after each chapter synthesis. Existing lists are being removed; Learning Chapters 1–2 are held for Benjamin's follow-up.
+
 ## November 23 approvals — publication confirmed
 
 Benjamin approved Levitt as Econ 23’s second aphorism. [Econ #218](https://github.com/bpacini-alt/Econ-150-textbook/pull/218) places the exact quotation with Concept 4’s product-variety argument, preserves Chamberlin in Concept 1, and adds a matching two-line recap after the synthesis. The [approval and source record](APHORISM-CANDIDATE-BANK.md#levitt-approval-and-placement--november-23-2026) supersedes Levitt’s earlier candidate-only status. The earlier Econ #216 / Learning #171 follow-up is also merged.
@@ -145,7 +149,7 @@ The tracker is the [52-chapter progress ledger](APHORISM-CANDIDATE-BANK.md#chapt
 
 When Benjamin has approved a chapter's few strongest lines:
 
-- Add the approved **exact wording** in the live Chapter 11 card structure: a label, aphorism line, and short explanatory subtext. For this placement pass, label new cards **Key aphorism**. Place them in the prose after the idea has been introduced, never in a chapter-opening title block or before the relevant explanation. If more sourcing or interpretation is needed, put it in a collapsed **Learn more** toggle inside the card (see below). Recaps may follow chapter synthesis when they reinforce the prose without adding new aphorisms.
+- Add the approved **exact wording** in the live Chapter 11 card structure: a label, aphorism line, and short explanatory subtext. For this placement pass, label new cards **Key aphorism**. Place them in the prose after the idea has been introduced, never in a chapter-opening title block or before the relevant explanation. If more sourcing or interpretation is needed, put it in a collapsed **Learn more** toggle inside the card (see below). Do not add a separate end-of-chapter recap list; keep the individual cards beside the ideas they express.
 - Repeat the same words in memorization quizzes, slides, and practice rather than silently rephrasing them.
 - Practice more than verbatim recall: retrieve; interpret; discriminate correct/incorrect applications; explain the mechanism; identify limits; apply to a novel case; return after spacing. See [Precise Practice](PRECISE-PRACTICE-DESIGN.md). These are anchors, **not** a fifth foundational practice engine.
 - AI feedback for explanations remains **provisional** and gated on instructor-scored rubric calibration; never present a numerical score as certified understanding without evidence.
@@ -186,7 +190,7 @@ Benjamin replaced the separate **About the Aphorism** accordion with a **Learn m
 
 ### Include every current aphorism in the review (recorded November 9, 2026)
 
-Benjamin wants every aphorism now in either book to go through this review process, including lines already published in chapters. A line being live doesn't mean it has been looked at here. Each review should cover the chapter's Worth Remembering boxes and its end-of-chapter recap.
+Benjamin wants every aphorism now in either book to go through this review process, including lines already published in chapters. A line being live doesn't mean it has been looked at here. Each review should cover the chapter's individual aphorism cards and placements. Separate end-of-chapter recap lists are no longer part of the design; remove any that remain when revising the chapter.
 
 Start with the four lines that came in with the Chapter 17 and 18 rewrites of November 9, 2026, which have not been through a batch review:
 

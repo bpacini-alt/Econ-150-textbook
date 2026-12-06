@@ -4,6 +4,8 @@
 
 **Current target (December 2, 2026):** plan for one or two approved, well-fitting aphorisms per chapter. A chapter may have one when a second would be weak or redundant; add a second when it contributes distinct value. A third is occasional and the maximum is three. The dated November 27 placement summary below reflects the former two-card-minimum plan; use the [Aphorism Coverage Tracker](APHORISM-COVERAGE-TRACKER.md) for current per-chapter status.
 
+**Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
+
 ## Learning 1–2: approvals and placements — December 5, 2026
 
 Benjamin chose these six lines during the Chapter 1–2 revision and they are live. They went in with Mayleigh's revised chapters, [Learning #209](https://github.com/bpacini-alt/edcor-310-textbook/pull/209) (Chapter 1) and [Learning #210](https://github.com/bpacini-alt/edcor-310-textbook/pull/210) (Chapter 2), both merged December 5. Each chapter has three cards, the ceiling, and a matching recap after its synthesis; the build's aphorism check passes.

@@ -417,6 +417,8 @@ Full details, costs, and file-size limits are in `audio/README.md` under "Stage 
 
 **Status:** Record for later; start when there is time. EDCOR 310 Chapter 11 is done (once #35 is merged).
 
+**Update, December 6, 2026 (Benjamin):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter **Key aphorisms** recap list. This supersedes the earlier direction to add recap lists after the chapter synthesis. Existing recap lists are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up.
+
 ### Both books: Read answers aloud after a pause (recorded October 28, 2026)
 
 **The problem:** the audio player never reads the answers to Retrieval Practice or Quick Checks, even when a student has opened them. Right now it reads a Retrieval Practice question and says "Pause and try answering on your own before you go on." For a Quick Check, it reads the question and then leaves four seconds of quiet. In both cases it moves on without giving the answer. A student who listens instead of reading never hears the answers (reader reports [textbook-feedback#24](https://github.com/bpacini-alt/textbook-feedback/issues/24), [#25](https://github.com/bpacini-alt/textbook-feedback/issues/25), and [#26](https://github.com/bpacini-alt/textbook-feedback/issues/26), all in Econ 150 Chapter 14).
