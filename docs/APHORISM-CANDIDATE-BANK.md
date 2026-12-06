@@ -14,7 +14,8 @@ Benjamin chose these six lines during the Chapter 1–2 revision and they are li
 | --- | --- | --- |
 | “Almost every child can succeed, given high-quality instruction.” | Benjamin's paraphrase of Bloom. The Learn more quotes Bloom's own sentence from *Human Characteristics and School Learning* (1976): “What any person in the world can learn, almost all persons can learn if provided with appropriate prior and current conditions of learning.” Worded “almost every” to match Bloom's “almost all.” | Chapter 1, Concept 3 (Mastery Learning), after “Two radical beliefs” |
 | “Thinking well requires knowing facts.” | Willingham, *Why Don't Students Like School?* (2009). Wording confirmed through a University of Virginia article quoting the book; page not checked. Benjamin is comfortable with it as Willingham's view either way. | Chapter 1, Concept 5 (Domain-Specific Knowledge) |
-| “Hercules didn't become a god despite his labors; he became a god through them.” | Benjamin. Calls back to the chapter's opening line. | Chapter 1, Concept 6 (Teleology and Rigor) |
+| “Hercules didn't become a god despite his labors; he became a god through them.” | Benjamin. Calls back to the chapter's opening line. | **Moving to Chapter 26** (December 5, 2026; [Learning #221](https://github.com/bpacini-alt/edcor-310-textbook/pull/221)): its own card right after the opening hook. Was Chapter 1, Concept 6. |
+| “Prepare the child for the road, not the road for the child.” | An old saying, quoted by Greg Lukianoff and Jonathan Haidt in *The Coddling of the American Mind* (2018). Benjamin judged it stronger than the Hercules line for Chapter 1 (December 5, 2026). | Chapter 1, Concept 1 (Antifragility), after the paragraph that introduces it ([Learning #221](https://github.com/bpacini-alt/edcor-310-textbook/pull/221)) |
 | “Reason is the press secretary of the emotions.” | Jonathan Haidt, interview in *The Chronicle of Higher Education* (“A New Direction in Psychology and Politics”); *The Righteous Mind* (2012) calls the rider the elephant's “full-time in-house press secretary.” | Chapter 2, Concept 1 (Dual-Process Theory), after the elephant-and-rider paragraph |
 | “You can't see your own blind spots.” | Benjamin. Chapter 2's Concept 2 eyebrow changed to “Certainty isn't evidence” so the card doesn't repeat it. | Chapter 2, Concept 2 (Cognitive Biases), after the blind-spot figures |
 | “The task of the modern educator is not to cut down jungles but to irrigate deserts.” | C. S. Lewis, *The Abolition of Man* (1943), chapter 1. The card replaces the chapter's block quotation; its Learn more carries the rest of the passage. Subtitle: the solution isn't only a stronger rider, it's also a better-trained elephant. | Chapter 2, Concept 4 (The Affective Domain and Formation) |
@@ -235,7 +236,7 @@ To Review means pending, not rejected. Apply this status to the remaining unsele
 | ECON 24 · Oligopoly | 3 selections: Dixit–Nalebuff, Adam Smith on conspiracy against the public, cartel's internal threat | Placed in PR #215; earlier Nash drafts remain unselected |
 | ECON 25 · Behavioral economics | 2 approved Thaler excerpts: complex world / Homo Economicus evolving into Homo Sapiens | Placed in PR #215; the model/person distinction appears in the Homo Economicus card’s source context; no third card |
 | ECON 26 · Limits of markets | 3 selections: wants / material abundance and soul / Simon on attention | Placed in PR #215; Simon’s card notes standalone capitalization; at three-card ceiling |
-| EDCOR 1 · Purpose | 3 placed: Bloom paraphrase / Willingham / Hercules | Placed December 5, 2026 in Learning #209; at three-card ceiling |
+| EDCOR 1 · Purpose | 3 cards: Bloom paraphrase / Willingham / “Prepare the child for the road” | Placed December 5, 2026 in Learning #209; the road saying replaces Hercules in [Learning #221](https://github.com/bpacini-alt/edcor-310-textbook/pull/221), which also removes the old recap list; at three-card ceiling |
 | EDCOR 2 · Biases | 3 placed: Haidt press secretary / blind spots / Lewis | Placed December 5, 2026 in Learning #210; at three-card ceiling |
 | EDCOR 3 · Empiricism | — | Not started |
 | EDCOR 4 · Evidence-based practice | “Judge outcomes, not intentions.” — approved paraphrase of Thomas Sowell | Wording approved; chapter placement and full chapter audit pending |
@@ -260,7 +261,7 @@ To Review means pending, not rejected. Apply this status to the remaining unsele
 | EDCOR 23 · IQ | — | Not started |
 | EDCOR 24 · Learner differences | 3 published aphorisms, including Packer (merged Learning #173) | Chapter-by-chapter audit remains pending |
 | EDCOR 25 · Research/practice gap | Feynman quotation selected for inclusion | November 22: exact prose placement and full chapter audit pending; vocabulary/practice candidate remains MAYBE |
-| EDCOR 26 · Grand adventure | 2 published aphorism cards: Palmer and the paired D&C 88:78 / 50:22 excerpts (merged Learning #173) | Chapter-by-chapter audit remains pending |
+| EDCOR 26 · Grand adventure | 3 cards: Hercules (moved from Chapter 1, [Learning #221](https://github.com/bpacini-alt/edcor-310-textbook/pull/221)), Palmer, and the paired D&C 88:78 / 50:22 excerpts (merged Learning #173) | Chapter-by-chapter audit remains pending; at three-card ceiling |
 
 ## ECON 150 — Unit I
 
