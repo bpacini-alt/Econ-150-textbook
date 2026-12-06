@@ -173,6 +173,14 @@ These should remain distinct from the Econ graph/table practice engine even if t
 
 A future EDCOR test-out might present a fresh classroom situation and student evidence, then ask students to identify the evidence, construct an actionable learning plan, justify the choice, anticipate an outcome, and distinguish competing explanations. This is a hypothesis to test, not a required assessment format.
 
+## Homework test-out and weekly quiz design
+
+- **Econ test-out decision.** Offer one optional proctored attempt. A score of **10/10** earns full credit for the homework covered by that quiz. Students below the threshold can complete the regular homework. Plan the test-out window so there is time to do that work after receiving the result.
+- **Learning option to explore.** Keep a practice quiz with feedback and consider a separate bank for one-shot proctored forms. One proposed rule is the same 10/10 homework exemption. Confirm which homework it would cover and whether a required written explanation needs its own evidence.
+- **Weekly quizzes in both courses.** Match the learning targets and level of thinking that students practiced. Use fresh questions that change the case, data, or representation while keeping the skill and demand comparable. If students get different forms, draw by concept and level of demand so the forms cover comparable work.
+- **What mastery looks like in homework.** Use fresh checks during ordinary practice to show which concepts students can apply independently and which to revisit. The dashboard can record how homework was completed, including an earned test-out, alongside evidence by concept and the graded weekly quiz result.
+- **Open delivery decision.** Decide whether a proctored weekly quiz can also serve as test-out or whether test-out needs its own earlier slot. Confirm homework deadlines and credit handling before choosing.
+
 ## Working design insight: blocked practice, then interleaving (2026-10-31)
 
 **Core hypothesis to preserve for both books:** Give students abundant, approachable chances to practice *one specific distinction or procedure* with feedback, then offer mixed/interleaved practice where they must decide **which** idea or tool applies. Make the transition visible, optional, and responsive to students' needs. The current Econ Chapter 16 pilot's **Mix it up** versus focused practice-style choice is a promising interface; it is a pilot to evaluate, not a mandatory pattern or a validated algorithm.
