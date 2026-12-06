@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Textbook box gallery</title>
+<style>
+:root{color-scheme:light;--navy:#1a3a5c;--ink:#25313a;--muted:#4b5b66;--line:#d5dfdc;--paper:#f8f9f6}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+main{max-width:1220px;margin:auto;padding:clamp(1rem,4vw,3rem)}
+a{color:var(--navy);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.masthead{border-top:5px solid var(--navy);padding:1.4rem 0 1rem}
+.eyebrow,.inside-label,.section-count,.badge{font:700 .7rem/1.4 system-ui,sans-serif;letter-spacing:.095em;text-transform:uppercase}
+.eyebrow{color:var(--muted);margin:0 0 .4rem}
+h1{font-size:clamp(2.25rem,6vw,4rem);line-height:1.03;margin:.1rem 0 .65rem;color:var(--navy)}
+h2{font-size:1.7rem;line-height:1.15;color:var(--navy);margin:0}
+.lede{max-width:62ch;margin:.5rem 0}
+.policy{max-width:76ch;border-left:4px solid #995a38;padding:.65rem .85rem;background:#fcf6f0;margin:.9rem 0 1rem}
+nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;border-block:1px solid var(--line);padding:.65rem 0;font:.875rem/1.5 system-ui,sans-serif}
+nav a{padding:.25rem 0}
+section{margin:2.1rem 0 0}
+.group-header{display:flex;align-items:baseline;flex-wrap:wrap;gap:.45rem .8rem;margin:0 0 .85rem}
+.section-count{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.entry{border:1px solid var(--line);border-radius:12px;background:#fff;padding:.9rem;min-width:0}
+.entry-title{display:flex;align-items:baseline;gap:.35rem .65rem;justify-content:space-between;flex-wrap:wrap;margin:0 0 .55rem}
+.entry-title h3{margin:0;color:var(--navy);font:700 1.05rem/1.25 Georgia,"Times New Roman",serif}
+.state{color:#41505a;background:#eef1f2;border-radius:999px;padding:.16rem .48rem;font:650 .67rem/1.4 system-ui,sans-serif}
+.state-chosen{background:#f4e5d8;color:#773f25}
+.state-proposed{background:#e9edff;color:#333d72}
+.state-approved{background:#e1f1eb;color:#234b3e}
+.state-legacy{background:#f7e9df;color:#743c25}
+.sample{--fill:#f7f8fa;--accent:#3e4e60;--edge:#d8dfe4;--text:#25313a;background:var(--fill);color:var(--text);border:1px solid var(--edge);padding:.8rem;border-radius:8px;font:.88rem/1.5 system-ui,sans-serif}
+.sample p,.sample h3,.sample ol,.sample dl{margin:.35rem 0}
+.sample p:first-child{margin-top:0}
+.sample p:last-child{margin-bottom:0}
+.sample h3{font:700 1.05rem/1.25 Georgia,"Times New Roman",serif}
+.sample .inside-label{color:var(--accent)}
+.sample .badge{display:inline-block;background:var(--accent);color:white;border-radius:4px;padding:.22rem .4rem}
+.sample details{margin:.25rem 0}
+.sample summary{cursor:pointer;font-weight:650}
+.sample summary .badge{margin-right:.3rem}
+.sample summary+*{margin-top:.35rem}
+.sample ol{padding-left:1.25rem}
+.sample dt{font-weight:700;color:var(--accent);margin-top:.5rem}
+.sample dd{margin:.12rem 0 0}
+.sample .divider{border-top:1px solid var(--edge);padding-top:.4rem}
+.overview{--fill:#eef6f0;--edge:#eef6f0;--accent:#2a6548;border-left:4px solid #2a7a4f;border-radius:0 8px 8px 0}
+.overview p:last-child{font:italic 1rem/1.5 Georgia,serif}
+.vocabulary{--fill:#f6f6f5;--edge:#dedfdd}
+.vocabulary .inset-grid>details{border:1px solid #dedfdd;padding:.55rem;background:white}
+.synthesis{--fill:#1a3a5c;--edge:#1a3a5c;--text:#fff;--accent:#c9e7d6}
+.synthesis p:last-child{font:italic 1rem/1.5 Georgia,serif}
+.thesis{--fill:#fff;--edge:#e7e7e7;--accent:#1a3a5c}
+.inset-grid,.fact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:.4rem;margin-top:.4rem}
+.inset-grid>div{background:#f1f4f6;border-radius:5px;padding:.45rem}
+.note,.story{--fill:#eef4fb;--edge:#cfdeeb;--accent:#1a3a5c;border-left:4px solid #1a3a5c;border-radius:0 8px 8px 0}
+.story{--fill:#f7f9fc}
+.application,.case,.deeper{--fill:#eef6f0;--edge:#9cc4ad;--accent:#285c43}
+.case{border-style:solid;--edge:#5a9a7f}
+.old-strategy{--fill:#fff;--edge:#ddd;border-radius:8px}
+.copper{--fill:#fcf6f0;--edge:#dec5b5;--accent:#773f25;--text:#372820;border-top:4px solid #995a38}
+.copper details{border-top:1px solid var(--edge);margin-top:.55rem;padding-top:.45rem}
+.worked{--fill:#ecf6f6;--edge:#6bb1b1;--accent:#116465}
+.four{--fill:#fbfaf7;--edge:#d8cfb8;--accent:#645434}
+.four .inset-grid>div{text-align:center;background:#f0ebdf;font-weight:650}
+.aphorism{--fill:#fff;--edge:#1a3a5c;--accent:#1a3a5c;border-inline:0;border-block-width:2px;border-radius:0;text-align:center}
+.aphorism .quote{font:700 1.1rem/1.45 Georgia,serif}
+.aphorism ol{text-align:left}
+.retrieval{--fill:#fff8e6;--edge:#e8c96a;--accent:#815507}
+.reveal{--fill:#f5f8fa;--edge:#ccd6e0}
+.misconception-old{--fill:#fdf0f0;--edge:#dba8a8;--accent:#a33030}
+.misconception{--fill:#fff;--edge:#d8dfe4;--accent:#1a3a5c}
+.fact-grid{margin:0 0 .55rem}
+.fact-grid>div{padding:.5rem;border-radius:5px;background:#edf4ff;color:#153c68}
+.fact-grid>div:nth-child(2){background:#fceeee;color:#7a2525}
+.practice{--fill:#fff;--edge:#cbdde6;--accent:#255e72;border-top:3px solid #316f86}
+.interactive{--fill:#f4f8fb;--edge:#c0d5e3;--accent:#1a3a5c;border-style:dashed}
+.exam{--fill:#fff;--edge:#c2cdd9;padding:0}
+.exam header{padding:.6rem .75rem;border-radius:7px 7px 0 0;background:#3e4e60;color:#fff}
+.exam header .inside-label{color:#e0e8ee}
+.exam-body{padding:.4rem .75rem}
+.free-response{--fill:#f7f9fb;--edge:#c2cdd9;border-top:3px solid #3e4e60}
+.research{--fill:#f5f0fe;--edge:#b89dd4;--accent:#6d4aaa}
+.research-gold{--fill:#f7f4ec;--edge:#dccb9f;--accent:#805506}
+.evidence-note{--fill:#f7f8fa;--edge:#d7dce2}
+.video{--fill:#f6fafe;--edge:#c6d8e8;--accent:#1e3850}
+.video-thumb{height:3.5rem;background:#dfeaf2;border-radius:5px;display:grid;place-items:center;margin-bottom:.55rem;color:#1a3a5c}
+.video-thumb span{border:1px solid #66859d;border-radius:50%;min-width:1.85rem;padding:.2rem .33rem;text-align:center}
+.learn{--fill:#f4f4f4;--edge:#ddd}
+.more-proposed{--fill:#f4f4ef;--edge:#c9ccc1;--accent:#4e5847;border-left:3px dashed #65705c}
+.more-proposed summary span{display:inline-block;margin-right:.35rem}
+.sources{--fill:#fff;--edge:#fff;--accent:#1a3a5c;border-top:1px solid #c9d6df;border-radius:0}
+.job{font:700 .8rem/1.45 system-ui,sans-serif;margin:.65rem 0 .2rem;color:#394953}
+.editorial{font:.805rem/1.5 system-ui,sans-serif;margin:.25rem 0;color:#3c4852}
+.record{font:.72rem/1.45 system-ui,sans-serif;margin:.55rem 0 0;padding-top:.4rem;border-top:1px solid #e9eeec;color:#465763}
+footer{border-top:1px solid var(--line);margin-top:2rem;padding-top:.7rem;color:var(--muted);font:.82rem/1.5 system-ui,sans-serif}
+@media print{body,.entry{background:#fff}nav{display:none}.sample,.entry{break-inside:avoid}main{padding:0}.gallery{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header class="masthead">
+  <p class="eyebrow">The Science of Learning · Econ 150</p>
+  <h1>Textbook box gallery</h1>
+  <p class="lede">Current styles, approved transitions, and proposals from a survey of all 52 numbered chapters. The samples recreate the visual treatment with short text for comparison.</p>
+  <p class="policy"><strong>Reading rule.</strong> Dig Deeper is for interesting, unassessed material. Keep essential ideas in the core chapter.</p>
+  <p class="policy"><strong>Chapter box guide.</strong> Aim for three to five inline callouts, with at most one per major concept by default. Count worked examples separately. Separate standalone boxes with a paragraph of teaching or combine them. The editor can override these defaults when the teaching sequence calls for it.</p>
+  <p class="policy">See the <a href="../TEXTBOOK-BOX-TYPES-TRACKER.md">master tracker</a> for current editorial decisions and chapter review.</p>
+</header>
+<nav aria-label="Box groups">
+<a href="#chapter">Chapter structure</a>
+<a href="#instruction">Explanation and application</a>
+<a href="#practice">Practice and correction</a>
+<a href="#evidence">Evidence, sources, and enrichment</a>
+</nav>
+<section id="chapter" aria-labelledby="chapter-heading">
+  <div class="group-header"><h2 id="chapter-heading">Chapter structure</h2><span class="section-count">4 samples</span></div>
+  <div class="gallery">
+<article class="entry" id="big-picture">
+  <div class="entry-title"><h3>The big picture</h3><span class="state ">Current</span></div>
+  <div class="sample overview"><p class="inside-label">The big picture</p><p>What will students be able to do with the evidence by the end of this chapter?</p></div>
+  <p class="job">Orient students to the chapter’s question and argument.</p>
+  <p class="editorial">Keep as the core chapter orientation. Reserve sage for this job if overlapping green boxes are folded in.</p>
+  <p class="record">52 chapters · .etb-bigidea · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a></p>
+</article>
+<article class="entry" id="vocabulary">
+  <div class="entry-title"><h3>Essential vocabulary</h3><span class="state ">Current</span></div>
+  <div class="sample vocabulary"><p class="inside-label">Essential vocabulary</p><div class="inset-grid"><details><summary>Mastery learning</summary><p>Same standard, variable time and support.</p></details><details><summary>Rigor</summary><p>The level of thinking a task calls for.</p></details></div></div>
+  <p class="job">Define the terms students need to read the chapter.</p>
+  <p class="editorial">Keep as a vocabulary component. Its term-and-definition structure gives it its own identity.</p>
+  <p class="record">52 chapters · .etb-flipgrid · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a></p>
+</article>
+<article class="entry" id="learning-synthesis">
+  <div class="entry-title"><h3>Chapter synthesis</h3><span class="state ">Current</span></div>
+  <div class="sample synthesis"><p class="inside-label">Chapter synthesis</p><p>Support and challenge work together. A clear standard tells students where they’re going, and feedback helps them get there.</p></div>
+  <p class="job">Connect the chapter’s concepts and reinforce its takeaways.</p>
+  <p class="editorial">Keep as the chapter’s close. Review repetition when the main text and synthesis make the same point.</p>
+  <p class="record">26 Learning chapters · .etb-synthesis · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter7.html">Learning 7</a></p>
+</article>
+<article class="entry" id="econ-synthesis">
+  <div class="entry-title"><h3>Market or unit thesis</h3><span class="state ">Current</span></div>
+  <div class="sample thesis"><p class="inside-label">Market thesis</p><p>Prices coordinate the choices people make.</p><div class="inset-grid"><div><strong>Positive</strong><p>What changes?</p></div><div><strong>Normative</strong><p>What should we do?</p></div></div></div>
+  <p class="job">Bring the economic argument together and separate its descriptive and value claims.</p>
+  <p class="editorial">Treat as Econ’s chapter synthesis variant. It earns a distinct layout by making the positive/normative distinction visible.</p>
+  <p class="record">26 Econ chapters · .etb-synth · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter20.html">Econ 20</a></p>
+</article>
+  </div>
+</section>
+
+<section id="instruction" aria-labelledby="instruction-heading">
+  <div class="group-header"><h2 id="instruction-heading">Explanation and application</h2><span class="section-count">11 samples</span></div>
+  <div class="gallery">
+<article class="entry" id="important-note">
+  <div class="entry-title"><h3>Important note</h3><span class="state ">Current</span></div>
+  <div class="sample note"><p class="inside-label">Important distinction</p><p>A change in a good’s own price moves buyers along its demand curve. A change in income can shift the curve.</p></div>
+  <p class="job">Surface one qualification or distinction students need.</p>
+  <p class="editorial">Keep when missing the point changes understanding. Work short explanations into the prose when they don’t need emphasis.</p>
+  <p class="record">51 chapters · .etb-note; custom note labels · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter7.html">Learning 7</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter14.html">Econ 14</a></p>
+</article>
+<article class="entry" id="gospel-lens">
+  <div class="entry-title"><h3>Gospel lens</h3><span class="state ">Current variant</span></div>
+  <div class="sample note gospel"><p class="inside-label">A Gospel Lens</p><h3>Weak things made strong</h3><p>Use a short passage to connect the chapter’s account of growth with its spiritual purpose.</p></div>
+  <p class="job">Connect the chapter’s argument with a religious perspective.</p>
+  <p class="editorial">Keep the label where the lens does curricular work. Put optional background in Learn more.</p>
+  <p class="record">6 Learning chapters · .etb-gospel-note · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter25.html">Learning 25</a></p>
+</article>
+<article class="entry" id="classroom-story">
+  <div class="entry-title"><h3>From the classroom</h3><span class="state ">Current variant</span></div>
+  <div class="sample story"><p class="inside-label">From the classroom</p><h3>What evidence of progress looked like</h3><p>A student’s second attempt exposed a change the score alone would have missed.</p></div>
+  <p class="job">Use a classroom story to make a concept intelligible.</p>
+  <p class="editorial">Keep the teaching point visible in core reading. Put an interesting standalone anecdote in Learn more.</p>
+  <p class="record">Learning 16 · .etb-classroom · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter16.html">Learning 16</a></p>
+</article>
+<article class="entry" id="applications">
+  <div class="entry-title"><h3>In the classroom / In your career</h3><span class="state state-approved">Shared</span></div>
+  <div class="sample application"><p class="badge">In the classroom</p><h3>What this chapter means for your practice</h3><p>Look for evidence of student understanding before you decide how to spend the next lesson.</p></div>
+  <p class="job">Connect the chapter to professional decisions.</p>
+  <p class="editorial">Keep In the Classroom or In Your Career for chapter-level implications. Use the copper strategy box when teaching one repeatable move.</p>
+  <p class="record">32 chapters · .etb-applications; also Going forward, Beyond the textbook · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter7.html">Learning 7</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter25.html">Learning 25</a></p>
+</article>
+<article class="entry" id="case">
+  <div class="entry-title"><h3>Case study / Natural experiment</h3><span class="state ">Current variants</span></div>
+  <div class="sample case"><p class="badge">Natural experiment</p><h3>A comparison from the real world</h3><p>Ask what this case can tell you and what might explain the same pattern.</p></div>
+  <p class="job">Use a particular situation to apply or examine a concept.</p>
+  <p class="editorial">Choose the format by the case’s job. Use Research study for evidence, Worked example for a solution, or regular prose for a short illustration.</p>
+  <p class="record">Learning 10 and Econ 1 · .etb-case; other cases also appear as notes · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter10.html">Learning 10</a></p>
+</article>
+<article class="entry" id="older-strategy">
+  <div class="entry-title"><h3>Teaching application / Strategy list</h3><span class="state ">Current variants</span></div>
+  <div class="sample old-strategy"><p class="inside-label">Teaching application</p><h3>Scaffolding</h3><p>Give learners a temporary support. Withdraw it as they can do more of the task independently.</p></div>
+  <p class="job">Describe one teaching move or offer a choice of moves.</p>
+  <p class="editorial">Use copper for a single strategy worth teaching explicitly. Keep an integrated comparison or strategy menu together if the comparison does instructional work.</p>
+  <p class="record">Learning 12, 19, 22 · .etb-strategy; Learning 11 · .strategy-card · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter12.html">Learning 12</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter19.html">Learning 19</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter22.html">Learning 22</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter11.html">Learning 11</a></p>
+</article>
+<article class="entry" id="copper-strategy">
+  <div class="entry-title"><h3>Teaching strategy</h3><span class="state state-approved">Approved</span></div>
+  <div class="sample copper"><p class="inside-label">Teaching strategy</p><h3>Mastery learning</h3><dl><dt>Definition</dt><dd>Hold the mastery standard constant. Vary time and support.</dd><dt>Application</dt><dd>Teach the missed step, then check the same skill on a fresh problem.</dd><dt>Watch for</dt><dd>Give the learner a chance to address the gap before the retake.</dd></dl><details><summary>Research behind this strategy</summary><p>Include the source and the limits of the finding here.</p></details></div>
+  <p class="job">Teach one named move that a future teacher can try.</p>
+  <p class="editorial">Approved for Learning. Keep the research accordion and add a video when it demonstrates the teaching move.</p>
+  <p class="record">Learning pilot · Design chosen for the review drafts</p>
+</article>
+<article class="entry" id="worked">
+  <div class="entry-title"><h3>Worked example</h3><span class="state state-approved">Approved in Econ</span></div>
+  <div class="sample worked"><p class="badge">Worked example</p><h3>Opportunity cost</h3><ol><li>Identify the next best alternative.</li><li>Name what you give up by choosing the first option.</li></ol><p class="divider"><strong>Worked example (faded)</strong> · Give the first step and let students finish.</p></div>
+  <p class="job">Show the steps and reasoning for a problem students could face.</p>
+  <p class="editorial">Keep Econ’s existing worked and faded examples. Learning’s worked example treatment can be reviewed separately.</p>
+  <p class="record">24 chapters · .etb-worked; Learning 6 has .etb-example · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter5.html">Learning 5</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter6.html">Learning 6</a></p>
+</article>
+<article class="entry" id="rule-of-four">
+  <div class="entry-title"><h3>Rule of Four</h3><span class="state ">Current</span></div>
+  <div class="sample four"><p class="inside-label">Rule of Four</p><div class="inset-grid"><div>Words</div><div>Table</div><div>Graph</div><div>Equation</div></div></div>
+  <p class="job">Represent one economic relationship in four forms.</p>
+  <p class="editorial">Keep as a specialized worked example layout. Apply the same structure only when four representations teach the same idea.</p>
+  <p class="record">Econ 3–5 · .etb-rof · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter3.html">Econ 3</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter5.html">Econ 5</a></p>
+</article>
+<article class="entry" id="aphorism">
+  <div class="entry-title"><h3>Key aphorism</h3><span class="state state-approved">Approved standard</span></div>
+  <div class="sample aphorism"><p class="inside-label">Key aphorism</p><p class="quote">You can’t see your own blind spots.</p></div>
+  <p class="job">Make a central idea easy to remember and retrieve.</p>
+  <p class="editorial">Keep the individual card in context. Treat its point as core only where it serves a learning objective.</p>
+  <p class="record">27 chapters contain .etb-aphorism; 7 have an older About the aphorism accordion · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="aphorism-recap">
+  <div class="entry-title"><h3>Key aphorisms recap</h3><span class="state state-legacy">Retired</span></div>
+  <div class="sample aphorism"><p class="inside-label">Key aphorisms</p><ol><li>First line from the chapter</li><li>Second line from the chapter</li></ol></div>
+  <p class="job">Repeat the individual aphorisms at the end of the chapter.</p>
+  <p class="editorial">Omit from new chapters. The approved removal preserved the individual cards. Learning 1–2 are held for Benjamin’s follow-up.</p>
+  <p class="record">Removed by paired PRs; Learning 1 and 2 held · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter2.html">Learning 2</a></p>
+</article>
+  </div>
+</section>
+
+<section id="practice" aria-labelledby="practice-heading">
+  <div class="group-header"><h2 id="practice-heading">Practice and correction</h2><span class="section-count">8 samples</span></div>
+  <div class="gallery">
+<article class="entry" id="retrieval">
+  <div class="entry-title"><h3>Retrieval practice</h3><span class="state state-legacy">Legacy transition</span></div>
+  <div class="sample retrieval"><details><summary><span class="badge">Retrieval practice</span> What stays fixed in mastery learning?</summary><p>The standard for mastery stays fixed. Time and support vary.</p></details></div>
+  <p class="job">Recall an idea before opening feedback.</p>
+  <p class="editorial">Follow the approved conversion to concept practice. Wait until every concept in the chapter has deliberate Tier 1 recall before removing the legacy boxes.</p>
+  <p class="record">50 chapters · .etb-retrieval · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="quick-check">
+  <div class="entry-title"><h3>Quick check / Answer reveal</h3><span class="state state-legacy">Fold into practice</span></div>
+  <div class="sample reveal"><p>Which curve shifts when buyers’ income rises?</p><details><summary>Reveal answer</summary><p>Demand shifts if the change in income changes willingness to buy at each price.</p></details></div>
+  <p class="job">Try a brief question, then open an answer or worked solution.</p>
+  <p class="editorial">Move standalone Quick Checks into Concept Practice. Use answer reveals inside their parent activities.</p>
+  <p class="record">26 Econ chapters use .etb-reveal for several purposes; 2 use .etb-check · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter3.html">Econ 3</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="misconception-old">
+  <div class="entry-title"><h3>Common misconception</h3><span class="state state-legacy">Legacy transition</span></div>
+  <div class="sample misconception-old"><details><summary><span class="badge">Common misconception</span> Correlation proves causation</summary><p>Two variables can move together for several reasons, including a third cause.</p></details></div>
+  <p class="job">Call attention to a common mistake.</p>
+  <p class="editorial">Convert to the approved open card as chapters are revised. Keep the correction visible during the transition.</p>
+  <p class="record">34 chapters include .etb-misc; some instances use other labels · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="misconception-new">
+  <div class="entry-title"><h3>Fact / Common mistake card</h3><span class="state state-approved">Approved standard</span></div>
+  <div class="sample misconception"><div class="fact-grid"><div><strong>Fact</strong><p>Correlation alone can’t establish causation.</p></div><div><strong>Common mistake</strong><p>Two things move together, so one causes the other.</p></div></div><p><strong>Why it’s wrong.</strong> The direction may run the other way, or a third factor could drive both.</p><p><strong>Rule of thumb.</strong> Ask what comparison would let you tell the stories apart.</p></div>
+  <p class="job">Teach the correct idea, why the error feels plausible, and a rule students can apply.</p>
+  <p class="editorial">Use the approved Fact / Common mistake / Why it’s wrong / Rule of thumb layout. It stays open.</p>
+  <p class="record">Approved shared rollout on chapter revision</p>
+</article>
+<article class="entry" id="precise-practice">
+  <div class="entry-title"><h3>Concept practice</h3><span class="state ">Current</span></div>
+  <div class="sample practice"><p class="inside-label">Practice · Concept 1</p><h3>Scarcity and opportunity cost</h3><details><summary>Open practice</summary><p>Sample item. Name the next best alternative you give up when you make a choice.</p></details></div>
+  <p class="job">Practice the concept and receive feedback.</p>
+  <p class="editorial">Keep as its own interactive component. Bring deliberate recall into Tier 1 as the approved standard describes.</p>
+  <p class="record">26 Econ chapters · .pp-panel · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="interactive-pilot">
+  <div class="entry-title"><h3>Interactive practice / Intuition builder</h3><span class="state state-legacy">Replace with Concept Practice</span></div>
+  <div class="sample interactive"><p class="badge">Intuition builder</p><h3>Sample size and noise</h3><p>Change the sample size and watch how much the results vary from one sample to another.</p></div>
+  <p class="job">Use a targeted exercise or small simulation to practice an idea.</p>
+  <p class="editorial">Replace these older practice panels with Concept Practice in both books.</p>
+  <p class="record">Learning 5–6 and Econ 15 · .etb-practice · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter5.html">Learning 5</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter6.html">Learning 6</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter15.html">Econ 15</a></p>
+</article>
+<article class="entry" id="exam">
+  <div class="entry-title"><h3>On the exam / AP Micro practice</h3><span class="state state-approved">Keep in both books</span></div>
+  <div class="sample exam"><header><p class="inside-label">On the exam</p><h3>The moves you can now make</h3></header><div class="exam-body"><p>Interpret a graph, predict a change, and explain what caused it.</p></div></div>
+  <p class="job">Show how a concept gets tested and let students rehearse several moves.</p>
+  <p class="editorial">Use On the Exam in both books. Keep course-specific exam practice, including AP material in Econ.</p>
+  <p class="record">25 Econ chapters · .etb-exam · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="free-response">
+  <div class="entry-title"><h3>Free response / FRQ practice</h3><span class="state state-approved">Placement agreed</span></div>
+  <div class="sample free-response"><p class="inside-label">Capstone · Free response</p><p>Explain one intended effect and one tradeoff of a new policy.</p><details><summary>Reveal scoring guide</summary><p>Score the prediction and the explanation separately.</p></details></div>
+  <p class="job">Practice a constructed response and compare it with a rubric.</p>
+  <p class="editorial">Place FRQ Practice inside On the Exam as a section or tab. The Learning prompt and rubric are still open.</p>
+  <p class="record">25 Econ chapters · .etb-frq · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html">Econ 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter20.html">Econ 20</a></p>
+</article>
+  </div>
+</section>
+
+<section id="evidence" aria-labelledby="evidence-heading">
+  <div class="group-header"><h2 id="evidence-heading">Evidence, sources, and enrichment</h2><span class="section-count">8 samples</span></div>
+  <div class="gallery">
+<article class="entry" id="research">
+  <div class="entry-title"><h3>Research study / Paper of the week</h3><span class="state state-proposed">Purple preferred</span></div>
+  <div class="sample research"><p class="badge">Research study</p><h3>What did this comparison measure?</h3><p><strong>Study.</strong> Examine how the groups were formed.</p><p><strong>Inference.</strong> Ask what else might explain the difference.</p></div>
+  <p class="job">Connect a core claim to a study and make its limits clear.</p>
+  <p class="editorial">Purple is the preferred shared style. Show what was tested, what was found, and what the finding can support.</p>
+  <p class="record">34 chapters · .etb-research · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter13.html">Learning 13</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter25.html">Learning 25</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="research-gold">
+  <div class="entry-title"><h3>Research study · sand and gold</h3><span class="state ">Current variant</span></div>
+  <div class="sample research-gold"><p class="badge">Research study</p><h3>A study in the sand treatment</h3><p>The same instructional job reads as a different box here.</p></div>
+  <p class="job">Present the same study format using a local palette.</p>
+  <p class="editorial">Fold into the Research study family if lavender is chosen. Gold already signals retrieval in many chapters.</p>
+  <p class="record">Palette example · Learning 25 · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter25.html">Learning 25</a></p>
+</article>
+<article class="entry" id="evidence-note">
+  <div class="entry-title"><h3>Evidence note / Evidence check</h3><span class="state ">Current variants</span></div>
+  <div class="sample evidence-note"><p class="inside-label">Evidence note</p><p>A result can be consistent with an explanation without settling every other explanation.</p></div>
+  <p class="job">Explain the strength or limits of a claim, or prompt students to inspect it.</p>
+  <p class="editorial">Use a short caveat inside Research study, a regular note when it stands on its own, or a practice item when students do the evaluation.</p>
+  <p class="record">Learning 11 uses .etb-evidence-note; Learning 5 uses a worked check · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter11.html">Learning 11</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter5.html">Learning 5</a></p>
+</article>
+<article class="entry" id="research-video">
+  <div class="entry-title"><h3>Research Side-Quest / Research video</h3><span class="state state-proposed">Format favored</span></div>
+  <div class="sample video"><div class="video-thumb" aria-hidden="true"><span>▶</span></div><p class="inside-label">Research Side-Quest</p><h3>How can a lesson feel easier yet teach less?</h3><details><summary>Study details</summary><p>Open the research context after the video.</p></details></div>
+  <p class="job">Explain a study or demonstrate an application on video.</p>
+  <p class="editorial">Keep Benjamin’s instructor video treatment within the concept, with a visible takeaway and research notes. Supplemental viewing belongs in Dig Deeper.</p>
+  <p class="record">7 Learning chapters · .etb-video-research · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter13.html">Learning 13</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter16.html">Learning 16</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter22.html">Learning 22</a></p>
+</article>
+<article class="entry" id="learn-current">
+  <div class="entry-title"><h3>Learn more / Supplemental videos</h3><span class="state state-legacy">Legacy label</span></div>
+  <div class="sample learn"><p class="inside-label">Learn more</p><p>Supplemental videos and follow-up material for readers who want to keep exploring.</p></div>
+  <p class="job">Offer interesting further reading or viewing.</p>
+  <p class="editorial">Move optional enrichment into the shared Dig Deeper section.</p>
+  <p class="record">50 chapters · .etb-learnmore · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html">Econ 4</a></p>
+</article>
+<article class="entry" id="deeper-current">
+  <div class="entry-title"><h3>Go deeper</h3><span class="state state-legacy">Legacy label</span></div>
+  <div class="sample deeper"><details><summary><span class="badge">Go deeper</span> Can critical thinking be taught directly?</summary><p>Explore the debate after you understand the core distinction.</p></details></div>
+  <p class="job">Extend a concept with a story, application, or explanation.</p>
+  <p class="editorial">Consolidate optional material under Dig Deeper. Bring essential teaching into the core chapter.</p>
+  <p class="record">6 Learning chapters · .etb-deeper · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter16.html">Learning 16</a></p>
+</article>
+<article class="entry" id="learn-proposed">
+  <div class="entry-title"><h3>Dig Deeper</h3><span class="state state-proposed">Shared direction</span></div>
+  <div class="sample more-proposed"><details><summary><span class="inside-label">Dig Deeper</span><span>When an experimental result caught people by surprise</span></summary><p>Optional enrichment. A short history or extra example belongs here.</p></details></div>
+  <p class="job">Identify the single family for optional, unassessed information.</p>
+  <p class="editorial">Use Dig Deeper for interesting, unassessed material. Group optional readings and videos at the end of the chapter.</p>
+  <p class="record">Proposed consolidation of Dig Deeper and Go deeper</p>
+</article>
+<article class="entry" id="references">
+  <div class="entry-title"><h3>Sources behind the chapter</h3><span class="state ">Current utility</span></div>
+  <div class="sample sources"><details><summary>Sources behind the chapter</summary><p>References, data sources, and attribution.</p></details></div>
+  <p class="job">Give readers citations and attribution.</p>
+  <p class="editorial">Keep as a utility element. The assessed explanation or inference belongs in the reading, with its source available here.</p>
+  <p class="record">18 chapters · .etb-references · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html">Learning 1</a> · <a href="https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter2.html">Learning 2</a></p>
+</article>
+  </div>
+</section>
+<footer>Source snapshots · Learning a63875fd · Econ 634baa7b. <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/docs/RETRIEVAL-AND-MISCONCEPTION-STANDARD.md">Retrieval and misconception standard</a> · <a href="https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md">Chapter quality tracker</a>.</footer>
+</main>
+</body>
+</html>

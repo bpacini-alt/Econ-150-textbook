@@ -12,6 +12,8 @@ A chapter is fully done only when required components are complete and verified,
 
 Canvas New Quizzes banks have a separate [bank quality tracker](https://github.com/bpacini-alt/practice-engines/blob/main/canvas-banks/QUALITY-TRACKER.md). Textbook Precise Practice is required chapter work; it is a different system. Link them by textbook chapter/concept and quiz or exam objective when relevant.
 
+Use the [textbook box master tracker](TEXTBOOK-BOX-TYPES-TRACKER.md) for box labels, design examples, and the chapter-by-chapter box review. Record overall chapter readiness here.
+
 ## Required component checklist
 
 - **Mental anchor image:** select a central image, include it in the chapter, and verify the live placement. Keep idea selection, image approval, and placement as distinct statuses.
