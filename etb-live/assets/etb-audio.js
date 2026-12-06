@@ -26,7 +26,7 @@
   var FILES = !!(D && D.sections && D.sections.length);
   var synth = window.speechSynthesis;
   var TTS = !FILES && !!(synth && window.SpeechSynthesisUtterance);
-  if (!FILES && !TTS) return;
+  if (!FILES && !TTS && !document.querySelector('script[data-book-title]')) return;
   root.setAttribute('data-audio-ready', '1');
 
   /* ================= Settings: what gets read aloud ================= */
@@ -255,6 +255,21 @@
   secs = nsecs;
   if (!units.length) return;
 
+  if (!FILES && !TTS) {
+    reader = {open:false,node:null,back:null};
+    if (card) {
+      var textRow = el('div', 'etb-title-listen');
+      var textLink = el('button', 'etb-textonly', 'Text-only version');
+      textLink.type = 'button';
+      textLink.addEventListener('click', openReader);
+      textRow.appendChild(textLink);
+      card.insertBefore(textRow, card.querySelector('.etb-title-meta'));
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && reader.open) closeReader();
+    });
+    return;
+  }
   var SEC, total = 0;
   function layout() {
     total = 0;

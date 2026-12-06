@@ -289,7 +289,8 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}.search-input{
 .reader-enabled .etb-site-nav,
 .reader-enabled .efb-end { display: none; }
 .reader-enabled body { padding-bottom: 0 !important; }
-.reader-enabled .reader[hidden] { display: none !important; }
+.reader-enabled .reader[hidden],
+.reader-enabled #etb-pg { display: none !important; }
 .reader .chapter-banner-art { min-height: 0; }
 .reader .chapter-banner:not(:has(.chapter-banner-art)) { grid-template-columns: minmax(0, 1fr); }
 .reader .chapter-banner .etb-title-card { max-width: none; }
@@ -311,3 +312,10 @@ input[type=range],input[type=checkbox]{accent-color:var(--accent)}.search-input{
 .read-anchor { scroll-margin-top: calc(var(--header-height) + 1rem); }
 body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; }
 
+.reader-practice-selection.etb { max-width:none; margin:1rem 0; padding:0; background:transparent; }
+.reader-enabled body:has(.etb-nav) .etb-ap { bottom:0; }
+
+:root[data-book="learning"] .reader .reader-banner { --banner-bg:#2e4d67; }
+:root[data-book="learning"] .reader .chapter-banner .etb-title-unit { color:#f1d5ab; }
+.reader .chapter-banner-art img[src$="ch02-elephant-rider.png"] { object-position:center top; }
+.reader .reader-banner figcaption { width:100%; max-width:none; }

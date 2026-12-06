@@ -232,7 +232,11 @@
       sendBtn.textContent = 'Send report';
       close();
     }
-    function done() {
+    function done(preview) {
+      if (preview) {
+        q('[data-efb-done] h3').textContent = 'Preview report accepted.';
+        q('[data-efb-done] p').textContent = 'On the live textbook, this report would go to the authors.';
+      }
       q('[data-efb-form]').style.display = 'none';
       q('[data-efb-done]').classList.add('efb-show');
       q('[data-efb-finish]').focus();
@@ -256,7 +260,8 @@
       sendBtn.disabled = true;
       sendBtn.textContent = 'Sending…';
       fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(report) })
-        .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); done(); })
+        .then(function (r) { if (!r.ok) throw new Error('status ' + r.status); return r.json(); })
+        .then(function (reply) { done(reply.preview); })
         .catch(function () {
           sendBtn.disabled = false;
           sendBtn.textContent = 'Send report';
@@ -287,6 +292,8 @@
     // The bar may be drawn by another script, so wait briefly for it.
     var tries = 0;
     (function addToBar() {
+      var readerButton = document.querySelector('[data-reader-report]');
+      if (readerButton) { wireOpener(readerButton); return; }
       var inner = document.querySelector('.etb-nav-inner');
       if (!inner) { if (tries++ < 40) setTimeout(addToBar, 100); return; }
       if (inner.querySelector('.etb-nav-report')) return;
