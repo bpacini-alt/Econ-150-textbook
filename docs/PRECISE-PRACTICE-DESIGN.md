@@ -312,3 +312,16 @@ The Learning pilot already produces browser events with concept, item version, t
 - Save reading and practice activity to the course record only while the student is signed in. Keep the textbook and practice available to guests. Ratings and bug reports remain their own deliberate submissions.
 - Try a dismissible reminder after **30 seconds of visible reading** once the reader confirms the visitor is signed out. If the visitor starts practice sooner, show the reminder before their first attempt. Show it once per guest browser session across chapter navigation.
 - **Suggested copy:** “You’re using the textbook as a guest. Your course record only includes reading and practice you do while signed in.” Offer **Sign in** and **Continue as guest**.
+
+### Reader pilot follow-ups
+
+The initial reader rollout covers Econ Chapters 0–1 and Learning Chapters 1–2. Work from the chapter builds linked above when reviewing issues from the pilot.
+
+| Follow-up | What to revisit |
+| --- | --- |
+| Navigation and search | Search currently covers the open chapter. Revisit whole-book search and consider a direct Home link in the drawer if readers need it. Book Contents links to Home today. |
+| Opening and image context | The compact header omits Econ Chapter 1’s old summary line. Its full 47-word image caption is flagged for a wording pass. Check the image, fade, and slower desktop scroll across future chapter openings and check reduced-motion behavior. |
+| Report and Rate | Recheck production delivery from a real submission or an authorized test. Preview verification used synthetic responses. Confirm reports reach the private feedback repository and ratings use the expected book, chapter, and term. |
+| Chapter practice and homework | Review the draft Learning Chapter 1–2 concept banks and Readiness Checks for alignment, feedback, and FRQ coverage. Set a practical homework finish line, the Learning first-attempt exemption threshold, and how exemptions are recorded. The quiz decisions are in the [homework and weekly quiz section](#homework-test-out-and-weekly-quiz-design). |
+| Dashboard and Mini Paninis | The pilot shows browser-local practice counts and experimental points. Revisit the proposal to reward fresh Tier 3 successes and rubric-backed FRQs. Keep homework completion, concept evidence, and growth visible in the dashboard. |
+| Sign-in and analytics | Test account access and cross-device recovery before recording real practice. Build the guest reminder with sign-in, then decide the first capture, instructor export, access, and retention. |
