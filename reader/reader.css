@@ -369,8 +369,8 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 :root.reader-enabled .reader .chapter-banner .etb-title-card .etb-title-watermark {
   display: block;
   position: absolute;
-  right: -.06em;
-  top: -.2em;
+  right: .22em;
+  top: .12em;
   z-index: 0;
   font: 700 170px/1 Georgia, serif;
   color: var(--accent);
