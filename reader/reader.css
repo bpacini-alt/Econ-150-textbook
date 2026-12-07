@@ -534,8 +534,13 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 :root.reader-enabled[data-hook="dark"] .reader .etb-hook {
   border-bottom-color: color-mix(in srgb, transparent calc(var(--d) * 100%), var(--line));
 }
-/* Text near the dark stretch fades out in dark ink, then back in as light ink. */
-:root.reader-enabled[data-hook="dark"] :is(.reader .etb-hook, .reader .reader-banner figcaption) {
+/* The hook and the opening caption stay hidden until the page is nearly black, then
+   appear once, in light ink. The returning caption, read while the lights come back,
+   fades out in light ink and back in dark ink so it never sits gray on gray. */
+:root.reader-enabled[data-hook="dark"] :is(.reader .etb-hook, .reader .reader-banner:not(.chapter-return) > figcaption) {
+  opacity: var(--dh);
+}
+:root.reader-enabled[data-hook="dark"] .reader .chapter-return figcaption {
   opacity: max(var(--dh), calc(1 - var(--dc)));
 }
 :root.reader-enabled[data-hook="dark"][data-ink="light"] .reader .etb-hook { color: var(--night-ink); }
@@ -556,7 +561,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
   z-index: 0;
 }
 :root.reader-enabled[data-hook="dark"] .reader .open-hold { display: block; height: 35vh; order: 2; }
-@media (width < 34rem) { :root.reader-enabled[data-hook="dark"] .reader .open-hold { height: 18vh; } }
+@media (width < 34rem) { :root.reader-enabled[data-hook="dark"] .reader .open-hold { height: 28vh; } }
 :root.reader-enabled[data-hook="dark"] .reader .chapter-return.linger { margin-block: 3rem 2rem; }
 :root.reader-enabled[data-hook="dark"] .reader .linger-pin { position: sticky; top: var(--pin-top, 20vh); }
 :root.reader-enabled[data-hook="dark"] .reader .return-hold { display: block; height: 55vh; }

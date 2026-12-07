@@ -589,12 +589,22 @@
   const banner = opening?.querySelector('.chapter-banner');
   const ret = chapter.querySelector('.chapter-return');
   const hasImage = Boolean(banner?.querySelector('.chapter-banner-art'));
-  darkLabel.hidden = !(hook && hasImage);
+  darkLabel.hidden = !hook;
   function applyHook() {
-    // The full sequence needs an opening image; chapters without one read as usual.
-    root.dataset.hook = hook && hasImage && darkBox.checked ? 'dark' : 'plain';
+    root.dataset.hook = hook && darkBox.checked ? 'dark' : 'plain';
+    sizeHold();
     paint();
   }
+  // Without an opening image, the title card stands alone like a title page: the hold
+  // after it is sized so the hook starts just below the screen and the page can darken
+  // before any of the hook shows.
+  function sizeHold() {
+    if (hasImage || root.dataset.hook !== 'dark') { openHold.style.height = ''; return; }
+    openHold.style.height = '0px';
+    const hookTop = hook.getBoundingClientRect().top + scrollY;
+    openHold.style.height = `${Math.max(0.35 * innerHeight, 1.15 * innerHeight - hookTop)}px`;
+  }
+  addEventListener('resize', sizeHold);
   const openHold = el('div', {class: 'hold-spacer open-hold', 'aria-hidden': 'true'});
   banner?.append(openHold);
   let retHold = null;
@@ -626,14 +636,15 @@
         const past = pinTop - ret.getBoundingClientRect().top;
         back = ease(clamp((past - 0.35 * hold) / (0.65 * hold + 0.2 * vh)));
       } else {
-        back = ease(clamp((0.6 * vh - hook.getBoundingClientRect().bottom) / (0.4 * vh)));
+        // No returning image: the lights come back once the hook has left the screen.
+        back = ease(clamp((0.15 * vh - hook.getBoundingClientRect().bottom) / (0.4 * vh)));
       }
       dark = into * (1 - back);
     }
     root.style.setProperty('--d', dark.toFixed(3));
     root.style.setProperty('--dl', clamp((dark - 0.25) / 0.5).toFixed(3));
     root.style.setProperty('--dc', clamp(dark * 2.2).toFixed(3));
-    root.style.setProperty('--dh', clamp((dark - 0.7) / 0.25).toFixed(3));
+    root.style.setProperty('--dh', clamp((dark - 0.9) / 0.1).toFixed(3));
     // Type switches from dark to light only while it is faded out, so it never sits gray on gray.
     if (dark >= 0.48) root.dataset.ink = 'light'; else delete root.dataset.ink;
     if (dark > 0.02) root.dataset.dark = ''; else delete root.dataset.dark;
