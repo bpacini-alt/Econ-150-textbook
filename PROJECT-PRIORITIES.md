@@ -117,6 +117,24 @@ Make each book clear, coherent, accessible, and trustworthy before adding substa
 - Put reference lists in expandable/drop-down sections so sources remain available without interrupting the reading flow. Treat this as a substantial evidence-and-sourcing pass: transparency must not become a way to hide inconvenient evidence, and design choices must not reinforce confirmation bias.
 - Identify the chapters where students are most likely to get lost or misunderstand the central idea.
 
+#### Reader standard — chapter opening and hook sequence (decided December 7, 2026)
+
+Benjamin approved the reader design tried on Learning Chapter 1 ([Learning PR #240](https://github.com/bpacini-alt/edcor-310-textbook/pull/240)) as the standard for every chapter from now on. It lives in the shared reader files (`reader/reader.css` and `reader/reader.js`, identical styles in both books), so each chapter converted to the reader gets it automatically. It's live on Learning 1–2 and Econ 0–1; the remaining chapters convert over Christmas break.
+
+What the standard includes:
+
+- **Opening:** a large chapter image with the title card resting on its lower edge, a lighter palette, a serif title, and the chapter number as a watermark. The image holds in place while the card slides over it.
+- **Hook on black:** as the student scrolls into the hook, the page fades to black so the hook is the only thing on the screen. If the chapter has a returning image, it comes up after the hook and holds while the page fades back to white. Students can turn this off under Aa ("Dark opening for the story"). Chapters without an opening image skip it.
+- **Reading:** running text held near 68 characters a line, with boxes, tables, and widgets left full width; the outline highlights the section being read.
+- **Progress drawer:** a Progress button with a ring opens a drawer (right side on wide screens, bottom sheet on phones) with homework status, each concept's bar, a "Next up" practice link, sections read, and active reading time. Saved on the student's browser for now; it moves to a single signed-in student record when sign-in arrives.
+- **Practice:** "Practice ▸" at the end of a concept opens that practice in a side sheet, with Expand for a large view.
+- **Phones:** a one-row header with a "⋯" menu for Report, Rate, Search, the Mini Paninis, and settings; the header slides away while scrolling down.
+- **One time on the title card:** the reading estimate. The Listen button no longer shows its own length.
+
+**Two-image standard.** Every chapter gets a mental-anchor *pair*: an opening image ("Setting out") and a returning image ("Returning") that shows what the chapter's ideas change. The reader puts the first at the top and the second right after the hook (markup: `etb-mental-anchor-pair`, as in Learning Chapter 1; see the shared [anchor workflow](docs/CHAPTER-ANCHOR-WORKFLOW.md)). Status of the reader chapters: Learning 1 has its pair; Learning 2 and Econ 1 need a returning image; Econ 0 needs both. Until a chapter has its pair, the reader still works: with one image the lights come back as the hook ends, and with none the chapter opens without the dark hook.
+
+**Full-book search:** Tayleigh's whole-book version is in [Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269) ("New Texbook Haircut"). Review it against the deferred search plan below before building.
+
 #### Deferred workstream — Develop a references and citation strategy
 
 At a later stage, establish a consistent, maintainable sourcing system for both textbooks. Decide:
