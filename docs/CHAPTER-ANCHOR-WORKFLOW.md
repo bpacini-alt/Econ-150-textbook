@@ -98,6 +98,8 @@ Use a semantic `figure` with:
 - Lazy loading where appropriate.
 - A stable figure ID for direct preview links.
 
+**Two-image standard (December 7, 2026).** Every chapter gets a pair: an opening image ("Setting out") and a returning image ("Returning") that shows what the chapter's ideas change. Wrap the two figures in one `<div class="etb-mental-anchor-pair">`, opening figure first, placed right after the title card, as in Learning Chapter 1. The reader shows the first image at the top of the chapter and moves the second to just after the hook, where it holds on the dark page while the lights come back up. Both images should share the chapter's approved style and 16:9 shape, keep the main subject (faces especially) away from the top and bottom edges, and carry short captions that start with a bold label. Until a chapter has its returning image, place the opening image alone.
+
 For each approved chapter-anchor entry with a title card, place the opening figure immediately after the card (after its title, subtitle, and metadata) and before the opening hook. The image and caption should orient the reader to the chapter's central idea before the prose begins. Apply the same rule to an approved titled pre-chapter page such as the study guide.
 
 Keep ordinary charts, diagrams, research evidence figures, and other supporting visuals beside the passage they explain; they are not chapter-opening anchors.
