@@ -5,7 +5,7 @@
 - **Central idea:** Prices coordinate many local choices without a central office directing the whole market.
 - **Scene mapping:** A puzzled visitor studies an official-looking government directory with separate offices for bread, cheese, and milk. The absurd bureau makes the central-planning question visible; the chapter explains that prices coordinate London’s bread supply without a bread commissar.
 - **Guardrail:** The U.S. Department of Food is an imagined satirical office, not a real agency. The image illustrates coordination without a central planner; it does not claim that markets are always fair or ideal.
-- **Image status:** Approved by Benjamin on December 7, 2026: “The Dept of food is approved. Put it in the book.”
+- **Image status:** Approved by Benjamin on December 6, 2026: “The Dept of food is approved. Put it in the book.”
 - **Approved asset:** [`ch03-seabright-food-bureau.png`](../../etb-live/images/chapter-anchors/ch03-seabright-food-bureau.png), original PNG, 1536 × 1024; Git blob `497d52fd5f42c70785ad2834e6c2f8c9ee5e7166`.
 - **Placement:** Immediately after the title card and before the opening hook.
 - **Alt text:** A puzzled visitor studies an official U.S. Department of Food directory listing separate offices for bread, cheese, and milk down a government corridor.

@@ -107,7 +107,7 @@ These concepts have progressed since the older planning notes:
 
 After each batch, update the current ledger and source notes, record the exact approved assets and merge routes, and refresh the next-work/pending-work sections. Keep older research candidates as history rather than presenting them as current approvals. A future chat should not need this original conversation.
 
-## Current update — December 7, 2026: Econ Chapter 3
+## Current update — December 6, 2026: Econ Chapter 3
 
 - Benjamin approved the U.S. Department of Food directory as the Chapter 3 anchor. The exact approved image is `etb-live/images/chapter-anchors/ch03-seabright-food-bureau.png`; the placement branch is `anchors/econ-ch03-food-bureau-20261207`. It goes after the title card and before the opening hook. See `docs/chapter-anchors/econ-ch03-food-bureau.md`.
 - **Tracker follow-up:** Econ PR #280 currently edits `docs/CHAPTER-MENTAL-ANCHOR-TRACKER.md` and `docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md` for Learning Chapter 3. Keep this placement change separate, then update those shared trackers with Econ Chapter 3’s selected/approved/placement status after #280 is resolved.
