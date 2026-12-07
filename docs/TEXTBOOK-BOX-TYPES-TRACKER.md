@@ -41,7 +41,7 @@ Use this tracker to decide what each box does, review an individual chapter, and
 | **Research Study** | Keep purple as the preferred shared style. Show what researchers compared, what they found, and what the finding supports. Keep a needed limitation with the finding. A real-world case belongs here when students are examining it as evidence. |
 | **Evidence Note** | Prefer prose or a sentence in the Research Study. Use the gold Important Note when the condition or exception changes an inference students are likely to make. Put evidence evaluation tasks into Concept Practice. A separate Evidence Note design can be folded away. |
 | **Research Side Quest** | Keep the instructor video format distinct from the supplemental videos in Dig Deeper. Place it next to the concept it teaches, with a visible takeaway and research notes. An assessed takeaway is available in the text. The current Learning format is the starting point. |
-| **FRQ Practice** | **Placement agreed.** Use a section or tab within On the Exam. Keep Econ scoring guides and prompts appropriate to each course. The exact Learning prompt and rubric format are open. |
+| **FRQ Practice** | **Placement agreed.** Use a section or tab within On the Exam. Keep Econ scoring guides and prompts appropriate to each course. Learning’s first format, **Read the Research**, is approved for authoring. Use the same 10-point prompts and rubric across scenarios. Each fictional study supplies a p-value and Cohen’s *d* or Pearson’s *r* for the same result, plus a specific limitation and a meaningful nuance. Item piloting is pending. See the [Learning standard and examples](https://github.com/bpacini-alt/edcor-310-textbook/pull/227). |
 
 A case and a study use the same situation for different tasks. Choose the box based on what students are meant to do. **Case Study** asks them to reason through the situation. **Research Study** asks them to understand a finding and judge what the evidence can support.
 
@@ -80,7 +80,7 @@ These samples make the categories usable during review. Preserve the approved de
 | **Evidence Note** | Prose or a sentence within Research Study. Use Important Note when the qualification changes how students should apply the idea. | In the rent-control example, explain that the estimate reflects the buildings and policy studied. Keep that sentence with the result. | Prefer folding into prose or an existing box. |
 | **Research Side Quest** | Keep the authored media card with a visible takeaway and expandable research notes. | Learning 16, the instructor video on timed math tests. Put the takeaway where the concept teaches it. | Instructor video treatment favored. Keep it visually distinct from Dig Deeper. |
 | **Dig Deeper** | A quiet, neutral section at the end, with descriptive links or disclosures. | An extra article or video students can skip without losing material they need for a quiz or test. | Shared optional-information label. |
-| **On the Exam / FRQ Practice** | A shared heading with course-specific tasks. Place FRQ Practice inside it as a section or tab. | Econ can keep its AP questions and scoring guides. Learning’s exact prompt and rubric are still to settle. | FRQ placement agreed. |
+| **On the Exam / FRQ Practice** | A shared heading with course-specific tasks. Place FRQ Practice inside it as a section or tab. | Econ can keep its AP questions and scoring guides. Learning uses the fixed Read the Research format (3/2/2/3). | Learning format approved for authoring. Item piloting pending. |
 
 ### HTML review examples
 
