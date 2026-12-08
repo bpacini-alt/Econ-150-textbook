@@ -309,7 +309,7 @@
       h += '<div class="pp-progress"><div class="pp-bar"><span style="width:' + Math.min(100, (done / goal) * 100) + '%"></span></div><div class="pp-tiny pp-muted">' +
         Math.min(done, goal) + " / " + goal + " suggested. " + (done >= goal ? "Move on when you feel ready." : "A guide, not a grade.") + "</div></div>";
       h += '<div id="pp-activity" aria-live="polite"></div>';
-      h += '<div class="pp-actions" id="pp-review-row" hidden><button type="button" id="pp-review-btn" aria-expanded="' + reviewOpen + '" aria-controls="pp-review"></button></div>' +
+      h += '<div class="pp-actions" id="pp-review-row" hidden style="display:none"><button type="button" id="pp-review-btn" aria-expanded="' + reviewOpen + '" aria-controls="pp-review"></button></div>' +
         '<div class="ppq-review" id="pp-review"' + (reviewOpen ? "" : " hidden") + "></div></div>";
       rootEl.innerHTML = h;
       const reviewBtn = rootEl.querySelector("#pp-review-btn");
@@ -386,7 +386,8 @@
       const row = rootEl.querySelector("#pp-review-row"), btn = rootEl.querySelector("#pp-review-btn"), box = rootEl.querySelector("#pp-review");
       if (!row || !btn || !box) return;
       const all = mine();
-      row.hidden = !all.length;
+      // .pp-actions sets display:flex, which beats the hidden attribute, so set display.
+      row.hidden = !all.length; row.style.display = all.length ? "" : "none";
       if (!all.length) { box.hidden = true; return; }
       const missed = all.filter((e) => !e.ok).length;
       btn.textContent = (reviewOpen ? "Hide your answers" : "Review your answers") + " (" + all.length + ")";
