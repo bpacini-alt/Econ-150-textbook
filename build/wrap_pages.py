@@ -140,7 +140,7 @@ def main():
     # Key aphorism boxes; aphorism/etb-aphorism.css is the one place to style them (shared with EDCOR 310).
     shutil.copyfile(ROOT / "aphorism" / "etb-aphorism.css", ASSETS / "etb-aphorism.css")
 
-    for name in ("reader.js", "reader.css"):
+    for name in ("reader.js", "reader.css", "chapter-statement.css"):
         shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
     # Full-book search; search/ is the one place to edit it (shared with EDCOR 310).
     for name in ("book-search.js", "book-search.css"):
