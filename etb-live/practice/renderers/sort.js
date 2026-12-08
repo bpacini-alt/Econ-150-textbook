@@ -6,6 +6,8 @@
  *   - tap or press Enter on a card, then tap a category;
  *   - "Use menus instead" switches to one labeled select per card.
  * Placing a card is not a correctness signal; feedback comes only after Check.
+ * A checked board stays on screen, right or wrong, until the student clicks
+ * Next board, so there is time to read every card's reason (textbook-feedback#83).
  */
 (function (PP) {
   "use strict";
@@ -70,12 +72,9 @@
       }
       let selected = null;
       let drag = null;
-      let advanceTimer = null;
-      // After the declarations: newRound() reads advanceTimer.
       if (!st.round || st.round.some((i) => i >= activity.cards.length)) newRound();
 
       function newRound() {
-        if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
         st.round = nextRound(activity, st); st.picks = {}; st.how = {}; st.checked = false; ctx.save();
       }
       let marked = false;
@@ -170,14 +169,6 @@
               });
             });
             ctx.count(); ctx.save(); draw();
-            if (st.round.every((i) => st.picks[i] === activity.cards[i].bin)) {
-              const round = st.round;
-              advanceTimer = setTimeout(() => {
-                if (!st.checked || st.round !== round) return;
-                newRound();
-                if (!ctx.roundDone()) draw();
-              }, 850);
-            }
             return;
           }
           newRound();
@@ -226,7 +217,6 @@
       }
 
       draw();
-      return () => { if (advanceTimer) clearTimeout(advanceTimer); };
     }
   });
 })(window.PP);

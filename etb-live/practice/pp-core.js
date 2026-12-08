@@ -200,8 +200,53 @@
   /* Keep short typed text short. */
   PP.clip = (s, n) => String(s == null ? "" : s).slice(0, n || 40);
 
+  /* ---------- answer review (kept on this device) ----------
+   * Each scored answer in a concept checkpoint also becomes one review line:
+   * the question, the student's answer, the right answer, and the reason.
+   * Lines live only in the bank's browser storage (never sent anywhere), up to
+   * REVIEW_MAX per bank, and the Review your answers button lists them. This
+   * is a stopgap until a student learning record can follow students across
+   * devices. A renderer can pass fields.review to supply its own line; types
+   * with no line here (graph and matrix clicks, Memory Match) aren't listed.
+   */
+  const REVIEW_MAX = 200;
+  const at = (list, i) => (Array.isArray(list) && i != null && list[i] != null ? String(list[i]) : "");
+  const joinAt = (list, idx) => (idx || []).map((i) => at(list, i)).filter(Boolean).join("; ");
+  PP.reviewLine = (activity, unit, fields) => {
+    const r = fields.resp || {}, ok = !!fields.correct;
+    switch (activity.type) {
+      case "choice":
+        return { q: unit.prompt, y: at(unit.options, r.opt), r: at(unit.options, unit.answer), w: (!ok && at(unit.option_why, r.opt)) || unit.why };
+      case "quick":
+        return { q: unit.prompt, y: at(activity.labels, r.label), r: at(activity.labels, unit.answer), w: unit.why };
+      case "compare": {
+        const side = (i) => (i === 0 ? "A: " + unit.left : i === 1 ? "B: " + unit.right : "");
+        return { q: unit.prompt, y: side(r.choice), r: side(unit.answer), w: unit.why };
+      }
+      case "sort":
+        return { q: unit.text, y: at(activity.bins, r.bin), r: at(activity.bins, unit.bin), w: unit.why };
+      case "detective": {
+        const a = (unit.answers || [])[r.answer];
+        if (!a) return null;
+        return { q: "A definition of " + unit.term + ": " + a.text, y: r.grade ? grade(r.grade) : "", r: grade(a.grade), w: a.why };
+      }
+      case "multiselect":
+        return { q: unit.prompt, y: joinAt(unit.options, r.opts), r: joinAt(unit.options, unit.answer), w: unit.why };
+      case "tiles":
+        return { q: unit.prompt, y: (r.chosen || []).join(" · "), r: (unit.correct || []).join(" · "), w: unit.why };
+      case "calc": {
+        const ans = unit.answer || {};
+        return { q: unit.prompt, y: r.raw || "", r: ans.value == null ? "" : String(ans.value) + (ans.unit ? " " + ans.unit : ""),
+          w: (unit.solution || []).filter((x) => typeof x === "string").join(" ") };
+      }
+      default:
+        return null;
+    }
+  };
+
   /* ---------- default instructions by interaction ---------- */
   const DEFAULT_INSTRUCTIONS = {
+    attainment: "Compare the yeses and nos, choose their shared rule, then test it on fresh cases. Read the feedback before continuing.",
     sort: "Sort every card into its best category, then check the whole board.",
     match: "Match each term to its meaning. Matched pairs disappear.",
     detective: "You are the teacher. Grade each student: A is complete and correct, A− is true but missing something essential, F has a fundamental error.",
@@ -263,8 +308,19 @@
       h += '<p class="pp-instruction"><b>' + esc(activity.title) + (/[.?!:]$/.test(activity.title) ? "" : ".") + "</b> " + esc(activity.instructions || DEFAULT_INSTRUCTIONS[activity.type] || "") + "</p>";
       h += '<div class="pp-progress"><div class="pp-bar"><span style="width:' + Math.min(100, (done / goal) * 100) + '%"></span></div><div class="pp-tiny pp-muted">' +
         Math.min(done, goal) + " / " + goal + " suggested. " + (done >= goal ? "Move on when you feel ready." : "A guide, not a grade.") + "</div></div>";
-      h += '<div id="pp-activity" aria-live="polite"></div></div>';
+      h += '<div id="pp-activity" aria-live="polite"></div>';
+      h += '<div class="pp-actions" id="pp-review-row" hidden><button type="button" id="pp-review-btn" aria-expanded="' + reviewOpen + '" aria-controls="pp-review"></button></div>' +
+        '<div class="ppq-review" id="pp-review"' + (reviewOpen ? "" : " hidden") + "></div></div>";
       rootEl.innerHTML = h;
+      const reviewBtn = rootEl.querySelector("#pp-review-btn");
+      reviewBtn.onclick = () => {
+        reviewOpen = !reviewOpen;
+        reviewBtn.setAttribute("aria-expanded", reviewOpen);
+        rootEl.querySelector("#pp-review").hidden = !reviewOpen;
+        updateReview();
+        PP.resized && PP.resized();
+      };
+      updateReview();
 
       rootEl.querySelectorAll("[data-tier]").forEach((b) => (b.onclick = () => { cs.tier = Number(b.dataset.tier); store.save(); render(); }));
       const sel = rootEl.querySelector("#pp-style");
@@ -294,6 +350,7 @@
         record: (unit, fields) => {
           S.attempts = S.attempts || {};
           const n = S.attempts[unit.id] = (S.attempts[unit.id] || 0) + 1;
+          keepReview(activity, unit, fields);
           store.save();
           const key = fields.key || unit.id;
           return PP.recordEvent({
@@ -307,6 +364,46 @@
       };
       cleanup = PP.renderers[activity.type].render(host, activity, ctx) || null;
       PP.resized && PP.resized();
+    }
+
+    let reviewOpen = false, missedOnly = false;
+    const mine = () => (S.review || []).filter((e) => e.c === concept.number);
+
+    function keepReview(activity, unit, fields) {
+      let line = null;
+      try { line = fields.review || PP.reviewLine(activity, unit, fields); } catch (e) { line = null; }
+      if (!line || !line.q) return;
+      const cut = (x) => String(x == null ? "" : x).slice(0, 600);
+      S.review = S.review || [];
+      S.review.push({ c: concept.number, a: cut(activity.title), ok: !!fields.correct, t: Date.now(), q: cut(line.q), y: cut(line.y), r: cut(line.r), w: cut(line.w) });
+      if (S.review.length > REVIEW_MAX) S.review.splice(0, S.review.length - REVIEW_MAX);
+      setTimeout(() => { updateReview(); PP.resized && PP.resized(); }, 0);
+    }
+
+    /* The list for this concept, newest first. The mark and a hidden word carry
+       right or missed, so the meaning doesn't rest on color alone. */
+    function updateReview() {
+      const row = rootEl.querySelector("#pp-review-row"), btn = rootEl.querySelector("#pp-review-btn"), box = rootEl.querySelector("#pp-review");
+      if (!row || !btn || !box) return;
+      const all = mine();
+      row.hidden = !all.length;
+      if (!all.length) { box.hidden = true; return; }
+      const missed = all.filter((e) => !e.ok).length;
+      btn.textContent = (reviewOpen ? "Hide your answers" : "Review your answers") + " (" + all.length + ")";
+      if (!reviewOpen) return;
+      const list = all.filter((e) => !missedOnly || !e.ok).reverse();
+      let h = '<p class="ppm-review-head"><b>Your answers on this concept</b> <span class="pp-tiny pp-muted">newest first · ' +
+        missed + " missed · saved in this browser only</span></p>";
+      h += '<label class="pp-tiny"><input type="checkbox" id="pp-review-missed"' + (missedOnly ? " checked" : "") + "> Missed only</label>";
+      h += list.length ? '<ol class="ppq-items">' + list.map((e) =>
+        '<li class="pp-result ' + (e.ok ? "pp-ok" : "pp-no") + '"><span aria-hidden="true">' + (e.ok ? "✓ " : "✗ ") + "</span>" +
+        '<span class="pp-sr">' + (e.ok ? "Correct: " : "Missed: ") + '</span><b class="ppq-prompt">' + esc(e.q) + "</b><br>" +
+        (e.y ? "Your answer: " + esc(e.y) + ". " : e.ok ? "" : "No answer given. ") +
+        (!e.ok && e.r ? "Best answer: " + esc(e.r) + ". " : "") + esc(e.w) +
+        ' <span class="pp-tiny pp-muted">(' + esc(e.a) + ")</span></li>").join("") + "</ol>"
+        : '<p class="pp-tiny pp-muted">Nothing missed yet.</p>';
+      box.innerHTML = h;
+      box.querySelector("#pp-review-missed").onchange = (ev) => { missedOnly = ev.target.checked; updateReview(); PP.resized && PP.resized(); };
     }
 
     function updateProgress() {
@@ -358,3 +455,4 @@
     PP.resized && PP.resized();
   };
 })(window);
+
