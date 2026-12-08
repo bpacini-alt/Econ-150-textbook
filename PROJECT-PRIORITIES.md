@@ -158,7 +158,7 @@ The Progress drawer has two short guides, **How to Finish the Homework** and **H
 
 - **EDCOR 310 Chapter 1 (the mastery pilot, `reader/chapter-mastery.js`):** first tries count toward Proficient and Mastered; repeats don't count; Tier 1 can fill a concept's bar to 40% and Tier 2 to 65%, and only Tier 3 fills it; Proficient is two first-try successes at Tier 2 or 3 (or a fresh foundation and application on the Practice Quiz); Mastered is two first-try Tier 3 successes; homework is complete when every concept is Proficient or Mastered.
 - **Every other chapter with practice (the readiness check, `engine/readiness.js` in practice-engines):** five right in a row, each confirmed with "I could explain it"; a miss or "Not yet" restarts the count; every other question comes from an earlier chapter when the chapter offers them; passing opens the final reasoning task; the suggested counts in concept practice are a guide, not a grade. For these chapters the drawer now shows the readiness check's status and each concept's suggested practice by tier, read from the practice engine's own saved progress.
-- **Both:** the grade comes from the quiz in Canvas; nothing in the books sends a score to Canvas; progress is saved on the student's browser and runs on the honor system.
+- **Both:** "This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas" (Benjamin's wording, December 8, 2026: that's how the homework is used); progress is saved on the student's browser and runs on the honor system.
 
 **Where we want it to go (not settled; not yet told to students):**
 

@@ -930,8 +930,8 @@
 <li><b>When you miss one, stop.</b> Read the explanation and say to yourself why the right answer is right before you go on.</li>
 <li><b>Mix it up.</b> Once a concept feels easy, switch to another one and come back to it later. Mixing feels harder than drilling one thing, and it’s what the quiz does.</li>
 <li><b>Come back another day.</b> Do a few questions tomorrow. What you can still do a day later is what you’ll be able to do on the quiz.</li></ul>`;
-  const why = `<p>Your grade comes from the quiz in Canvas. Nothing in this book sends a score to Canvas. Your progress is saved on this browser, and it runs on your honor.</p>
-<p>The quiz asks you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>`;
+  const why = `<p>This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas. Your progress here is saved on this browser, and it runs on your honor.</p>
+<p>Your quizzes in Canvas ask you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>`;
   function writeGuides(mode, need = 5) {
     if (!mode) { guides.replaceChildren(); return; }
     const finish = mode === 'mastery' ? `<ol>
