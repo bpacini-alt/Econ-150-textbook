@@ -618,13 +618,25 @@
       ret.style.setProperty('--pin-top', `${Math.max(header.offsetHeight + 16, (innerHeight - pin.offsetHeight) / 2)}px`);
     }).observe(pin);
   }
-  // Everything after the returning image fades back in as the lights come up.
-  for (let after = (ret || hook)?.nextElementSibling; after; after = after.nextElementSibling) after.classList.add('after-hook');
+  // Without a returning image, a dark pause after the hook gives the lights time to come
+  // back before the Big Picture reaches the screen.
+  let endHold = null;
+  if (hook && !ret) {
+    endHold = el('div', {class: 'hold-spacer end-hold', 'aria-hidden': 'true'});
+    hook.after(endHold);
+  }
+  // Everything after the returning image (or the pause) fades back in as the lights come up.
+  for (let after = (ret || endHold || hook)?.nextElementSibling; after; after = after.nextElementSibling) after.classList.add('after-hook');
+  // The Big Picture (its label and box) comes back first, on its own.
+  const bigPicture = chapter.querySelector('.etb-bigidea.after-hook');
+  const bigLabel = bigPicture?.previousElementSibling?.matches('.etb-slbl') ? bigPicture.previousElementSibling : null;
+  for (const node of [bigLabel, bigPicture]) node?.classList.add('big-picture');
 
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
   function sequence() {
     let dark = 0;
+    let rest = 1;
     if (root.dataset.hook === 'dark' && !chapter.hidden) {
       const vh = innerHeight;
       const hookTop = hook.getBoundingClientRect().top;
@@ -636,15 +648,28 @@
         const past = pinTop - ret.getBoundingClientRect().top;
         back = ease(clamp((past - 0.35 * hold) / (0.65 * hold + 0.2 * vh)));
       } else {
-        // No returning image: the lights come back once the hook has left the screen.
-        back = ease(clamp((0.15 * vh - hook.getBoundingClientRect().bottom) / (0.4 * vh)));
+        // No returning image: the lights come up during the pause after the hook, starting
+        // once the hook's last line is near the middle of the screen and finishing as the
+        // Big Picture comes into view.
+        const pauseTop = endHold.getBoundingClientRect().top;
+        back = ease(clamp((0.5 * vh - pauseTop) / (0.4 * vh)));
       }
+      if (back > 0) root.dataset.phase = 'out'; else delete root.dataset.phase;
       dark = into * (1 - back);
+      // Once the hook is over, everything but the Big Picture waits until the Big
+      // Picture box has risen into the top half of the screen, then fades back in.
+      if (bigPicture && hook.getBoundingClientRect().bottom < 0.5 * vh) {
+        rest = ease(clamp((0.6 * vh - bigPicture.getBoundingClientRect().bottom) / (0.3 * vh)));
+      }
     }
+    root.style.setProperty('--r', rest.toFixed(3));
+    if (rest < 0.995) root.dataset.staged = ''; else delete root.dataset.staged;
     root.style.setProperty('--d', dark.toFixed(3));
     root.style.setProperty('--dl', clamp((dark - 0.25) / 0.5).toFixed(3));
     root.style.setProperty('--dc', clamp(dark * 2.2).toFixed(3));
     root.style.setProperty('--dh', clamp((dark - 0.9) / 0.1).toFixed(3));
+    // On the way out, the hook fades with the dark instead of switching ink.
+    root.style.setProperty('--dho', clamp((dark - 0.55) / 0.35).toFixed(3));
     // Type switches from dark to light only while it is faded out, so it never sits gray on gray.
     if (dark >= 0.48) root.dataset.ink = 'light'; else delete root.dataset.ink;
     if (dark > 0.02) root.dataset.dark = ''; else delete root.dataset.dark;
