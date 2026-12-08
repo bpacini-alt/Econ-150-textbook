@@ -552,6 +552,19 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
   box-shadow: 0 22px 44px -26px color-mix(in srgb, transparent calc(var(--d) * 100%), rgba(22, 40, 58, .55));
 }
 
+/* Scrollbars fade with the page: the outline's goes fully dark (its contents are
+   hidden), and the page's own stays as a faint dark bar so readers keep their place. */
+:root.reader-enabled[data-hook="dark"][data-dark] .outline {
+  scrollbar-color:
+    color-mix(in srgb, var(--night) calc(var(--d) * 100%), #c2c7cc)
+    color-mix(in srgb, var(--night) calc(var(--d) * 100%), var(--paper));
+}
+:root.reader-enabled[data-hook="dark"][data-dark] {
+  scrollbar-color:
+    color-mix(in srgb, #3a3f45 calc(var(--d) * 100%), #c2c7cc)
+    color-mix(in srgb, var(--night) calc(var(--d) * 100%), var(--canvas));
+}
+
 /* Holds: the opening image stays put while the card slides over it, and the
    returning image holds centered while the lights come back up. */
 .hold-spacer { display: none; }
