@@ -11,7 +11,7 @@ Use this tracker to decide what each box does, review an individual chapter, and
 
 | Format | Job and placement |
 | --- | --- |
-| **The Big Picture** | One chapter opener that gives readers the central question or argument. |
+| **The Big Picture** | Use the approved [Chapter Statement](#chapter-statement) to give readers the chapter's central claim or question after the hook and before Essential Vocabulary. |
 | **Essential Vocabulary** | One vocabulary group. Put the terms students need for the chapter in the shared format. |
 | **In the Classroom / In Your Career** | One section that draws chapter-level implications for practice. Use the Teaching Strategy format separately in Learning when teaching one repeatable move. |
 | **Key Aphorism** | Individual reminders placed where they help students remember an idea. The established target is one or two per chapter, with an occasional third. |
@@ -81,6 +81,16 @@ These samples make the categories usable during review. Preserve the approved de
 | **Research Side Quest** | Keep the authored media card with a visible takeaway and expandable research notes. | Learning 16, the instructor video on timed math tests. Put the takeaway where the concept teaches it. | Instructor video treatment favored. Keep it visually distinct from Dig Deeper. |
 | **Dig Deeper** | A quiet, neutral section at the end, with descriptive links or disclosures. | An extra article or video students can skip without losing material they need for a quiz or test. | Shared optional-information label. |
 | **On the Exam / FRQ Practice** | A shared heading with course-specific tasks. Place FRQ Practice inside it as a section or tab. | Econ can keep its AP questions and scoring guides. Learning’s exact prompt and rubric are still to settle. | FRQ placement agreed. |
+
+### Chapter Statement
+
+Approved December 8, 2026 as the shared format for **The Big Picture**. Use it when adding or revising a Big Picture.
+
+- Put **The Big Picture** and one complete sentence in the dark banner. The sentence should convey the chapter's main claim or frame its central question on its own. Put the supporting introduction in upright serif type below.
+- Use slate blue and soft gold on warm cream for Learning. Use charcoal and teal on white for Econ. Both books use the same [component stylesheet](../reader/chapter-statement.css).
+- Keep `etb-bigidea etb-chapter-statement` and `id="big-picture"` on the wrapper. Add `etb-chapter-statement--learning` in Learning. Link the stylesheet and follow the chapter examples for the heading and lead markup. Keep the block outside the hook so the reader can reveal it as a unit.
+
+Live examples are available in [Learning 1](https://learning.benjaminpacini.com/chapter1#big-picture), [Learning 2](https://learning.benjaminpacini.com/chapter2#big-picture), [Econ 1](https://econ.benjaminpacini.com/Chapter1#big-picture), and [Econ 2](https://econ.benjaminpacini.com/Chapter2#big-picture).
 
 ### HTML review examples
 
