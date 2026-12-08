@@ -627,10 +627,31 @@
   }
   // Everything after the returning image (or the pause) fades back in as the lights come up.
   for (let after = (ret || endHold || hook)?.nextElementSibling; after; after = after.nextElementSibling) after.classList.add('after-hook');
-  // The Big Picture (its label and box) comes back first, on its own.
+  // The Big Picture (its label and box) comes back first, on its own: it holds in the
+  // middle of the screen while the lights come up, then moves on as the rest returns.
   const bigPicture = chapter.querySelector('.etb-bigidea.after-hook');
   const bigLabel = bigPicture?.previousElementSibling?.matches('.etb-slbl') ? bigPicture.previousElementSibling : null;
-  for (const node of [bigLabel, bigPicture]) node?.classList.add('big-picture');
+  let bigStage = null;
+  let bigHold = null;
+  if (bigPicture) {
+    bigStage = el('div', {class: 'big-stage after-hook big-picture'});
+    const bigPin = el('div', {class: 'big-pin'});
+    bigHold = el('div', {class: 'hold-spacer big-hold', 'aria-hidden': 'true'});
+    (bigLabel || bigPicture).before(bigStage);
+    for (const node of [bigLabel, bigPicture]) if (node) { node.classList.remove('after-hook'); bigPin.append(node); }
+    bigStage.append(bigPin, bigHold);
+    endHold?.classList.add('short');
+    new ResizeObserver(() => {
+      const room = innerHeight - header.offsetHeight - 32;
+      bigStage.classList.toggle('too-tall', bigPin.offsetHeight > room);
+      bigStage.style.setProperty('--big-top', `${Math.max(header.offsetHeight + 16, (innerHeight - bigPin.offsetHeight) / 2)}px`);
+    }).observe(bigPin);
+  }
+  const bigPast = vh => {
+    // How far the Big Picture has travelled since it settled in the middle of the screen.
+    const top = parseFloat(getComputedStyle(bigStage).getPropertyValue('--big-top')) || vh * 0.25;
+    return top - bigStage.getBoundingClientRect().top;
+  };
 
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
@@ -647,19 +668,22 @@
         const hold = retHold.offsetHeight;
         const past = pinTop - ret.getBoundingClientRect().top;
         back = ease(clamp((past - 0.35 * hold) / (0.65 * hold + 0.2 * vh)));
+      } else if (bigStage) {
+        // No returning image: the lights come up on the Big Picture, held in the middle
+        // of the screen, during the first part of its hold.
+        back = ease(clamp(bigPast(vh) / (0.5 * bigHold.offsetHeight)));
       } else {
-        // No returning image: the lights come up during the pause after the hook, starting
-        // once the hook's last line is near the middle of the screen and finishing as the
-        // Big Picture comes into view.
+        // No returning image and no Big Picture: the lights come up during the pause.
         const pauseTop = endHold.getBoundingClientRect().top;
         back = ease(clamp((0.5 * vh - pauseTop) / (0.4 * vh)));
       }
       if (back > 0) root.dataset.phase = 'out'; else delete root.dataset.phase;
       dark = into * (1 - back);
-      // Once the hook is over, everything but the Big Picture waits until the Big
-      // Picture box has risen into the top half of the screen, then fades back in.
-      if (bigPicture && hook.getBoundingClientRect().bottom < 0.5 * vh) {
-        rest = ease(clamp((0.6 * vh - bigPicture.getBoundingClientRect().bottom) / (0.3 * vh)));
+      // Once the hook is over, everything but the Big Picture waits; it fades back in
+      // over the end of the Big Picture's hold and as the Big Picture moves up.
+      if (bigStage && hook.getBoundingClientRect().bottom < 0.5 * vh) {
+        const hold = bigHold.offsetHeight;
+        rest = ease(clamp((bigPast(vh) - 0.65 * hold) / (0.35 * hold + 0.25 * vh)));
       }
     }
     root.style.setProperty('--r', rest.toFixed(3));

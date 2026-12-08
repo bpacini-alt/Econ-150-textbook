@@ -585,6 +585,10 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 :root.reader-enabled[data-hook="dark"] .reader .linger-pin { position: sticky; top: var(--pin-top, 20vh); }
 :root.reader-enabled[data-hook="dark"] .reader .return-hold { display: block; height: 55vh; }
 :root.reader-enabled[data-hook="dark"] .reader .end-hold { display: block; height: 60vh; }
+:root.reader-enabled[data-hook="dark"] .reader .end-hold.short { height: 35vh; }
+:root.reader-enabled[data-hook="dark"] .reader .big-pin { position: sticky; top: var(--big-top, 25vh); }
+:root.reader-enabled[data-hook="dark"] .reader .big-stage.too-tall .big-pin { position: static; }
+:root.reader-enabled[data-hook="dark"] .reader .big-hold { display: block; height: 70vh; }
 
 /* ── Outline follows the reader ───────────────────────────────────── */
 :root.reader-enabled .outline li a { transition: background .2s, color .2s; }
