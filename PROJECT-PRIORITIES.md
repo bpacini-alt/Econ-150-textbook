@@ -138,7 +138,7 @@ What the standard includes:
 - **Phones:** a one-row header with a "⋯" menu for Report, Rate, Search, the Mini Paninis, and settings; the header slides away while scrolling down.
 - **One time on the title card:** the reading estimate. The Listen button no longer shows its own length.
 
-**Chapter content the sequence relies on.** The hook is an `etb-hook` block, and the Big Picture is an `etb-slbl` label ("The big picture") followed directly by the `etb-bigidea` box, outside the hook (Econ 1 had the label inside its hook until December 8). Check both when converting a chapter.
+**Chapter content the sequence relies on.** Keep the Big Picture outside the `etb-hook`, between the opening story and Essential Vocabulary in reading order. The approved [Chapter Statement format](docs/TEXTBOOK-BOX-TYPES-TRACKER.md#chapter-statement) keeps the label inside the box and sets `id="big-picture"` on the `etb-bigidea` wrapper. Older chapters still use an `etb-slbl` label followed by the `etb-bigidea` box. Check the opening sequence and the Big Picture link when updating a chapter.
 
 **Images.** One opening image per chapter is the standard. A second, returning image ("Returning", shown right after the hook) is a classy extra, not a requirement: the Big Picture now carries the move from the hook back into the chapter. Markup and style rules are in the shared [anchor workflow](docs/CHAPTER-ANCHOR-WORKFLOW.md). Status of the reader chapters: Learning 1 has both images; Learning 2 and Econ 1 have an opening image; Econ 0 has none and stays that way.
 
