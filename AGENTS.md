@@ -80,6 +80,7 @@ The editor changes only page text. It keeps every style, script, and link the pa
   - **After editing a chapter,** run `python3 build/reading_time.py --check`. If it lists the chapter, run the build and commit the new time with the edit.
   - **Private editor saves** skip the build, so a chapter edited there keeps its old time until the next build. The check catches it.
   - **Keep it in step with the player:** if the Listen button's skip list (`SKIP` in `audio/player/etb-audio.js`) changes, change `SKIP_CLASSES` in `reading_time.py` to match.
+- **Full-book search:** `search/book-search.js` and `search/book-search.css` (the search and the highlights a result opens with) and `build/search_index.py` (writes `search-index.json`) are identical in both repositories and change in matching pull requests. Each book's build (EDCOR 310: `build/build_site.py`; Econ 150: `build/build_front.py`) writes the index and copies the search files into the published assets folder; never edit those copies. After editing chapter text, run `python3 build/search_index.py --check`; if it says the index is out of date, run the build and commit the new index with the edit.
 - **Covers:** the full-size EdTechBooks cover is archived at `etb-live/cover.png`. The web version, cleaned up for the new site, is `build/cover-web.png`.
 
 ## Known Cloudflare behavior

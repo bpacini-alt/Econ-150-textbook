@@ -22,7 +22,7 @@
 <div class="tools">
 <button type="button" class="feedback-action" aria-label="Report a problem" title="Report a problem" data-reader-report=""><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2M9 3l1 1m5-1-1 1M4 8l3.5 2.5M4 13h3.5M4 18l3.5-2m9-5.5L20 8m-3.5 5H20m-3.5 3 3.5 2M12 11v8"></path></svg><span class="feedback-label" aria-hidden="true">Report</span></button>
 <button type="button" class="feedback-action" aria-label="Rate this page" title="Rate this page" data-reader-rate=""><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span class="feedback-label" aria-hidden="true">Rate</span></button>
-<button type="button" class="feedback-action" id="search-toggle" aria-label="Search this chapter" title="Search this chapter"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
+<button type="button" class="feedback-action" id="search-toggle" aria-label="Search the book" title="Search the book"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
 <button type="button" id="panini-toggle" data-open-dialog="paninis" aria-haspopup="dialog" aria-controls="paninis" aria-label="Pacini’s Mini Paninis" title="Pacini’s Mini Paninis"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 6.6 7a4 4 0 0 1 2.8-1.1h7.2a4 4 0 0 1 3.8 2.8l.6 1.8H3ZM8 9l1.5-1.5M11.5 9 13 7.5M15 9l1.5-1.5M3 13.3l3 1.1 3-1.1 3 1.1 3-1.1 3 1.1 3-1.1M3.5 16.8h17v.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-.4Z"></path></svg></button>
 <button type="button" id="settings-toggle" data-open-dialog="settings" aria-label="Reader settings" title="Reader settings">Aa</button>
 </div>
@@ -50,10 +50,10 @@
 <button type="button" class="dialog-done" data-close-dialog>Done</button>
 </dialog>
 <dialog id="search" aria-labelledby="search-title">
-<div class="dialog-head"><h2 id="search-title">Search This Chapter</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close chapter search">×</button></div>
-<input class="search-input" type="search" aria-label="Search chapter text" placeholder="Search for a term or section">
+<div class="dialog-head"><h2 id="search-title">Search the Book</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close search">×</button></div>
+<input class="search-input" type="search" aria-label="Search the whole book" placeholder="Search for a term, idea, or name" autocomplete="off" enterkeyhint="search">
 <p class="search-status" aria-live="polite" hidden></p>
-<ul class="search-results"></ul>
+<div class="search-groups"></div>
 </dialog>
 <dialog id="paninis" aria-labelledby="paninis-title">
 <div class="dialog-head"><h2 id="paninis-title">Pacini’s Mini Paninis</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close Mini Paninis">×</button></div>
@@ -467,17 +467,75 @@
   }
   placeTextOnly();
 
+  /* Search: the whole book, by section (search/book-search.js). This chapter's matches come first. */
   const input = search.querySelector('input');
-  const results = search.querySelector('.search-results');
+  const groups = search.querySelector('.search-groups');
   const searchStatus = search.querySelector('.search-status');
-  function find() {
-    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const matches = concepts.filter(({node}) => {
+  let searchTurn = 0;
+  function say(text) {
+    searchStatus.hidden = !text;
+    searchStatus.textContent = text;
+  }
+  function chapterMatches(terms) {
+    // Used only if the book's index can't load: this chapter's sections, by title and text.
+    return concepts.filter(({node}) => {
       const text = node.textContent.toLowerCase().replace(/\s+/g, ' ');
       return terms.every(term => text.includes(term));
     });
-    results.replaceChildren();
-    for (const {node,title} of matches) {
+  }
+  function resultList(label, items, query, terms) {
+    const section = document.createElement('section');
+    section.className = 'search-group';
+    const h = document.createElement('h3');
+    h.textContent = label;
+    const ul = document.createElement('ul');
+    ul.className = 'search-results';
+    for (const result of items) {
+      const li = document.createElement('li');
+      const a = link('', window.ETBSearch.href(result, query));
+      const where = document.createElement('span');
+      where.className = 'search-where';
+      where.textContent = label === 'In this chapter' ? result.section.h : `${result.page.t} · ${result.section.h}`;
+      const text = document.createElement('span');
+      text.className = 'search-snippet';
+      text.append(window.ETBSearch.snippet(result, terms));
+      a.replaceChildren(where, text);
+      a.addEventListener('click', event => {
+        event.preventDefault();
+        search.close();
+        window.ETBSearch.go(result, query);
+      });
+      li.append(a);
+      ul.append(li);
+    }
+    section.append(h, ul);
+    return section;
+  }
+  async function find() {
+    const turn = ++searchTurn;
+    const query = input.value;
+    groups.replaceChildren();
+    if (query.trim().length < 2) { say(''); return; }
+    if (!window.ETBSearch) { fallback(query); return; }
+    say('Searching…');
+    let found;
+    try {
+      found = await window.ETBSearch.find(query);
+    } catch {
+      if (turn === searchTurn) fallback(query);
+      return;
+    }
+    if (turn !== searchTurn) return;
+    const {terms, thisChapter, elsewhere} = found;
+    if (thisChapter.length) groups.append(resultList('In this chapter', thisChapter, query, terms));
+    if (elsewhere.length) groups.append(resultList('Elsewhere in the book', elsewhere, query, terms));
+    say(thisChapter.length || elsewhere.length ? '' : 'No matches in the book. Try fewer or different words.');
+  }
+  function fallback(query) {
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const ul = document.createElement('ul');
+    ul.className = 'search-results';
+    for (const {node, title} of chapterMatches(terms)) {
       const li = document.createElement('li');
       const a = link(title, '#' + node.id);
       a.addEventListener('click', event => {
@@ -485,17 +543,27 @@
         if (a.hash === location.hash) { event.preventDefault(); openTarget(node.id); }
       });
       li.append(a);
-      results.append(li);
+      ul.append(li);
     }
-    searchStatus.hidden = matches.length > 0;
-    searchStatus.textContent = matches.length ? '' : 'No matching chapter sections.';
+    groups.replaceChildren(ul);
+    say(ul.childElementCount ? 'The rest of the book couldn’t be searched just now. These are this chapter’s matches.'
+      : 'No matches in this chapter, and the rest of the book couldn’t be searched just now.');
   }
+  let searchTimer = 0;
   header.querySelector('#search-toggle').addEventListener('click', () => {
+    window.ETBSearch?.load().catch(() => {});
     find();
     search.showModal();
     input.focus();
+    input.select();
   });
-  input.addEventListener('input', find);
+  input.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(find, 120); });
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    clearTimeout(searchTimer);
+    find().then(() => search.querySelector('.search-results a')?.focus());
+  });
 
   let pending = false;
   function paintScroll() {
@@ -764,6 +832,7 @@
 <div class="chapter-bar"><div class="bar" data-chapter-tone><span></span></div><b data-chapter-percent>0%</b></div>
 <button type="button" class="next-up" hidden></button>
 <ul class="concepts"></ul>
+<div class="sheet-guides"></div>
 <h3>Reading</h3>
 <p class="reading-time"><span>Active reading time</span><b data-active>0 min</b></p>
 <ul class="sections"></ul>
@@ -803,6 +872,189 @@
     li.append(a);
     sectionList.append(li);
     section.row = a;
+  }
+
+  /* ── Night mode: keep chapter text readable ─────────────────────────
+     Chapters set many of their own colors (dark headings, light table rows, colored boxes), and those
+     were chosen for a white page. In Night mode, any chapter text below normal reading contrast (4.5:1)
+     gets a light or dark color to match what is behind it. Switching themes puts the original back. */
+  const nightFixes = [];
+  const rgba = value => {
+    // Computed colors come as rgb()/rgba(), or as color(srgb r g b / a) with 0–1 channels (color-mix).
+    const m = value?.match(/rgba?\(([^)]+)\)/) || value?.match(/color\(srgb ([^)]+)\)/);
+    if (!m) return null;
+    const scale = m[0].startsWith('color') ? 255 : 1;
+    const [r, g, b, a = 1] = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+    return a < 0.5 ? null : [r * scale, g * scale, b * scale];
+  };
+  const lum = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  function behind(node) {
+    for (let e = node; e && e !== document.documentElement; e = e.parentElement) {
+      const style = getComputedStyle(e);
+      const color = rgba(style.backgroundColor) || (/gradient/.test(style.backgroundImage) ? rgba(style.backgroundImage) : null);
+      if (color) return lum(color);
+    }
+    return lum(rgba(getComputedStyle(document.body).backgroundColor) || [28, 41, 51]);
+  }
+  function fixNight() {
+    for (const [node, value, priority] of nightFixes.splice(0)) {
+      if (value) node.style.setProperty('color', value, priority);
+      else node.style.removeProperty('color');
+    }
+    if (root.dataset.theme !== 'night') return;
+    for (const node of chapter.querySelectorAll('*')) {
+      if (node.closest('svg, iframe, .chapter-banner-art, .etb-title-watermark, .etb-hook, mark')) continue;
+      if (![...node.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) continue;
+      const fg = rgba(getComputedStyle(node).color);
+      if (!fg) continue;
+      const a = lum(fg);
+      const b = behind(node);
+      if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5) continue;
+      nightFixes.push([node, node.style.getPropertyValue('color'), node.style.getPropertyPriority('color')]);
+      node.style.setProperty('color', b < 0.18 ? '#eef4f4' : '#1d2730', 'important');
+    }
+  }
+  new MutationObserver(() => requestAnimationFrame(fixNight)).observe(root, {attributes: true, attributeFilter: ['data-theme']});
+  requestAnimationFrame(fixNight);
+
+  /* ── Homework guides ──────────────────────────────────────────────
+     What the drawer tells students about finishing the homework and earning a perfect score.
+     Keep "What counts right now" true to what the code does: the mastery rules are in
+     reader/chapter-mastery.js (EDCOR 310 Chapter 1 pilot) and the readiness check is
+     engine/readiness.js in practice-engines. When either changes, change this text with it. */
+  const guides = sheet.querySelector('.sheet-guides');
+  const readyFrame = () => document.querySelector('iframe[src*="precise-practice.html"][src*="concept=ready"]');
+  const studyTips = `<h4>How to Study So It Sticks</h4><ul>
+<li><b>Answer before you look.</b> A guess made just to see the answer uses up your first try and teaches you less than a real attempt.</li>
+<li><b>When you miss one, stop.</b> Read the explanation and say to yourself why the right answer is right before you go on.</li>
+<li><b>Mix it up.</b> Once a concept feels easy, switch to another one and come back to it later. Mixing feels harder than drilling one thing, and it’s what the quiz does.</li>
+<li><b>Come back another day.</b> Do a few questions tomorrow. What you can still do a day later is what you’ll be able to do on the quiz.</li></ul>`;
+  const why = `<p>Your grade comes from the quiz in Canvas. Nothing in this book sends a score to Canvas. Your progress is saved on this browser, and it runs on your honor.</p>
+<p>The quiz asks you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>`;
+  function writeGuides(mode, need = 5) {
+    if (!mode) { guides.replaceChildren(); return; }
+    const finish = mode === 'mastery' ? `<ol>
+<li><b>Read the chapter.</b> The Reading list below checks off each section as you go.</li>
+<li><b>Practice each concept.</b> Tap a concept above or open the Practice tab. Start where you are: if Tier 1 is easy, move up to Tier 2 or 3.</li>
+<li><b>Take the Practice Quiz at the end of the chapter.</b> It has ten questions that mix every concept. Take it more than once; each new try favors questions you haven’t seen yet.</li>
+<li><b>Keep going until every concept says Proficient or Mastered.</b> Then this drawer says Homework complete, and you’re likely ready for the quiz in Canvas.</li>
+<li><b>Write the final reasoning task.</b> It opens after the Practice Quiz. Check your answer against its rubric.</li></ol>` : `<ol>
+<li><b>Read the chapter.</b> The Reading list below checks off each section as you go.</li>
+<li><b>Practice each concept.</b> Each concept’s practice suggests how many questions to do at each tier. Move up a tier when the one you’re on feels easy.</li>
+<li><b>Pass the readiness check near the end of the chapter.</b> Get ${need} right in a row, and after each one, say honestly whether you could explain it without looking. A miss or a “Not yet” starts the count over.</li>
+<li><b>Write the final reasoning task.</b> Passing the readiness check opens it. Check your answer against its rubric.</li>
+<li><b>Ask yourself one more question.</b> “Your homework isn’t done until you understand. Do you understand and feel that you have practiced beyond mastery?”</li></ol>`;
+    const counts = mode === 'mastery' ? `<h4>What Counts Right Now</h4><ul>
+<li><b>First tries.</b> A question you get right on the first try counts toward Proficient and Mastered. Getting it right after a miss still helps you learn, but it doesn’t count.</li>
+<li><b>New questions.</b> Answering a question you’ve already gotten right doesn’t add to your progress.</li>
+<li><b>Harder questions.</b> Tier 1 can fill a concept’s bar to 40% and Tier 2 to 65%. Only Tier 3 fills it. Proficient takes two first-try successes at Tier 2 or 3, or a fresh foundation question and application question right on the Practice Quiz. Mastered takes two first-try successes at Tier 3.</li>
+<li><b>Every concept.</b> Homework complete means every concept is Proficient or Mastered.</li></ul>` : `<h4>What Counts Right Now</h4><ul>
+<li><b>Answers you could explain.</b> The readiness check counts a right answer only when you say you could explain it. Saying yes when you couldn’t gets you to the reasoning task sooner, but no closer to being ready for the quiz.</li>
+<li><b>A real streak.</b> One miss starts the count over, so ${need} in a row is good evidence and not luck.</li>
+<li><b>Earlier chapters.</b> When a chapter offers them, every other readiness question comes from an earlier chapter. Leave them switched on. The quizzes come back to old ideas, and so do later chapters.</li>
+<li><b>Suggested amounts.</b> The counts in each concept’s practice are a guide, not a grade.</li></ul>`;
+    guides.innerHTML = `<details class="sheet-guide"><summary>How to Finish the Homework</summary>${finish}</details>
+<details class="sheet-guide"><summary>How to Get a Perfect Score</summary>${why}${counts}${studyTips}</details>`;
+  }
+
+  /* Chapters without the mastery pilot: read the practice engine's own saved state for this bank,
+     so the drawer can show the readiness check and how much suggested practice is done. */
+  let practiceInfo = null;
+  let practiceLoading = null;
+  function loadPractice() {
+    const frame = readyFrame() || document.querySelector('iframe[src*="precise-practice.html"]');
+    if (!frame || practiceLoading) return practiceLoading;
+    const src = new URL(frame.getAttribute('src'), location.href);
+    const bankId = src.searchParams.get('bank');
+    if (!/^[a-z0-9-]+$/.test(bankId || '')) return null;
+    practiceLoading = new Promise((resolve, reject) => {
+      if (window.PP_BANKS?.[bankId]) { resolve(); return; }
+      window.PP_BANKS ||= {};
+      const tag = el('script', {src: new URL(`banks/${bankId}.js`, src).href});
+      tag.onload = resolve;
+      tag.onerror = reject;
+      document.head.append(tag);
+    }).then(() => {
+      const bank = window.PP_BANKS[bankId];
+      if (!bank) return;
+      practiceInfo = {bankId, bank, key: `pp:${bankId}:${bank.storage_version || 1}`};
+      render();
+    }).catch(() => {});
+    return practiceLoading;
+  }
+  function openPanelFor(frame) {
+    const name = frame?.closest('details.pp-panel, .pp-ready')?.querySelector('.pp-name')?.textContent.trim() || 'Readiness Check';
+    setSheet(window.matchMedia('(min-width: 1280px)').matches && !sheet.hidden);
+    if (location.hash !== '#practice') location.hash = 'practice';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      [...document.querySelectorAll('.practice-list button')].find(b => b.textContent.trim() === name)?.click();
+    }));
+  }
+  function renderPractice() {
+    const {bank, key} = practiceInfo;
+    const data = read(key, {});
+    const goals = bank.settings?.goals || {1: 10, 2: 5, 3: 3};
+    const need = bank.readiness?.streak || 5;
+    const ready = data.ready || {};
+    const hasReady = !!readyFrame();
+    let total = 0;
+    let counted = 0;
+    let next = null;
+    conceptList.replaceChildren();
+    for (const frame of document.querySelectorAll('iframe[src*="precise-practice.html"]')) {
+      const number = Number(new URL(frame.getAttribute('src'), location.href).searchParams.get('concept'));
+      const concept = bank.concepts?.find(c => Number(c.number) === number);
+      if (!concept) continue;
+      const tiers = [1, 2, 3, 4].filter(t => concept.activities?.some(a => a.tier === t));
+      const done = data.concepts?.[concept.id]?.counts || {};
+      const shares = tiers.map(t => Math.min(1, (done[t] || 0) / (goals[t] || 5)));
+      const percent = shares.length ? Math.floor(100 * shares.reduce((a, b) => a + b, 0) / shares.length) : 0;
+      total += percent;
+      counted++;
+      if (!next && percent < 100) next = {frame, name: concept.name};
+      const detail = tiers.map(t => `Tier ${t} ${Math.min(done[t] || 0, goals[t] || 5)}/${goals[t] || 5}`).join(' · ');
+      const button = el('button', {type: 'button', 'aria-label': `${concept.name}: ${percent}% of the suggested practice done (${detail}). Open its practice.`});
+      const bar = el('div', {class: 'bar', 'data-tone': percent >= 100 ? 'practiced' : percent > 0 ? 'started' : 'unstarted'});
+      const fill = el('span');
+      fill.style.width = `${percent}%`;
+      bar.append(fill);
+      button.append(el('span', {class: 'name'}, concept.name), el('span', {class: 'level tiers'}, detail), bar);
+      button.addEventListener('click', () => openPanelFor(frame));
+      const li = el('li');
+      li.append(button);
+      conceptList.append(li);
+    }
+    // The bar is suggested practice until the readiness check is passed; passing it fills the bar.
+    const chapterPercent = ready.unlocked ? 100 : counted ? Math.floor(total / counted) : 0;
+    sheet.querySelector('[data-chapter-percent]').textContent = `${chapterPercent}%`;
+    const chapterBar = sheet.querySelector('[data-chapter-tone]');
+    chapterBar.dataset.tone = chapterPercent >= 100 ? 'practiced' : chapterPercent > 0 ? 'started' : 'unstarted';
+    chapterBar.querySelector('span').style.width = `${chapterPercent}%`;
+    if (!hasReady) status.textContent = `Suggested practice: ${chapterPercent}% done`;
+    else if (ready.unlocked) status.textContent = 'Readiness check passed · the final reasoning task is open';
+    else if (ready.started || ready.streak) status.textContent = `Readiness check: ${ready.streak || 0} of ${need} in a row`;
+    else status.textContent = `Readiness check not started · suggested practice ${chapterPercent}% done`;
+    status.dataset.done = String(!!ready.unlocked);
+    const frq = document.querySelector('#pp-frq-wrap, .etb-frq');
+    nextUp.hidden = false;
+    if (ready.unlocked && frq) {
+      nextUp.textContent = 'Next up: the final reasoning task →';
+      nextUp.onclick = () => {
+        setSheet(window.matchMedia('(min-width: 1280px)').matches);
+        location.hash = frq.id || 'free-response';
+      };
+    } else if (hasReady && !ready.unlocked && (ready.started || ready.streak || !next)) {
+      nextUp.textContent = 'Next up: the readiness check →';
+      nextUp.onclick = () => openPanelFor(readyFrame());
+    } else if (next) {
+      nextUp.textContent = `Next up: ${next.name} practice →`;
+      nextUp.onclick = () => openPanelFor(next.frame);
+    } else {
+      nextUp.hidden = true;
+    }
+    writeGuides('readiness', need);
+    return chapterPercent;
   }
 
   function render() {
@@ -845,12 +1097,20 @@
         nextUp.textContent = `Next up: ${next.name} practice →`;
         nextUp.onclick = () => goPractice(next.number);
       }
+      writeGuides('mastery');
+    } else if (practiceInfo) {
+      chapterPercent = renderPractice();
     } else {
-      status.textContent = 'Practice progress shows here once this chapter’s practice is set up.';
+      loadPractice();
+      status.textContent = document.querySelector('iframe[src*="precise-practice.html"]')
+        ? 'Loading your practice…' : 'This chapter’s practice isn’t set up yet. Use the self-checks in the chapter.';
+      writeGuides(null);
     }
     ringFill.setAttribute('stroke-dashoffset', String(69.1 * (1 - chapterPercent / 100)));
-    progressButton.setAttribute('aria-label', `Your progress: ${chapterPercent}% toward mastery`);
-    progressButton.title = `Your progress: ${chapterPercent}% toward mastery`;
+    const ringLabel = panel ? `${chapterPercent}% toward mastery`
+      : status.dataset.done === 'true' ? 'readiness check passed' : `${chapterPercent}% of the suggested practice done`;
+    progressButton.setAttribute('aria-label', `Your progress: ${ringLabel}`);
+    progressButton.title = `Your progress: ${ringLabel}`;
 
     const activeMinutes = Math.floor(reading.active / 60);
     sheet.querySelector('[data-active]').textContent = `${activeMinutes} min`;
@@ -872,6 +1132,11 @@
       requestAnimationFrame(() => { queued = false; render(); });
     }).observe(panel, {subtree: true, childList: true, characterData: true, attributes: true});
   }
+  // The practice panels are frames on this site, so their saves reach this page as storage events.
+  addEventListener('storage', event => {
+    if (!practiceInfo || event.key !== practiceInfo.key) return;
+    requestAnimationFrame(render);
+  });
 
   /* ── Practice in a side sheet: small by default, with Expand ─────── */
   const practiceSheet = el('aside', {class: 'reader-sheet practice-sheet', id: 'practice-sheet', 'aria-labelledby': 'practice-sheet-title', hidden: ''});

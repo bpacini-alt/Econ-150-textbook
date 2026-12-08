@@ -5,6 +5,7 @@
   etb-live/review.html           this semester's reviews, at /review
   etb-live/assets/book.css       styles for those pages
   etb-live/assets/cover.jpg      the web-sized cover image
+  etb-live/search-index.json     the full-book search (build/search_index.py, shared with EDCOR 310)
 
 The page design is frontmatter/frontmatter.py, shared with EDCOR 310 (keep the two copies
 identical). This script supplies Econ 150's own data and colors.
@@ -28,6 +29,7 @@ sys.path.insert(0, str(ROOT / "frontmatter"))
 import frontmatter  # noqa: E402  (shared with EDCOR 310)
 sys.path.insert(0, str(ROOT / "build"))
 import reading_time  # noqa: E402  (shared with EDCOR 310; sets every "~ N min read")
+import search_index  # noqa: E402  (shared with EDCOR 310; the full-book search file)
 
 BOOK = {
     "title": "Principles of Microeconomics",
@@ -185,6 +187,8 @@ def main():
     # Reading times first: rewrite any title card whose "~ N min read" no longer fits the chapter,
     # so the chapters and the contents page agree. The rule is in build/reading_time.py.
     reading_time.report(reading_time.update_pages(reading_time.pages(SITE)), ROOT, write=True)
+    # The full-book search reads etb-live/search-index.json; rebuild it from the chapters' current text.
+    search_index.report(search_index.write_index(SITE, SITE / "search-index.json"), SITE / "search-index.json", ROOT, write=True)
     width, height = build_cover_image()
     n_chapters = sum(len(chs) for _, _, chs in UNITS)
     units = []

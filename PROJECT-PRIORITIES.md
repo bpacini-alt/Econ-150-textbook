@@ -132,7 +132,8 @@ What the standard includes:
   5. **The rest of the chapter.** As the Big Picture moves up, the header, the outline, and the rest of the chapter fade back in.
 - **Turning it off:** students can turn the sequence off under Aa ("Dark opening for the story"). It's a slow fade with no flashing, but the switch matters for students with light or motion sensitivities.
 - **Reading:** running text held near 68 characters a line, with boxes, tables, and widgets left full width; the outline highlights the section being read.
-- **Progress drawer:** a Progress button with a ring opens a drawer (right side on wide screens, bottom sheet on phones) with homework status, each concept's bar, a "Next up" practice link, sections read, and active reading time. Saved on the student's browser for now; it moves to a single signed-in student record when sign-in arrives.
+- **Progress drawer:** a Progress button with a ring opens a drawer (right side on wide screens, bottom sheet on phones) with homework status, each concept's bar, a "Next up" practice link, the homework guides (below), sections read, and active reading time. Saved on the student's browser for now; it moves to a single signed-in student record when sign-in arrives.
+- **Search:** searches the whole book by section (below).
 - **Practice:** "Practice ▸" at the end of a concept opens that practice in a side sheet, with Expand for a large view.
 - **Phones:** a one-row header with a "⋯" menu for Report, Rate, Search, the Mini Paninis, and settings; the header slides away while scrolling down.
 - **One time on the title card:** the reading estimate. The Listen button no longer shows its own length.
@@ -141,7 +142,32 @@ What the standard includes:
 
 **Images.** One opening image per chapter is the standard. A second, returning image ("Returning", shown right after the hook) is a classy extra, not a requirement: the Big Picture now carries the move from the hook back into the chapter. Markup and style rules are in the shared [anchor workflow](docs/CHAPTER-ANCHOR-WORKFLOW.md). Status of the reader chapters: Learning 1 has both images; Learning 2 and Econ 1 have an opening image; Econ 0 has none and stays that way.
 
-**Full-book search:** Tayleigh's whole-book version is in [Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269) ("New Texbook Haircut"). Its attached files only download through a signed-in browser, so they need to be downloaded and handed over before review. Review it against the deferred search plan below before building.
+**Full-book search (built December 8, 2026).** Search in the reader covers the whole book. It keeps two ideas from Tayleigh's prototype ([Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269)): the search box, and opening a result with every match highlighted. Results point to sections, not whole chapters. This chapter's matches come first; a match in a section title counts most; "elastic" finds "elasticity" but "cost" doesn't find "costume"; and a phrase ("tragedy commons") finds "tragedy of the commons." A result opens at `/chapterN?search=…#concept-3`, with a small bar for stepping through the matches. That works on every page, including chapters not yet in the reader.
+
+- **How it's built:** each book's build (EDCOR 310 `build/build_site.py`, Econ 150 `build/build_front.py`) runs the shared `build/search_index.py`, which writes one `search-index.json` (about 320 KB compressed for Econ, 400 KB for Learning, loaded the first time a student searches). The search itself is the shared `search/book-search.js` and `search/book-search.css`. All three are identical in both books; change them in matching pull requests. It searches the text the reading time counts, so exam practice, free-response prompts, and "Learn more" toggles aren't searched, and manifest pages titled "(DRAFT)" are left out.
+- **After editing chapter text,** run `python3 build/search_index.py --check`, like the reading-time check. Private editor saves skip the build, so the index catches up at the next build.
+- **If phones feel slow,** Pagefind is the off-the-shelf alternative (lighter on phones, better word endings), at the cost of an outside tool in every build.
+
+**Night mode (December 8, 2026).** Chapters set many of their own colors for a white page. In Night mode the reader now checks every piece of chapter text and gives anything below normal reading contrast (4.5:1) a light or dark color to match what's behind it, and table rows lose their white stripes. Practice panels and callout boxes keep their light backgrounds with dark text, which is readable but bright; dark versions of those are a later polish item.
+
+#### Homework guide in the Progress drawer (December 8, 2026)
+
+The Progress drawer has two short guides, **How to Finish the Homework** and **How to Get a Perfect Score**. Benjamin's aim: students who optimize for the Canvas score should find that the quickest path to it is the path through learning. The guide says so plainly ("a little preaching goes a long way") and is open about what earns progress. The text lives in `reader/reader.js` (the "Homework guides" block). It must stay true to what the code does, so **change the guide whenever the scoring rules change.**
+
+**What the guide tells students counts right now:**
+
+- **EDCOR 310 Chapter 1 (the mastery pilot, `reader/chapter-mastery.js`):** first tries count toward Proficient and Mastered; repeats don't count; Tier 1 can fill a concept's bar to 40% and Tier 2 to 65%, and only Tier 3 fills it; Proficient is two first-try successes at Tier 2 or 3 (or a fresh foundation and application on the Practice Quiz); Mastered is two first-try Tier 3 successes; homework is complete when every concept is Proficient or Mastered.
+- **Every other chapter with practice (the readiness check, `engine/readiness.js` in practice-engines):** five right in a row, each confirmed with "I could explain it"; a miss or "Not yet" restarts the count; every other question comes from an earlier chapter when the chapter offers them; passing opens the final reasoning task; the suggested counts in concept practice are a guide, not a grade. For these chapters the drawer now shows the readiness check's status and each concept's suggested practice by tier, read from the practice engine's own saved progress.
+- **Both:** the grade comes from the quiz in Canvas; nothing in the books sends a score to Canvas; progress is saved on the student's browser and runs on the honor system.
+
+**Where we want it to go (not settled; not yet told to students):**
+
+1. **More weight on high-level practice.** Completion should lean on Tier 3 and applied reasoning, not on volume of Tier 1.
+2. **Interleaving and spiral review that count.** Today spiral review happens only inside the readiness check, and only when a chapter offers earlier chapters. Mixed review across concepts and chapters should count toward completion, not sit beside it as an option.
+3. **Spacing.** A concept stays Mastered only after a successful check on a later day (a short return visit), so cramming in one sitting can't finish a chapter.
+4. **Typed retrieval at Tier 1.** Producing an answer, not only recognizing one (the December 5 retrieval decision).
+5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
+6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
 
 #### Deferred workstream — Develop a references and citation strategy
 

@@ -106,6 +106,7 @@ TIP_JS = """<script>
 
 FOOTER = "\n" + FOOT_START + "\n" + TIP_JS + """
 <script src="assets/report.js" data-book="Econ 150" defer></script>
+<script src="/assets/book-search.js" defer></script>
 <script src="assets/page-rating.js?v=20261031-2"></script>
 <script src="assets/etb-audio.js"></script>
 </body>
@@ -141,6 +142,9 @@ def main():
 
     for name in ("reader.js", "reader.css"):
         shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
+    # Full-book search; search/ is the one place to edit it (shared with EDCOR 310).
+    for name in ("book-search.js", "book-search.css"):
+        shutil.copyfile(ROOT / "search" / name, ASSETS / name)
 
     titles = {c["file"]: c["title"] for c in json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["chapters"]}
     wrapped, skipped = 0, []
