@@ -627,11 +627,16 @@
   }
   // Everything after the returning image (or the pause) fades back in as the lights come up.
   for (let after = (ret || endHold || hook)?.nextElementSibling; after; after = after.nextElementSibling) after.classList.add('after-hook');
+  // The Big Picture (its label and box) comes back first, on its own.
+  const bigPicture = chapter.querySelector('.etb-bigidea.after-hook');
+  const bigLabel = bigPicture?.previousElementSibling?.matches('.etb-slbl') ? bigPicture.previousElementSibling : null;
+  for (const node of [bigLabel, bigPicture]) node?.classList.add('big-picture');
 
   const clamp = value => Math.min(1, Math.max(0, value));
   const ease = value => value * value * (3 - 2 * value);
   function sequence() {
     let dark = 0;
+    let rest = 1;
     if (root.dataset.hook === 'dark' && !chapter.hidden) {
       const vh = innerHeight;
       const hookTop = hook.getBoundingClientRect().top;
@@ -651,7 +656,14 @@
       }
       if (back > 0) root.dataset.phase = 'out'; else delete root.dataset.phase;
       dark = into * (1 - back);
+      // Once the hook is over, everything but the Big Picture waits until the Big
+      // Picture box has risen into the top half of the screen, then fades back in.
+      if (bigPicture && hook.getBoundingClientRect().bottom < 0.5 * vh) {
+        rest = ease(clamp((0.6 * vh - bigPicture.getBoundingClientRect().bottom) / (0.3 * vh)));
+      }
     }
+    root.style.setProperty('--r', rest.toFixed(3));
+    if (rest < 0.995) root.dataset.staged = ''; else delete root.dataset.staged;
     root.style.setProperty('--d', dark.toFixed(3));
     root.style.setProperty('--dl', clamp((dark - 0.25) / 0.5).toFixed(3));
     root.style.setProperty('--dc', clamp(dark * 2.2).toFixed(3));

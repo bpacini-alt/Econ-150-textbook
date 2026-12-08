@@ -519,7 +519,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 /* ── The hook sequence ───────────────────────────────────────────────
    reader.js sets --d (0 = page as normal, 1 = black) and --dl (text
    lightness, which turns over a little later so type never sits gray on gray). */
-:root.reader-enabled { --d: 0; --dl: 0; --dc: 0; --dh: 0; --dho: 0; --night: #0b0d10; --night-ink: #ece6da; }
+:root.reader-enabled { --d: 0; --dl: 0; --dc: 0; --dh: 0; --dho: 0; --r: 1; --night: #0b0d10; --night-ink: #ece6da; }
 :root.reader-enabled[data-hook="dark"] :is(body, .workspace, .view-stack) {
   background-color: color-mix(in srgb, var(--night) calc(var(--d) * 100%), var(--canvas));
 }
@@ -527,10 +527,15 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
   background-color: color-mix(in srgb, var(--night) calc(var(--d) * 100%), var(--paper));
   border-color: color-mix(in srgb, transparent calc(var(--dc) * 100%), var(--line));
 }
-:root.reader-enabled[data-hook="dark"][data-dark] :is(.topbar > *, .outline > *, .reader .chapter-banner .etb-title-card, .after-hook) {
+:root.reader-enabled[data-hook="dark"][data-dark] :is(.reader .chapter-banner .etb-title-card, .after-hook.big-picture) {
   opacity: calc(1 - var(--dc));
 }
-:root.reader-enabled[data-hook="dark"][data-dark] :is(.topbar > *, .outline > *, .after-hook) { pointer-events: none; }
+/* After the hook, the lights come back on the Big Picture alone; the header, the
+   outline, and the rest of the chapter return (--r) once it has been read. */
+:root.reader-enabled[data-hook="dark"]:is([data-dark], [data-staged]) :is(.topbar > *, .outline > *, .after-hook:not(.big-picture)) {
+  opacity: min(calc(1 - var(--dc)), var(--r));
+}
+:root.reader-enabled[data-hook="dark"]:is([data-dark], [data-staged]) :is(.topbar > *, .outline > *, .after-hook:not(.big-picture)) { pointer-events: none; }
 :root.reader-enabled[data-hook="dark"] .reader .etb-hook {
   border-bottom-color: color-mix(in srgb, transparent calc(var(--d) * 100%), var(--line));
 }
@@ -555,9 +560,9 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 
 /* Scrollbars fade with the page: the outline's goes fully dark (its contents are
    hidden), and the page's own stays as a faint dark bar so readers keep their place. */
-:root.reader-enabled[data-hook="dark"][data-dark] .outline {
+:root.reader-enabled[data-hook="dark"]:is([data-dark], [data-staged]) .outline {
   scrollbar-color:
-    color-mix(in srgb, var(--night) calc(var(--d) * 100%), #c2c7cc)
+    color-mix(in srgb, var(--night) calc(var(--d) * 100%), color-mix(in srgb, var(--paper) calc((1 - var(--r)) * 100%), #c2c7cc))
     color-mix(in srgb, var(--night) calc(var(--d) * 100%), var(--paper));
 }
 :root.reader-enabled[data-hook="dark"][data-dark] {
