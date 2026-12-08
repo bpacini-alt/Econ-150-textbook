@@ -117,23 +117,31 @@ Make each book clear, coherent, accessible, and trustworthy before adding substa
 - Put reference lists in expandable/drop-down sections so sources remain available without interrupting the reading flow. Treat this as a substantial evidence-and-sourcing pass: transparency must not become a way to hide inconvenient evidence, and design choices must not reinforce confirmation bias.
 - Identify the chapters where students are most likely to get lost or misunderstand the central idea.
 
-#### Reader standard — chapter opening and hook sequence (decided December 7, 2026)
+#### Reader standard — chapter opening and hook sequence (decided December 7, 2026; updated December 8)
 
-Benjamin approved the reader design tried on Learning Chapter 1 ([Learning PR #240](https://github.com/bpacini-alt/edcor-310-textbook/pull/240)) as the standard for every chapter from now on. It lives in the shared reader files (`reader/reader.css` and `reader/reader.js`, identical styles in both books), so each chapter converted to the reader gets it automatically. It's live on Learning 1–2 and Econ 0–1; the remaining chapters convert over Christmas break.
+Benjamin approved the reader design tried on Learning Chapter 1 ([Learning PR #240](https://github.com/bpacini-alt/edcor-310-textbook/pull/240)) as the standard for every chapter from now on, then refined it on December 8 (Learning #242–#244, Econ #285–#287). It lives in the shared reader files (`reader/reader.css` and `reader/reader.js`, identical styles in both books), so each chapter converted to the reader gets it automatically. It's live on Learning 1–2 and Econ 0–1; the remaining chapters convert over Christmas break.
 
 What the standard includes:
 
-- **Opening:** a large chapter image with the title card resting on its lower edge, a lighter palette, a serif title, and the chapter number as a watermark. The image holds in place while the card slides over it.
-- **Hook on black:** as the student scrolls into the hook, the page fades to black so the hook is the only thing on the screen. If the chapter has a returning image, it comes up after the hook and holds while the page fades back to white. The hook stays hidden until the page is fully dark, then appears once. Students can turn this off under Aa ("Dark opening for the story"), which matters for students with light or motion sensitivities. Chapters without an opening image still go dark for the hook; the title card stands alone like a title page.
+- **Opening:** a large chapter image with the title card resting on its lower edge, a lighter palette, a serif title, and the chapter number as a watermark. The image holds in place while the card slides over it. A chapter with no opening image shows the title card alone, like a title page.
+- **The opening sequence:** it plays in this order as the student scrolls, and in reverse when they scroll back up.
+  1. **Lights down.** The page fades gradually to black. The header, outline, and title card fade out early so the middle of the fade isn't cluttered, and scrollbars fade with the page.
+  2. **The hook on black.** The hook stays hidden until the page is fully dark, then appears once, in light type. Nothing sits gray on gray, and no image ever sits behind hook text.
+  3. **The returning image, if the chapter has one.** It rises into the middle of the screen and holds while the lights come back up. Without one, a short dark pause follows the hook instead.
+  4. **The Big Picture alone.** The Big Picture (its label and box) settles in the middle of the screen and fades up there as the lights come back, on an otherwise empty page. It holds, which tells students this is the chapter's main idea. (A Big Picture too tall for the screen scrolls normally instead of holding.)
+  5. **The rest of the chapter.** As the Big Picture moves up, the header, the outline, and the rest of the chapter fade back in.
+- **Turning it off:** students can turn the sequence off under Aa ("Dark opening for the story"). It's a slow fade with no flashing, but the switch matters for students with light or motion sensitivities.
 - **Reading:** running text held near 68 characters a line, with boxes, tables, and widgets left full width; the outline highlights the section being read.
 - **Progress drawer:** a Progress button with a ring opens a drawer (right side on wide screens, bottom sheet on phones) with homework status, each concept's bar, a "Next up" practice link, sections read, and active reading time. Saved on the student's browser for now; it moves to a single signed-in student record when sign-in arrives.
 - **Practice:** "Practice ▸" at the end of a concept opens that practice in a side sheet, with Expand for a large view.
 - **Phones:** a one-row header with a "⋯" menu for Report, Rate, Search, the Mini Paninis, and settings; the header slides away while scrolling down.
 - **One time on the title card:** the reading estimate. The Listen button no longer shows its own length.
 
-**Two-image standard.** Every chapter gets a mental-anchor *pair*: an opening image ("Setting out") and a returning image ("Returning") that shows what the chapter's ideas change. The reader puts the first at the top and the second right after the hook (markup: `etb-mental-anchor-pair`, as in Learning Chapter 1; see the shared [anchor workflow](docs/CHAPTER-ANCHOR-WORKFLOW.md)). Status of the reader chapters: Learning 1 has its pair; Learning 2 and Econ 1 need a returning image; Econ 0 has none and may stay that way. Until a chapter has its pair, the reader still works: with one image (or none) the lights come back once the hook has scrolled away. Econ 0 may stay imageless; Benjamin is fine with it dimming to black without an image.
+**Chapter content the sequence relies on.** The hook is an `etb-hook` block, and the Big Picture is an `etb-slbl` label ("The big picture") followed directly by the `etb-bigidea` box, outside the hook (Econ 1 had the label inside its hook until December 8). Check both when converting a chapter.
 
-**Full-book search:** Tayleigh's whole-book version is in [Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269) ("New Texbook Haircut"). Review it against the deferred search plan below before building.
+**Images.** One opening image per chapter is the standard. A second, returning image ("Returning", shown right after the hook) is a classy extra, not a requirement: the Big Picture now carries the move from the hook back into the chapter. Markup and style rules are in the shared [anchor workflow](docs/CHAPTER-ANCHOR-WORKFLOW.md). Status of the reader chapters: Learning 1 has both images; Learning 2 and Econ 1 have an opening image; Econ 0 has none and stays that way.
+
+**Full-book search:** Tayleigh's whole-book version is in [Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269) ("New Texbook Haircut"). Its attached files only download through a signed-in browser, so they need to be downloaded and handed over before review. Review it against the deferred search plan below before building.
 
 #### Deferred workstream — Develop a references and citation strategy
 
