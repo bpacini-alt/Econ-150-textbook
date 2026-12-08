@@ -1,0 +1,65 @@
+/* Full-book search: the marks on a page opened from a search result, and the bar that steps through them.
+   Shared by both textbooks; keep identical in both repositories. book-search.js loads it only when needed. */
+mark.etb-search-hit {
+  background: #ffe9a8;
+  color: inherit;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #f2d377;
+  scroll-margin: 30vh 0;
+}
+mark.etb-search-hit.current {
+  background: #ffc94d;
+  box-shadow: 0 0 0 2px #e0a400;
+}
+.etb-search-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 6px 6px 14px;
+  border: 1px solid #d5dbe3;
+  border-radius: 999px;
+  background: #fff;
+  color: #1a1a1a;
+  box-shadow: 0 6px 24px rgba(16, 24, 40, .18);
+  font: 600 13px/1.2 system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+.etb-search-term {
+  overflow: hidden;
+  max-width: 14em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.etb-search-count {
+  color: #5b6470;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+.etb-search-bar button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #d5dbe3;
+  border-radius: 50%;
+  background: #f6f7f9;
+  color: #1a1a1a;
+  font: 700 17px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.etb-search-bar button:hover:not(:disabled) { background: #e9edf2; }
+.etb-search-bar button:disabled { opacity: .4; cursor: default; }
+.etb-search-bar button:focus-visible { outline: 2px solid #1a3a5c; outline-offset: 2px; }
+
+/* Night mode in the reader */
+:root[data-theme="night"] mark.etb-search-hit { background: #6b5514; color: #fff; box-shadow: 0 0 0 1px #8c7120; }
+:root[data-theme="night"] mark.etb-search-hit.current { background: #a37d10; box-shadow: 0 0 0 2px #d7a91d; }
+:root[data-theme="night"] .etb-search-bar { background: #20252c; color: #eef1f4; border-color: #3a424d; }
+:root[data-theme="night"] .etb-search-count { color: #aab3bf; }
+:root[data-theme="night"] .etb-search-bar button { background: #2b323b; color: #eef1f4; border-color: #3a424d; }
+
+@media print { .etb-search-bar { display: none; } mark.etb-search-hit { background: none; box-shadow: none; } }

@@ -807,3 +807,57 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
   .practice-sheet { height: 88dvh; max-height: none; }
   .practice-sheet.expanded { inset: 0; translate: none; width: 100%; height: 100dvh; border-radius: 0; }
 }
+
+/* ── Progress drawer: homework guides (December 8, 2026) ─────────── */
+.reader-sheet .concepts .level.tiers { grid-column: 1 / -1; white-space: normal; }
+.reader-sheet .sheet-guides { margin-top: 1rem; }
+.reader-sheet .sheet-guide { border: 1px solid var(--line); border-radius: .5rem; margin: 0 0 .55rem; background: var(--paper); }
+.reader-sheet .sheet-guide summary {
+  padding: .7rem .8rem;
+  font: 700 .86rem/1.35 Arial, sans-serif;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.reader-sheet .sheet-guide summary::-webkit-details-marker { display: none; }
+.reader-sheet .sheet-guide summary::after { content: "▸"; color: var(--muted); transition: rotate .2s; }
+.reader-sheet .sheet-guide[open] summary::after { rotate: 90deg; }
+.reader-sheet .sheet-guide summary:hover { background: var(--tint); }
+.reader-sheet .sheet-guide > :not(summary) { margin-inline: .85rem; }
+.reader-sheet .sheet-guide p,
+.reader-sheet .sheet-guide li { font-size: .84rem; line-height: 1.55; }
+.reader-sheet .sheet-guide p { margin-block: .2rem .7rem; }
+.reader-sheet .sheet-guide ol { margin-block: .1rem .8rem; padding-left: 1.1rem; }
+.reader-sheet .sheet-guide ul { list-style: disc; margin-block: .1rem .8rem; padding-left: 1.1rem; }
+.reader-sheet .sheet-guide li { margin-bottom: .45rem; }
+.reader-sheet .sheet-guide h4 { margin: .9rem .85rem .4rem; font: 700 .78rem/1.3 Arial, sans-serif; color: var(--accent); }
+
+/* ── Search the Book (December 8, 2026) ──────────────────────────── */
+#search { width: min(42rem, calc(100vw - 2rem)); }
+#search .search-groups { max-height: min(62vh, 34rem); overflow-y: auto; overscroll-behavior: contain; }
+#search .search-group h3 {
+  margin: .9rem 0 .2rem;
+  font: 700 .68rem/1.3 Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+#search .search-group:first-child h3 { margin-top: .2rem; }
+#search .search-results a { display: block; padding: .7rem .2rem; }
+#search .search-where { display: block; font: 700 .9rem/1.35 Arial, sans-serif; color: var(--ink); }
+#search .search-results a:hover .search-where { color: var(--accent); }
+#search .search-snippet { display: block; margin-top: .25rem; font: 400 .82rem/1.5 Arial, sans-serif; color: var(--muted); }
+#search .search-snippet mark { background: #ffe9a8; color: var(--ink); border-radius: 2px; padding: 0 1px; }
+:root[data-theme="night"] #search .search-snippet mark { background: #6b5514; color: #fff; }
+#search .search-status { font-size: .86rem; color: var(--muted); }
+
+/* ── Night mode: tables (December 8, 2026) ───────────────────────────
+   Chapter tables carry white and light-gray rows meant for a white page. In Night mode the body rows
+   sit on the page, with a faint stripe; header rows keep their own color. The reader's Night-mode text
+   check (reader.js) then picks a readable text color for each cell. */
+:root[data-theme="night"] .reader table tbody tr > td { background-color: transparent !important; }
+:root[data-theme="night"] .reader table tbody tr:nth-child(even) > td { background-color: rgba(255, 255, 255, .045) !important; }
+:root[data-theme="night"] .reader table :is(td, th) { border-color: var(--line) !important; }
