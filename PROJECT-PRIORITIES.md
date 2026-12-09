@@ -181,6 +181,7 @@ Organize the chapter around these major themes, grouping related findings where 
 4. **Present bias and commitment devices:** show how people can value immediate rewards disproportionately and how self-imposed commitments can help them follow through on longer-term plans.
 5. **Nudges and choice architecture:** examine defaults and other choice-design effects, including what they can accomplish, their limits, and the evidence behind them.
 6. **Risk aversion and loss aversion:** explain risk aversion under uncertainty and distinguish it from loss aversion, the stronger response to losses than comparable gains. Connect loss aversion to reference points and prospect theory, and treat the evidence and scope carefully.
+7. **Sunk costs:** show why irrecoverable past costs should not determine a forward-looking choice, while noting that past investments can sometimes provide relevant information or change future options.
 
 For each theme, identify the behavior or finding, show where a simple model falls short, and include appropriate nuance about study design, replication, scope, and competing explanations. Avoid treating one striking experiment as proof of a universal rule or implying that behavioral economics makes economic models useless.
 
