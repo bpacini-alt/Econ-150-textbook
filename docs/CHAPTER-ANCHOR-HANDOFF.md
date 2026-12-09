@@ -94,7 +94,7 @@ Recent source/prompt notes: [Econ 1](https://github.com/bpacini-alt/Econ-150-tex
 
 These concepts have progressed since the older planning notes:
 
-- **Econ 25:** the approved Fine-Print Free Trial image is published in Econ PR #222.
+- **Econ 25, December 9, 2026:** Benjamin approved the close-cropped [Capuchin’s Cucumber Wind-Up](chapter-anchors/econ-ch25-capuchin-cucumber-wind-up.md) to replace the Fine-Print Free Trial opener from Econ #222. The placement branch is `anchors/econ-ch25-capuchin-wind-up`. The [earlier source note](chapter-anchors/econ-ch25-free-trial-defaults.md) records the previous artwork.
 - **Learning 25:** Semmelweis handwashing is approved and published through Learning #169.
 - **Econ 26:** Midas and the golden phone are approved and published through Econ #213.
 - **Learning 26:** Hercules return callback is approved and published through Learning #169, reusing the Chapter 1 return image.
