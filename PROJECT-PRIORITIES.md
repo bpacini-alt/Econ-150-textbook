@@ -169,6 +169,22 @@ The Progress drawer has two short guides, **How to Finish the Homework** and **H
 5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
 6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
 
+#### Econ 25 — Rebuild the behavioral economics chapter (Benjamin, December 9, 2026)
+
+Econ 25 is notably lighter, less organized, and less developed than it should be. Rebuild it as a rich, coherent account of major behavioral-economics findings, explaining what standard rational-choice models predict, where actual behavior departs from those predictions, and what the evidence does and does not establish.
+
+Organize the chapter around five major themes:
+
+1. **Fairness and social preferences:** use the capuchin-monkey cucumber-and-grape experiment as an accessible opening case, then ask what it can tell us about human fairness and the limits of a model that assumes people care only about their own material payoff.
+2. **Rational ignorance:** people have limited time and attention, so it is rational not to research every choice or public issue exhaustively.
+3. **Rational irrationality:** develop Bryan Caplan's argument that some beliefs are held partly for their social or tribal rewards, especially when the individual cost of being wrong is small. Explain the argument carefully and distinguish it from simply calling people irrational.
+4. **Present bias and commitment devices:** show how people can value immediate rewards disproportionately and how self-imposed commitments can help them follow through on longer-term plans.
+5. **Nudges and choice architecture:** examine defaults and other choice-design effects, including what they can accomplish, their limits, and the evidence behind them.
+
+For each theme, identify the behavior or finding, show where a simple model falls short, and include appropriate nuance about study design, replication, scope, and competing explanations. Avoid treating one striking experiment as proof of a universal rule or implying that behavioral economics makes economic models useless.
+
+End with the framing from the Ed Psych textbook: **the bomb worked.** Behavioral findings reveal real limits in simplified models and help us use them more carefully; they do not erase the useful things economics can explain or predict. Make clear why both parts of that conclusion matter.
+
 #### Deferred workstream — Develop a references and citation strategy
 
 At a later stage, establish a consistent, maintainable sourcing system for both textbooks. Decide:
