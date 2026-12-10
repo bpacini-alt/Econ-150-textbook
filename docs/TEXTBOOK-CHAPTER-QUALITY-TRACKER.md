@@ -21,7 +21,7 @@ Use the [textbook box master tracker](TEXTBOOK-BOX-TYPES-TRACKER.md) for box lab
 - **Textbook Precise Practice:** build practice for every numbered chapter, inspect it in its embedded context, and record quality/coverage/feedback follow-up. Use the [Precise Practice design agreement](https://github.com/bpacini-alt/practice-engines/blob/main/docs/PRECISE-PRACTICE-ASSESSMENT-DESIGN.md) and [bank-size standard](https://github.com/bpacini-alt/practice-engines/blob/main/docs/BANK-SIZE-STANDARD.md). Those size rules apply to textbook practice, not Canvas banks.
 - **Reading level:** review each chapter for first-year college students; retain formula scores as diagnostics only and record a human judgment with evidence.
 - **Teaching strategy:** EDCOR-only workstream. Target one practical, chapter-specific teaching strategy per chapter; a second or third is optional when meaningfully distinct, with a maximum of three. Econ is marked not applicable.
-- **Retrieval boxes and misconception cards:** when a chapter is revised, fold its Retrieval Practice boxes into the chapter practice and rebuild its misconception boxes as Fact / Common mistake / Why it's wrong / Rule of thumb cards. Follow the [retrieval and misconception standard](RETRIEVAL-AND-MISCONCEPTION-STANDARD.md) and record progress in [the table below](#retrieval-boxes-and-misconception-cards).
+- **Retrieval boxes and misconception cards:** when a chapter is revised, fold its Retrieval Practice boxes into the chapter practice and rebuild its misconception boxes as a refuting paragraph in the prose plus a slim Common mistake / Fact / Rule of thumb callout. Follow the [retrieval and misconception standard](RETRIEVAL-AND-MISCONCEPTION-STANDARD.md) and record progress in [the table below](#retrieval-boxes-and-misconception-cards).
 - **Canvas crosswalk:** record related bank(s) in the bank tracker. This crosswalk does not merge Canvas banks into textbook practice.
 
 ## Component quality profile
@@ -103,7 +103,7 @@ Added December 5, 2026. Follow the [retrieval and misconception standard](RETRIE
 For each chapter, the work is done when:
 
 1. **Retrieval:** every concept's Tier 1 practice includes deliberate retrieval (students come up with the answer before seeing it), the good box prompts are harvested into the bank, and the Retrieval Practice boxes are gone from the page. Boxes stay until the practice meets that condition.
-2. **Misconceptions:** each real misconception (at most one per concept) is a Fact / Common mistake / Why it's wrong / Rule of thumb card, and each one also has a practice item with explanatory feedback.
+2. **Misconceptions:** each real misconception (at most one per concept) is refuted in the prose and marked with a Common mistake / Fact / Rule of thumb callout, and each one also has a practice item with explanatory feedback.
 
 The counts are the boxes on the page as of December 5, 2026 (243 Retrieval Practice boxes and 69 misconception boxes in the chapters below). Update a row when its chapter is converted: set the counts left to 0, and link the pull requests.
 
@@ -135,7 +135,7 @@ The counts are the boxes on the page as of December 5, 2026 (243 Retrieval Pract
 | ECON-24 | 3 | 1 | Not started; convert when the chapter is next revised |
 | ECON-25 | 2 | 1 | Not started; convert when the chapter is next revised |
 | ECON-26 | 7 | 0 | Not started; convert when the chapter is next revised |
-| EDCOR-01 | 7 | 1 | **First pilot.** In progress in the Learning Chapter 1–2 work (textbook PRs #207, #208, #214; engine PR #149) |
+| EDCOR-01 | 7 | 1 | **First pilot.** In progress in the Learning Chapter 1–2 work (engine PRs #149 and #171, textbook PR #249). Textbook PRs #207 and #208 were closed without merging. |
 | EDCOR-02 | 4 | 1 | Not started; convert when the chapter is next revised |
 | EDCOR-03 | 5 | 2 | Not started; convert when the chapter is next revised |
 | EDCOR-04 | 6 | 3 | Not started; convert when the chapter is next revised |
