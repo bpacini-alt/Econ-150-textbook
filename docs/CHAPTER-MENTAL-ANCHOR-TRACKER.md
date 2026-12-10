@@ -95,7 +95,7 @@ For each row, update the current anchor, the two separate statuses, the source h
 | [3 · Supply and Demand I: The Price System](../etb-live/Chapter3.html) | One Price, Many Decisions: A single market price lets buyers and sellers adjust independently without a central order-giver. | Proposed | Not started | “What Prices Know” · Econ main `44ac046` | — |
 | [4 · Supply and Demand II: Shifts, Shocks, and Price Controls](../etb-live/Chapter4.html) | — | Not started | Not started | — | — |
 | [5 · Trade, Specialization, and Efficiency](../etb-live/Chapter5.html) | One Sandwich, Six Months: specialization and trade make everyday goods affordable. | Selected | Approved (Dec 10, 2026) | Opening after title card · “Specialization and Comparative Advantage” · [source and approval](chapter-anchors/econ-ch05-one-sandwich-six-months.md) | [Approved image](../etb-live/images/chapter-anchors/ch05-one-sandwich-six-months.png) |
-| [6 · Welfare Analysis](../etb-live/Chapter6.html) | — | Not started | Not started | — | — |
+| [6 · Welfare Analysis](../etb-live/Chapter6.html) | Exactly What I Wanted: the recipient values the sweater at $30 even though it cost $50. | Selected | Approved (Dec 10, 2026) | Opening Christmas story and “Deadweight Loss” · [source and approval](chapter-anchors/econ-ch06-christmas-sweater.md) | [Approved image](../etb-live/images/chapter-anchors/ch06-christmas-sweater.png) |
 | [7 · Intervention Distortions I: Taxes, Subsidies, and Incidence](../etb-live/Chapter7.html) | — | Not started | Not started | — | — |
 | [8 · Gains from Trade: The Case for International Cooperation](../etb-live/Chapter8.html) | — | Not started | Not started | — | — |
 | [9 · Firm Model I: Costs](../etb-live/Chapter9.html) | — | Not started | Not started | — | — |
