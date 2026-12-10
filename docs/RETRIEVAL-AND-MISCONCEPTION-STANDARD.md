@@ -57,13 +57,13 @@ The callout is always open, with no accordion. Aim for about 30–40 words. The 
 
 ### 3. The practice takes the mistake through three tiers
 
-- **Tier 1: tell it apart.** Show the mistake beside the correct idea and have students sort or flag them, so every round practices the contrast. Don't build rounds where students only pick out myth sentences on their own; that mostly rehearses the myth. Spotting is recognition, so the concept's Tier 1 still needs its retrieval round where students produce an answer (Decision 1).
-- **Tier 2: fix it.** Students correct the mistake: tap the wrong part of a statement and choose or write the fix (the fix-it format in the [retrieval-formats preview](https://github.com/bpacini-alt/practice-engines/pull/166)), or rewrite a flawed teaching plan, claim, or explanation.
+- **Tier 1: spot it.** The core format is **tap the mistake**: a sentence or short statement holds the mistake next to parts that are fine; students tap the part that's wrong, then pick the fix. Tapping a fine part says "That part is fine. Keep looking." Every round puts the mistake beside correct ideas, so students practice the contrast rather than rehearsing the myth on its own. This is the `fixit` format in the [retrieval-formats preview](https://github.com/bpacini-alt/practice-engines/pull/166), where it is already built as a Tier 1 activity. A second Tier 1 option that runs on the current engine today: a sort with the mistake and correct statements mixed together. Spotting is recognition, so the concept's Tier 1 still needs its retrieval round where students produce an answer (Decision 1; typed recall and think-first in the same preview).
+- **Tier 2: fix it in a case.** Students correct the mistake where it shows up in practice, not in a definition: choose or write the fix that repairs a flawed teaching plan, policy claim, or explanation. Example from the prototype: a teacher plans to give a struggling reader "the summary sheet instead of the analysis task"; students choose the fix that keeps the goal and changes the support. Feedback on each wrong fix names the error (for example, "keeps the goal but drops the support").
 - **Tier 3: catch it unlabeled.** Hide the mistake inside a realistic case (a teacher's plan, a policy claim, a news story) where nothing labels it, and see whether students notice it. Outside the book, a misconception never arrives with a red label.
 
 The rest of the bank keeps catching smaller mistakes through wrong-answer feedback, using the chapter's misconception tags (for example, `M01-01`). Only the big ones get a callout.
 
-**Dependency.** Fix-it exists only in the preview. It has to move into the engine before a chapter's callout can link to a real Tier 2 round.
+**Dependency.** Tap the mistake (`fixit`) exists only in the preview. It has to move into the engine before a chapter can use it; until then, a chapter can use the mixed sort for Tier 1.
 
 ### Rules for writing them
 
@@ -72,7 +72,7 @@ The rest of the bank keeps catching smaller mistakes through wrong-answer feedba
 - The fact and the rule of thumb must be accurate on their own. A student who reads only those two lines should leave with the right idea.
 - The prose refutation comes before the callout, beside the idea it concerns.
 - Contested questions (for example, Econ 20's "obviously single-payer or obviously the free market," or Learning 16's growth mindset) need care. The fact can be "the evidence doesn't settle this." Some may not belong in a callout at all; decide when revising the chapter.
-- Every callout has at least the Tier 1 and Tier 2 practice described above, with feedback that explains the error. Practice-engines PR #134 (misconception clarifiers) is related.
+- Every callout has at least the Tier 1 (tap the mistake) and Tier 2 practice described above, with feedback that explains the error. Practice-engines PR #134 (misconception clarifiers) is related.
 
 ### Styling
 
