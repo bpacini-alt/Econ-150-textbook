@@ -622,6 +622,14 @@ The Joy of Learning and Joy of Econ menus moved from Word into `menus/` (see `me
 17. **Audit Joy reading times and clarify recommended stopping points (both books).** Make a pass through every Joy of Econ and Joy of Learning entry to distinguish (a) the source's actual length, (b) a realistic estimate of the student's total reading/listening/viewing time, and (c) the amount we recommend before switching to something else. Correct plainly wrong estimates—for example, never label a 15-minute video as 5 minutes. When a long podcast or video has a useful stopping point, say so directly (for example, “Feel free to listen to the first 30 minutes”) rather than hiding that advice inside an ambiguous “~25 minutes.” A time such as “~25 minutes” should clearly communicate a recommended stopping point based on diminishing returns, not a claim that the source ends there. Use consistent wording across both menus.
 ## Cool ideas for later
 
+### Consider — An "Alongside the lesson" side rail (from Tayleigh's prototype)
+
+Tayleigh's Chapter 17 redesign ([Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269), closed December 10, 2026) put a rail beside the reading on wide screens with short cards that follow the section being read: a video, a "Remember" card, and an "Everyday example" card. Everything else from her prototype that we wanted is now in the reader (full-book search, the Progress drawer and its homework guide, Night mode fixes, reader settings).
+
+Worth weighing during the Christmas conversion: does a side rail help students connect the reading to examples and video, or does it compete with the text and the Progress drawer for attention? Questions to settle first: what earns a card, how it collapses on phones (where there's no room for a rail), and whether it fights the outline on the left and the drawer on the right.
+
+**Status:** Consider, not implement. Benjamin asked that this be kept as an idea to weigh, not a planned build.
+
 ### Student chapter feedback and ratings
 
 Explore a lightweight way for students to rate individual chapters and report what they found useful, confusing, memorable, or unnecessary. The goal would be to gather chapter-level evidence about student experience—not to turn the textbook into a popularity contest or create another grading system.
