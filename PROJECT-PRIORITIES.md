@@ -169,6 +169,42 @@ The Progress drawer has two short guides, **How to Finish the Homework** and **H
 5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
 6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
 
+#### Progress circles, the Mastery Tracker, and how practice counts (decided December 10, 2026; updated the same day)
+
+Benjamin worked through a clickable mockup of the progress design with Claude on December 10 (a private design canvas in his Claude account, "Textbook progress: ring, hover, drawer, dashboard"). Nothing below is built yet. It replaces the progress parts of the reader standard above once it is, and it settles items 1, 2, and 5 of "Where we want it to go" for the Learning Chapter 1 mastery model. The readiness-check chapters are set aside for now; Learning Chapter 1 is the working prototype.
+
+**The design (approved direction):**
+
+- **Circles are the motif.** The header keeps one small circle, for practice only.
+- **Hover (wide screens):** a small card with two circles, Practice and Reading, a "Next up" line, and a link to the Mastery Tracker. Phones have no hover, so a tap opens the drawer.
+- **Click: the chapter drawer.** It opens with a **Chapter progress** header and two large circles (Practice and Reading), then **By concept**: each concept listed once, with a practice circle and a reading circle side by side. Then a key to the level colors, the reading controls, one combined guide (**How the Homework Works**, replacing the two separate guides), and a **Mastery Tracker** button.
+- **Mastery Tracker:** the whole-book page ("tracker," not "dashboard": it's the student's own record). Two book-wide circles (Practice and Reading), a "Pick up where you left off" banner, active reading time, and a table for each unit with each chapter's reading and practice.
+- **Marking reading done (honor system).** Reading circles still fill on their own from active reading time. Students can also mark a section read by tapping its reading circle in the drawer, with an **I read this** button at the end of each concept, and with **I read this chapter** at the end of the chapter (next to a summary of both circles and "Go to practice"). Self-marked chapters show a dashed "Marked read" check on the Mastery Tracker so students can see which checks came from the timer.
+- **Colors.** Practice levels: Not Started (gray), **Practiced** (sand; this renames "Attempted"), Familiar (medium green), Proficient (deep green), Mastered (blue). Familiar and Proficient differ in lightness as well as hue. Reading circles are dark slate, since blue now means Mastered.
+
+**How practice counts (decided):**
+
+1. **A concept's circle is a completion meter by level, not points.** Practiced fills a third, Familiar two thirds, Proficient fills it in green (homework done for that concept), Mastered keeps it full and turns it blue. This replaces the 40% / 65% / +20% point scheme, which made homework-complete read as 65%.
+2. **The chapter circle is the average of its concept circles,** with a line such as "2 of 6 concepts proficient." The book circle on the Mastery Tracker works the same way across chapters.
+3. **Only first tries on questions the student hasn't seen count** toward the levels. Wrong answers never lower a circle.
+4. **Harder, interleaved questions are the fastest way up.** Tier 1 alone can reach Familiar but no further, so grinding easy items can't finish a concept. Mixed practice is labeled as the faster route, following Duolingo's finding that labeling hard exercises led learners to seek them out.
+5. **Concept level and chapter level do different jobs.**
+   - **Concept practice** (each concept's practice panel) can take a concept to **Proficient**: two first-try successes at Tier 2 or above. That is enough to finish the homework.
+   - **The Chapter Quiz** is the route to **Mastered**: ten questions, about seven mixed across this chapter's concepts and about three spiral questions from earlier chapters. A first-try correct answer moves that concept up one level (Proficient to Mastered). A perfect quiz is the fastest path to mastery.
+6. **Only a spiral question can lower a level.** Practice never lowers anything. Missing a spiral question on a Mastered concept drops it to Proficient, and no further, so homework a student already submitted never turns incomplete.
+7. **Spiral review (new; there was no plan before).** Spiral questions come only from concepts the student already has at Proficient or above on this browser, oldest-reviewed first (a simple form of spacing), and only questions the student hasn't seen. When there aren't enough (Chapter 1, or a student who skipped earlier chapters), the slots go to current-chapter questions. For EDCOR 310, "earlier" should mean earlier weeks, since the Canvas quizzes cover chapters in pairs. This uses up unseen Tier 2 and Tier 3 items quickly, so banks need depth (see Learning PR #249 for Chapter 1).
+8. **FRQs are the top step for a chapter.** A chapter counts as Mastered when every concept is Mastered and the chapter's FRQ is done. They don't hold up homework-complete.
+9. **The Mini Paninis become the energy points.** Like Khan Academy's energy points, they reward practicing and never move a circle: **1** for a correct Tier 1 answer, **3** for Tier 2, **5** for Tier 3, repeats included; **20** for an FRQ; a bonus for a perfect Chapter Quiz. Wrong answers no longer cost Paninis, since a penalty steers students away from Tier 3. Keep the sandwich icon.
+10. **Open: the challenge.** Possibly a **Golden Panino** for a perfect Chapter Quiz, folding the challenge, the Panini party, and the gold ring into one reward. Name and rule to decide.
+
+**FRQ feedback idea (worth developing; not decided).** Pilot a custom GPT (ChatGPT) for the Learning Chapter 1 FRQ: the student copies a prompt in, gets a score and feedback, and pastes back a code saying whether the answer was wrong, mostly right, or fully right. Judge the pilot on the quality of its feedback. Known limits: an AI-made code can be faked or shared (fine for the honor system, not secure); students can try to talk the grade up, so the rubric lives in the GPT's own instructions and the scale stays at three levels; it needs a ChatGPT account and sends student writing to OpenAI, so the rubric self-check stays as an alternative; the copy-paste steps lose some students. If the feedback is good, a later version could grade inside the book through a Cloudflare Worker that calls an AI model with the rubric (a few cents an answer, no copy-paste, a result the student can't edit).
+
+**When this is built,** rewrite the How the Homework Works guide in `reader/reader.js` to match, and update the Learning Chapter 1 line under "What the guide tells students counts right now."
+
+#### Priority — Challenge mode and the Panini party (recorded December 10, 2026)
+
+Benjamin loves the idea of a **challenge**: an opt-in run of tougher questions (Tier 3, mixed across concepts) where students earn a lot of Paninis, or a big jump in mastery, at once. A gold ring around the concept's circle, or a small trophy, marks a challenge passed, in the spirit of Duolingo's gold and legendary levels. A **Panini party** for the tougher questions belongs here too. Leading idea (December 10): make the perfect Chapter Quiz the challenge, rewarded with a Golden Panino and the gold ring. This needs real development (question supply, rules, how it interacts with first-try credit and Mastered), so it comes after the progress circles and the new counting rules above are built.
+
 #### Econ 25 — Rebuild the behavioral economics chapter (Benjamin, December 9, 2026)
 
 Econ 25 is notably lighter, less organized, and less developed than it should be. Rebuild it as a rich, coherent account of major behavioral-economics findings, explaining what standard rational-choice models predict, where actual behavior departs from those predictions, and what the evidence does and does not establish.
