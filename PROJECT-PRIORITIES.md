@@ -169,6 +169,21 @@ The Progress drawer has two short guides, **How to Finish the Homework** and **H
 5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
 6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
 
+#### Econ 25 — Rebuild the behavioral economics chapter (Benjamin, December 9, 2026)
+
+Econ 25 is notably lighter, less organized, and less developed than it should be. Rebuild it as a rich, coherent account of major behavioral-economics findings, explaining what standard rational-choice models predict, where actual behavior departs from those predictions, and what the evidence does and does not establish.
+
+Organize the chapter around five connected strands, using the named findings below as examples rather than treating every effect as a separate law:
+
+1. **Fairness and social preferences:** use the capuchin-monkey cucumber-and-grape experiment as an accessible opening case, and include the ultimatum game as a clear example of how people respond to unfair offers. Ask what these findings can tell us about human fairness and the limits of a model that assumes people care only about their own material payoff.
+2. **Limited attention and beliefs:** explain rational ignorance as a sensible response to scarce time and attention, and develop Bryan Caplan's argument about rational irrationality and the social or tribal rewards some beliefs can provide. Distinguish this argument from simply calling people irrational.
+3. **Reference points and mental accounting:** cover risk aversion, loss aversion, framing effects, the endowment effect, and status-quo effects. Distinguish risk aversion, which standard expected-utility models can represent, from loss aversion, where losses loom larger than comparable gains relative to a reference point. Explain how ownership, defaults, and the way a choice is framed can change how people evaluate the same options.
+4. **Relative thinking and the cost of a bargain:** include mental accounting and the tendency to judge a saving relative to the item's price. Use the familiar bargain example: someone may haggle over a small absolute amount on a low-cost purchase yet overlook a comparable saving on a much larger purchase. Connect this to the opportunity cost of time and the effort spent searching or bargaining. The practical lesson is to compare the expected dollar benefit, chance of success, time, and hassle with the next-best use of that effort—not to assume search time should increase mechanically with the item's price. Close with a short student reflection on where the feeling of getting a bargain may outweigh the actual value of the savings, and how to budget search effort across decisions.
+5. **Choices over time and choice architecture:** explain present bias and commitment devices, sunk costs (including when past spending is relevant information rather than truly sunk), and nudges such as defaults. Show how each can shape a decision, and discuss the limits and evidence behind the proposed effects.
+For each theme, identify the behavior or finding, show where a simple model falls short, and include appropriate nuance about study design, replication, scope, and competing explanations. Avoid treating one striking experiment as proof of a universal rule or implying that behavioral economics makes economic models useless.
+
+End with the framing from the Ed Psych textbook: **the bomb worked.** Behavioral findings reveal real limits in simplified models and help us use them more carefully; they do not erase the useful things economics can explain or predict. Make clear why both parts of that conclusion matter.
+
 #### Deferred workstream — Develop a references and citation strategy
 
 At a later stage, establish a consistent, maintainable sourcing system for both textbooks. Decide:
