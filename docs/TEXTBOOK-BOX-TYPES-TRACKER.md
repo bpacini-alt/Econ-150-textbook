@@ -19,7 +19,7 @@ Use this tracker to decide what each box does, review an individual chapter, and
 | **On the Exam** | One common heading for assessment preparation, with course-specific prompts and examples. FRQ Practice belongs here as a section or tab. Econ can keep its AP content inside it. |
 | **Dig Deeper** | The shared label for interesting, optional information. Group optional readings, examples, videos, and commentary in one place, normally at the chapter end. Quizzes and tests draw from the core chapter. |
 | **Concept Practice** | The common practice component, including opportunities to recall, attempt, and receive feedback. Chapter-specific content lives inside it. |
-| **Fact / Common Mistake** | Use the approved open card with Fact, Common mistake, Why it's wrong, and Rule of thumb. At most one per concept, where the misconception is common. |
+| **Common Mistake callout** | Use the approved slim, open callout: Common mistake, Fact, Rule of thumb, and a Practice this link (revised December 10, 2026). The explanation goes in the prose. At most one per concept, where the misconception is common. |
 
 ## Book-specific formats
 
@@ -51,7 +51,7 @@ A case and a study use the same situation for different tasks. Choose the box ba
 | --- | --- |
 | **Key Aphorisms Recap** | Retired. Keep individual cards. The paired removal held Learning 1–2 for separate review. |
 | **Retrieval Practice / Quick Check** | Fold into Concept Practice. Move useful prompts with feedback. Remove the older boxes as chapters are revised once every concept has deliberate Tier 1 recall. |
-| **Common Misconception** | Replace the old accordion with the open Fact / Common Mistake card. Link the misconception to a practice item with feedback as the approved standard specifies. |
+| **Common Misconception** | Replace the old accordion with a refuting paragraph in the prose plus the slim Common Mistake callout. Link it to Tier 1–2 practice with feedback as the approved standard specifies. |
 | **Interactive Practice** | Replace the older practice panels with Concept Practice in both books. |
 | **Learn More / Go Deeper** | Move optional material into Dig Deeper and put any essential teaching point in the core reading. |
 
@@ -193,7 +193,7 @@ This is a source snapshot of the 52 numbered chapters at Learning a63875fd and E
 | **Retrieval practice** | Gold accordion | 50 chapters · .etb-retrieval. [Learning 1](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
 | **Quick check / Answer reveal** | Small gray or blue-gray disclosure | 26 Econ chapters use .etb-reveal for several purposes; 2 use .etb-check. [Econ 3](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter3.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
 | **Common misconception** | Red accordion | 34 chapters include .etb-misc; some instances use other labels. [Learning 1](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
-| **Fact / Common mistake card** | Blue fact and red mistake above an open explanation | Approved shared rollout on chapter revision |
+| **Common mistake callout** | Red mistake beside a blue fact, rule of thumb underneath, always open | Approved shared rollout on chapter revision (slim version, December 10, 2026) |
 | **Concept practice** | White interactive panel and teal-blue top rule | 26 Econ chapters · .pp-panel. [Econ 1](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
 | **Interactive practice / Intuition builder** | Pale blue activity frame | Learning 5–6 and Econ 15 · .etb-practice. [Learning 5](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter5.html), [Learning 6](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter6.html), [Econ 15](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter15.html) |
 | **On the exam / AP Micro practice** | Slate header over a white tabbed panel | 25 Econ chapters · .etb-exam. [Econ 1](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
