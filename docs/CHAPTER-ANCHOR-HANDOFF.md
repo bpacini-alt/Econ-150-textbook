@@ -96,6 +96,7 @@ These concepts have progressed since the older planning notes:
 
 - **Econ 5, December 10, 2026:** Benjamin approved [One Sandwich, Six Months](chapter-anchors/econ-ch05-one-sandwich-six-months.md) as the opening anchor. The placement branch is `anchors/econ-ch05-sandwich`.
 - **Econ 25, December 9, 2026:** Benjamin approved the close-cropped [Capuchin’s Cucumber Wind-Up](chapter-anchors/econ-ch25-capuchin-cucumber-wind-up.md) to replace the Fine-Print Free Trial opener from Econ #222. The placement branch is `anchors/econ-ch25-capuchin-wind-up`. The [earlier source note](chapter-anchors/econ-ch25-free-trial-defaults.md) records the previous artwork.
+- **Learning 13, December 10, 2026:** Benjamin approved *The Third Spray* as the current opener. The illustration of the imaginary audience is placed through [Learning PR #254](https://github.com/bpacini-alt/edcor-310-textbook/pull/254) and documented in its [source note](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/ch13-third-spray.md). A scene about a student being the first to help a classmate remains a possible future anchor for the judgment–action gap.
 - **Learning 25:** Semmelweis handwashing is approved and published through Learning #169.
 - **Econ 26:** Midas and the golden phone are approved and published through Econ #213.
 - **Learning 26:** Hercules return callback is approved and published through Learning #169, reusing the Chapter 1 return image.
