@@ -58,7 +58,7 @@
 <dialog id="paninis" aria-labelledby="paninis-title">
 <div class="dialog-head"><h2 id="paninis-title">Pacini’s Mini Paninis</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close Mini Paninis">×</button></div>
 <p class="panini-balance"><span>Balance</span><output data-panini-balance aria-label="Mini Panini balance">0</output></p>
-<p class="progress-summary">Earn 1, 2, or 3 Mini Paninis for a correct concept-practice answer in Tiers 1, 2, or 3. Every two incorrect answers cost 3 Mini Paninis.</p>
+<p class="progress-summary">Mini Paninis are for effort. Earn 1, 3, or 5 for each correct concept-practice answer in Tiers 1, 2, or 3, repeats included. Wrong answers don’t cost any, and Paninis don’t change your progress.</p>
 <table class="paninis-counts"><thead><tr><th scope="col">Tier</th><th scope="col">Correct</th><th scope="col">Incorrect</th></tr></thead><tbody>
 <tr><th scope="row">Tier 1</th><td data-tier-right="1">0</td><td data-tier-wrong="1">0</td></tr>
 <tr><th scope="row">Tier 2</th><td data-tier-right="2">0</td><td data-tier-wrong="2">0</td></tr>
@@ -272,6 +272,9 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = title;
+    if (window.ETBChapterMastery) {
+      button.dataset.practiceConcept = new URL(node.querySelector('iframe').src).searchParams.get('concept');
+    }
     const li = document.createElement('li');
     li.append(button);
     list.append(li);
@@ -318,6 +321,7 @@
   walletButton.textContent = 'Pacini’s Mini Paninis';
   walletButton.addEventListener('click', () => wallet.showModal());
   stats.append(progressSummary, walletButton);
+  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, wallet, frq});
   const statsKey = `textbook-reader-progress:${config.book}:${chapterNumber}`;
   const scores = [1, 2, 3].map(() => ({right:0, wrong:0}));
   try {
@@ -327,17 +331,16 @@
     }
   } catch {}
   function showScores() {
+    // Mini Paninis are effort points (December 10, 2026): 1, 3, or 5 per correct answer by tier, no penalty.
     let points = 0;
-    let misses = 0;
     let total = 0;
     for (const [i, score] of scores.entries()) {
-      points += (i + 1) * score.right;
-      misses += score.wrong;
+      points += [1, 3, 5][i] * score.right;
       total += score.right + score.wrong;
       wallet.querySelector(`[data-tier-right="${i + 1}"]`).textContent = score.right;
       wallet.querySelector(`[data-tier-wrong="${i + 1}"]`).textContent = score.wrong;
     }
-    wallet.querySelector('[data-panini-balance]').textContent = points - 3 * Math.floor(misses / 2);
+    wallet.querySelector('[data-panini-balance]').textContent = points;
     progressSummary.textContent = total === 1 ? '1 scored answer on this device.' : `${total} scored answers on this device.`;
   }
   const observed = new WeakSet();
@@ -350,6 +353,10 @@
     const record = engine.recordEvent;
     engine.recordEvent = function (...args) {
       const event = record.apply(this, args);
+      if (mastery) {
+        mastery.record(event);
+        return event;
+      }
       const score = scores[Number(event?.tier) - 1];
       if (score && typeof event.correct === 'boolean' && Number(event.concept) > 0) {
         score[event.correct ? 'right' : 'wrong']++;
@@ -360,11 +367,12 @@
     };
   }
   for (const node of panels) {
+    if (!node.isConnected) continue;
     const frame = node.querySelector('iframe');
     frame.addEventListener('load', () => watchAttempts(frame));
     watchAttempts(frame);
   }
-  showScores();
+  if (!mastery) showScores();
 
   const drawerToggle = header.querySelector('#outline-toggle');
   const settingsToggle = header.querySelector('#settings-toggle');
@@ -791,11 +799,11 @@
       for (const node of moveable) menu.append(node);
       for (const node of moveable) if (node.id === 'panini-toggle') node.dataset.moreLabel = 'Mini Paninis';
       for (const node of moveable) if (node.id === 'settings-toggle') node.dataset.moreLabel = ' Reader settings';
-      tools.append(progressButton, more, menu);
+      tools.append(progressWrap, more, menu);
     } else {
       header.classList.remove('more-open');
       for (const node of moveable) { delete node.dataset.moreLabel; tools.append(node); }
-      tools.prepend(progressButton);
+      tools.prepend(progressWrap);
       more.remove(); menu.remove();
     }
   }
@@ -821,28 +829,99 @@
     if (down || up) lastY = scrollY;
   }
 
-  /* ── Progress drawer ─────────────────────────────────────────────── */
+  /* ── Progress: circles, hover card, drawer (December 10, 2026) ──────
+     The header circle shows practice. Hovering it (wide screens) shows a small card with practice and
+     reading; clicking opens the drawer: "Chapter progress" with two large circles, then each concept once
+     with a practice circle and a reading circle. The rules for what counts are in PROJECT-PRIORITIES.md
+     ("Progress circles, the Mastery Tracker, and how practice counts"). Everything is saved on this browser.
+     A short summary of each chapter is saved too, for the Mastery Tracker page (/tracker/). */
+  const bookKey = script?.dataset.book || 'book';
+  const chapterTitle = script?.dataset.chapterTitle || '';
+  const chapterReadKey = `etb:chapter-read:${bookKey}:${chapterNumber}`;
+  const summaryKey = `etb:summary:${bookKey}:${chapterNumber}`;
+  const trackerHref = '/tracker/';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  // A progress circle. set(fill, tone, done): fill 0–1; tone names a color in reader.css; done shows a filled
+  // disk with a check (used for reading).
+  function makeRing(size, stroke, className = '') {
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', `pring ${className}`);
+    const circle = cls => {
+      const node = document.createElementNS(svgNS, 'circle');
+      for (const [k, v] of Object.entries({cx: size / 2, cy: size / 2, r, class: cls})) node.setAttribute(k, v);
+      return node;
+    };
+    const track = circle('pring-track');
+    const fill = circle('pring-fill');
+    fill.setAttribute('stroke-dasharray', c.toFixed(2));
+    fill.setAttribute('transform', `rotate(-90 ${size / 2} ${size / 2})`);
+    const disk = circle('pring-disk');
+    disk.setAttribute('r', (size / 2 - 1).toFixed(2));
+    const check = document.createElementNS(svgNS, 'path');
+    const s = size / 40;
+    check.setAttribute('d', `M${13.5 * s} ${20.5 * s}l${4.2 * s} ${4 * s}L${26.5 * s} ${15.5 * s}`);
+    check.setAttribute('class', 'pring-check');
+    for (const node of [track, fill, disk, check]) node.style.setProperty('stroke-width', node === check ? Math.max(2, 2.6 * s) : stroke);
+    svg.append(track, fill, disk, check);
+    return {
+      svg,
+      set(value, tone, done = false) {
+        svg.dataset.tone = tone || 'none';
+        svg.dataset.done = String(done);
+        fill.setAttribute('stroke-dashoffset', (c * (1 - Math.min(1, Math.max(0, value || 0)))).toFixed(2));
+      }
+    };
+  }
+
   const progressButton = el('button', {type: 'button', id: 'progress-toggle', class: 'feedback-action', 'aria-controls': 'progress-sheet', 'aria-expanded': 'false'});
-  progressButton.innerHTML = '<svg class="ring" viewbox="0 0 28 28" aria-hidden="true"><circle class="track" cx="14" cy="14" r="11"></circle><circle class="fill" cx="14" cy="14" r="11" stroke-dasharray="69.1" stroke-dashoffset="69.1"></circle></svg><span class="label">Progress</span>';
+  const headerRing = makeRing(26, 3.4, 'ring');
+  progressButton.append(headerRing.svg, el('span', {class: 'label'}, 'Progress'));
+  // The hover card: wide screens with a mouse only. Phones and touch go straight to the drawer.
+  const progressWrap = el('span', {class: 'progress-wrap'});
+  const peek = el('div', {class: 'progress-peek', id: 'progress-peek'});
+  peek.innerHTML = `<p class="peek-kicker">Chapter progress</p>
+<div class="peek-rings"><div class="peek-item" data-peek="practice"><span class="peek-ring"></span><span><b></b><small>Practice</small></span></div>
+<div class="peek-item" data-peek="reading"><span class="peek-ring"></span><span><b></b><small>Sections read</small></span></div></div>
+<p class="peek-next"></p>
+<p class="peek-foot"><span>Click for details</span><a href="${trackerHref}">Mastery Tracker →</a></p>`;
+  const peekPractice = makeRing(44, 5);
+  const peekReading = makeRing(44, 5);
+  peek.querySelector('[data-peek="practice"] .peek-ring').append(peekPractice.svg);
+  peek.querySelector('[data-peek="reading"] .peek-ring').append(peekReading.svg);
+  progressWrap.append(progressButton, peek);
+
   const sheet = el('aside', {class: 'reader-sheet', id: 'progress-sheet', 'aria-labelledby': 'progress-sheet-title', hidden: ''});
   sheet.innerHTML = `
-<div class="sheet-head"><h2 id="progress-sheet-title">Your Progress · Chapter ${chapterNumber}</h2><button type="button" class="sheet-close" aria-label="Close progress">×</button></div>
-<h3>Homework</h3>
+<div class="sheet-head"><div><h2 id="progress-sheet-title">Chapter progress</h2><p class="sheet-sub"></p></div><button type="button" class="sheet-close" aria-label="Close progress">×</button></div>
+<div class="big-rings">
+<div class="big-ring" data-big="practice"><span class="big-art"><b></b></span><span class="big-label">Practice</span><span class="big-sub"></span></div>
+<div class="big-ring" data-big="reading"><span class="big-art"><b></b></span><span class="big-label">Reading</span><span class="big-sub"></span></div>
+</div>
 <p class="sheet-status" role="status"></p>
-<div class="chapter-bar"><div class="bar" data-chapter-tone><span></span></div><b data-chapter-percent>0%</b></div>
 <button type="button" class="next-up" hidden></button>
-<ul class="concepts"></ul>
+<div class="by-head"><div><h3>By concept</h3><p class="by-hint">Tap a reading circle to mark a section read.</p></div><div class="by-cols" aria-hidden="true"><span>Practice</span><span>Reading</span></div></div>
+<ul class="by-concept"></ul>
+<p class="ring-key"></p>
+<button type="button" class="mark-chapter"></button>
+<p class="sheet-note">Reading circles fill on their own as you read (about a third of a section’s reading time, counted only while you’re scrolling, reading, or listening). If you read a section somewhere else, like print or audio, mark it yourself. Saved on this browser, on your honor.</p>
 <div class="sheet-guides"></div>
-<h3>Reading</h3>
-<p class="reading-time"><span>Active reading time</span><b data-active>0 min</b></p>
-<ul class="sections"></ul>
-<p class="sheet-note">Saved on this browser. A section gets a check once you’ve spent about a third of its reading time on it. Time counts only while you’re scrolling, reading, or listening.</p>`;
+<a class="tracker-link" href="${trackerHref}"><span><b>Mastery Tracker</b><small>Every chapter in the book</small></span><span aria-hidden="true">→</span></a>`;
+  sheet.querySelector('.sheet-sub').textContent = `Chapter ${chapterNumber}${chapterTitle ? ' · ' + chapterTitle : ''}`;
   document.querySelector('.workspace').append(sheet);
-  const conceptList = sheet.querySelector('.concepts');
-  const sectionList = sheet.querySelector('.sections');
+  const bigPractice = makeRing(84, 9);
+  const bigReading = makeRing(84, 9);
+  sheet.querySelector('[data-big="practice"] .big-art').prepend(bigPractice.svg);
+  sheet.querySelector('[data-big="reading"] .big-art').prepend(bigReading.svg);
+  const conceptList = sheet.querySelector('.by-concept');
   const nextUp = sheet.querySelector('.next-up');
   const status = sheet.querySelector('.sheet-status');
-  const ringFill = progressButton.querySelector('.fill');
+  const markChapterButton = sheet.querySelector('.mark-chapter');
 
   function setSheet(open) {
     sheet.hidden = !open;
@@ -851,6 +930,7 @@
     if (open) { render(); delete root.dataset.headerTucked; }
   }
   progressButton.addEventListener('click', () => setSheet(sheet.hidden));
+  progressWrap.addEventListener('mouseenter', () => render());
   sheet.querySelector('.sheet-close').addEventListener('click', () => { setSheet(false); progressButton.focus(); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && !sheet.hidden && !document.querySelector('dialog[open]')) { setSheet(false); progressButton.focus(); }
@@ -864,14 +944,146 @@
     }));
   }
 
-  for (const section of sections) {
-    const li = el('li');
-    const a = el('a', {href: '#' + section.id});
-    a.append(el('span', {class: 'mark', 'aria-hidden': 'true'}), el('span', {}, section.link.textContent.trim()), el('span', {class: 'mins'}));
-    a.addEventListener('click', () => { if (!window.matchMedia('(min-width: 1280px)').matches) setSheet(false); });
-    li.append(a);
-    sectionList.append(li);
-    section.row = a;
+  /* ── Reading: what's read, and marking it read yourself ─────────────
+     A section counts as read after about a third of its reading time, or when the student marks it.
+     "I read this chapter" (here, at the end of the chapter, or on the Mastery Tracker) marks them all. */
+  reading.marked ||= {};
+  const secondsIn = section => reading.sections[section.id] || 0;
+  const autoRead = section => secondsIn(section) >= section.goal;
+  const chapterMarked = () => read(chapterReadKey, false) === true;
+  const isRead = section => autoRead(section) || Boolean(reading.marked[section.id]) || chapterMarked();
+  const readShare = section => isRead(section) ? 1 : Math.min(1, secondsIn(section) / section.goal);
+  function setRead(list, on) {
+    if (!on && chapterMarked()) {
+      // Unmarking one section of a chapter marked read as a whole: keep the others marked.
+      for (const section of sections) reading.marked[section.id] = true;
+      write(chapterReadKey, false);
+    }
+    for (const section of list) {
+      if (on) reading.marked[section.id] = true;
+      else delete reading.marked[section.id];
+    }
+    reading.updated = new Date().toISOString();
+    write(readingKey, reading);
+    refreshReading();
+  }
+  function markChapter(on) {
+    write(chapterReadKey, on);
+    if (!on) reading.marked = {};
+    write(readingKey, reading);
+    refreshReading();
+  }
+  markChapterButton.addEventListener('click', () => markChapter(!chapterMarked()));
+
+  // Rows: the chapter opening and Big Picture together, then each concept once.
+  const intro = sections.filter(section => !/^concept-\d+$/.test(section.id));
+  const rows = [];
+  if (intro.length) rows.push({name: intro.length > 1 ? 'Opening & Big Picture' : intro[0].link.textContent.trim(), sections: intro, href: '#' + intro[0].id});
+  for (const section of sections.filter(section => /^concept-\d+$/.test(section.id))) {
+    rows.push({name: section.link.textContent.trim().replace(/^\d+\.\s*/, ''), sections: [section], href: '#' + section.id, number: Number(section.id.split('-')[1])});
+  }
+  for (const row of rows) {
+    const li = el('li', {class: 'by-row'});
+    const text = el('div', {class: 'by-text'});
+    const name = el('a', {href: row.href, class: 'by-name'}, row.name);
+    name.addEventListener('click', () => { if (!window.matchMedia('(min-width: 1280px)').matches) setSheet(false); });
+    const sub = el('span', {class: 'by-sub'});
+    text.append(name, sub);
+    const practiceButton = el('button', {type: 'button', class: 'ring-btn'});
+    row.practiceRing = makeRing(40, 4.5);
+    practiceButton.append(row.practiceRing.svg);
+    if (row.number) practiceButton.addEventListener('click', () => row.openPractice?.());
+    const practiceSlot = el('span', {class: 'ring-slot'});
+    practiceSlot.append(practiceButton);
+    const readButton = el('button', {type: 'button', class: 'ring-btn'});
+    row.readRing = makeRing(40, 4.5);
+    readButton.append(row.readRing.svg);
+    readButton.addEventListener('click', () => {
+      const auto = row.sections.every(autoRead);
+      if (auto) return;
+      setRead(row.sections, !row.sections.every(isRead));
+    });
+    li.append(text, practiceSlot, readButton);
+    conceptList.append(li);
+    Object.assign(row, {sub, practiceButton, readButton});
+  }
+
+  // "I read this" at the end of each concept, and a progress card at the end of the chapter.
+  const endMarks = [];
+  for (const row of rows.filter(row => row.number)) {
+    const node = row.sections[0].node;
+    const mark = el('div', {class: 'read-mark', 'data-section': row.sections[0].id});
+    const ring = makeRing(40, 4.5);
+    const words = el('div', {class: 'read-mark-text'});
+    const title = el('b');
+    const note = el('span');
+    words.append(title, note);
+    const button = el('button', {type: 'button', class: 'read-mark-button'});
+    button.addEventListener('click', () => setRead(row.sections, !row.sections.every(isRead)));
+    mark.append(ring.svg, words, button);
+    if (node.classList.contains('after-hook')) mark.classList.add('after-hook');
+    node.after(mark);
+    endMarks.push({row, ring, title, note, button});
+  }
+  const endCard = el('section', {class: 'read-end', 'aria-labelledby': 'read-end-title'});
+  endCard.innerHTML = `<p class="read-end-kicker">End of Chapter ${chapterNumber}</p>
+<h2 id="read-end-title">Your Chapter Progress</h2>
+<div class="read-end-rings"><div data-end="practice"><span></span><span><b></b><small>Practice</small></span></div><div data-end="reading"><span></span><span><b></b><small>Sections read</small></span></div></div>
+<div class="read-end-actions"><button type="button" class="read-end-mark"></button><a class="read-end-go" href="#practice">Go to practice →</a></div>`;
+  const endPractice = makeRing(56, 6);
+  const endReading = makeRing(56, 6);
+  endCard.querySelector('[data-end="practice"] span').append(endPractice.svg);
+  endCard.querySelector('[data-end="reading"] span').append(endReading.svg);
+  const endMark = endCard.querySelector('.read-end-mark');
+  endMark.addEventListener('click', () => markChapter(!chapterMarked()));
+  const endBefore = document.getElementById('chapter-practice-quiz')
+    || [...chapter.children].find(node => node.matches('.etb-references, .etb-sources, .etb-page-rating, [data-page-rating]'));
+  if (endBefore) endBefore.before(endCard); else chapter.append(endCard);
+  if (endCard.previousElementSibling?.classList.contains('after-hook')) endCard.classList.add('after-hook');
+  const quizAnchor = document.getElementById('chapter-practice-quiz');
+  if (quizAnchor) endCard.querySelector('.read-end-go').href = '#chapter-practice-quiz';
+
+  function readingTotals() {
+    const done = sections.filter(isRead).length;
+    const share = sections.length ? sections.reduce((sum, section) => sum + readShare(section), 0) / sections.length : 0;
+    return {done, total: sections.length, share};
+  }
+  function refreshReading() {
+    const {done, total, share} = readingTotals();
+    const minutes = Math.floor(reading.active / 60);
+    bigReading.set(share, 'reading');
+    sheet.querySelector('[data-big="reading"] b').textContent = `${Math.round(100 * share)}%`;
+    sheet.querySelector('[data-big="reading"] .big-sub').textContent = `${done} of ${total} sections · ${minutes} min`;
+    peekReading.set(share, 'reading');
+    peek.querySelector('[data-peek="reading"] b').textContent = `${done} of ${total}`;
+    endReading.set(share, 'reading');
+    endCard.querySelector('[data-end="reading"] b').textContent = `${done} of ${total}`;
+    const allRead = done === total;
+    markChapterButton.textContent = allRead && chapterMarked() ? 'Chapter marked read ✓ · Undo' : allRead ? 'Chapter read ✓' : 'Mark the whole chapter read';
+    markChapterButton.disabled = allRead && !chapterMarked();
+    endMark.textContent = allRead && chapterMarked() ? 'Chapter marked read ✓ · Undo' : allRead ? 'Chapter read ✓' : 'I read this chapter';
+    endMark.disabled = allRead && !chapterMarked();
+    for (const row of rows) {
+      const auto = row.sections.every(autoRead);
+      const readNow = row.sections.every(isRead);
+      const shareNow = row.sections.reduce((sum, section) => sum + readShare(section), 0) / row.sections.length;
+      row.readRing.set(shareNow, 'reading', readNow);
+      row.readNote = auto ? 'Read' : readNow ? 'Marked read' : shareNow > 0 ? 'Reading' : 'Not read';
+      row.readButton.disabled = auto;
+      row.readButton.setAttribute('aria-label', `${row.name}: ${auto ? 'read' : readNow ? 'marked read. Tap to unmark.' : 'not read yet. Tap to mark it read.'}`);
+    }
+    for (const {row, ring, title, note, button} of endMarks) {
+      const auto = row.sections.every(autoRead);
+      const readNow = row.sections.every(isRead);
+      ring.set(row.sections.reduce((sum, section) => sum + readShare(section), 0) / row.sections.length, 'reading', readNow);
+      title.textContent = readNow ? `${row.name} · ${auto ? 'Read' : 'Marked read'}` : `Done reading ${row.name}?`;
+      note.textContent = readNow ? 'Next: practice this concept, or keep reading.' : 'The circle fills on its own as you read. You can also mark it yourself.';
+      button.hidden = auto;
+      button.textContent = readNow ? 'Undo' : 'I read this';
+      button.classList.toggle('quiet', readNow);
+    }
+    for (const row of rows) row.sub.textContent = [row.practiceLabel, row.readNote].filter(Boolean).join(' · ');
+    saveSummary();
   }
 
   /* ── Night mode: keep chapter text readable ─────────────────────────
@@ -918,11 +1130,12 @@
   new MutationObserver(() => requestAnimationFrame(fixNight)).observe(root, {attributes: true, attributeFilter: ['data-theme']});
   requestAnimationFrame(fixNight);
 
-  /* ── Homework guides ──────────────────────────────────────────────
-     What the drawer tells students about finishing the homework and earning a perfect score.
-     Keep "What counts right now" true to what the code does: the mastery rules are in
-     reader/chapter-mastery.js (EDCOR 310 Chapter 1 pilot) and the readiness check is
-     engine/readiness.js in practice-engines. When either changes, change this text with it. */
+  /* ── How the Homework Works ───────────────────────────────────────
+     One guide (it replaced "How to Finish the Homework" and "How to Get a Perfect Score" on December 10,
+     2026). Students who optimize for the Canvas score should find that the quickest path to it is the path
+     through learning. Keep it true to what the code does: the mastery rules are in reader/chapter-mastery.js
+     (EDCOR 310 Chapter 1) and the readiness check is engine/readiness.js in practice-engines. When either
+     changes, change this text with it. */
   const guides = sheet.querySelector('.sheet-guides');
   const readyFrame = () => document.querySelector('iframe[src*="precise-practice.html"][src*="concept=ready"]');
   const studyTips = `<h4>How to Study So It Sticks</h4><ul>
@@ -930,32 +1143,64 @@
 <li><b>When you miss one, stop.</b> Read the explanation and say to yourself why the right answer is right before you go on.</li>
 <li><b>Mix it up.</b> Once a concept feels easy, switch to another one and come back to it later. Mixing feels harder than drilling one thing, and it’s what the quiz does.</li>
 <li><b>Come back another day.</b> Do a few questions tomorrow. What you can still do a day later is what you’ll be able to do on the quiz.</li></ul>`;
-  const why = `<p>This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas. Your progress here is saved on this browser, and it runs on your honor.</p>
-<p>Your quizzes in Canvas ask you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>`;
+  const why = `<h4>Why It Works This Way</h4><p>This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas. Your progress here is saved on this browser, and it runs on your honor.</p>
+<p>Your quizzes in Canvas ask you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>
+<p><b>Mini Paninis</b> are for effort: 1 for each correct Tier 1 answer, 3 for Tier 2, and 5 for Tier 3. They never change your circles.</p>`;
   function writeGuides(mode, need = 5) {
     if (!mode) { guides.replaceChildren(); return; }
-    const finish = mode === 'mastery' ? `<ol>
-<li><b>Read the chapter.</b> The Reading list below checks off each section as you go.</li>
-<li><b>Practice each concept.</b> Tap a concept above or open the Practice tab. Start where you are: if Tier 1 is easy, move up to Tier 2 or 3.</li>
-<li><b>Take the Practice Quiz at the end of the chapter.</b> It has ten questions that mix every concept. Take it more than once; each new try favors questions you haven’t seen yet.</li>
-<li><b>Keep going until every concept says Proficient or Mastered.</b> Then this drawer says Homework complete, and you’re likely ready for the quiz in Canvas.</li>
-<li><b>Write the final reasoning task.</b> It opens after the Practice Quiz. Check your answer against its rubric.</li></ol>` : `<ol>
-<li><b>Read the chapter.</b> The Reading list below checks off each section as you go.</li>
+    const steps = mode === 'mastery' ? `<ol>
+<li><b>Read the chapter.</b> Each concept’s reading circle fills as you read. If you read a section somewhere else, mark it read.</li>
+<li><b>Practice each concept.</b> Tier 1 can fill a concept’s circle two thirds of the way (Familiar). Two first-try right answers at Tier 2 or 3 fill it (Proficient, green).</li>
+<li><b>Homework is complete when every concept is Proficient.</b> Every circle is green.</li>
+<li><b>Take the Practice Quiz.</b> Each concept you get right on the first try moves up one level. It’s the fastest way up, and the only way to Mastered (blue). Each new try favors questions you haven’t seen.</li>
+<li><b>Write the free-response answer and finish its self-check.</b> The chapter counts as mastered when every concept is Mastered and the self-check is done.</li></ol>
+<h4>What Counts</h4><ul>
+<li><b>First tries on new questions.</b> Getting one right after a miss, or answering one you’ve already gotten right, still helps you learn, but it doesn’t move your circle.</li>
+<li><b>Harder questions.</b> Tier 1 stops at Familiar. Tier 2 and 3, and the mixed questions on the Practice Quiz, are the fast way up.</li>
+<li><b>Nothing you practice can lower a circle.</b> A wrong answer costs nothing.</li></ul>` : `<ol>
+<li><b>Read the chapter.</b> Each concept’s reading circle fills as you read. If you read a section somewhere else, mark it read.</li>
 <li><b>Practice each concept.</b> Each concept’s practice suggests how many questions to do at each tier. Move up a tier when the one you’re on feels easy.</li>
 <li><b>Pass the readiness check near the end of the chapter.</b> Get ${need} right in a row, and after each one, say honestly whether you could explain it without looking. A miss or a “Not yet” starts the count over.</li>
-<li><b>Write the final reasoning task.</b> Passing the readiness check opens it. Check your answer against its rubric.</li>
-<li><b>Ask yourself one more question.</b> “Your homework isn’t done until you understand. Do you understand and feel that you have practiced beyond mastery?”</li></ol>`;
-    const counts = mode === 'mastery' ? `<h4>What Counts Right Now</h4><ul>
-<li><b>First tries.</b> A question you get right on the first try counts toward Proficient and Mastered. Getting it right after a miss still helps you learn, but it doesn’t count.</li>
-<li><b>New questions.</b> Answering a question you’ve already gotten right doesn’t add to your progress.</li>
-<li><b>Harder questions.</b> Tier 1 can fill a concept’s bar to 40% and Tier 2 to 65%. Only Tier 3 fills it. Proficient takes two first-try successes at Tier 2 or 3, or a fresh foundation question and application question right on the Practice Quiz. Mastered takes two first-try successes at Tier 3.</li>
-<li><b>Every concept.</b> Homework complete means every concept is Proficient or Mastered.</li></ul>` : `<h4>What Counts Right Now</h4><ul>
+<li><b>Write the final reasoning task.</b> Passing the readiness check opens it. Check your answer against its rubric.</li></ol>
+<h4>What Counts</h4><ul>
 <li><b>Answers you could explain.</b> The readiness check counts a right answer only when you say you could explain it. Saying yes when you couldn’t gets you to the reasoning task sooner, but no closer to being ready for the quiz.</li>
 <li><b>A real streak.</b> One miss starts the count over, so ${need} in a row is good evidence and not luck.</li>
-<li><b>Earlier chapters.</b> When a chapter offers them, every other readiness question comes from an earlier chapter. Leave them switched on. The quizzes come back to old ideas, and so do later chapters.</li>
+<li><b>Earlier chapters.</b> When a chapter offers them, every other readiness question comes from an earlier chapter. Leave them switched on.</li>
 <li><b>Suggested amounts.</b> The counts in each concept’s practice are a guide, not a grade.</li></ul>`;
-    guides.innerHTML = `<details class="sheet-guide"><summary>How to Finish the Homework</summary>${finish}</details>
-<details class="sheet-guide"><summary>How to Get a Perfect Score</summary>${why}${counts}${studyTips}</details>`;
+    guides.innerHTML = `<details class="sheet-guide"><summary>How the Homework Works</summary>${steps}${why}${studyTips}</details>`;
+  }
+
+  // Practice as the drawer shows it. Every mode returns the same shape:
+  // {mode, share 0–1, tone, status, done, next: {label, go} | null, concepts: Map(number → {share, tone, label, open})}
+  const levelTones = ['none', 'started', 'familiar', 'proficient', 'mastered'];
+  function practiceFromMastery(snap) {
+    const concepts = new Map();
+    let total = 0;
+    for (const concept of snap.concepts) {
+      const share = snap.fills[concept.level];
+      total += share;
+      concepts.set(concept.number, {share, tone: levelTones[concept.level], label: snap.levels[concept.level], open: () => goPractice(concept.number)});
+    }
+    const count = snap.concepts.length || 1;
+    const ready = snap.concepts.filter(concept => concept.level >= 3).length;
+    const allMastered = snap.concepts.every(concept => concept.level === 4);
+    const top = allMastered ? 4 : Math.min(3, Math.max(0, ...snap.concepts.map(concept => concept.level)));
+    const statusText = snap.mastered ? 'Chapter mastered'
+      : allMastered ? 'Every concept Mastered · finish the free-response self-check'
+      : snap.homeworkComplete ? 'Homework complete · the Practice Quiz takes concepts to Mastered'
+      : `Homework in progress · ${ready} of ${snap.concepts.length} concepts proficient`;
+    let next = null;
+    const behind = snap.concepts.find(concept => concept.level < 3);
+    const quiz = document.getElementById('chapter-practice-quiz');
+    const frq = document.querySelector('#pp-frq-wrap, .etb-frq');
+    if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
+    else if (!allMastered && quiz) next = {label: 'Next up: the Practice Quiz →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
+    else if (snap.frq && !snap.frqDone && frq) next = {label: 'Next up: the free-response self-check →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
+    return {
+      mode: 'mastery', share: total / count, tone: levelTones[top], status: statusText,
+      done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
+      label: `${ready} of ${snap.concepts.length} concepts proficient`, key: true
+    };
   }
 
   /* Chapters without the mastery pilot: read the practice engine's own saved state for this bank,
@@ -991,17 +1236,16 @@
       [...document.querySelectorAll('.practice-list button')].find(b => b.textContent.trim() === name)?.click();
     }));
   }
-  function renderPractice() {
+  function practiceFromEngine() {
     const {bank, key} = practiceInfo;
     const data = read(key, {});
     const goals = bank.settings?.goals || {1: 10, 2: 5, 3: 3};
     const need = bank.readiness?.streak || 5;
     const ready = data.ready || {};
     const hasReady = !!readyFrame();
+    const concepts = new Map();
     let total = 0;
-    let counted = 0;
-    let next = null;
-    conceptList.replaceChildren();
+    let first = null;
     for (const frame of document.querySelectorAll('iframe[src*="precise-practice.html"]')) {
       const number = Number(new URL(frame.getAttribute('src'), location.href).searchParams.get('concept'));
       const concept = bank.concepts?.find(c => Number(c.number) === number);
@@ -1009,131 +1253,104 @@
       const tiers = [1, 2, 3, 4].filter(t => concept.activities?.some(a => a.tier === t));
       const done = data.concepts?.[concept.id]?.counts || {};
       const shares = tiers.map(t => Math.min(1, (done[t] || 0) / (goals[t] || 5)));
-      const percent = shares.length ? Math.floor(100 * shares.reduce((a, b) => a + b, 0) / shares.length) : 0;
-      total += percent;
-      counted++;
-      if (!next && percent < 100) next = {frame, name: concept.name};
-      const detail = tiers.map(t => `Tier ${t} ${Math.min(done[t] || 0, goals[t] || 5)}/${goals[t] || 5}`).join(' · ');
-      const button = el('button', {type: 'button', 'aria-label': `${concept.name}: ${percent}% of the suggested practice done (${detail}). Open its practice.`});
-      const bar = el('div', {class: 'bar', 'data-tone': percent >= 100 ? 'practiced' : percent > 0 ? 'started' : 'unstarted'});
-      const fill = el('span');
-      fill.style.width = `${percent}%`;
-      bar.append(fill);
-      button.append(el('span', {class: 'name'}, concept.name), el('span', {class: 'level tiers'}, detail), bar);
-      button.addEventListener('click', () => openPanelFor(frame));
-      const li = el('li');
-      li.append(button);
-      conceptList.append(li);
+      const share = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0;
+      total += share;
+      if (!first && share < 1) first = {frame, name: concept.name};
+      const detail = tiers.map(t => `T${t} ${Math.min(done[t] || 0, goals[t] || 5)}/${goals[t] || 5}`).join(' · ');
+      concepts.set(number, {share, tone: share >= 1 ? 'proficient' : share > 0 ? 'started' : 'none', label: detail, open: () => openPanelFor(frame)});
     }
-    // The bar is suggested practice until the readiness check is passed; passing it fills the bar.
-    const chapterPercent = ready.unlocked ? 100 : counted ? Math.floor(total / counted) : 0;
-    sheet.querySelector('[data-chapter-percent]').textContent = `${chapterPercent}%`;
-    const chapterBar = sheet.querySelector('[data-chapter-tone]');
-    chapterBar.dataset.tone = chapterPercent >= 100 ? 'practiced' : chapterPercent > 0 ? 'started' : 'unstarted';
-    chapterBar.querySelector('span').style.width = `${chapterPercent}%`;
-    if (!hasReady) status.textContent = `Suggested practice: ${chapterPercent}% done`;
-    else if (ready.unlocked) status.textContent = 'Readiness check passed · the final reasoning task is open';
-    else if (ready.started || ready.streak) status.textContent = `Readiness check: ${ready.streak || 0} of ${need} in a row`;
-    else status.textContent = `Readiness check not started · suggested practice ${chapterPercent}% done`;
-    status.dataset.done = String(!!ready.unlocked);
+    // Suggested practice until the readiness check is passed; passing it fills the circle.
+    const share = ready.unlocked ? 1 : concepts.size ? total / concepts.size : 0;
+    const percent = Math.floor(100 * share);
+    const statusText = !hasReady ? `Suggested practice: ${percent}% done`
+      : ready.unlocked ? 'Readiness check passed · the final reasoning task is open'
+      : ready.started || ready.streak ? `Readiness check: ${ready.streak || 0} of ${need} in a row`
+      : `Readiness check not started · suggested practice ${percent}% done`;
     const frq = document.querySelector('#pp-frq-wrap, .etb-frq');
-    nextUp.hidden = false;
-    if (ready.unlocked && frq) {
-      nextUp.textContent = 'Next up: the final reasoning task →';
-      nextUp.onclick = () => {
-        setSheet(window.matchMedia('(min-width: 1280px)').matches);
-        location.hash = frq.id || 'free-response';
-      };
-    } else if (hasReady && !ready.unlocked && (ready.started || ready.streak || !next)) {
-      nextUp.textContent = 'Next up: the readiness check →';
-      nextUp.onclick = () => openPanelFor(readyFrame());
-    } else if (next) {
-      nextUp.textContent = `Next up: ${next.name} practice →`;
-      nextUp.onclick = () => openPanelFor(next.frame);
-    } else {
-      nextUp.hidden = true;
-    }
-    writeGuides('readiness', need);
-    return chapterPercent;
+    let next = null;
+    if (ready.unlocked && frq) next = {label: 'Next up: the final reasoning task →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
+    else if (hasReady && !ready.unlocked && (ready.started || ready.streak || !first)) next = {label: 'Next up: the readiness check →', go: () => openPanelFor(readyFrame())};
+    else if (first) next = {label: `Next up: ${first.name} practice →`, go: () => openPanelFor(first.frame)};
+    return {
+      mode: 'readiness', share, tone: share >= 1 ? 'proficient' : share > 0 ? 'started' : 'none', status: statusText,
+      done: Boolean(ready.unlocked), mastered: false, next, concepts, need,
+      label: hasReady ? (ready.unlocked ? 'Readiness check passed' : `${percent}% of suggested practice`) : `${percent}% of suggested practice`
+    };
+  }
+  function practiceNow() {
+    const mastery = window.ETBChapterMastery?.active;
+    if (mastery) return practiceFromMastery(mastery.snapshot());
+    if (practiceInfo) return practiceFromEngine();
+    const hasPractice = Boolean(document.querySelector('iframe[src*="precise-practice.html"]'));
+    if (hasPractice) loadPractice();
+    return {
+      mode: hasPractice ? 'loading' : 'none', share: 0, tone: 'none', concepts: new Map(), next: null, done: false, mastered: false,
+      status: hasPractice ? 'Loading your practice…' : 'This chapter’s practice isn’t set up yet. Use the self-checks in the chapter.',
+      label: hasPractice ? 'Loading…' : 'No practice yet'
+    };
   }
 
+  let guideMode;
+  let latest = null;
   function render() {
-    const panel = document.querySelector('.chapter-progress-panel');
-    let chapterPercent = 0;
-    if (panel) {
-      const meter = panel.querySelector(':scope > .chapter-readiness-meter');
-      const bar = meter?.querySelector('progress');
-      chapterPercent = bar ? Math.floor(100 * Number(bar.value) / Number(bar.max)) : 0;
-      sheet.querySelector('[data-chapter-percent]').textContent = `${chapterPercent}%`;
-      const chapterBar = sheet.querySelector('[data-chapter-tone]');
-      chapterBar.dataset.tone = meter?.dataset.tone || 'unstarted';
-      chapterBar.querySelector('span').style.width = `${chapterPercent}%`;
-      const count = panel.querySelector('#chapter-progress-count')?.textContent.trim() || '';
-      status.textContent = count === 'Homework Complete' ? 'Homework complete' : `Homework in progress · ${count}`;
-      status.dataset.done = String(count === 'Homework Complete');
-      conceptList.replaceChildren();
-      let next = null;
-      for (const [index, row] of [...panel.querySelectorAll('.chapter-progress-table tbody tr')].entries()) {
-        const number = index + 1;
-        const name = row.querySelector('th span')?.textContent.trim() || `Concept ${number}`;
-        const level = row.querySelector('td')?.textContent.trim() || 'Not Started';
-        const rowMeter = row.querySelector('.chapter-readiness-meter');
-        const rowBar = rowMeter?.querySelector('progress');
-        const percent = rowBar ? Math.floor(100 * Number(rowBar.value) / Number(rowBar.max)) : 0;
-        if (!next && !['Proficient', 'Mastered'].includes(level)) next = {number, name};
-        const button = el('button', {type: 'button', 'aria-label': `${name}: ${level}, ${percent}% toward mastery. Open its practice.`});
-        const bar = el('div', {class: 'bar', 'data-tone': rowMeter?.dataset.tone || 'unstarted'});
-        const fill = el('span');
-        fill.style.width = `${percent}%`;
-        bar.append(fill);
-        button.append(el('span', {class: 'name'}, name), el('span', {class: 'level'}, `${level} · ${percent}%`), bar);
-        button.addEventListener('click', () => goPractice(number));
-        const li = el('li');
-        li.append(button);
-        conceptList.append(li);
-      }
-      nextUp.hidden = !next;
-      if (next) {
-        nextUp.textContent = `Next up: ${next.name} practice →`;
-        nextUp.onclick = () => goPractice(next.number);
-      }
-      writeGuides('mastery');
-    } else if (practiceInfo) {
-      chapterPercent = renderPractice();
-    } else {
-      loadPractice();
-      status.textContent = document.querySelector('iframe[src*="precise-practice.html"]')
-        ? 'Loading your practice…' : 'This chapter’s practice isn’t set up yet. Use the self-checks in the chapter.';
-      writeGuides(null);
-    }
-    ringFill.setAttribute('stroke-dashoffset', String(69.1 * (1 - chapterPercent / 100)));
-    const ringLabel = panel ? `${chapterPercent}% toward mastery`
-      : status.dataset.done === 'true' ? 'readiness check passed' : `${chapterPercent}% of the suggested practice done`;
+    const practice = practiceNow();
+    latest = practice;
+    const percent = Math.floor(100 * practice.share);
+    headerRing.set(practice.share, practice.tone);
+    bigPractice.set(practice.share, practice.tone);
+    peekPractice.set(practice.share, practice.tone);
+    endPractice.set(practice.share, practice.tone);
+    sheet.querySelector('[data-big="practice"] b').textContent = practice.mode === 'none' ? '—' : `${percent}%`;
+    sheet.querySelector('[data-big="practice"] .big-sub').textContent = practice.label;
+    peek.querySelector('[data-peek="practice"] b').textContent = practice.mode === 'none' ? '—' : `${percent}%`;
+    endCard.querySelector('[data-end="practice"] b').textContent = practice.mode === 'none' ? '—' : `${percent}%`;
+    status.textContent = practice.status;
+    status.dataset.done = String(practice.done);
+    nextUp.hidden = !practice.next;
+    if (practice.next) { nextUp.textContent = practice.next.label; nextUp.onclick = practice.next.go; }
+    peek.querySelector('.peek-next').textContent = practice.next ? practice.next.label.replace(/ →$/, '') : practice.status;
+    const ringLabel = practice.mode === 'mastery' ? `${percent}% of practice, ${practice.label}`
+      : practice.mode === 'readiness' ? practice.label : practice.status;
     progressButton.setAttribute('aria-label', `Your progress: ${ringLabel}`);
     progressButton.title = `Your progress: ${ringLabel}`;
-
-    const activeMinutes = Math.floor(reading.active / 60);
-    sheet.querySelector('[data-active]').textContent = `${activeMinutes} min`;
-    for (const section of sections) {
-      const seconds = reading.sections[section.id] || 0;
-      const share = Math.min(100, Math.round(100 * seconds / section.goal));
-      section.row.dataset.done = String(share >= 100);
-      section.row.querySelector('.mark').style.setProperty('--p', share);
-      section.row.querySelector('.mins').textContent = `${Math.floor(seconds / 60)} of ~${section.minutes} min`;
-      section.row.setAttribute('aria-label', `${section.link.textContent.trim()}: ${share >= 100 ? 'read' : 'not yet read'}, ${Math.floor(seconds / 60)} of about ${section.minutes} minutes`);
+    for (const row of rows) {
+      const concept = row.number ? practice.concepts.get(row.number) : null;
+      row.practiceButton.hidden = !concept;
+      row.practiceLabel = concept ? concept.label : '';
+      if (concept) {
+        row.practiceRing.set(concept.share, concept.tone);
+        row.openPractice = concept.open;
+        row.practiceButton.setAttribute('aria-label', `${row.name} practice: ${concept.label}. Open its practice.`);
+      }
     }
+    sheet.querySelector('.by-cols').hidden = !practice.concepts.size;
+    const key = sheet.querySelector('.ring-key');
+    key.hidden = practice.mode !== 'mastery' && practice.mode !== 'readiness';
+    if (guideMode !== practice.mode) {
+      guideMode = practice.mode;
+      key.innerHTML = practice.mode === 'mastery'
+        ? ['none|Not started', 'started|Practiced', 'familiar|Familiar', 'proficient|Proficient', 'mastered|Mastered'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
+        : ['none|Not started', 'started|In progress', 'proficient|Suggested practice done'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('');
+      writeGuides(practice.mode === 'mastery' ? 'mastery' : practice.mode === 'readiness' ? 'readiness' : null, practice.need);
+    }
+    refreshReading();
   }
-  const panel = document.querySelector('.chapter-progress-panel');
-  if (panel) {
-    let queued = false;
-    new MutationObserver(() => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => { queued = false; render(); });
-    }).observe(panel, {subtree: true, childList: true, characterData: true, attributes: true});
+
+  // The chapter's summary for the Mastery Tracker page.
+  function saveSummary() {
+    if (!latest) return;
+    const {done, total, share} = readingTotals();
+    write(summaryKey, {
+      v: 1, title: chapterTitle, updated: new Date().toISOString(), active: reading.active,
+      reading: {done, total, share: Number(share.toFixed(3))},
+      practice: {mode: latest.mode, share: Number(latest.share.toFixed(3)), tone: latest.tone, label: latest.label, done: latest.done, mastered: latest.mastered}
+    });
   }
+
+  document.addEventListener('etb:progress', () => requestAnimationFrame(render));
   // The practice panels are frames on this site, so their saves reach this page as storage events.
   addEventListener('storage', event => {
+    if (event.key === chapterReadKey) { refreshReading(); return; }
     if (!practiceInfo || event.key !== practiceInfo.key) return;
     requestAnimationFrame(render);
   });
@@ -1215,9 +1432,9 @@
     if (section) reading.sections[section.id] = (reading.sections[section.id] || 0) + 1;
     reading.updated = new Date().toISOString();
     if (++ticks % 10 === 0) write(readingKey, reading);
-    if (!sheet.hidden && ticks % 5 === 0) render();
+    if (ticks % 5 === 0) { if (!sheet.hidden) render(); else refreshReading(); }
   }, 1000);
-  addEventListener('pagehide', () => write(readingKey, reading));
+  addEventListener('pagehide', () => { write(readingKey, reading); saveSummary(); });
 
   /* ── Wire up ─────────────────────────────────────────────────────── */
   let pending = false;

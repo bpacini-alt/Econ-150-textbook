@@ -208,6 +208,7 @@ def main():
         "footer_html": [f"© 2026 {html.escape(BOOK['byline'].split(',')[0])}.", f"{BOOK['course']} · {BOOK['school']}"],
         "cover": {"src": "/assets/cover.jpg", "width": width, "height": height, "alt": BOOK["cover_alt"]},
         "theme": THEME,
+        "key": "econ",  # the reader's data-book: turns on the Mastery Tracker (/tracker/)
         "stats": f"{n_chapters} chapters in {len(units)} units · about {hours} hours of reading · free and open",
         "contents_sub": f"{n_chapters} chapters in {len(units)} units, about {hours} hours of reading",
         "count": str(n_chapters),

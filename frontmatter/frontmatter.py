@@ -8,6 +8,7 @@ render(book) returns {path: html} for:
   index.html            the cover
   contents/index.html   the table of contents
   about.html            About this book (only when the book has about text)
+  tracker/index.html    the Mastery Tracker (only when the book has a "key")
   assets/book.css       the shared styles
 
 Links are root-relative ("/contents/index.html"), so the pages work at any depth.
@@ -28,7 +29,11 @@ The `book` dict:
   back_title   "Readings and quick references"
   back         [{"n", "t", "s", "href"}]
   about        {"paras": [...], "thanks": [...]} or None
+  key          "learning" or "econ": the book's name in the reader's saved progress (data-book on reader.js).
+               With it, render() also makes the Mastery Tracker, which reads what each chapter saved in
+               the student's browser (etb:summary:<key>:<chapter> and etb:chapter-read:<key>:<chapter>).
 """
+import json
 import html
 
 AUTHOR_NAME = "Benjamin Pacini"
@@ -49,6 +54,8 @@ def _theme_style(t):
 
 def _page(book, title, description, body, current=""):
     contents_attr = ' aria-current="page"' if current == "contents" else ""
+    tracker_attr = ' aria-current="page"' if current == "tracker" else ""
+    tracker_link = f'<a class="fm-contents-link" href="/tracker/"{tracker_attr}>Mastery Tracker</a>' if book.get("key") else ""
     footer = "\n".join(f"    <p>{p}</p>" for p in book["footer_html"])
     return f"""<!doctype html>
 <html lang="en">
@@ -71,7 +78,7 @@ def _page(book, title, description, body, current=""):
       <span class="fm-slash" aria-hidden="true">/</span>
       <a class="fm-book" href="/">{esc(book['title'])}</a>
     </div>
-    <nav aria-label="Book"><a class="fm-contents-link" href="/contents/index.html"{contents_attr}>Contents</a></nav>
+    <nav aria-label="Book" class="fm-nav"><a class="fm-contents-link" href="/contents/index.html"{contents_attr}>Contents</a>{tracker_link}</nav>
   </div>
 </header>
 <main class="fm-main">
@@ -214,6 +221,63 @@ def _about(book):
     return _page(book, f"About this book · {book['title']}", f"About {book['title']}: how it was made, and acknowledgments", body)
 
 
+def _tracker(book):
+    """The Mastery Tracker: every chapter's reading and practice, from what this browser saved.
+
+    The chapter pages in the reader save a short summary of each chapter (reader/reader.js, saveSummary).
+    Chapters not yet in the reader have nothing saved, so a student can mark them read here, on the honor
+    system. Nothing leaves the browser."""
+    units = []
+    for i, u in enumerate(book["units"], 1):
+        rows = "\n".join(f"""        <tr data-ch="{esc(c['n'])}" data-href="{esc(c['href'])}" data-title="{esc(c['t'])}">
+          <th scope="row"><a href="{esc(c['href'])}"><span class="tk-n">{esc(c['n'])}</span> {esc(c['t'])}</a></th>
+          <td class="tk-read"><span class="tk-none">Not started</span></td>
+          <td class="tk-prac"><span class="tk-none">Not started</span></td>
+        </tr>""" for c in u["chapters"])
+        units.append(f"""  <section class="fm-panel tk-unit" aria-labelledby="tk-unit-{i}">
+    <div class="fm-unit-head">
+      <span class="fm-badge" aria-hidden="true">{esc(u['roman'])}</span>
+      <div><p class="fm-label">{esc(u['kicker'])}</p><h2 class="fm-panel-title" id="tk-unit-{i}">{esc(u['title'])}</h2></div>
+    </div>
+    <div class="tk-scroll">
+      <table class="tk-table">
+        <thead><tr><th scope="col" style="width: 46%">Chapter</th><th scope="col" style="width: 31%">Reading</th><th scope="col" style="width: 23%">Practice</th></tr></thead>
+        <tbody>
+{rows}
+        </tbody>
+      </table>
+    </div>
+  </section>""")
+    body = f"""  <section class="fm-card tk-head" aria-labelledby="fm-title">
+    <p class="fm-kicker">Your progress</p>
+    <h1 class="fm-card-title" id="fm-title">Mastery Tracker</h1>
+    <p class="fm-card-sub">{esc(book['title'])} · saved on this browser</p>
+  </section>
+
+  <section class="tk-resume" hidden aria-labelledby="tk-resume-h">
+    <div>
+      <p class="tk-resume-kicker">Pick up where you left off</p>
+      <h2 class="tk-resume-title" id="tk-resume-h"></h2>
+      <p class="tk-resume-sub"></p>
+    </div>
+    <div class="tk-resume-actions"><a class="tk-resume-read" href="#">Continue reading →</a><a class="tk-resume-practice" href="#">Practice</a></div>
+  </section>
+
+  <section class="tk-tiles" aria-label="The whole book">
+    <div class="tk-tile" data-tile="practice"><span class="tk-big"></span><div><p class="tk-k">Practice</p><p class="tk-v"></p><p class="tk-s"></p></div></div>
+    <div class="tk-tile" data-tile="reading"><span class="tk-big"></span><div><p class="tk-k">Reading</p><p class="tk-v"></p><p class="tk-s"></p></div></div>
+    <div class="tk-tile" data-tile="time"><div><p class="tk-k">Active reading time</p><p class="tk-v tk-time">0 min</p><p class="tk-s">Across all chapters</p></div></div>
+  </section>
+
+{chr(10).join(units)}
+
+  <p class="tk-note">Chapters in the new reader fill in on their own as you read and practice. You can mark any chapter read yourself; a dashed check means you marked it. Everything here stays on this browser and runs on your honor. The book doesn’t send any of it to Canvas.</p>
+<script>
+{TRACKER_JS.replace("__KEY__", json.dumps(book["key"]))}
+</script>"""
+    return _page(book, f"Mastery Tracker · {book['title']}", f"Your reading and practice across {book['title']}", body, "tracker")
+
+
 def render(book):
     pages = {
         "index.html": _cover(book),
@@ -222,7 +286,92 @@ def render(book):
     }
     if book.get("about"):
         pages["about.html"] = _about(book)
+    if book.get("key"):
+        pages["tracker/index.html"] = _tracker(book)
     return pages
+
+
+# The Mastery Tracker's script. Reads what the chapter pages saved in this browser (see _tracker).
+TRACKER_JS = r"""(() => {
+  const key = __KEY__;
+  const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+  const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+  const tones = {none: 'transparent', started: '#c09a55', familiar: '#5fa97c', proficient: '#2a7a4f', mastered: '#2c6188', reading: '#3d4f60'};
+  function ring(size, stroke, share, tone, done) {
+    const r = (size - stroke) / 2, c = 2 * Math.PI * r, h = size / 2, s = size / 40;
+    if (done) return `<svg class="tk-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${h - 1}" fill="${tones[tone]}"/><path d="M${13.5 * s} ${20.5 * s}l${4.2 * s} ${4 * s}L${26.5 * s} ${15.5 * s}" fill="none" stroke="#fff" stroke-width="${Math.max(2, 2.6 * s)}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    return `<svg class="tk-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#e3e0d8" stroke-width="${stroke}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${tones[tone] || tones.none}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - Math.min(1, share || 0))).toFixed(2)}" transform="rotate(-90 ${h} ${h})"/></svg>`;
+  }
+  const rows = [...document.querySelectorAll('.tk-table tbody tr')];
+  function paint() {
+    let practiceSum = 0, readSum = 0, complete = 0, started = 0, readCount = 0, marked = 0, active = 0, latest = null;
+    for (const row of rows) {
+      const n = row.dataset.ch;
+      const sum = read(`etb:summary:${key}:${n}`);
+      const markedRead = read(`etb:chapter-read:${key}:${n}`) === true;
+      const r = sum?.reading;
+      const isRead = markedRead || (r && r.total > 0 && r.done >= r.total);
+      const share = isRead ? 1 : (r?.share || 0);
+      readSum += share;
+      if (isRead) readCount++;
+      if (markedRead) marked++;
+      active += sum?.active || 0;
+      if (sum?.updated && (!latest || sum.updated > latest.sum.updated)) latest = {row, sum};
+      const readCell = row.querySelector('.tk-read');
+      readCell.replaceChildren();
+      const label = document.createElement('span');
+      label.className = 'tk-chip ' + (isRead ? (markedRead ? 'tk-marked' : 'tk-done') : share > 0 ? 'tk-part' : 'tk-none');
+      label.textContent = isRead ? (markedRead ? '✓ Marked read' : '✓ Read') : share > 0 ? (r.done ? `${r.done} of ${r.total} sections` : 'Started') : 'Not started';
+      readCell.append(label);
+      if (!isRead || markedRead) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'tk-mark';
+        button.textContent = markedRead ? 'Undo' : 'Mark read';
+        button.setAttribute('aria-label', `${markedRead ? 'Undo marking' : 'Mark'} Chapter ${n} ${markedRead ? 'as read' : 'read'}`);
+        button.addEventListener('click', () => { write(`etb:chapter-read:${key}:${n}`, !markedRead); paint(); });
+        readCell.append(button);
+      }
+      const p = sum?.practice;
+      const pracCell = row.querySelector('.tk-prac');
+      const pShare = p?.share || 0;
+      practiceSum += pShare;
+      if (p?.done) complete++;
+      else if (pShare > 0) started++;
+      if (!p || p.mode === 'none' || p.mode === 'loading') {
+        pracCell.innerHTML = `<span class="tk-none">${p?.mode === 'none' ? 'No practice yet' : 'Not started'}</span>`;
+      } else {
+        const text = p.mastered ? 'Chapter mastered' : p.done ? (p.mode === 'mastery' ? 'Homework complete' : 'Readiness check passed') : `${Math.floor(100 * pShare)}%`;
+        pracCell.innerHTML = `<span class="tk-p">${ring(28, 4, pShare, p.tone)}<span></span></span>`;
+        pracCell.querySelector('.tk-p > span').textContent = text;
+      }
+    }
+    const total = rows.length || 1;
+    const tile = (name, share, tone, value, sub) => {
+      const t = document.querySelector(`[data-tile="${name}"]`);
+      t.querySelector('.tk-big').innerHTML = ring(84, 9, share, tone) + `<b>${Math.round(100 * share)}%</b>`;
+      t.querySelector('.tk-v').textContent = value;
+      t.querySelector('.tk-s').textContent = sub;
+    };
+    tile('practice', practiceSum / total, 'proficient', `${complete} of ${rows.length} chapters complete`, started ? `${started} more in progress` : '');
+    tile('reading', readSum / total, 'reading', `${readCount} of ${rows.length} chapters read`, marked ? `${marked} you marked yourself` : '');
+    const minutes = Math.floor(active / 60);
+    document.querySelector('.tk-time').textContent = minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`;
+    const resume = document.querySelector('.tk-resume');
+    resume.hidden = !latest;
+    if (latest) {
+      const {row, sum} = latest;
+      resume.querySelector('.tk-resume-title').textContent = `Chapter ${row.dataset.ch} · ${row.dataset.title}`;
+      const r = sum.reading || {};
+      resume.querySelector('.tk-resume-sub').textContent = `Reading ${r.done || 0} of ${r.total || 0} sections · Practice ${sum.practice?.label || 'not started'}`;
+      resume.querySelector('.tk-resume-read').href = row.dataset.href;
+      resume.querySelector('.tk-resume-practice').href = row.dataset.href.replace(/#.*$/, '') + '#practice';
+    }
+  }
+  paint();
+  addEventListener('storage', paint);
+  addEventListener('pageshow', paint);
+})();"""
 
 
 CSS = """/* Front pages shared by both textbooks (frontmatter/frontmatter.py). Each page sets the
@@ -329,6 +478,49 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--tint-line); ou
 .fm-foot { background: var(--paper); border-top: 1px solid var(--line); }
 .fm-foot-in { padding-block: 18px 22px; font-family: var(--sans); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
 .fm-foot-in p { margin: 0 0 4px; }
+
+/* Mastery Tracker */
+.fm-nav { display: flex; gap: 16px; }
+.tk-head .fm-kicker { margin-bottom: 6px; }
+.tk-resume { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 12px; background: #1a3a5c; color: #ffffff; font-family: var(--sans); }
+.tk-resume[hidden] { display: none; }
+.tk-resume-kicker { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #c9dbea; }
+.tk-resume-title { margin: 6px 0 4px; font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+.tk-resume-sub { margin: 0; font-size: 14px; color: #dbe6ef; }
+.tk-resume-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tk-resume-actions a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 10px; font-weight: 700; font-size: 14.5px; text-decoration: none; }
+.tk-resume-read { background: #ffffff; color: #1a3a5c; }
+.tk-resume-read:hover { background: #e6eff6; color: #1a3a5c; }
+.tk-resume-practice { border: 1px solid #8fb0cb; color: #ffffff; }
+.tk-resume-practice:hover { background: #244d76; color: #ffffff; }
+.tk-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; font-family: var(--sans); }
+.tk-tile { display: flex; align-items: center; gap: 16px; padding: 18px 20px; background: var(--paper); border-radius: 10px; box-shadow: 0 1px 6px rgba(0, 0, 0, .06); }
+.tk-big { position: relative; flex: none; width: 84px; height: 84px; }
+.tk-big b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; }
+.tk-k { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--soft); }
+.tk-v { margin: 6px 0 3px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.tk-time { font-family: var(--serif); font-size: 26px; }
+.tk-s { margin: 0; font-size: 13px; color: var(--muted); }
+.tk-scroll { overflow-x: auto; margin: 0 -12px 16px; }
+.tk-table { width: 100%; min-width: 560px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-family: var(--sans); font-size: 14.5px; }
+.tk-table th, .tk-table td { padding: 11px 12px; border-top: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.tk-table thead th { border-top: 0; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.tk-table tbody th { font-weight: 400; }
+.tk-table tbody th a { color: var(--ink); font-family: var(--serif); font-size: 16px; font-weight: 700; text-decoration: none; }
+.tk-table tbody th a:hover { color: var(--accent); text-decoration: underline; }
+.tk-n { display: inline-block; min-width: 1.6em; color: var(--numeral); font-variant-numeric: tabular-nums; }
+.tk-read .tk-mark { margin: 4px 0 4px 8px; }
+.tk-chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.tk-done { background: #e4f2ea; color: #1f6b44; }
+.tk-marked { border: 1px dashed #6fae8b; color: #1f6b44; padding: 3px 9px; }
+.tk-part { background: var(--tint); color: var(--accent); }
+.tk-none { color: #66727b; font-size: 13.5px; }
+span.tk-chip.tk-none { padding-left: 0; font-weight: 400; }
+.tk-mark { margin-left: 8px; min-height: 32px; padding: 0 10px; border: 1px solid #d5dbe2; border-radius: 6px; background: var(--paper); color: var(--accent); font: 600 12.5px var(--sans); cursor: pointer; }
+.tk-mark:hover { background: var(--tint); }
+.tk-p { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13.5px; }
+.tk-ring { display: block; flex: none; }
+.tk-note { margin: 0; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--muted); }
 
 @media (max-width: 600px) {
   .fm-main { padding-top: 24px; }
