@@ -94,6 +94,7 @@ Recent source/prompt notes: [Econ 1](https://github.com/bpacini-alt/Econ-150-tex
 
 These concepts have progressed since the older planning notes:
 
+- **Econ 5, December 10, 2026:** Benjamin approved [One Sandwich, Six Months](chapter-anchors/econ-ch05-one-sandwich-six-months.md) as the opening anchor. The placement branch is `anchors/econ-ch05-sandwich`.
 - **Econ 25, December 9, 2026:** Benjamin approved the close-cropped [Capuchin’s Cucumber Wind-Up](chapter-anchors/econ-ch25-capuchin-cucumber-wind-up.md) to replace the Fine-Print Free Trial opener from Econ #222. The placement branch is `anchors/econ-ch25-capuchin-wind-up`. The [earlier source note](chapter-anchors/econ-ch25-free-trial-defaults.md) records the previous artwork.
 - **Learning 25:** Semmelweis handwashing is approved and published through Learning #169.
 - **Econ 26:** Midas and the golden phone are approved and published through Econ #213.
