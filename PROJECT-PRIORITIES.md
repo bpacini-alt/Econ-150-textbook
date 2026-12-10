@@ -169,6 +169,34 @@ The Progress drawer has two short guides, **How to Finish the Homework** and **H
 5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
 6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
 
+#### Progress circles, the Mastery Tracker, and how practice counts (decided December 10, 2026)
+
+Benjamin worked through a clickable mockup of the progress design with Claude on December 10 (a private design canvas in his Claude account, "Textbook progress: ring, hover, drawer, dashboard"). Nothing below is built yet. It replaces the progress parts of the reader standard above once it is, and it settles items 1, 2, and 5 of "Where we want it to go" for the Learning Chapter 1 mastery model. The readiness-check chapters are set aside for now; Learning Chapter 1 is the working prototype.
+
+**The design (approved direction):**
+
+- **Circles are the motif.** The header keeps one small circle, for practice only.
+- **Hover (wide screens):** a small card with two circles, Practice and Reading, a "Next up" line, and a link to the Mastery Tracker. Phones have no hover, so a tap opens the drawer.
+- **Click: the chapter drawer.** It opens with a **Chapter progress** header and two large circles (Practice and Reading), then **By concept**: each concept listed once, with a practice circle and a reading circle side by side. Then a key to the level colors, the reading controls, one combined guide (**How the Homework Works**, replacing the two separate guides), and a **Mastery Tracker** button.
+- **Mastery Tracker:** the whole-book page ("tracker," not "dashboard": it's the student's own record). Two book-wide circles (Practice and Reading), a "Pick up where you left off" banner, active reading time, and a table for each unit with each chapter's reading and practice.
+- **Marking reading done (honor system).** Reading circles still fill on their own from active reading time. Students can also mark a section read by tapping its reading circle in the drawer, with an **I read this** button at the end of each concept, and with **I read this chapter** at the end of the chapter (next to a summary of both circles and "Go to practice"). Self-marked chapters show a dashed "Marked read" check on the Mastery Tracker so students can see which checks came from the timer.
+- **Colors.** Practice levels: Not Started (gray), **Practiced** (sand; this renames "Attempted"), Familiar (medium green), Proficient (deep green), Mastered (blue). Familiar and Proficient differ in lightness as well as hue. Reading circles are dark slate, since blue now means Mastered.
+
+**How practice counts (decided):**
+
+1. **A concept's circle is a completion meter by level, not points.** Practiced fills a third, Familiar two thirds, Proficient fills it in green (homework done for that concept), Mastered keeps it full and turns it blue. This replaces the 40% / 65% / +20% point scheme, which made homework-complete read as 65%.
+2. **The chapter circle is the average of its concept circles,** with a line such as "2 of 6 concepts proficient." The book circle on the Mastery Tracker works the same way across chapters.
+3. **Only first tries on questions the student hasn't seen count** toward the levels. Wrong answers never lower a circle.
+4. **Harder, interleaved questions are the fastest way up.** Tier 1 alone can reach Familiar but no further, so grinding easy items can't finish a concept. Mixed practice (the Practice Quiz and other sets that mix concepts) is labeled as the faster route, following Duolingo's finding that labeling hard exercises led learners to seek them out. Proposed, still to confirm: Proficient needs two first-try successes at Tier 2 or above; Mastered needs two first-try Tier 3 successes, at least one of them in mixed practice.
+5. **The Mini Paninis become the energy points.** Like Khan Academy's energy points, they reward practicing itself and never move a circle. Exactly what earns them (every answer, right or wrong? repeats?) is still to decide. Today Paninis come only from correct Tier 3 answers, and wrong answers cost some; keep the current rule and the sandwich icon until Benjamin approves the new one.
+6. **Open:** whether Mastered can drop back to Proficient when a student misses that concept in later mixed practice (Khan does this; it gives spiral review weight but can feel bad).
+
+**When this is built,** rewrite the How the Homework Works guide in `reader/reader.js` to match, and update the Learning Chapter 1 line under "What the guide tells students counts right now."
+
+#### Priority — Challenge mode and the Panini party (recorded December 10, 2026)
+
+Benjamin loves the idea of a **challenge**: an opt-in run of tougher questions (Tier 3, mixed across concepts) where students earn a lot of Paninis, or a big jump in mastery, at once. A gold ring around the concept's circle, or a small trophy, marks a challenge passed, in the spirit of Duolingo's gold and legendary levels. A **Panini party** for the tougher questions belongs here too. This needs real development (question supply, rules, how it interacts with first-try credit and Mastered), so it comes after the progress circles and the new counting rules above are built.
+
 #### Econ 25 — Rebuild the behavioral economics chapter (Benjamin, December 9, 2026)
 
 Econ 25 is notably lighter, less organized, and less developed than it should be. Rebuild it as a rich, coherent account of major behavioral-economics findings, explaining what standard rational-choice models predict, where actual behavior departs from those predictions, and what the evidence does and does not establish.
