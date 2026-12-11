@@ -34,6 +34,7 @@ The `book` dict:
                the student's browser (etb:summary:<key>:<chapter> and etb:chapter-read:<key>:<chapter>).
 """
 import json
+import re
 import html
 
 AUTHOR_NAME = "Benjamin Pacini"
@@ -228,7 +229,16 @@ def _tracker(book):
     Chapters not yet in the reader have nothing saved, so a student can mark them read here, on the honor
     system. Nothing leaves the browser."""
     units = []
-    for i, u in enumerate(book["units"], 1):
+    groups = list(enumerate(book["units"], 1))
+    # A front-matter page that is a numbered reader chapter (Econ 150's Chapter 0) gets its own panel first.
+    early = []
+    for f in book.get("front", []):
+        m = re.search(r"/[Cc]hapter(\d+)\.html$", f["href"])
+        if m:
+            early.append({"n": m.group(1), "t": f["t"], "href": f["href"]})
+    if early:
+        groups.insert(0, ("0", {"roman": "0", "kicker": "Before Chapter 1", "title": "Getting Started", "chapters": early}))
+    for i, u in groups:
         rows = "\n".join(f"""        <tr data-ch="{esc(c['n'])}" data-href="{esc(c['href'])}" data-title="{esc(c['t'])}">
           <th scope="row"><a href="{esc(c['href'])}"><span class="tk-n">{esc(c['n'])}</span> {esc(c['t'])}</a></th>
           <td class="tk-read"><span class="tk-none">Not started</span></td>
