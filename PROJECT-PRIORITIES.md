@@ -736,6 +736,10 @@ If a proposed task is not the highest-value next move, say so plainly and ask wh
 - Prefer one working, student-tested feature over several impressive prototypes.
 - Review priorities at the beginning and end of each meaningful work session.
 
+## Deferred follow-up
+
+- Update the cross-book chapter mental-anchor ledger to mark Learning Chapter 3’s approved Slinky illustration as published. Placement merged in Learning [PR #230](https://github.com/bpacini-alt/edcor-310-textbook/pull/230) on December 8, 2026. The ledger currently still says placement is pending.
+
 ## Immediate next steps after GitHub connection
 
 1. Inspect both repositories and identify the actual source/build/publishing structure.
