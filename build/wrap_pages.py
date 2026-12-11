@@ -40,6 +40,9 @@ PLAYER = ROOT / "audio" / "player"
 ASSETS = SITE / "assets"
 BOOK = "Econ 150"
 SKIP = {"index.html"}  # already a complete page
+# Reader chapters on the mastery model, with their practice banks. Keep in step with `chapters` in
+# reader/chapter-mastery.js (shared with EDCOR 310).
+MASTERY_BANKS = {0: "econ-150-ch00", 1: "econ-150-ch01"}
 READER_PILOT = {
     "Chapter0.html": (0, "", "/Chapter1.html"),
     "Chapter1.html": (1, "/Chapter0.html", "/Chapter2.html"),
@@ -140,7 +143,7 @@ def main():
     # Key aphorism boxes; aphorism/etb-aphorism.css is the one place to style them (shared with EDCOR 310).
     shutil.copyfile(ROOT / "aphorism" / "etb-aphorism.css", ASSETS / "etb-aphorism.css")
 
-    for name in ("reader.js", "reader.css", "chapter-statement.css"):
+    for name in ("reader.js", "reader.css", "chapter-statement.css", "chapter-mastery.js", "chapter-mastery.css"):
         shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
     # Full-book search; search/ is the one place to edit it (shared with EDCOR 310).
     for name in ("book-search.js", "book-search.css"):
@@ -172,7 +175,12 @@ def main():
             reader = (f'<script src="/assets/reader.js" defer data-book="econ" '
                       f'data-book-title="The Science of Human Flourishing" data-chapter="{number}" '
                       f'data-chapter-title="{short_title}" data-previous="{previous}" data-next="{next_page}"></script>')
-            rendered = rendered.replace("</head>", '<link rel="stylesheet" href="/assets/reader.css">\n' + reader + "\n</head>", 1)
+            style = '<link rel="stylesheet" href="/assets/reader.css">\n'
+            if number in MASTERY_BANKS:
+                style += '<link rel="stylesheet" href="/assets/chapter-mastery.css">\n'
+                reader = (f'<script src="/practice/banks/{MASTERY_BANKS[number]}.js" defer></script>\n'
+                          '<script src="/assets/chapter-mastery.js" defer></script>\n' + reader)
+            rendered = rendered.replace("</head>", style + reader + "\n</head>", 1)
         if page.name in titles and body.strip():
             edit_path = urllib.parse.quote("etb-live/" + page.name, safe="/")
             edit_link = f'<a class="etb-author-edit" href="/editor/?book=econ-150&amp;path={edit_path}">Edit</a>'

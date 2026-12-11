@@ -1,0 +1,418 @@
+button .concept-practice-status {
+  display: inline-block;
+  margin: .2rem 0 .2rem .5rem;
+  border-radius: 1rem;
+  padding: .15rem .55rem;
+  border: 1px solid currentColor;
+  color: var(--muted);
+  font: 650 .78rem/1.35 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.concept-practice-status:is([data-level="3"], [data-level="4"]) {
+  color: var(--accent);
+}
+
+.concept-practice-evidence {
+  display: grid;
+  justify-items: end;
+  gap: .15rem;
+  margin-left: auto;
+  text-align: right;
+}
+
+.practice-list .concept-practice-count {
+  font-size: .73rem;
+}
+
+.mastery-note {
+  color: var(--muted);
+  font-size: .9em;
+}
+
+.chapter-practice-quiz summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.chapter-practice-quiz fieldset {
+  min-width: 0;
+  margin: 1.1rem 0;
+  padding: .65rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
+
+.chapter-practice-quiz legend {
+  padding-inline: .25rem;
+  font-weight: 650;
+}
+
+.chapter-practice-quiz fieldset label {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding-block: .35rem;
+  cursor: pointer;
+}
+
+.chapter-practice-quiz fieldset .chapter-quiz-match {
+  display: grid;
+  gap: .35rem;
+  margin-bottom: .55rem;
+}
+
+.chapter-quiz-match select {
+  max-width: 100%;
+  width: fit-content;
+  padding: .4rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+}
+
+.chapter-practice-quiz .chapter-quiz-choice {
+  border: 0;
+  padding-inline: 0;
+}
+
+.chapter-quiz-flow {
+  font: 15px/1.5 system-ui, sans-serif;
+}
+
+.chapter-quiz-flow .dialog-done {
+  min-height: 44px;
+  border-radius: 9px;
+  background: #145c78;
+  color: #fff;
+}
+
+.chapter-quiz-flow .chapter-quiz-markers {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(.2rem, 1vw, .45rem);
+  max-width: 21rem;
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0;
+}
+
+.chapter-quiz-markers li {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font-weight: 750;
+}
+
+.chapter-quiz-markers button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.chapter-quiz-markers button:disabled {
+  cursor: default;
+}
+
+.chapter-quiz-markers button[aria-current="step"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.chapter-quiz-markers button:hover:enabled {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.chapter-quiz-markers [data-result="correct"] {
+  border-color: #1f7a46;
+  color: #1f7a46;
+  background: #e5f4ea;
+}
+
+.chapter-quiz-markers [data-result="missed"] {
+  border-color: #a33a2b;
+  color: #a33a2b;
+  background: #fbeae6;
+}
+
+.chapter-quiz-step {
+  color: var(--muted);
+  font: 800 .73rem/1.45 system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.chapter-quiz-flow .chapter-quiz-question {
+  padding: .75rem;
+  border-radius: 12px;
+  background: var(--canvas);
+}
+
+.chapter-quiz-flow fieldset label:has(input) {
+  padding: .55rem;
+  margin: .35rem 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+}
+
+.chapter-quiz-flow fieldset label:has(input:checked) {
+  border-color: var(--accent);
+}
+
+.chapter-quiz-flow input {
+  accent-color: #145c78;
+}
+
+.chapter-quiz-feedback {
+  padding: .65rem .85rem;
+  margin: .65rem 0;
+  border-radius: 10px;
+  border-inline-start: 4px solid #1f7a46;
+  color: #21313e;
+  background: #e5f4ea;
+}
+
+.chapter-quiz-feedback[data-result="missed"] {
+  border-inline-start-color: #a33a2b;
+  background: #fbeae6;
+}
+
+.chapter-quiz-feedback p {
+  margin: .35rem 0;
+}
+
+.chapter-quiz-frq {
+  margin-block: 1.25rem;
+}
+
+.chapter-progress-panel {
+  margin: 0 0 .9rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--paper);
+  font: 15px/1.45 system-ui, sans-serif;
+}
+
+.chapter-progress-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  border: 0;
+  border-radius: .5rem;
+  background: var(--tint);
+  color: var(--ink);
+  font: 700 .92rem/1.3 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chapter-progress-toggle::after {
+  content: '';
+  width: .45rem;
+  height: .45rem;
+  margin: -.2rem .15rem 0;
+  border: solid var(--accent);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.chapter-progress-toggle[aria-expanded="true"]::after {
+  margin-top: .2rem;
+  transform: rotate(225deg);
+}
+
+.chapter-progress-count {
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.chapter-mastery-label {
+  margin: .5rem .75rem 0;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.chapter-readiness-meter {
+  --readiness-fill: var(--accent);
+  --readiness-track: var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .4rem;
+  margin: .15rem .75rem .65rem;
+  color: var(--ink);
+  font-size: .8rem;
+}
+
+/* Level colors, shared with the Progress drawer (reader.css): Practiced sand, Familiar medium green,
+   Proficient deep green ("practiced" tone), Mastered blue. */
+.chapter-readiness-meter:is([data-tone="started"], [data-tone="familiar"], [data-tone="practiced"], [data-tone="mastered"]) {
+  --readiness-track: color-mix(in srgb, var(--readiness-fill) 25%, var(--paper));
+}
+
+.chapter-readiness-meter[data-tone="started"] { --readiness-fill: #b08a45; }
+.chapter-readiness-meter[data-tone="familiar"] { --readiness-fill: #4f9d6e; }
+.chapter-readiness-meter[data-tone="practiced"] { --readiness-fill: #267b48; }
+.chapter-readiness-meter[data-tone="mastered"] { --readiness-fill: #2c6188; }
+
+:root[data-theme="night"] .chapter-readiness-meter[data-tone="started"] { --readiness-fill: #e0c48c; }
+:root[data-theme="night"] .chapter-readiness-meter[data-tone="familiar"] { --readiness-fill: #9fd8b3; }
+:root[data-theme="night"] .chapter-readiness-meter[data-tone="practiced"] { --readiness-fill: #84d2a0; }
+:root[data-theme="night"] .chapter-readiness-meter[data-tone="mastered"] { --readiness-fill: #8ec9ef; }
+
+.chapter-readiness-percent {
+  min-width: 4ch;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.chapter-readiness-bar {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: .5rem;
+  margin: 0;
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--readiness-track);
+  accent-color: var(--readiness-fill);
+}
+
+.chapter-readiness-bar::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--readiness-track);
+}
+
+.chapter-readiness-bar::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--readiness-fill);
+  transition: width .2s ease-out;
+}
+
+.chapter-readiness-bar::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--readiness-fill);
+}
+
+.concept-readiness-meter {
+  margin: .25rem 0 0;
+  font-size: inherit;
+}
+
+.concept-readiness-bar {
+  height: .35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-readiness-bar::-webkit-progress-value { transition: none; }
+}
+
+.chapter-progress-details {
+  padding: .75rem;
+}
+
+.chapter-progress-details .mastery-note {
+  margin-top: .75rem;
+}
+
+.chapter-progress-score {
+  margin: .75rem 0;
+  font-weight: 650;
+}
+
+.chapter-progress-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: clamp(.72rem, 2.9vw, .87rem);
+}
+
+.chapter-progress-table caption {
+  text-align: left;
+  font-weight: 700;
+  padding: .75rem 0 .35rem;
+}
+
+.chapter-progress-table :is(th, td) {
+  padding: .55rem .25rem;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.chapter-progress-table :is(th, td):nth-child(-n + 2) {
+  text-align: left;
+}
+
+.chapter-progress-table thead th:first-child { width: 40%; }
+.chapter-progress-table thead th:nth-child(2) { width: 24%; }
+
+@media (max-width: 420px) {
+  .chapter-progress-toggle {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: .15rem;
+  }
+
+  .chapter-progress-toggle::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .chapter-progress-count { grid-column: 1; }
+  .chapter-progress-table :is(th, td) { padding-inline: .125rem; }
+}
+
+@media (max-width: 360px) {
+  .chapter-quiz-flow .chapter-quiz-markers {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: 12rem;
+  }
+}
+
+.week-one-prep .etb-note-label {
+  margin-top: 0;
+}
+
+.week-one-prep .etb-note-body > :last-child {
+  margin-bottom: 0;
+}
+
+.chapter-frq-check {
+  margin-top: 1rem;
+}
+
+.chapter-frq-check textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: .5rem;
+  padding: .65rem;
+  font: inherit;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+}
