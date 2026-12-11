@@ -321,7 +321,7 @@
   walletButton.textContent = 'Pacini’s Mini Paninis';
   walletButton.addEventListener('click', () => wallet.showModal());
   stats.append(progressSummary, walletButton);
-  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, wallet, frq});
+  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, wallet, frq, book: config.book, number: chapterNumber});
   const statsKey = `textbook-reader-progress:${config.book}:${chapterNumber}`;
   const scores = [1, 2, 3].map(() => ({right:0, wrong:0}));
   try {
