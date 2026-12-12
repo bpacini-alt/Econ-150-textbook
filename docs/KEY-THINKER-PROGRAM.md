@@ -43,37 +43,43 @@ When the cards move into the books, the converter becomes a shared tool with ide
 | Ch | Chapter | Lead | Other potentials | Decided |
 |---|---|---|---|---|
 | **Batch 1** | | | | |
-| 1 | The Purpose of Education | Benjamin Bloom | Daniel Willingham, Nassim Taleb, Robert Rosenthal, Aristotle, John Dewey\*, E. D. Hirsch\* | |
-| 2 | Cognitive Biases | Daniel Kahneman | Amos Tversky\*, Herbert Simon\* | **Kahneman** (Dec 12) |
-| 3 | An Introduction to Empiricism | Stanley Milgram | Solomon Asch, Philip Zimbardo, Sigmund Freud (as a foil), B. F. Skinner, Karl Popper\*, Francis Bacon\* | |
-| 4 | Evidence-Based Practice | John Hattie | Michael Posner, Albert Bandura (collective efficacy), Siegfried Engelmann\*, Barak Rosenshine\* | |
-| 5 | Statistical Significance | Ronald Fisher\* | Jerzy Neyman\*, John Ioannidis\* | |
-| 6 | Practical Significance | Jacob Cohen | John Hattie, David Hume, Gene Glass\* | |
+| 1 | The Purpose of Education | Benjamin Bloom | John Dewey\*, William James\* (*Talks to Teachers*), Daniel Willingham, Nassim Taleb, Robert Rosenthal, Aristotle, Joseph Campbell, E. D. Hirsch\* | |
+| 2 | Cognitive Biases | Daniel Kahneman | Amos Tversky\* (as a joint card), Leon Festinger\*, Paul Meehl\*, Herbert Simon\*, David Hume | **Kahneman** (Dec 12) |
+| 3 | An Introduction to Empiricism | Stanley Milgram | Karl Popper, Solomon Asch, Philip Zimbardo (as a caution), Sigmund Freud (as the unfalsifiable foil), B. F. Skinner, Carl Rogers, Wilhelm Wundt\*, Francis Bacon\* | |
+| 4 | Evidence-Based Practice | John Hattie | Edward Thorndike\* (first to measure teaching), Michael Posner, Albert Bandura, Siegfried Engelmann\*, Barak Rosenshine | |
+| 5 | Statistical Significance | Ronald Fisher\* | Jerzy Neyman\*, John Ioannidis\*, Karl Popper | |
+| 6 | Practical Significance | Jacob Cohen | John Hattie, Gene Glass\* (coined "meta-analysis"), David Hume | |
 | **Batch 2** | | | | |
-| 7 | Mental Health | — | Jonathan Haidt (his card is in 13), Jean Twenge\*, Aaron Beck\* | |
+| 7 | Mental Health | Aaron Beck\* | Jonathan Haidt (card in 13), Elizabeth Loftus, Jean Twenge\*, Albert Ellis\* | |
 | 8 | Positive Psychology | Martin Seligman | Mihaly Csikszentmihalyi, Aristotle, Christopher Peterson, Ed Diener\* | |
-| 9 | Parenting | Diana Baumrind | John Bowlby, Mary Ainsworth, Thomas Bouchard, Judith Rich Harris | |
-| 10 | Child Development | Jean Piaget | Lev Vygotsky, Maria Montessori, Peter Gray\* | |
-| 11 | Constructivism | Jerome Bruner | Jean Piaget, Michael Posner, Lev Vygotsky, Siegfried Engelmann (as a foil), John Dewey\* | |
-| 12 | Social Learning Theory | Albert Bandura | Lev Vygotsky (13 mentions), Robert Rosenthal | |
+| 9 | Parenting | Diana Baumrind | John Bowlby, Mary Ainsworth, Harry Harlow\*, Thomas Bouchard, Judith Rich Harris | |
+| 10 | Child Development | Jean Piaget | Peter Gray, Maria Montessori, Lev Vygotsky | |
+| 11 | Constructivism | Jerome Bruner | Lev Vygotsky, Jean Piaget, John Dewey\*, David Ausubel (cited, not discussed), Michael Posner, Siegfried Engelmann (as the counterpoint) | |
+| 12 | Social Learning Theory | Albert Bandura | Lev Vygotsky (13 mentions), Urie Bronfenbrenner (12 mentions), Robert Rosenthal | |
 | **Batch 3** | | | | |
-| 13 | Adolescent Development and Moral Foundations | Jonathan Haidt | Lawrence Kohlberg (20 mentions), Carol Gilligan, David Elkind, Sigmund Freud | **Haidt** (Dec 12) |
-| 14 | Identity and Identity Formation | Erik Erikson (card built) | James Marcia, Claude Steele, Charles Cooley, Dan McAdams | |
-| 15 | Personality Theory | — | Nathan Hudson, Michael Ashton and Kibeom Lee\* (HEXACO), Gordon Allport\*, Paul Costa and Robert McCrae\* (Big Five), Walter Mischel | |
-| 16 | Agency and Self-Belief | Carol Dweck | Martin Seligman (learned helplessness), Roy Baumeister, Steven Maier, Benjamin Libet, Albert Bandura (self-efficacy), Walter Mischel | |
+| 13 | Adolescent Development and Moral Foundations | Jonathan Haidt | Lawrence Kohlberg (20 mentions; a natural pair: reason vs. intuition), Carol Gilligan, David Elkind, Sigmund Freud | **Haidt** (Dec 12) |
+| 14 | Identity and Identity Formation | Erik Erikson (card built) | James Marcia, Claude Steele, Charles Cooley, Dan McAdams, William James\* (the self) | |
+| 15 | Personality Theory | Gordon Allport\* | Hans Eysenck\*, Raymond Cattell\*, Paul Costa and Robert McCrae\* (Big Five), Michael Ashton and Kibeom Lee\* (HEXACO), Walter Mischel, Nathan Hudson | |
+| 16 | Agency and Self-Belief | Carol Dweck | Martin Seligman, Roy Baumeister, Steven Maier, Benjamin Libet, Albert Bandura, Walter Mischel, Stanley Milgram | |
 | 17 | Anthropology & Culture | Solomon Asch | Horace Miner, Robert Bellah, Margaret Mead\*, Ruth Benedict\*, Clifford Geertz\* | |
-| 18 | Belonging, Social Structure & Tribalism | Muzafer Sherif | Émile Durkheim, Henri Tajfel, Gordon Allport (contact hypothesis), Roy Baumeister, Robert Putnam\* | |
+| 18 | Belonging, Social Structure & Tribalism | Muzafer Sherif | Émile Durkheim, Henri Tajfel, Gordon Allport (contact hypothesis), Kurt Lewin\*, Roy Baumeister, Robert Putnam\* | |
 | **Batch 4** | | | | |
-| 19 | Extrinsic Motivation & Behaviorism | B. F. Skinner | Ivan Pavlov, John Watson, Edward Thorndike\* | |
-| 20 | Intrinsic Motivation | Abraham Maslow | Edward Deci and Richard Ryan, Daniel Pink, Mihaly Csikszentmihalyi | **Maslow** (Dec 12) |
-| 21 | How the Brain Learns, Part I | John Sweller | George Miller, Daniel Willingham, Adele Diamond, Roland Fryer, Alan Baddeley\* | |
-| 22 | How the Brain Learns, Part II | Robert Bjork | Hermann Ebbinghaus, John Dunlosky, George Miller, Henry Roediger\* | |
-| 23 | Intelligence & IQ | James Flynn | Charles Spearman, Alfred Binet\*, Lewis Terman\* | |
+| 19 | Extrinsic Motivation & Behaviorism | B. F. Skinner | Edward Thorndike\* (law of effect), Ivan Pavlov, John Watson, William James\* (habit) | |
+| 20 | Intrinsic Motivation | Abraham Maslow | Edward Deci and Richard Ryan, Daniel Pink, Mihaly Csikszentmihalyi, Carl Rogers, Ross Greene | **Maslow** (Dec 12) |
+| 21 | How the Brain Learns, Part I | John Sweller | William James\* (attention), George Miller, Alan Baddeley\*, Richard Atkinson and Richard Shiffrin, David Ausubel, Adele Diamond, Daniel Willingham, Roland Fryer | |
+| 22 | How the Brain Learns, Part II | Robert Bjork | Hermann Ebbinghaus, Henry Roediger, John Dunlosky, George Miller, Ross Greene, Russell Barkley\* | |
+| 23 | Intelligence & IQ | James Flynn | Alfred Binet\*, Charles Spearman, Lewis Terman\*, Raymond Cattell, Francis Galton\* | |
 | 24 | Learner Differences | Howard Gardner (as a foil) | Daniel Willingham, David Rose\* (UDL) | |
-| 25 | The Research-to-Practice Gap | Ignaz Semmelweis | John Hattie, Michael Posner, Richard Feynman, Dan Lortie, David Boser | |
+| 25 | The Research-to-Practice Gap | Ignaz Semmelweis | Leon Festinger\*, Richard Feynman, Dan Lortie, John Hattie, Michael Posner, Lev Vygotsky, David Boser | |
 | 26 | The Grand Adventure, Reprise | Raj Chetty | Thomas Lickona, Parker Palmer, Aristotle, Hugh Hartshorne and Mark May | |
 
-Big names with no lead spot yet: Vygotsky (Ch 10–12), Kohlberg (Ch 13), Willingham (Ch 1, 21, 22, 24).
+### Greats of the field: who's covered and who isn't
+
+**In the text but without a lead spot:** Vygotsky (Ch 11, 12), Kohlberg (Ch 13), Bronfenbrenner (Ch 12), Bowlby (Ch 9), Ebbinghaus (Ch 22), Popper (Ch 3), Freud (Ch 3, 13), Willingham (Ch 1, 21, 22, 24).
+
+**Not in the book at all:** William James, Edward Thorndike, John Dewey, Alfred Binet, Harry Harlow, Leon Festinger, Kurt Lewin, Aaron Beck, Amos Tversky, Wilhelm Wundt, Ronald Fisher, Gordon Allport as a personality theorist (he's in Ch 18 only for the contact hypothesis).
+
+**Possible pairs, where a chapter already sets two voices side by side:** Kahneman and Tversky (Ch 2, collaborators), Kohlberg and Haidt (Ch 13, reason vs. intuition), Skinner and Thorndike (Ch 19), Bandura and Vygotsky (Ch 12), Bruner and Engelmann (Ch 11, discovery vs. direct instruction).
 
 ## Econ 150 — potentials
 
