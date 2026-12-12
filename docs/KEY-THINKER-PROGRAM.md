@@ -8,7 +8,7 @@ Started December 12, 2026. This is the cross-book plan for the **Key Thinker** c
 - **A deliberate pair is allowed** when a chapter sets two voices against each other (Econ 19: Pigou and Coase). Pairs are the exception.
 - **One card per person per book**, in the chapter that first leans on them. Later chapters link back.
 - The card counts as one of the chapter's three to five callouts and follows the box master's spacing rules.
-- **Econ balance:** across the book, keep pro-market and market-critical voices roughly even.
+- **Econ balance:** keep pro-market and market-critical voices roughly even across the book, with pro-market voices in the first half and market-critical voices in the second (see the Econ section).
 - Every portrait carries a small credit line. AI-generated portraits say "Portrait: AI-generated sketch."
 
 ## How portraits come in
@@ -62,49 +62,56 @@ Big names with no card yet: Vygotsky (Ch 12), Kohlberg (Ch 13), and Willingham (
 
 ## Econ 150 — picks
 
-Lean is the draft placement on the pro-market to market-critical map. Benjamin signs off on every placement. Current balance: 10 pro-market, 9 market-critical, 4 center or no side.
+**Placement rule (Benjamin, December 12, 2026):** pro-market voices go in the first half of the book (Units I–II, "The Case for the Market" and "The Logic of Competition," Chapters 1–14). Market-critical voices go in the second half (Units III–IV, "The Critique of the Market" and "When Competition Breaks Down," Chapters 15–26). A pro-market voice appears in the second half only as half of a pair, where the chapter itself stages the debate (Coase in 19, Stigler in 22, Smith in 26).
+
+Lean is the draft placement on the pro-market to market-critical map. Benjamin signs off on every placement. Balance: first half, 8 pro-market and 1 center; second half, 8 market-critical, 3 pro-market (each in a pair), and 3 center or no side.
 
 | Ch | Chapter | Card | Lean | Status | Also in the chapter |
 |---|---|---|---|---|---|
-| 0 | Algebra Review | — | | Gap | No named thinkers |
-| 1 | Thinking Like an Economist | Thomas Sowell (decided Dec 12) | Pro | Have portrait | Bastiat, Tullock, Okun, Rawls, Nozick, Caplan |
+| **Unit I** | **The Case for the Market** | | | | |
+| 1 | Thinking Like an Economist | Thomas Sowell | Pro | Have portrait | Bastiat, Tullock, Okun, Rawls, Nozick, Caplan |
 | 2 | Consumer Choice | — | | Gap | Smith, Jevons (once) |
 | 3 | Supply and Demand I | Friedrich Hayek | Pro | Need portrait | Smith, Marshall |
-| 4 | Supply and Demand II | Thorstein Veblen | Critical | Need portrait | Giffen |
+| 4 | Supply and Demand II | — | | Gap | Veblen, Giffen |
 | 5 | Trade, Specialization, and Efficiency | David Ricardo | Pro | Need portrait | Friedman, Sowell, Smith, Krugman |
-| 6 | Welfare Analysis | Joseph Stiglitz | Critical | Have portrait | Friedman, Smith, Pigou, Mankiw |
+| 6 | Welfare Analysis | Vilfredo Pareto | Pro (draft) | Need portrait | Friedman, Smith, Pigou, Stiglitz |
 | 7 | Taxes, Subsidies, and Incidence | Arthur Laffer | Pro | Need portrait | Friedman |
-| 8 | Gains from Trade | Frédéric Bastiat (decided Dec 12) | Pro | Have portrait | Friedman, Acemoglu, Autor |
+| 8 | Gains from Trade | Frédéric Bastiat | Pro | Have portrait | Friedman, Acemoglu, Autor |
+| **Unit II** | **The Logic of Competition** | | | | |
 | 9 | Firm Model I: Costs | William Baumol | Center | Need portrait | |
 | 10 | Firm Model II | — | | Gap | No named thinkers |
 | 11 | Firm Model III | — | | Gap | No named thinkers |
 | 12 | Factor Markets | — | | Gap | Smith (once) |
 | 13 | Labor Markets and Discrimination | Gary Becker | Pro | Need portrait | Card, Spence |
-| 14 | Free Market Prescription for Poverty | Milton Friedman and Darrick Hamilton, a pair | Pro / Critical | Friedman **Built** · Hamilton need portrait | Logan, Okun, Galbraith (aphorism), Stigler |
-| 15 | Elasticity | — | | Gap | Veblen, Giffen, Sowell, Marx (once each) |
+| 14 | Free Market Prescription for Poverty | Milton Friedman | Pro | **Built** · Have portrait | Hamilton, Logan, Okun, Galbraith (aphorism), Stigler |
+| **Unit III** | **The Critique of the Market** | | | | |
+| 15 | Elasticity | Thorstein Veblen | Critical | Need portrait | Giffen, Sowell, Marx |
 | 16 | Institutions | Daron Acemoglu | Center | Have portrait | Romer, de Soto, Coase |
 | 17 | Externalities | — | | Gap | No named thinkers |
 | 18 | Tragedy of the Commons | Elinor Ostrom | Center | Need portrait | Hardin |
-| 19 | The Case for (Pigouvian) Taxes | A. C. Pigou and Ronald Coase, a pair | Critical / Pro | **Built** · Need portraits | Buchanan, Tullock, Hayek. The prose never names Pigou himself, only "Pigouvian," so his card does that work. |
+| 19 | Taxes, Subsidies, and Incentives | A. C. Pigou and Ronald Coase, a pair | Critical / Pro | **Built** · Need portraits | Buchanan, Tullock, Hayek. The prose names only "Pigouvian," never Pigou himself, so his card does that work. |
 | 20 | Economics of Healthcare | Kenneth Arrow and George Akerlof | Critical / Critical | Akerlof **Built** · Arrow need portrait | Stiglitz, Spence, Friedman, Sowell |
+| **Unit IV** | **When Competition Breaks Down** | | | | |
 | 21 | Monopoly | — | | Gap | No named thinkers |
-| 22 | Addressing Market Power | George Stigler | Pro | Need portrait | Schumpeter, Friedman, Tullock |
+| 22 | Addressing Market Power | Joseph Stiglitz and George Stigler, a pair | Critical / Pro | Stiglitz have portrait · Stigler need portrait · needs a short Stiglitz passage | Schumpeter, Friedman, Tullock |
 | 23 | Monopolistic Competition | John Kenneth Galbraith | Critical | Need portrait · needs a short passage | Chamberlin (alternate) |
-| 24 | Oligopoly, Cartels, and Games | John Nash | No side | Need portrait | Cournot, Bertrand |
+| 24 | Oligopoly, Cartels, and Collusion | John Nash | No side | Need portrait | Cournot, Bertrand |
 | 25 | Behavioral Economics | Richard Thaler | Critical | Need portrait | |
 | 26 | The Case for (and Limits of) Markets | Adam Smith and Michael Sandel, a pair | Pro / Critical | Need portraits | Simon |
 
 Notes on the Econ picks:
-- **Friedman moved from Ch 6 to Ch 14**, where the negative income tax gets its full treatment, and pairs with Hamilton. Stiglitz takes Ch 6, where the book already names him as the leading critic of the welfare theorem's fine print.
-- **Ch 20 has two market-critical cards.** Arrow's 1963 paper is the chapter's "special home," and Akerlof's lemons model is its core idea. Friedman's "someone else's money" line in the same chapter links back to his Ch 14 card for the other side.
-- **Galbraith in Ch 23** would need a short new passage on his "dependence effect" (advertising creates the wants it then satisfies). Today he's only in Ch 14, as an aphorism.
-- **Ideas for the gaps** (each would need new text): Jevons for Ch 2 (marginal utility), Alfred Marshall for Ch 15 (he introduced elasticity), Joan Robinson for Ch 21 (price discrimination; a market-critical voice), John Bates Clark for Ch 12 (marginal productivity).
+- **Moves from the earlier draft:** Veblen from Ch 4 to Ch 15 (Veblen goods show up in both); Stiglitz from Ch 6 to Ch 22; Pareto takes Ch 6, where "Pareto efficient" is a named idea mentioned 11 times. Hamilton loses his card and stays in the Ch 14 prose.
+- **Ch 22 pair:** Stiglitz (market power is growing and needs checking) against Stigler (regulators get captured by the industries they regulate). Students mix up the two names, so the pair also gives the "How to remember" line something to do. Ch 22 doesn't mention Stiglitz yet, so it needs a short passage.
+- **Ch 20 has two market-critical cards.** Arrow's 1963 paper is the chapter's "special home," and Akerlof's lemons model is its core idea.
+- **Galbraith in Ch 23** needs a short new passage on his "dependence effect" (advertising creates the wants it then satisfies).
+- **Ideas for the gaps** (each would need new text): Jevons for Ch 2 (marginal utility) and Alfred Marshall for Ch 4 (supply and demand as a pair of scissors), both first-half pro-market or neutral; Joan Robinson for Ch 21 (price discrimination), a second-half market-critical voice; John Bates Clark for Ch 12 (marginal productivity).
+- **The risk with the split:** students could read Units I–II as "economists agree markets work." Every card's mini map shows where the critics sit, and the unit titles already promise the critique, so the debate is visible before it arrives.
 
 ## Portraits to request (next batch)
 
 **Learning (23):** bloom, kahneman, milgram, hattie, cohen, seligman, baumrind, piaget, bruner, bandura, haidt, erikson, dweck, asch, sherif, skinner, maslow, sweller, bjork, flynn, gardner, semmelweis, chetty
 
-**Econ (17):** hayek, veblen, ricardo, laffer, baumol, becker, hamilton, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, smith, sandel
+**Econ (17):** hayek, ricardo, pareto, laffer, baumol, becker, veblen, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, smith, sandel
 
 **Already have (6):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu
 
