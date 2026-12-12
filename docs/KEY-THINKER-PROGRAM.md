@@ -8,7 +8,7 @@ Started December 12, 2026. This is the cross-book plan for the **Key Thinker** c
 - **A deliberate pair is allowed** when a chapter sets two voices against each other (Econ 19: Pigou and Coase). Pairs are the exception.
 - **One card per person per book**, in the chapter that first leans on them. Later chapters link back.
 - The card counts as one of the chapter's three to five callouts and follows the box master's spacing rules.
-- **Econ balance:** across the book, keep pro-market and market-critical voices roughly even. The draft picks below lean pro-market (9 to 6). Pairs and alternates are the easiest way to even them out.
+- **Econ balance:** across the book, keep pro-market and market-critical voices roughly even.
 - Every portrait carries a small credit line. AI-generated portraits say "Portrait: AI-generated sketch."
 
 ## How portraits come in
@@ -25,77 +25,87 @@ ChatGPT (or anyone helping) makes the images. Claude turns them into the cards.
 
 When the cards move into the books, the converter becomes a shared tool with identical copies in both repositories, like `aphorism/`. Then Learning portraits move to the EDCOR 310 repository.
 
-## Learning (EDCOR 310) — proposed picks
+## Learning (EDCOR 310) — picks
 
-Status: **Built** = card exists in the prototype. **Have portrait** = image is in `thinker/photos/`. **Need portrait** = ask for one. **Decide** = Benjamin picks.
+Status: **Built** = card exists in the prototype. **Have portrait** = image is in `thinker/photos/`. **Need portrait** = ask for one. **Gap** = no card yet. "Also in the chapter" lists other named thinkers, most-mentioned first.
 
-| Ch | Chapter | Proposed thinker (slug) | Alternates | Status |
+| Ch | Chapter | Card | Status | Also in the chapter |
 |---|---|---|---|---|
-| 1 | The Purpose of Education | Benjamin Bloom (`bloom`) | Daniel Willingham | Need portrait |
-| 2 | Cognitive Biases | Daniel Kahneman (`kahneman`) | Jonathan Haidt, if his card moves here from Ch 13 | Need portrait · Decide (Haidt Ch 2 or Ch 13) |
-| 3 | An Introduction to Empiricism | Stanley Milgram (`milgram`) | | Need portrait |
-| 4 | Evidence-Based Practice | John Hattie (`hattie`) | | Need portrait |
-| 5 | Statistical Significance | none yet | | No named thinker in the chapter |
-| 6 | Practical Significance | Jacob Cohen (`cohen`) | | Need portrait |
-| 7 | Mental Health | none (Haidt's card links back) | | |
-| 8 | Positive Psychology | Martin Seligman (`seligman`) | | Need portrait |
-| 9 | Parenting | Diana Baumrind (`baumrind`) | Mary Ainsworth, Judith Rich Harris | Need portrait |
-| 10 | Child Development | Jean Piaget (`piaget`) | | Need portrait |
-| 11 | Constructivism | Jerome Bruner (`bruner`) | | Need portrait |
-| 12 | Social Learning Theory | Albert Bandura (`bandura`) | Lev Vygotsky | Need portrait |
-| 13 | Adolescent Development and Moral Foundations | Jonathan Haidt (`haidt`) | Carol Gilligan, Lawrence Kohlberg | Need portrait |
-| 14 | Identity and Identity Formation | Erik Erikson (`erikson`) | James Marcia | **Built** · Need portrait |
-| 15 | Personality Theory | none yet | | No clear name; HEXACO is a model |
-| 16 | Agency and Self-Belief | Carol Dweck (`dweck`) | Roy Baumeister | Need portrait |
-| 17 | Anthropology & Culture | Solomon Asch (`asch`) | Horace Miner (Nacirema) | Need portrait |
-| 18 | Belonging, Social Structure & Tribalism | Muzafer Sherif (`sherif`) | Émile Durkheim, Henri Tajfel | Need portrait |
-| 19 | Extrinsic Motivation & Behaviorism | B. F. Skinner (`skinner`) | Ivan Pavlov | Need portrait |
-| 20 | Intrinsic Motivation | Edward Deci and Richard Ryan (`deci-ryan`, one joint card) | Abraham Maslow | Need portrait · Decide (joint card or Maslow) |
-| 21 | How the Brain Learns, Part I | John Sweller (`sweller`) | George Miller | Need portrait |
-| 22 | How the Brain Learns, Part II | Robert Bjork (`bjork`) | Hermann Ebbinghaus | Need portrait |
-| 23 | Intelligence & IQ | James Flynn (`flynn`) | Charles Spearman | Need portrait |
-| 24 | Learner Differences | Howard Gardner (`gardner`) | | Need portrait |
-| 25 | The Research-to-Practice Gap | Ignaz Semmelweis (`semmelweis`) | | Need portrait |
-| 26 | The Grand Adventure, Reprise | Raj Chetty (`chetty`) | Thomas Lickona, Parker Palmer | Need portrait |
+| 1 | The Purpose of Education | Benjamin Bloom | Need portrait | Willingham, Taleb, Rosenthal |
+| 2 | Cognitive Biases | Daniel Kahneman (decided Dec 12) | Need portrait | Lewis, Haidt, Bloom |
+| 3 | An Introduction to Empiricism | Stanley Milgram | Need portrait | Asch, Zimbardo, Freud, Skinner |
+| 4 | Evidence-Based Practice | John Hattie | Need portrait | Posner, Bandura |
+| 5 | Statistical Significance | — | Gap | No named thinkers |
+| 6 | Practical Significance | Jacob Cohen | Need portrait | Hattie |
+| 7 | Mental Health | — (Haidt's card links back) | Gap | Haidt |
+| 8 | Positive Psychology | Martin Seligman | Need portrait | Csikszentmihalyi, Aristotle |
+| 9 | Parenting | Diana Baumrind | Need portrait | Bowlby, Bouchard, Ainsworth, Harris |
+| 10 | Child Development | Jean Piaget | Need portrait | |
+| 11 | Constructivism | Jerome Bruner | Need portrait | Piaget, Posner, Vygotsky, Engelmann |
+| 12 | Social Learning Theory | Albert Bandura | Need portrait | Vygotsky (13 mentions), Rosenthal |
+| 13 | Adolescent Development and Moral Foundations | Jonathan Haidt (decided Dec 12) | Need portrait | Kohlberg (20 mentions), Gilligan, Freud, Elkind |
+| 14 | Identity and Identity Formation | Erik Erikson | **Built** · Need portrait | Steele, Marcia, Cooley, McAdams |
+| 15 | Personality Theory | — | Gap | Hudson |
+| 16 | Agency and Self-Belief | Carol Dweck | Need portrait | Seligman, Baumeister, Maier, Libet |
+| 17 | Anthropology & Culture | Solomon Asch | Need portrait | Miner, Bellah (Asch is also in Ch 3) |
+| 18 | Belonging, Social Structure & Tribalism | Muzafer Sherif | Need portrait | Durkheim, Tajfel, Allport |
+| 19 | Extrinsic Motivation & Behaviorism | B. F. Skinner | Need portrait | Pavlov, Watson |
+| 20 | Intrinsic Motivation | Abraham Maslow (decided Dec 12) | Need portrait | Pink, Deci, Ryan |
+| 21 | How the Brain Learns, Part I | John Sweller | Need portrait | Fryer, Willingham, Miller, Diamond |
+| 22 | How the Brain Learns, Part II | Robert Bjork | Need portrait | Miller, Ebbinghaus, Dunlosky |
+| 23 | Intelligence & IQ | James Flynn | Need portrait | Spearman, Gardner |
+| 24 | Learner Differences | Howard Gardner | Need portrait | Willingham |
+| 25 | The Research-to-Practice Gap | Ignaz Semmelweis | Need portrait | Hattie, Posner, Feynman, Boser |
+| 26 | The Grand Adventure, Reprise | Raj Chetty | Need portrait | Lickona, Palmer, Aristotle |
 
-## Econ 150 — proposed picks
+Big names with no card yet: Vygotsky (Ch 12), Kohlberg (Ch 13), and Willingham (Ch 1, 21, 22, 24).
 
-Lean is the draft placement on the pro-market to market-critical map. Benjamin signs off on every placement.
+## Econ 150 — picks
 
-| Ch | Chapter | Proposed thinker (slug) | Lean | Alternates | Status |
+Lean is the draft placement on the pro-market to market-critical map. Benjamin signs off on every placement. Current balance: 10 pro-market, 9 market-critical, 4 center or no side.
+
+| Ch | Chapter | Card | Lean | Status | Also in the chapter |
 |---|---|---|---|---|---|
-| 0 | Algebra Review | none | | | |
-| 1 | Thinking Like an Economist | Frédéric Bastiat (`bastiat`) | Pro | Thomas Sowell, Gordon Tullock | Have portrait · Decide (Bastiat here or Ch 8) |
-| 2 | Consumer Choice | none yet | | William Stanley Jevons | |
-| 3 | Supply and Demand I | Friedrich Hayek (`hayek`) | Pro | Alfred Marshall | Need portrait |
-| 4 | Supply and Demand II | Thorstein Veblen (`veblen`) | Critical | Robert Giffen | Need portrait |
-| 5 | Trade, Specialization, and Efficiency | David Ricardo (`ricardo`) | Pro | Thomas Sowell | Need portrait |
-| 6 | Welfare Analysis | Milton Friedman (`friedman`) | Pro | Joseph Stiglitz as a pair | **Built** · Have portrait |
-| 7 | Taxes, Subsidies, and Incidence | Arthur Laffer (`laffer`) | Pro | | Need portrait |
-| 8 | Gains from Trade | none yet | | Bastiat, if Sowell takes Ch 1 | Decide |
-| 9 | Firm Model I: Costs | William Baumol (`baumol`) | Center | | Need portrait |
-| 10–12 | Firm Model II–III, Factor Markets | none | | | |
-| 13 | Labor Markets and Discrimination | Gary Becker (`becker`) | Pro | | Need portrait |
-| 14 | Free Market Prescription for Poverty | Darrick Hamilton (`hamilton`) | Critical | John Kenneth Galbraith | Need portrait |
-| 15 | Elasticity | none yet | | Alfred Marshall | |
-| 16 | Institutions | Daron Acemoglu (`acemoglu`) | Center | Hernando de Soto | Have portrait |
-| 17 | Externalities | none (Pigou's card is in Ch 19) | | | |
-| 18 | Tragedy of the Commons | Elinor Ostrom (`ostrom`) | Center | Garrett Hardin | Need portrait |
-| 19 | The Case for (Pigouvian) Taxes | A. C. Pigou (`pigou`) and Ronald Coase (`coase`), a pair | Critical / Pro | | **Built** · Need portraits |
-| 20 | Economics of Healthcare | George Akerlof (`akerlof`) | Critical | Joseph Stiglitz | **Built** · Have portrait |
-| 21 | Monopoly | none | | | |
-| 22 | Addressing Market Power | George Stigler (`stigler`) | Pro | Joseph Schumpeter | Need portrait |
-| 23 | Monopolistic Competition | Edward Chamberlin (`chamberlin`) | Center | | Need portrait |
-| 24 | Oligopoly, Cartels, and Games | John Nash (`nash`) | No side | | Need portrait |
-| 25 | Behavioral Economics | Richard Thaler (`thaler`) | Critical | | Need portrait |
-| 26 | The Case for (and Limits of) Markets | Adam Smith (`smith`) and Michael Sandel (`sandel`), a pair | Pro / Critical | | Need portraits |
+| 0 | Algebra Review | — | | Gap | No named thinkers |
+| 1 | Thinking Like an Economist | Thomas Sowell (decided Dec 12) | Pro | Have portrait | Bastiat, Tullock, Okun, Rawls, Nozick, Caplan |
+| 2 | Consumer Choice | — | | Gap | Smith, Jevons (once) |
+| 3 | Supply and Demand I | Friedrich Hayek | Pro | Need portrait | Smith, Marshall |
+| 4 | Supply and Demand II | Thorstein Veblen | Critical | Need portrait | Giffen |
+| 5 | Trade, Specialization, and Efficiency | David Ricardo | Pro | Need portrait | Friedman, Sowell, Smith, Krugman |
+| 6 | Welfare Analysis | Joseph Stiglitz | Critical | Have portrait | Friedman, Smith, Pigou, Mankiw |
+| 7 | Taxes, Subsidies, and Incidence | Arthur Laffer | Pro | Need portrait | Friedman |
+| 8 | Gains from Trade | Frédéric Bastiat (decided Dec 12) | Pro | Have portrait | Friedman, Acemoglu, Autor |
+| 9 | Firm Model I: Costs | William Baumol | Center | Need portrait | |
+| 10 | Firm Model II | — | | Gap | No named thinkers |
+| 11 | Firm Model III | — | | Gap | No named thinkers |
+| 12 | Factor Markets | — | | Gap | Smith (once) |
+| 13 | Labor Markets and Discrimination | Gary Becker | Pro | Need portrait | Card, Spence |
+| 14 | Free Market Prescription for Poverty | Milton Friedman and Darrick Hamilton, a pair | Pro / Critical | Friedman **Built** · Hamilton need portrait | Logan, Okun, Galbraith (aphorism), Stigler |
+| 15 | Elasticity | — | | Gap | Veblen, Giffen, Sowell, Marx (once each) |
+| 16 | Institutions | Daron Acemoglu | Center | Have portrait | Romer, de Soto, Coase |
+| 17 | Externalities | — | | Gap | No named thinkers |
+| 18 | Tragedy of the Commons | Elinor Ostrom | Center | Need portrait | Hardin |
+| 19 | The Case for (Pigouvian) Taxes | A. C. Pigou and Ronald Coase, a pair | Critical / Pro | **Built** · Need portraits | Buchanan, Tullock, Hayek. The prose never names Pigou himself, only "Pigouvian," so his card does that work. |
+| 20 | Economics of Healthcare | Kenneth Arrow and George Akerlof | Critical / Critical | Akerlof **Built** · Arrow need portrait | Stiglitz, Spence, Friedman, Sowell |
+| 21 | Monopoly | — | | Gap | No named thinkers |
+| 22 | Addressing Market Power | George Stigler | Pro | Need portrait | Schumpeter, Friedman, Tullock |
+| 23 | Monopolistic Competition | John Kenneth Galbraith | Critical | Need portrait · needs a short passage | Chamberlin (alternate) |
+| 24 | Oligopoly, Cartels, and Games | John Nash | No side | Need portrait | Cournot, Bertrand |
+| 25 | Behavioral Economics | Richard Thaler | Critical | Need portrait | |
+| 26 | The Case for (and Limits of) Markets | Adam Smith and Michael Sandel, a pair | Pro / Critical | Need portraits | Simon |
 
-Portraits already made but not yet placed: Thomas Sowell (`sowell`), Joseph Stiglitz (`stiglitz`).
+Notes on the Econ picks:
+- **Friedman moved from Ch 6 to Ch 14**, where the negative income tax gets its full treatment, and pairs with Hamilton. Stiglitz takes Ch 6, where the book already names him as the leading critic of the welfare theorem's fine print.
+- **Ch 20 has two market-critical cards.** Arrow's 1963 paper is the chapter's "special home," and Akerlof's lemons model is its core idea. Friedman's "someone else's money" line in the same chapter links back to his Ch 14 card for the other side.
+- **Galbraith in Ch 23** would need a short new passage on his "dependence effect" (advertising creates the wants it then satisfies). Today he's only in Ch 14, as an aphorism.
+- **Ideas for the gaps** (each would need new text): Jevons for Ch 2 (marginal utility), Alfred Marshall for Ch 15 (he introduced elasticity), Joan Robinson for Ch 21 (price discrimination; a market-critical voice), John Bates Clark for Ch 12 (marginal productivity).
 
 ## Portraits to request (next batch)
 
-**Learning (24):** bloom, kahneman, milgram, hattie, cohen, seligman, baumrind, piaget, bruner, bandura, haidt, erikson, dweck, asch, sherif, skinner, deci, ryan, sweller, bjork, flynn, gardner, semmelweis, chetty
+**Learning (23):** bloom, kahneman, milgram, hattie, cohen, seligman, baumrind, piaget, bruner, bandura, haidt, erikson, dweck, asch, sherif, skinner, maslow, sweller, bjork, flynn, gardner, semmelweis, chetty
 
-**Econ (16):** hayek, veblen, ricardo, laffer, baumol, becker, hamilton, ostrom, pigou, coase, stigler, chamberlin, nash, thaler, smith, sandel
+**Econ (17):** hayek, veblen, ricardo, laffer, baumol, becker, hamilton, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, smith, sandel
 
-Ask for both Deci and Ryan (as separate files) in case the joint card is approved. Drop anyone Benjamin swaps out in the tables above.
+**Already have (6):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu
+
+Drop anyone Benjamin swaps out in the tables above.
