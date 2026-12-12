@@ -84,7 +84,7 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
   border-radius:.25rem;
 }
 .etb-thinker-side { display:flex; flex-direction:column; gap:.75rem; align-items:center; }
-.etb-thinker-sketch { width:150px; height:150px; cursor:pointer; }
+.etb-thinker-sketch { width:150px; height:150px; flex:none; }
 .etb-thinker-sketch svg { display:block; width:100%; height:100%; overflow:visible; }
 .etb-thinker-main { min-width:0; padding-top:.15rem; }
 .etb-thinker-name { margin:0; font:700 1.5rem/1.15 Georgia,"Times New Roman",serif; color:var(--th-deep); letter-spacing:-.01em; }
@@ -145,16 +145,16 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
 .th-map-me text { fill:var(--th-deep); }
 
 /* Animation: runs once when the card scrolls into view (class added by script) */
-.etb-thinker.is-armed .th-ink, .etb-thinker.is-armed .th-gold-ink { stroke-dashoffset:1; }
-.etb-thinker.is-armed .th-fade { opacity:0; }
+.sk-armed .th-ink, .sk-armed .th-gold-ink { stroke-dashoffset:1; }
+.sk-armed .th-fade { opacity:0; }
 .etb-thinker.is-armed .th-map-me { transform:translate(80px,56px) scale(.4); opacity:0; }
 .etb-thinker.is-armed .etb-thinker-honor svg .medal { transform:scale(.2) rotate(-40deg); opacity:0; }
 
-.etb-thinker.is-drawn .th-ink { transition:stroke-dashoffset 1.5s cubic-bezier(.45,.05,.3,1); transition-delay:calc(var(--d,0) * 1s); stroke-dashoffset:0; }
-.etb-thinker.is-drawn .th-gold-ink { transition:stroke-dashoffset .7s ease-out 1.5s; stroke-dashoffset:0; }
-.etb-thinker.is-drawn .th-fade { transition:opacity .6s ease 1.25s; opacity:1; }
-.etb-thinker.is-drawn .th-hatch.th-fade { opacity:.55; }
-.etb-thinker.is-drawn .th-gold.th-fade { opacity:.32; }
+.sk-drawn .th-ink { transition:stroke-dashoffset 1.5s cubic-bezier(.45,.05,.3,1); transition-delay:calc(var(--d,0) * 1s); stroke-dashoffset:0; }
+.sk-drawn .th-gold-ink { transition:stroke-dashoffset .7s ease-out 1.5s; stroke-dashoffset:0; }
+.sk-drawn .th-fade { transition:opacity .6s ease 1.25s; opacity:1; }
+.sk-drawn .th-hatch.th-fade { opacity:.55; }
+.sk-drawn .th-gold.th-fade { opacity:.32; }
 .etb-thinker.is-drawn .th-map-me { transition:transform 1.1s cubic-bezier(.3,1.4,.5,1) .6s, opacity .3s ease .6s; transform:translate(var(--x),var(--y)) scale(1); opacity:1; }
 .etb-thinker.is-drawn .th-map-me .halo { animation:th-pulse 1.6s ease-out 1.7s 2; transform-origin:center; transform-box:fill-box; }
 .etb-thinker.is-drawn .etb-thinker-honor svg .medal { transition:transform .7s cubic-bezier(.3,1.6,.5,1) 1.1s, opacity .2s ease 1.1s; transform:none; opacity:1; }
@@ -166,46 +166,47 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
 @keyframes th-glint { 0%{transform:translateX(-30px);opacity:0} 30%{opacity:.9} 100%{transform:translateX(30px);opacity:0} }
 
 @media (prefers-reduced-motion: reduce) {
-  .etb-thinker * { transition:none !important; animation:none !important; }
-  .etb-thinker.is-armed .th-ink, .etb-thinker.is-armed .th-gold-ink { stroke-dashoffset:0; }
-  .etb-thinker.is-armed .th-fade, .etb-thinker.is-armed .th-map-me, .etb-thinker.is-armed .etb-thinker-honor svg .medal { opacity:1; }
+  .etb-thinker *, .etb-thinker-anchor-sketch * { transition:none !important; animation:none !important; }
+  .sk-armed .th-ink, .sk-armed .th-gold-ink { stroke-dashoffset:0; }
+  .sk-armed .th-fade, .etb-thinker.is-armed .th-map-me, .etb-thinker.is-armed .etb-thinker-honor svg .medal { opacity:1; }
   .etb-thinker.is-armed .th-map-me { transform:translate(var(--x),var(--y)); }
   .etb-thinker.is-armed .etb-thinker-honor svg .medal { transform:none; }
 }
 
 @media (max-width:560px) {
   .etb-thinker { grid-template-columns:1fr; padding-top:1.4rem; }
-  .etb-thinker-side { flex-direction:row; justify-content:center; gap:1rem; }
+  .etb-thinker-side { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.6rem 1rem; }
+  .etb-thinker-credit { order:3; flex-basis:100%; margin:0; }
   .etb-thinker-sketch { width:120px; height:120px; }
   .etb-thinker-map { width:140px; }
+  .etb-thinker-anchor-sketch { flex-basis:76px; width:76px; height:76px; }
 }
 
 
-/* ---------- Portrait (when a sketched photo exists) ---------- */
-.etb-thinker-sketch.has-face { position:relative; }
-.etb-thinker-face { display:block; width:100%; height:100%; border-radius:50%; background:#fff; }
-.etb-thinker-stamp { width:100%; height:100%; }
-.has-face .etb-thinker-stamp {
-  position:absolute; right:-8px; bottom:-4px; width:64px; height:64px;
-  border-radius:50%; background:#fff; box-shadow:0 2px 8px rgba(23,42,57,.22); overflow:hidden;
-}
-.has-face .etb-thinker-stamp svg { overflow:hidden; clip-path:circle(47.5% at 50% 50%); }
-.has-face .etb-thinker-stamp .th-ink { stroke-width:3.2; }
+
+/* ---------- Portrait circle ---------- */
+.etb-thinker-sketch { position:relative; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 1px #e4e0d6; cursor:default; }
+.etb-thinker-initial { position:absolute; inset:0; display:grid; place-items:center; font:italic 400 4.2rem/1 Georgia,serif; color:#c9cfd2; }
+.etb-thinker-face { display:block; width:100%; height:100%; border-radius:50%; }
 .etb-thinker.is-armed .etb-thinker-face {
   -webkit-mask-image:linear-gradient(115deg,#000 42%,transparent 58%); mask-image:linear-gradient(115deg,#000 42%,transparent 58%);
-  -webkit-mask-size:280% 100%; mask-size:280% 100%;
-  -webkit-mask-position:100% 0; mask-position:100% 0;
+  -webkit-mask-size:280% 100%; mask-size:280% 100%; -webkit-mask-position:100% 0; mask-position:100% 0;
   filter:contrast(.55) brightness(1.15);
 }
 .etb-thinker.is-drawn .etb-thinker-face {
   transition:-webkit-mask-position 1.7s cubic-bezier(.45,.05,.3,1), mask-position 1.7s cubic-bezier(.45,.05,.3,1), filter 1.2s ease 1.1s;
   -webkit-mask-position:0 0; mask-position:0 0; filter:none;
 }
-.has-face .th-ink { transition-delay:calc(1.2s + var(--d,0) * .6s) !important; }
+
+/* ---------- How to remember: the mental anchor, drawn as the reader reaches it ---------- */
+.etb-thinker-anchor { display:flex; gap:.85rem; align-items:center; margin:0; padding-top:.7rem; border-top:1px solid var(--th-line); }
+.etb-thinker-anchor-sketch { flex:0 0 92px; width:92px; height:92px; cursor:pointer; }
+.etb-thinker-anchor-sketch svg { display:block; width:100%; height:100%; overflow:visible; }
+.etb-thinker-anchor p { margin:0; font:400 .98rem/1.5 Georgia,"Times New Roman",serif; color:#2c3a43; }
+.etb-thinker-anchor p b { display:block; margin-bottom:.15rem; font:700 .64rem/1.3 Arial,Helvetica,sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--th-accent); }
 @media (prefers-reduced-motion: reduce) {
   .etb-thinker.is-armed .etb-thinker-face { -webkit-mask-image:none; mask-image:none; filter:none; }
 }
-
 
 .etb-thinker-credit { margin:-.35rem 0 0; font:400 .62rem/1.3 Arial,Helvetica,sans-serif; color:#8a969d; text-align:center; }
 /* Faces on the book-wide map */
@@ -237,15 +238,15 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
 <header class="masthead">
   <p class="eyebrow">Box master · new format · prototype for review · December 12, 2026</p>
   <h1>Key Thinker</h1>
-  <p>A card that teaches a name the first time a chapter leans on it: who the person was, the one idea to remember them by, the terms that come from them, any Nobel (and what it was for), and the person students most often mix them up with. In Econ, a small map shows where the thinker sits from pro-market to market-critical, and whether they came from economics or another field.</p>
-  <p>Three samples below, each shown in its chapter's reader styling. The sketch draws itself once when the card scrolls into view. Tap a sketch to replay it.</p>
+  <p>A card that teaches a name the first time a chapter leans on it: who the person was, the one idea to remember them by, the terms that come from them, any Nobel (and what it was for), and a “How to remember” mental anchor: one picture and one line, with the picture drawing itself as the reader reaches it. In Econ, a small map shows where the thinker sits from pro-market to market-critical, and whether they came from economics or another field.</p>
+  <p>Three samples below, each shown in its chapter's reader styling. The face appears as the card scrolls into view. The “How to remember” sketch at the bottom draws itself once the reader reaches it. Tap a sketch to replay it.</p>
   <button class="replay-all" type="button" id="replayAll">Replay all animations</button>
 </header>
 
 <!-- ======================= LEARNING · ERIKSON ======================= -->
 <section class="demo">
   <h2>Learning, Chapter 14 · Erik Erikson</h2>
-  <p class="why">Placed inside Concept 1 (Erikson’s Psychosocial Stages), right after the paragraph that introduces him. The “Don’t confuse with” line points to Marcia and Cooley, who come later in the same chapter.</p>
+  <p class="why">Placed inside Concept 1 (Erikson’s Psychosocial Stages), right after the paragraph that introduces him. </p>
   <div class="page page--learning">
     <div class="concept-head"><small>Major concept 1 · Who am I becoming?</small><h3>Erikson’s Psychosocial Stages</h3></div>
     <div class="prose"><p>Erik Erikson proposed that identity is built across a lifetime through eight sequential psychosocial crises, each one a tension between the individual’s inner needs and the demands of the surrounding social world. Successfully navigating each stage produces a psychological virtue.</p></div>
@@ -253,8 +254,25 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
     <aside class="etb-thinker etb-thinker--learning" aria-labelledby="th-erikson">
       <p class="etb-thinker-label">Key thinker</p>
       <div class="etb-thinker-side">
-        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/erikson.webp" role="img" aria-label="Sketch: a staircase of eight steps with a small figure standing on the fifth, a question mark above.">
-          <svg viewBox="0 0 160 160">
+        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/erikson.webp" data-name="Erik Erikson" aria-hidden="true"><span class="etb-thinker-initial">E</span></div>
+      </div>
+      <div class="etb-thinker-main">
+        <h4 class="etb-thinker-name" id="th-erikson">Erik Erikson</h4>
+        <p class="etb-thinker-meta">1902–1994 · Psychologist and psychoanalyst · German-born American</p>
+        <p class="etb-thinker-idea">Identity is built across a whole life, in eight stages, and each stage turns on a tension between what a person needs and what their world asks of them.</p>
+        <div class="etb-thinker-honor etb-thinker-honor--plain">
+          <svg viewBox="0 0 34 34" aria-hidden="true"><g class="medal"><circle cx="17" cy="17" r="13" fill="#fff" stroke="#2c6188" stroke-width="2"/><path d="M11 13 h12 M11 17.5 h12 M11 22 h8" stroke="#2c6188" stroke-width="1.8" stroke-linecap="round"/></g></svg>
+          <span><b>Pulitzer Prize, 1970 </b>for<i> Gandhi’s Truth, </i>his book on Gandhi’s life. (It also won the National Book Award.)</span>
+        </div>
+        <ul class="etb-thinker-facts">
+          <li><b>Known for: </b>the eight psychosocial stages, and coining the phrase<i> identity crisis.</i></li>
+          <li><b>Why teachers care: </b>Stage 5, Identity vs. Role Confusion, is the stage most of your secondary students are living in.</li>
+          <li><b>The story: </b>born Erik Salomonsen and raised Erik Homburger, he chose the name Erikson himself when he became a U.S. citizen in 1939.</li>
+        </ul>
+        <div class="etb-thinker-terms"><span>Terms</span><a href="#">Psychosocial stages</a><a href="#">Identity vs. role confusion</a><a href="#">Identity crisis</a></div>
+        <div class="etb-thinker-anchor">
+          <div class="etb-thinker-anchor-sketch" role="img" aria-label="Sketch: a staircase of eight steps with a small figure standing on the fifth, a question mark above.">
+            <svg viewBox="0 0 160 160">
             <defs>
               <filter id="pencil-erikson"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
               <pattern id="hatch-erikson" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2f3a42" stroke-width=".8"/></pattern>
@@ -273,23 +291,9 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
             <text class="th-text th-fade" x="60" y="44">?</text>
             <text class="th-fade" x="80" y="128" text-anchor="middle" style="font:700 10px Arial,sans-serif;fill:#8a6213">5</text>
           </svg>
+          </div>
+          <p><b>How to remember</b>Picture eight stairs, with your students standing on the fifth and asking, “Who am I?”</p>
         </div>
-      </div>
-      <div class="etb-thinker-main">
-        <h4 class="etb-thinker-name" id="th-erikson">Erik Erikson</h4>
-        <p class="etb-thinker-meta">1902–1994 · Psychologist and psychoanalyst · German-born American</p>
-        <p class="etb-thinker-idea">Identity is built across a whole life, in eight stages, and each stage turns on a tension between what a person needs and what their world asks of them.</p>
-        <div class="etb-thinker-honor etb-thinker-honor--plain">
-          <svg viewBox="0 0 34 34" aria-hidden="true"><g class="medal"><circle cx="17" cy="17" r="13" fill="#fff" stroke="#2c6188" stroke-width="2"/><path d="M11 13 h12 M11 17.5 h12 M11 22 h8" stroke="#2c6188" stroke-width="1.8" stroke-linecap="round"/></g></svg>
-          <span><b>Pulitzer Prize, 1970 </b>for<i> Gandhi’s Truth, </i>his book on Gandhi’s life. (It also won the National Book Award.)</span>
-        </div>
-        <ul class="etb-thinker-facts">
-          <li><b>Known for: </b>the eight psychosocial stages, and coining the phrase<i> identity crisis.</i></li>
-          <li><b>Why teachers care: </b>Stage 5, Identity vs. Role Confusion, is the stage most of your secondary students are living in.</li>
-          <li><b>The story: </b>born Erik Salomonsen and raised Erik Homburger, he chose the name Erikson himself when he became a U.S. citizen in 1939.</li>
-        </ul>
-        <div class="etb-thinker-terms"><span>Terms</span><a href="#">Psychosocial stages</a><a href="#">Identity vs. role confusion</a><a href="#">Identity crisis</a></div>
-        <p class="etb-thinker-confuse"><b>Don’t confuse with</b> James Marcia, who took Erikson’s Stage 5 and split it into four identity statuses, or Charles Cooley, whose “looking-glass self” is about how other people’s views shape us.</p>
       </div>
     </aside>
 
@@ -308,30 +312,7 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
     <aside class="etb-thinker" aria-labelledby="th-pigou">
       <p class="etb-thinker-label">Key thinker</p>
       <div class="etb-thinker-side">
-        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/pigou.webp" role="img" aria-label="Sketch: a smokestack whose smoke carries a hanging price tag.">
-          <svg viewBox="0 0 160 160">
-            <defs>
-              <filter id="pencil-pigou"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
-              <pattern id="hatch-pigou" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2f3a42" stroke-width=".8"/></pattern>
-            </defs>
-            <circle class="th-paper" cx="80" cy="80" r="76"/>
-            <g filter="url(#pencil-pigou)">
-              <path class="th-hatch th-fade" fill="url(#hatch-pigou)" d="M30 132 V104 L46 96 V104 L62 96 V132 Z"/>
-              <path class="th-ink" pathLength="1" d="M10 132.5 H150"/>
-              <!-- factory and stack -->
-              <path class="th-ink" pathLength="1" style="--d:.1" d="M30 132 V104 L46 96 V104 L62 96 V104 L66 104 V60 H80 V132"/>
-              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.3" d="M66 68 H80 M66 76 H80"/>
-              <!-- smoke drifting right -->
-              <path class="th-ink" pathLength="1" style="--d:.45" d="M73 58 C66 48 76 40 84 44 C88 34 102 34 104 44 C114 40 124 48 118 56 C126 60 122 70 112 68"/>
-              <!-- string and tag -->
-              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.8" d="M110 67 L114 82"/>
-              <rect class="th-gold th-fade" x="103" y="82" width="26" height="34" rx="3" transform="rotate(-12 116 99)"/>
-              <path class="th-gold-ink" pathLength="1" d="M107 84 L125 80 L131 112 L113 116 Z" />
-              <circle class="th-ink th-ink--fine" pathLength="1" style="--d:.9" cx="116" cy="86.5" r="2"/>
-            </g>
-            <text class="th-text th-text--gold th-fade" x="112" y="108" transform="rotate(-12 118 102)">$</text>
-          </svg>
-        </div>
+        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/pigou.webp" data-name="Arthur Cecil Pigou" aria-hidden="true"><span class="etb-thinker-initial">P</span></div>
         <figure class="etb-thinker-map" aria-label="Where Pigou sits: an economist, leaning market-critical. Coase, an economist leaning pro-market, is shown for contrast.">
           <svg viewBox="0 0 160 112">
             <rect class="th-map-frame" x="10" y="10" width="140" height="84" rx="4"/>
@@ -361,7 +342,33 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
           <li><b>Why he’s market-critical here: </b>he showed a specific way markets fail and a specific fix. He didn’t reject markets; he said prices can lie.</li>
         </ul>
         <div class="etb-thinker-terms"><span>Terms</span><a href="#">Pigouvian tax</a><a href="#">Pigouvian subsidy</a><a href="#">Internalize an externality</a></div>
-        <p class="etb-thinker-confuse"><b>Don’t confuse with</b> Ronald Coase. Pigou fixes a harm with a tax set by government. Coase asks whether the two sides can bargain it away themselves.</p>
+        <div class="etb-thinker-anchor">
+          <div class="etb-thinker-anchor-sketch" role="img" aria-label="Sketch: a smokestack whose smoke carries a hanging price tag.">
+            <svg viewBox="0 0 160 160">
+            <defs>
+              <filter id="pencil-pigou"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+              <pattern id="hatch-pigou" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2f3a42" stroke-width=".8"/></pattern>
+            </defs>
+            <circle class="th-paper" cx="80" cy="80" r="76"/>
+            <g filter="url(#pencil-pigou)">
+              <path class="th-hatch th-fade" fill="url(#hatch-pigou)" d="M30 132 V104 L46 96 V104 L62 96 V132 Z"/>
+              <path class="th-ink" pathLength="1" d="M10 132.5 H150"/>
+              <!-- factory and stack -->
+              <path class="th-ink" pathLength="1" style="--d:.1" d="M30 132 V104 L46 96 V104 L62 96 V104 L66 104 V60 H80 V132"/>
+              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.3" d="M66 68 H80 M66 76 H80"/>
+              <!-- smoke drifting right -->
+              <path class="th-ink" pathLength="1" style="--d:.45" d="M73 58 C66 48 76 40 84 44 C88 34 102 34 104 44 C114 40 124 48 118 56 C126 60 122 70 112 68"/>
+              <!-- string and tag -->
+              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.8" d="M110 67 L114 82"/>
+              <rect class="th-gold th-fade" x="103" y="82" width="26" height="34" rx="3" transform="rotate(-12 116 99)"/>
+              <path class="th-gold-ink" pathLength="1" d="M107 84 L125 80 L131 112 L113 116 Z" />
+              <circle class="th-ink th-ink--fine" pathLength="1" style="--d:.9" cx="116" cy="86.5" r="2"/>
+            </g>
+            <text class="th-text th-text--gold th-fade" x="112" y="108" transform="rotate(-12 118 102)">$</text>
+          </svg>
+          </div>
+          <p><b>How to remember</b>Picture a price tag hanging from the smoke. The tax writes the harm into the price.</p>
+        </div>
       </div>
     </aside>
 
@@ -374,31 +381,7 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
     <aside class="etb-thinker" aria-labelledby="th-coase">
       <p class="etb-thinker-label">Key thinker</p>
       <div class="etb-thinker-side">
-        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/coase.webp" role="img" aria-label="Sketch: a factory and a house with arrows between them and a dollar sign, a bargain between neighbors.">
-          <svg viewBox="0 0 160 160">
-            <defs>
-              <filter id="pencil-coase"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
-              <pattern id="hatch-coase" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2f3a42" stroke-width=".8"/></pattern>
-            </defs>
-            <circle class="th-paper" cx="80" cy="80" r="76"/>
-            <g filter="url(#pencil-coase)">
-              <path class="th-hatch th-fade" fill="url(#hatch-coase)" d="M16 132 V106 L28 99 V106 L40 99 V106 L52 99 V132 Z"/>
-              <path class="th-ink" pathLength="1" d="M8 132.5 H152"/>
-              <!-- factory -->
-              <path class="th-ink" pathLength="1" style="--d:.1" d="M16 132 V106 L28 99 V106 L40 99 V106 L52 99 V132 M42 99 V78 H50 V99"/>
-              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.35" d="M46 76 C40 68 48 62 54 66 C58 58 70 60 68 68"/>
-              <!-- house -->
-              <path class="th-ink" pathLength="1" style="--d:.2" d="M108 132 V104 H142 V132 M104 106 L125 86 L146 106 M120 132 V118 H130 V132"/>
-              <rect class="th-hatch th-fade" fill="url(#hatch-coase)" x="108" y="104" width="34" height="28" opacity=".25"/>
-              <!-- the bargain -->
-              <path class="th-ink" pathLength="1" style="--d:.6" d="M58 94 C70 80 90 80 102 94 M97 91 L102 94 L101 88"/>
-              <path class="th-ink" pathLength="1" style="--d:.75" d="M102 114 C90 126 70 126 58 114 M63 117 L58 114 L59 120"/>
-              <circle class="th-gold th-fade" cx="80" cy="104" r="10"/>
-              <circle class="th-gold-ink" pathLength="1" cx="80" cy="104" r="10"/>
-            </g>
-            <text class="th-text th-text--gold th-fade" x="74.5" y="111">$</text>
-          </svg>
-        </div>
+        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/coase.webp" data-name="Ronald Coase" aria-hidden="true"><span class="etb-thinker-initial">C</span></div>
         <figure class="etb-thinker-map" aria-label="Where Coase sits: an economist, leaning pro-market. Pigou, an economist leaning market-critical, is shown for contrast.">
           <svg viewBox="0 0 160 112">
             <rect class="th-map-frame" x="10" y="10" width="140" height="84" rx="4"/>
@@ -428,7 +411,34 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
           <li><b>The story: </b>he was still working on new research when he died at 102.</li>
         </ul>
         <div class="etb-thinker-terms"><span>Terms</span><a href="#">Coase theorem</a><a href="#">Transaction costs</a><a href="#">Property rights</a></div>
-        <p class="etb-thinker-confuse"><b>Don’t confuse with</b> A. C. Pigou. Coase asks whether the two sides can bargain a harm away. Pigou fixes it with a tax set by government.</p>
+        <div class="etb-thinker-anchor">
+          <div class="etb-thinker-anchor-sketch" role="img" aria-label="Sketch: a factory and a house with arrows between them and a dollar sign, a bargain between neighbors.">
+            <svg viewBox="0 0 160 160">
+            <defs>
+              <filter id="pencil-coase"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+              <pattern id="hatch-coase" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="5" stroke="#2f3a42" stroke-width=".8"/></pattern>
+            </defs>
+            <circle class="th-paper" cx="80" cy="80" r="76"/>
+            <g filter="url(#pencil-coase)">
+              <path class="th-hatch th-fade" fill="url(#hatch-coase)" d="M16 132 V106 L28 99 V106 L40 99 V106 L52 99 V132 Z"/>
+              <path class="th-ink" pathLength="1" d="M8 132.5 H152"/>
+              <!-- factory -->
+              <path class="th-ink" pathLength="1" style="--d:.1" d="M16 132 V106 L28 99 V106 L40 99 V106 L52 99 V132 M42 99 V78 H50 V99"/>
+              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.35" d="M46 76 C40 68 48 62 54 66 C58 58 70 60 68 68"/>
+              <!-- house -->
+              <path class="th-ink" pathLength="1" style="--d:.2" d="M108 132 V104 H142 V132 M104 106 L125 86 L146 106 M120 132 V118 H130 V132"/>
+              <rect class="th-hatch th-fade" fill="url(#hatch-coase)" x="108" y="104" width="34" height="28" opacity=".25"/>
+              <!-- the bargain -->
+              <path class="th-ink" pathLength="1" style="--d:.6" d="M58 94 C70 80 90 80 102 94 M97 91 L102 94 L101 88"/>
+              <path class="th-ink" pathLength="1" style="--d:.75" d="M102 114 C90 126 70 126 58 114 M63 117 L58 114 L59 120"/>
+              <circle class="th-gold th-fade" cx="80" cy="104" r="10"/>
+              <circle class="th-gold-ink" pathLength="1" cx="80" cy="104" r="10"/>
+            </g>
+            <text class="th-text th-text--gold th-fade" x="74.5" y="111">$</text>
+          </svg>
+          </div>
+          <p><b>How to remember</b>Picture two neighbors trading across the fence. With clear rights and cheap bargaining, they settle it themselves.</p>
+        </div>
       </div>
     </aside>
   </div>
@@ -438,7 +448,7 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
 <!-- ======================= ECON · FRIEDMAN + AKERLOF (PORTRAITS) ======================= -->
 <section class="demo">
   <h2>Portrait cards · Milton Friedman (Ch 6) and George Akerlof (Ch 20)</h2>
-  <p class="why">These use your AI-generated sketches, cropped, tinted, and circled by the converter so they match the set. The face sweeps in, then the idea sketch draws itself in the stamp (a wallet for Friedman’s “your own money” idea, a lemon on a used car for Akerlof). Friedman’s card would sit with the negative income tax in Chapter 6, and Akerlof’s in the asymmetric-information concept of Chapter 20.</p>
+  <p class="why">These use your AI-generated sketches, cropped, tinted, and circled by the converter so they match the set. The face sweeps in with the card. The mental anchor at the bottom (a wallet for Friedman’s “your own money” idea, a lemon on a used car for Akerlof) draws itself when the reader gets there. Friedman’s card would sit with the negative income tax in Chapter 6, and Akerlof’s in the asymmetric-information concept of Chapter 20.</p>
   <div class="page page--econ">
     <div class="concept-head"><small>Chapter 6 · In-kind or cash?</small><h3>The Negative Income Tax</h3></div>
     <div class="prose"><p>Friedman’s 1962 proposal: below an income threshold, the tax runs in reverse and the government pays you a fraction of the gap…</p></div>
@@ -446,20 +456,7 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
     <aside class="etb-thinker" aria-labelledby="th-friedman">
       <p class="etb-thinker-label">Key thinker</p>
       <div class="etb-thinker-side">
-        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/friedman.webp" role="img" aria-label="Pencil portrait of Milton Friedman, with a small sketch of a wallet.">
-          <svg viewBox="0 0 160 160">
-            <defs><filter id="pencil-friedman"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
-            <circle class="th-paper" cx="80" cy="80" r="76"/>
-            <g filter="url(#pencil-friedman)">
-              <path class="th-ink" pathLength="1" d="M34 62 H120 Q128 62 128 70 V118 Q128 126 120 126 H40 Q32 126 32 118 V70 Q32 62 40 62 Z"/>
-              <path class="th-ink" pathLength="1" style="--d:.3" d="M38 62 L104 40 L112 62"/>
-              <path class="th-ink" pathLength="1" style="--d:.5" d="M128 82 H104 Q96 82 96 90 V98 Q96 106 104 106 H128"/>
-              <circle class="th-gold th-fade" cx="108" cy="94" r="5"/>
-              <circle class="th-gold-ink" pathLength="1" cx="108" cy="94" r="5"/>
-            </g>
-            <text class="th-text th-fade" x="58" y="104">$</text>
-          </svg>
-        </div>
+        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/friedman.webp" data-name="Milton Friedman" aria-hidden="true"><span class="etb-thinker-initial">F</span></div>
         <p class="etb-thinker-credit">Portrait: AI-generated sketch</p>
         <figure class="etb-thinker-map" aria-label="Where Friedman sits: an economist, strongly pro-market. Stiglitz, an economist leaning market-critical, is shown for contrast.">
           <svg viewBox="0 0 160 112">
@@ -490,7 +487,23 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
           <li><b>Why he’s pro-market here: </b>even to help the poor, he wanted to give people cash and let them choose, rather than design programs for them.</li>
         </ul>
         <div class="etb-thinker-terms"><span>Terms</span><a href="#">Negative income tax</a><a href="#">School vouchers</a><a href="#">Occupational licensing</a></div>
-        <p class="etb-thinker-confuse"><b>Don’t confuse with</b> David Friedman, his son, also an economist. David’s story about Iowa’s “car farms” is the one in Chapter 8.</p>
+        <div class="etb-thinker-anchor">
+          <div class="etb-thinker-anchor-sketch" role="img" aria-label="Sketch: a wallet.">
+            <svg viewBox="0 0 160 160">
+            <defs><filter id="pencil-friedman"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+            <circle class="th-paper" cx="80" cy="80" r="76"/>
+            <g filter="url(#pencil-friedman)">
+              <path class="th-ink" pathLength="1" d="M34 62 H120 Q128 62 128 70 V118 Q128 126 120 126 H40 Q32 126 32 118 V70 Q32 62 40 62 Z"/>
+              <path class="th-ink" pathLength="1" style="--d:.3" d="M38 62 L104 40 L112 62"/>
+              <path class="th-ink" pathLength="1" style="--d:.5" d="M128 82 H104 Q96 82 96 90 V98 Q96 106 104 106 H128"/>
+              <circle class="th-gold th-fade" cx="108" cy="94" r="5"/>
+              <circle class="th-gold-ink" pathLength="1" cx="108" cy="94" r="5"/>
+            </g>
+            <text class="th-text th-fade" x="58" y="104">$</text>
+          </svg>
+          </div>
+          <p><b>How to remember</b>Picture a wallet. Nobody spends money as carefully as they spend their own on themselves.</p>
+        </div>
       </div>
     </aside>
 
@@ -502,22 +515,7 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
     <aside class="etb-thinker" aria-labelledby="th-akerlof">
       <p class="etb-thinker-label">Key thinker</p>
       <div class="etb-thinker-side">
-        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/akerlof.webp" role="img" aria-label="Pencil portrait of George Akerlof, with a small sketch of a lemon on a used car.">
-          <svg viewBox="0 0 160 160">
-            <defs><filter id="pencil-akerlof"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
-            <circle class="th-paper" cx="80" cy="80" r="76"/>
-            <g filter="url(#pencil-akerlof)">
-              <path class="th-ink" pathLength="1" d="M10 128.5 H150"/>
-              <path class="th-ink" pathLength="1" style="--d:.1" d="M18 112 V100 Q18 94 26 93 L44 90 L58 74 Q62 70 70 70 H100 Q108 70 112 76 L122 90 L136 93 Q142 95 142 102 V112 H126 M98 112 H64 M36 112 H18"/>
-              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.35" d="M62 90 L70 77 H84 V90 Z M90 90 V77 H100 Q104 77 106 80 L112 90 Z"/>
-              <circle class="th-ink" pathLength="1" style="--d:.45" cx="50" cy="114" r="11"/>
-              <circle class="th-ink" pathLength="1" style="--d:.5" cx="112" cy="114" r="11"/>
-              <path class="th-gold th-fade" d="M66 52 C70 38 96 36 102 50 C104 56 98 64 84 64 C72 64 64 60 66 52 Z"/>
-              <path class="th-gold-ink" pathLength="1" d="M62 52 Q64 50 66 51 C70 38 96 36 102 50 Q105 50 106 53 Q103 55 101 55 C98 62 90 64 84 64 C74 64 66 60 66 54 Z"/>
-              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.9" d="M84 37 Q86 30 92 28"/>
-            </g>
-          </svg>
-        </div>
+        <div class="etb-thinker-sketch" data-face="../../thinker/portraits/akerlof.webp" data-name="George Akerlof" aria-hidden="true"><span class="etb-thinker-initial">A</span></div>
         <p class="etb-thinker-credit">Portrait: AI-generated sketch</p>
         <figure class="etb-thinker-map" aria-label="Where Akerlof sits: an economist, leaning market-critical. Friedman, an economist strongly pro-market, is shown for contrast.">
           <svg viewBox="0 0 160 112">
@@ -548,7 +546,25 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
           <li><b>The story: </b>he wrote the 13-page lemons paper in his first year as an assistant professor at Berkeley, in 1966–67.</li>
         </ul>
         <div class="etb-thinker-terms"><span>Terms</span><a href="#">Asymmetric information</a><a href="#">Adverse selection</a><a href="#">Lemons problem</a></div>
-        <p class="etb-thinker-confuse"><b>Don’t confuse with</b> Joseph Stiglitz, who shared his Nobel. Akerlof showed why markets with hidden quality unravel. Stiglitz showed how the side that knows less can screen the other.</p>
+        <div class="etb-thinker-anchor">
+          <div class="etb-thinker-anchor-sketch" role="img" aria-label="Sketch: a lemon on a used car.">
+            <svg viewBox="0 0 160 160">
+            <defs><filter id="pencil-akerlof"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs>
+            <circle class="th-paper" cx="80" cy="80" r="76"/>
+            <g filter="url(#pencil-akerlof)">
+              <path class="th-ink" pathLength="1" d="M10 128.5 H150"/>
+              <path class="th-ink" pathLength="1" style="--d:.1" d="M18 112 V100 Q18 94 26 93 L44 90 L58 74 Q62 70 70 70 H100 Q108 70 112 76 L122 90 L136 93 Q142 95 142 102 V112 H126 M98 112 H64 M36 112 H18"/>
+              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.35" d="M62 90 L70 77 H84 V90 Z M90 90 V77 H100 Q104 77 106 80 L112 90 Z"/>
+              <circle class="th-ink" pathLength="1" style="--d:.45" cx="50" cy="114" r="11"/>
+              <circle class="th-ink" pathLength="1" style="--d:.5" cx="112" cy="114" r="11"/>
+              <path class="th-gold th-fade" d="M66 52 C70 38 96 36 102 50 C104 56 98 64 84 64 C72 64 64 60 66 52 Z"/>
+              <path class="th-gold-ink" pathLength="1" d="M62 52 Q64 50 66 51 C70 38 96 36 102 50 Q105 50 106 53 Q103 55 101 55 C98 62 90 64 84 64 C74 64 66 60 66 54 Z"/>
+              <path class="th-ink th-ink--fine" pathLength="1" style="--d:.9" d="M84 37 Q86 30 92 28"/>
+            </g>
+          </svg>
+          </div>
+          <p><b>How to remember</b>Picture a lemon on a used car. If only the seller knows which cars are lemons, buyers treat every car like one.</p>
+        </div>
       </div>
     </aside>
   </div>
@@ -586,13 +602,13 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
   <h3>What every card has</h3>
   <table>
     <tr><th>Part</th><th>What goes in it</th><th>Both books?</th></tr>
-    <tr><td>Sketch</td><td>A pencil sketch that draws itself once on screen. In this prototype it pictures the idea (the eight stairs, the price tag on the smoke, the bargain between neighbors), not the face.</td><td>Both</td></tr>
+    <tr><td>Portrait</td><td>A pencil-sketch portrait in the circle, made by the converter so the set matches, with a small credit line. Until a thinker has one, the circle shows a quiet initial.</td><td>Both</td></tr>
     <tr><td>Name, years, field</td><td>One line. Field matters in Econ because it drives the map.</td><td>Both</td></tr>
     <tr><td>The big idea</td><td>One sentence a student could say back. It’s the line sort-by-thinker items would test.</td><td>Both</td></tr>
     <tr><td>Honor line</td><td>Nobel first, with what it was for, in plain words. If no Nobel, the top honor (Erikson’s Pulitzer). If neither, a short note when the missing Nobel would puzzle students (Pigou).</td><td>Both</td></tr>
     <tr><td>Two or three facts</td><td>Known for, plus one of: why teachers care, big role, the story.</td><td>Both</td></tr>
     <tr><td>Terms</td><td>The vocabulary that comes from this person, linked to the chapter’s vocabulary cards.</td><td>Both</td></tr>
-    <tr><td>Don’t confuse with</td><td>The person students mix them up with, and the difference in one line.</td><td>Both</td></tr>
+    <tr><td>How to remember</td><td>The mental anchor: one picture of the idea that draws itself when the reader reaches it, and one line that ties the picture to the idea.</td><td>Both</td></tr>
     <tr><td>Mini map</td><td>Pro-market to market-critical, and economist or other field. The chapter’s other boxed thinker shows as a hollow dot.</td><td>Econ only</td></tr>
   </table>
 
@@ -602,12 +618,12 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
     <li><b>Where: </b>inside the concept that teaches the idea, right after the paragraph that introduces the person. One card per person per book. A later chapter that brings them back links to the card.</li>
     <li><b>How it counts: </b>as one of the chapter’s three to five standalone callouts, and it follows the one-main-callout-per-concept and no-adjacent-boxes rules.</li>
     <li><b>Color: </b>graphite ink on warm paper, with the book’s own accent (navy in Learning, teal in Econ). No other box uses graphite, so it doesn’t collide with copper, gold, purple, or red.</li>
-    <li><b>Motion: </b>plays once, about two seconds, and never loops. Off for anyone with reduced motion turned on.</li>
+    <li><b>Motion: </b>the face sweeps in with the card; the anchor sketch draws itself at the end. Each plays once, about two seconds, and never loops. Off for anyone with reduced motion turned on.</li>
   </ul>
 
   <h3>Decisions for you</h3>
   <ol>
-    <li><b>Portraits or idea sketches?</b> The December 12 plan said no portrait. You asked for sketches of each figure. I drew the idea instead of the face, which also gives students a second hook for the idea. If you want faces, the card has room for a portrait you supply (a licensed photo you add, run through the same pencil styling).</li>
+    <li><b>Portraits.</b> Decided: a pencil-sketch face in the circle, with the idea sketch moved to “How to remember” at the end. Still open: checking each AI-generated face against a real photo, and keeping the “AI-generated sketch” credit line.</li>
     <li><b>The Econ y-axis.</b> “Economist or other field” is close to a yes/no, so I drew it as two bands. Another option is the year they did their key work, which turns the map into a timeline from Adam Smith to Ostrom, with field shown by a small label.</li>
     <li><b>Map placement.</b> The mini map’s spot is a judgment call, so the axis needs a one-line definition in the book (how much the person trusts markets to handle problems without outside correction) and you’d sign off on every dot.</li>
     <li><b>Name.</b> “Key Thinker” matches “Key Aphorism.” Other options: “Who Said It,” “Meet the Thinker.”</li>
@@ -666,44 +682,53 @@ section.demo > .why { font:.9rem/1.55 system-ui,sans-serif; color:var(--quiet); 
 })();
 
 
-/* Portraits: if a card names a sketched photo that exists, show the face and shrink the idea sketch to a stamp.
-   (In the book this would be plain markup; the loader just lets the preview pick up new portraits.) */
+/* Portraits: if a card names a sketched photo that loads, show the face in the circle;
+   otherwise the circle keeps a quiet initial. (In the book this would be plain markup.) */
 (function () {
   [].slice.call(document.querySelectorAll(".etb-thinker-sketch[data-face]")).forEach(function (box) {
     var img = new Image();
     img.onload = function () {
-      var svg = box.querySelector("svg");
-      var stamp = document.createElement("div"); stamp.className = "etb-thinker-stamp";
-      box.insertBefore(stamp, svg); stamp.appendChild(svg);
-      img.className = "etb-thinker-face"; img.alt = "";
-      box.insertBefore(img, stamp);
-      box.classList.add("has-face");
+      img.className = "etb-thinker-face"; img.alt = "Pencil portrait of " + box.getAttribute("data-name");
+      box.innerHTML = ""; box.appendChild(img); box.removeAttribute("aria-hidden");
     };
     img.src = box.getAttribute("data-face");
   });
 })();
 
-/* Key Thinker animation: arm every card, draw it once when it scrolls into view, tap the sketch to replay. */
+/* Key Thinker animation. The card (face, medal, map dot) plays when it scrolls into view.
+   The "How to remember" sketch draws itself later, when the reader reaches the bottom of the card.
+   Tap the sketch to replay it. */
 (function () {
-  var cards = [].slice.call(document.querySelectorAll(".etb-thinker"));
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function play(card) {
-    card.classList.remove("is-drawn");
-    void card.offsetWidth;
-    requestAnimationFrame(function () { card.classList.add("is-drawn"); });
+  function replay(el, on) {
+    el.classList.remove(on); void el.offsetWidth;
+    requestAnimationFrame(function () { el.classList.add(on); });
   }
-  cards.forEach(function (card) {
-    card.classList.add("is-armed");
-    var s = card.querySelector(".etb-thinker-sketch");
-    if (s) s.addEventListener("click", function () { play(card); });
+  var cards = [].slice.call(document.querySelectorAll(".etb-thinker"));
+  var sketches = [].slice.call(document.querySelectorAll(".etb-thinker-anchor-sketch"));
+  cards.forEach(function (c) { c.classList.add("is-armed"); });
+  sketches.forEach(function (k) {
+    k.classList.add("sk-armed");
+    k.addEventListener("click", function () { replay(k, "sk-drawn"); });
   });
-  if (reduce || !("IntersectionObserver" in window)) { cards.forEach(function (c) { c.classList.add("is-drawn"); }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } });
-  }, { threshold: .45 });
-  cards.forEach(function (c) { io.observe(c); });
   var btn = document.getElementById("replayAll");
-  if (btn) btn.addEventListener("click", function () { cards.forEach(play); });
+  if (btn) btn.addEventListener("click", function () {
+    cards.forEach(function (c) { replay(c, "is-drawn"); });
+    sketches.forEach(function (k) { replay(k, "sk-drawn"); });
+  });
+  if (reduce || !("IntersectionObserver" in window)) {
+    cards.forEach(function (c) { c.classList.add("is-drawn"); });
+    sketches.forEach(function (k) { k.classList.add("sk-drawn"); });
+    return;
+  }
+  function watch(list, on, threshold) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { replay(e.target, on); io.unobserve(e.target); } });
+    }, { threshold: threshold });
+    list.forEach(function (el) { io.observe(el); });
+  }
+  watch(cards, "is-drawn", .3);
+  watch(sketches, "sk-drawn", 1);
 })();
 </script>
 </body>
