@@ -1,0 +1,8 @@
+{
+  "_how": "One entry per photo in thinker/photos/, keyed by file name without the extension. Only licenses that allow changes: public domain, CC0, CC BY, CC BY-SA. The credit line is what the book shows under the card.",
+  "_example": {
+    "source": "https://commons.wikimedia.org/wiki/File:...",
+    "license": "Public domain",
+    "credit": "Sketch based on a photo by ..., public domain"
+  }
+}
