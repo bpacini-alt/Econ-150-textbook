@@ -4,5 +4,41 @@
     "source": "https://commons.wikimedia.org/wiki/File:...",
     "license": "Public domain",
     "credit": "Sketch based on a photo by ..., public domain"
+  },
+  "friedman": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "sowell": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "bastiat": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "akerlof": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "stiglitz": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "acemoglu": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
   }
 }

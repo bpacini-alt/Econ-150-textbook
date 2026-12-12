@@ -13,6 +13,9 @@ Usage (from the repository root):
     python3 thinker/sketch_portrait.py pigou --crop 0.5,0.32,0.55
         (--crop x,y,size as fractions of the photo: the face's centre and the
          square's width. Use it when the automatic crop picks the wrong spot.)
+    python3 thinker/sketch_portrait.py friedman --sketched
+        (the source is already a drawing, such as an AI-generated sketch: keep its
+         lines and only crop, tint, and circle it so it matches the set)
 
 Input:  thinker/photos/<slug>.jpg|.jpeg|.png|.webp   (the original photo)
 Output: thinker/portraits/<slug>.webp                (600 x 600, transparent corners)
@@ -132,6 +135,11 @@ def sketch(img, seed=7):
     grain = rng.normal(0, 0.025, value.shape).astype(np.float32)
     value = np.clip(value + cv2.GaussianBlur(grain, (0, 0), 0.8), 0, 1)
 
+    return finish(value, rng)
+
+
+def finish(value, rng):
+    """Tint a 0-1 value map (1 = paper) graphite on warm paper and fade it into a circle."""
     rgb = GRAPHITE + (PAPER - GRAPHITE) * value[..., None]
 
     # Circle with a soft, slightly uneven edge, like a vignette drawn by hand.
@@ -147,10 +155,22 @@ def sketch(img, seed=7):
     return out
 
 
+def already_sketched(img, seed=7):
+    """For a portrait that is already a drawing: keep its lines, match the set's tint and circle."""
+    rng = np.random.default_rng(seed)
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
+    # Stretch so the paper reads as paper and the darkest lines as full graphite.
+    lo, hi = np.percentile(gray, 1.5), np.percentile(gray, 92)
+    value = np.clip((gray - lo) / max(hi - lo, 1), 0, 1) ** 1.1
+    return finish(value, rng)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("names", nargs="*", help="file names (without extension) in thinker/photos/")
     ap.add_argument("--crop", help="x,y,size as fractions of the photo")
+    ap.add_argument("--sketched", action="store_true",
+                    help="the source is already a drawing: crop, tint and circle it without re-sketching")
     args = ap.parse_args()
 
     credits = json.loads(CREDITS.read_text()) if CREDITS.exists() else {}
@@ -170,7 +190,8 @@ def main():
         if img is None:
             print("  could not read this file; skipped")
             continue
-        result = sketch(crop_square(img, crop))
+        square = crop_square(img, crop)
+        result = already_sketched(square) if args.sketched else sketch(square)
         dest = OUT / f"{p.stem}.webp"
         cv2.imwrite(str(dest), result, [cv2.IMWRITE_WEBP_QUALITY, 88])
         print(f"  -> {dest.relative_to(HERE.parent)}")
