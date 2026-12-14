@@ -154,12 +154,12 @@ Benjamin's direction: a good homo sapiens can learn from homo economicus, but be
 
 ## Learning 7–9, 14–15 and Econ 7, 9, 12–13 — December 14, 2026
 
-Wording collected for the December placement review.
+Wording collected for the December placement review. Learning 7–9 and 14–15 were published in [Learning #294](https://github.com/bpacini-alt/edcor-310-textbook/pull/294) (merged December 14, 2026), with each card's source in its Learn more toggle.
 
 | Chapter | Wording | Provenance |
 | --- | --- | --- |
 | Learning 7 | “Relief today can reinforce tomorrow’s avoidance.” | Original formulation informed by [Krypotos et al. (2015)](https://doi.org/10.3389/fnbeh.2015.00189). |
-| Learning 8 | “The happiness we make is as real as the happiness we hoped for.” | Adapted from [Dan Gilbert’s TED2004 talk](https://rosetta.to/u/ted/why-are-we-happy-why-aren-t-we-happy-dan-gilbert?t=572). The card’s source note quotes “every bit as real and enduring.” |
+| Learning 8 | “The happiness we make is as real as the happiness we hoped for.” | Adapted from [Dan Gilbert’s TED2004 talk](https://www.ted.com/talks/dan_gilbert_the_surprising_science_of_happiness). The card’s Learn more note quotes “every bit as real and enduring.” |
 | Learning 9 | “A secure base lets children venture out knowing they’ll be welcomed back.” | Adapted from [John Bowlby, *A Secure Base* (1988), p. 11](https://www.increaseproject.eu/images/DOWNLOADS/IO2/HU/CURR_M4-A13_Bowlby_%28EN-only%29_20170920_HU_final.pdf#page=13). |
 | Learning 14 | “Commitment brings structure and joy, but you’re still allowed a second date before you get engaged.” | Benjamin’s dating analogy, informed by [James Marcia (1966)](https://pubmed.ncbi.nlm.nih.gov/5939604/). Uses Benjamin’s latest wording. |
 | Learning 15 | “In some personality tests, everyone gets the same result. You’re unique, like everyone else.” | Benjamin’s wording, inspired by [Bertram Forer (1949)](https://doi.org/10.1037/h0059240). |
