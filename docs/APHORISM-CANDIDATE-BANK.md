@@ -6,6 +6,13 @@
 
 **Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
 
+## Learning 4–5: approved wording in review
+
+[Learning #288](https://github.com/bpacini-alt/edcor-310-textbook/pull/288) places these cards for review.
+
+- **Learning 4, Evidence-Based Practice.** “Under what conditions will this work?” is Dylan Wiliam’s wording in [“Improving Learning in Science With Formative Assessment”](https://discovery.ucl.ac.uk/id/eprint/1507211/) (2008), p. 14. The card follows the scripted reading program example in Concept 1. The previously approved “Judge outcomes, not intentions.” is a paraphrase of [Thomas Sowell](https://townhall.com/columnists/thomassowell/2015/07/14/is-the-civil-war-over-n2024855) and follows the decoding case in Concept 5.
+- **Learning 5, Statistical Significance.** “The Earth Is Round (*p* < .05)” is the title of [Jacob Cohen’s 1994 article](https://doi.org/10.1037/0003-066X.49.12.997). The card follows the mindfulness example and the common p-value misconception in Concept 3.
+
 ## Learning 1–2: approvals and placements — December 5, 2026
 
 Benjamin chose these six lines during the Chapter 1–2 revision and they are live. They went in with Mayleigh's revised chapters, [Learning #209](https://github.com/bpacini-alt/edcor-310-textbook/pull/209) (Chapter 1) and [Learning #210](https://github.com/bpacini-alt/edcor-310-textbook/pull/210) (Chapter 2), both merged December 5. Each chapter has three cards, the ceiling, and a matching recap after its synthesis; the build's aphorism check passes.
