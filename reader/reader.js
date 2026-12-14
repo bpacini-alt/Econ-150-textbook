@@ -626,6 +626,9 @@
   const focusHint = settingsDialog?.querySelector('#focus-description');
   focusHint?.after(darkLabel);
   darkBox.checked = read(darkKey, true) !== false;
+  // A chapter still waiting for Benjamin's final review opens plain: the build marks it with
+  // data-dark-opening="off" on this script. Turning the fade on is the sign the chapter is done.
+  const fadeHeld = script?.dataset.darkOpening === 'off';
   darkBox.addEventListener('change', () => { write(darkKey, darkBox.checked); applyHook(); });
 
   /* ── Sections: the same list the outline shows ───────────────────── */
@@ -665,9 +668,9 @@
   const banner = opening?.querySelector('.chapter-banner');
   const ret = chapter.querySelector('.chapter-return');
   const hasImage = Boolean(banner?.querySelector('.chapter-banner-art'));
-  darkLabel.hidden = !hook;
+  darkLabel.hidden = !hook || fadeHeld;
   function applyHook() {
-    root.dataset.hook = hook && darkBox.checked ? 'dark' : 'plain';
+    root.dataset.hook = hook && darkBox.checked && !fadeHeld ? 'dark' : 'plain';
     sizeHold();
     paint();
   }
