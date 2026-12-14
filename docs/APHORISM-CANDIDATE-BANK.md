@@ -152,6 +152,18 @@ Benjamin's direction: a good homo sapiens can learn from homo economicus, but be
 
 > Homo economicus has something to teach homo sapiens: count the costs, compare alternatives, and think beyond the next temptation. Those habits can help us pursue what matters to us more consistently. But a model of consistent choice cannot tell us what is worth choosing. Thaler's prediction is that our models will become more human. Our aim is to help human beings choose more wisely, without mistaking the model for the whole person.
 
+## Econ 3, 5, 11, 18, and 19 approvals — December 14, 2026
+
+| Chapter | Approved wording | Source and placement |
+| --- | --- | --- |
+| Econ 3 | “A price is a signal wrapped in an incentive.” | Existing textbook and memorization-quiz wording. Place with the price signal and incentive discussion. |
+| Econ 5 | “The tailor does not attempt to make his own shoes, but buys them of the shoemaker.” | Adam Smith, [*The Wealth of Nations*, Book IV, Chapter II](https://pressbooks.library.torontomu.ca/wealthofnations/chapter/2-4/). Place with specialization and explain comparative costs in the note. |
+| Econ 11 | “Profit is a flare.” | Existing textbook and study-guide wording. Place with entry and long-run adjustment. |
+| Econ 18 | “The commons need rules, not necessarily a ruler.” | Textbook wording inspired by [Elinor Ostrom’s commons research](https://pmc.ncbi.nlm.nih.gov/articles/PMC2000497/). Place with community-made rules. |
+| Econ 19 | “If you’re going to tax a good, you may as well tax a bad!” | Benjamin’s wording. Chapter 19 is its sole home, superseding the earlier Chapter 17 placement. Place with Pigouvian taxes. |
+
+Chapter 17 remains open. Hold “A deal can be voluntary and still leave someone else the bill” for now.
+
 ## Decision update — November 9, 2026
 
 Benjamin approved the exact lines below for placement in this reviewable pass. This dated list is the exception to the older rule that a “YES” means wording approval only; it records explicit chapter-placement approval for these lines. Older batch statuses remain historical and unchanged.
