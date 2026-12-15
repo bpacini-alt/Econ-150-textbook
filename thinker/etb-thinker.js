@@ -19,6 +19,12 @@
     sketches.forEach(function (k) {
       k.addEventListener("click", function () { replay(k, "sk-drawn"); });
     });
+    // Split cards: the medal plays each time the reader opens "More about ...".
+    [].slice.call(document.querySelectorAll(".etb-thinker-more")).forEach(function (d) {
+      d.addEventListener("toggle", function () {
+        if (d.open && !reduce) replay(d, "is-opening"); else d.classList.remove("is-opening");
+      });
+    });
     if (reduce || !("IntersectionObserver" in window)) {
       cards.forEach(function (c) { c.classList.add("is-drawn"); });
       sketches.forEach(function (k) { k.classList.add("sk-drawn"); });
