@@ -9,4 +9,4 @@ Pencil-sketch portraits for the Key Thinker cards (see `docs/textbook-box-previe
 
 Every portrait goes through the same steps, so the set matches. A thinker without a usable photo keeps the large idea sketch.
 
-This folder is a prototype. If the cards are approved, it becomes a shared component like `aphorism/`, with identical copies in both repositories.
+`etb-thinker.css` and `etb-thinker.js` are the card's shared stylesheet and animation, identical in both textbook repositories (change them in matching pull requests). EDCOR 310 places cards from Unit 1 on; copy a finished portrait into that repository's `thinker/portraits/`.
