@@ -1,44 +1,62 @@
 {
-  "_how": "One entry per photo in thinker/photos/, keyed by file name without the extension. Only licenses that allow changes: public domain, CC0, CC BY, CC BY-SA. The credit line is what the book shows under the card.",
-  "_example": {
-    "source": "https://commons.wikimedia.org/wiki/File:...",
-    "license": "Public domain",
-    "credit": "Sketch based on a photo by ..., public domain"
-  },
-  "friedman": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
-  },
-  "sowell": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
-  },
-  "bastiat": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
-  },
-  "akerlof": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
-  },
-  "stiglitz": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
-  },
-  "acemoglu": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
-  }
+ "_how": "One entry per photo in thinker/photos/, keyed by file name without the extension. Only licenses that allow changes: public domain, CC0, CC BY, CC BY-SA. The credit line is what the book shows under the card.",
+ "_example": {
+  "source": "https://commons.wikimedia.org/wiki/File:...",
+  "license": "Public domain",
+  "credit": "Sketch based on a photo by ..., public domain"
+ },
+ "friedman": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "sowell": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "bastiat": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "akerlof": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "stiglitz": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "acemoglu": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "bloom": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "kahneman": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ },
+ "seligman": {
+  "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
+  "license": "Benjamin's own image (AI-generated)",
+  "credit": "Portrait: AI-generated sketch",
+  "converted_with": "--sketched"
+ }
 }
