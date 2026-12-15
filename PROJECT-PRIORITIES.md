@@ -281,6 +281,12 @@ The immediate goal is not to standardize every chapter. It is to learn from a fe
 2. **Rebuild the misconception boxes as slim callouts** (revised December 10, 2026): the prose names and refutes the mistake; a three-line, always-open callout follows with **Common mistake** (red), **Fact** (blue, heavier type), and a **Rule of thumb**, about 30–40 words, at most one per concept, with a "Practice this" link; the practice takes the mistake through Tier 1 (tap the mistake: tap the wrong part of a statement, then pick the fix), Tier 2 (fix it in a case), and Tier 3 (catch it unlabeled in a realistic case). Mistake first, because the old idea needs to be active when the correction arrives; tested head to head, correction order mattered little, and the one difference found favored myth-first.
 3. **Roll out chapter by chapter, as chapters are revised.** Learning Chapter 1 is first. Decide about the rest of both books once the approach has proven itself.
 
+### Priority 2 companion — Key Thinker cards (both books, December 12, 2026)
+
+- A new callout that teaches a name the first time a chapter leans on it: a pencil-sketch portrait, the big idea in one sentence, any Nobel and what it was for, a few facts, the terms, and a "How to remember" mental anchor. Econ cards add a small pro-market to market-critical map.
+- Essentials only: a card goes to someone big in the field whose idea the chapter teaches, so many chapters have none. The picks, portrait status, and the portrait workflow are in Econ 150's [`docs/KEY-THINKER-PROGRAM.md`](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/KEY-THINKER-PROGRAM.md). The design is the prototype in Econ 150's `docs/textbook-box-previews/key-thinker-box.html` (Econ #307).
+- Next: Benjamin confirms the picks; ChatGPT makes the portraits in one consistent style; Claude converts them and builds the cards chapter by chapter, as chapters are revised.
+
 ### Priority 2 — Make every chapter practice-rich
 
 Over time, make chapters more active and practice-rich through retrieval, explanation, application, feedback, and transfer. The exact design remains an open question; see the [Precise Practice design notebook](docs/PRECISE-PRACTICE-DESIGN.md) for deliberate brainstorming and prototype ideas.
