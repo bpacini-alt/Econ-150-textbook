@@ -22,7 +22,7 @@
   gap:1.15rem 1.4rem;
   max-width:680px;
   margin:2rem auto;
-  padding:1.2rem 1.3rem 1.15rem;
+  padding:2.1rem 1.3rem 1.15rem;
   background:var(--th-paper);
   border:1px solid var(--th-line);
   border-radius:.55rem;
@@ -35,13 +35,13 @@
   --th-line:#e3ddd0;
   --th-wash:#eef2f6;
 }
-/* Label tab on the top edge, so it reads as a card pinned into the page */
+/* Label tab hanging from the top edge, wholly inside the card so nothing crosses the border */
 .etb-thinker-label {
-  position:absolute; top:-.62rem; left:1.1rem;
-  margin:0; padding:.12rem .55rem;
+  position:absolute; top:-1px; left:1.1rem;
+  margin:0; padding:.22rem .6rem .2rem;
   background:var(--th-deep); color:#fffdfa;
   font:700 .64rem/1.4 Arial,Helvetica,sans-serif; letter-spacing:.16em; text-transform:uppercase;
-  border-radius:.25rem;
+  border-radius:0 0 .3rem .3rem;
 }
 .etb-thinker-side { display:flex; flex-direction:column; gap:.75rem; align-items:center; }
 .etb-thinker-sketch { width:150px; height:150px; flex:none; }
@@ -134,7 +134,7 @@
 }
 
 @media (max-width:560px) {
-  .etb-thinker { grid-template-columns:1fr; padding-top:1.4rem; }
+  .etb-thinker { grid-template-columns:1fr; padding-top:2.1rem; }
   .etb-thinker-side { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:.6rem 1rem; }
   .etb-thinker-credit { order:3; flex-basis:100%; margin:0; }
   .etb-thinker-sketch { width:120px; height:120px; }
