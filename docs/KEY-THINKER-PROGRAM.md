@@ -4,6 +4,7 @@ Started December 12, 2026. This is the cross-book plan for the **Key Thinker** c
 
 ## Rules
 
+- **A card is earned, never assigned (Benjamin, December 15, 2026).** There's no target of one per chapter. A chapter gets a card only when it truly earns one under the rule below; "No card" is a finished state, and a card can still be added later if a chapter comes to earn one.
 - **Essentials only (Benjamin, December 12, 2026).** A thinker gets a card only if both are true: they are big in the field itself (educational psychology, or economics), and the chapter teaches their idea. Someone known mainly for one memorable study or finding stays in the chapter's text without a card. Many chapters will have no card, and that's fine.
 - **A deliberate pair is allowed** when a chapter sets two voices against each other (Econ 19: Pigou and Coase). Pairs are the exception.
 - **One card per person per book**, in the chapter that leans on them most. Later chapters link back.
@@ -39,7 +40,6 @@ When the cards move into the books, the converter becomes a shared tool with ide
 |---|---|---|---|
 | 1 | The Purpose of Education | Benjamin Bloom | Decided |
 | 2 | Cognitive Biases | Daniel Kahneman | Decided |
-| 4 | Evidence-Based Practice | Edward Thorndike\* | Decided; needs a short passage |
 | 8 | Positive Psychology | Martin Seligman | Decided |
 | 9 | Parenting | John Bowlby *or* Diana Baumrind | **Open** |
 | 10 | Child Development | Jean Piaget | Decided |
@@ -52,11 +52,11 @@ When the cards move into the books, the converter becomes a shared tool with ide
 | 20 | Intrinsic Motivation | Abraham Maslow | Decided |
 | 21 | How the Brain Learns, Part I | John Sweller | Decided |
 
-No card: Chapters 3, 5, 6, 7, 15, 17, 18, 22, 23, 24, 25, 26.
+No card: Chapters 3, 4, 5, 6, 7, 15, 17, 18, 22, 23, 24, 25, 26.
 
 **Bench** (add only with a reason): William James, John Dewey.
 
-**Considered and cut:** Milgram, Popper, Freud, Hattie, Fisher, Cohen, Beck, Bjork, Ebbinghaus, Flynn, Binet, Gardner (Benjamin: the card would only serve to knock him down), Semmelweis (Ch 25's spine, but not a figure in the field; he stays in the text), Chetty, Allport, Asch, Sherif, Lewin, Festinger, Harlow, Tversky, Bronfenbrenner, Deci and Ryan.
+**Considered and cut:** Thorndike (Ch 4; Benjamin, December 15: the chapter never names him, so a card would need a passage written just to hold it), Milgram, Popper, Freud, Hattie, Fisher, Cohen, Beck, Bjork, Ebbinghaus, Flynn, Binet, Gardner (Benjamin: the card would only serve to knock him down), Semmelweis (Ch 25's spine, but not a figure in the field; he stays in the text), Chetty, Allport, Asch, Sherif, Lewin, Festinger, Harlow, Tversky, Bronfenbrenner, Deci and Ryan.
 
 ## Econ 150 — essentials
 
@@ -96,7 +96,7 @@ No card: Chapters 0, 2, 7, 9, 10, 12 (and 4, 17, 21 if those stay open).
 
 **Have (6):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu
 
-**Ready to request — Learning (15):** bloom, kahneman, thorndike, seligman, piaget, bruner, bandura, vygotsky, haidt, kohlberg, erikson, dweck, skinner, maslow, sweller
+**Ready to request — Learning (14):** bloom, kahneman, seligman, piaget, bruner, bandura, vygotsky, haidt, kohlberg, erikson, dweck, skinner, maslow, sweller
 
 **Ready to request — Econ (16):** smith, hayek, ricardo, pareto, marshall, becker, veblen, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, marx
 
