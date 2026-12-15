@@ -189,7 +189,7 @@ Benjamin approved the exact lines below for placement in this reviewable pass. T
 | **ECON 4** | “You can ration with prices, lines, or luck, but you will still ration.” | Author-written summary of the current chapter and study material. |
 | **ECON 6 and 14** | “Economists aren’t anti-slice. They’re pro-pie.” | Author-written line; use in both chapters with the existing distinction between total surplus and distribution. |
 | **ECON 10** | “ATC keeps score; AVC decides whether to play.” | Study-guide mnemonic; author wording. |
-| **ECON 14** | “The best way to make the world better is luggage.” | Paired with a short Galbraith excerpt. The luggage refrain's origin is uncertain; Benjamin recalls Cowen and Tabarrok, and a similar version appears in an interview with Alex Tabarrok. See the [source verification addendum](APHORISM-SOURCE-FIRST-QUARRY.md). |
+| **ECON 14** | “The best way to make the world better is luggage.” | Paired with a short Galbraith excerpt, which sits in the card's subtext (Benjamin's decision, December 14, 2026; the luggage line alone is the aphorism). The luggage refrain's origin is uncertain; Benjamin recalls Cowen and Tabarrok, and a similar version appears in an interview with Alex Tabarrok. See the [source verification addendum](APHORISM-SOURCE-FIRST-QUARRY.md). |
 | **ECON 15** | “Elasticity = escape.” | Cowen and Tabarrok textbook mnemonic; the book passage is echoed in their [podcast transcript](https://www.mercatus.org/marginal-revolution-podcast/favorite-models-spence-monopolies-harberger-incidence-solow-growth). |
 
 ## Decision update — November 14, 2026
