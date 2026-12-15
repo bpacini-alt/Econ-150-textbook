@@ -665,9 +665,12 @@
   const banner = opening?.querySelector('.chapter-banner');
   const ret = chapter.querySelector('.chapter-return');
   const hasImage = Boolean(banner?.querySelector('.chapter-banner-art'));
-  darkLabel.hidden = !hook;
+  // A chapter can leave the dark opening off (data-dark-opening="off" on the reader script). Benjamin turns it
+  // on for a chapter only after he has reviewed the whole chapter (December 14, 2026).
+  const chapterFade = script?.dataset.darkOpening !== 'off';
+  darkLabel.hidden = !hook || !chapterFade;
   function applyHook() {
-    root.dataset.hook = hook && darkBox.checked ? 'dark' : 'plain';
+    root.dataset.hook = hook && chapterFade && darkBox.checked ? 'dark' : 'plain';
     sizeHold();
     paint();
   }

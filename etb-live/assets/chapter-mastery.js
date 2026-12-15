@@ -21,6 +21,14 @@
       bank: 'edcor-310-ch02',
       canvas: {label: 'Week 1 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051504'}
     },
+    'learning:3': {
+      bank: 'edcor-310-ch03',
+      canvas: {label: 'Week 2 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051536'}
+    },
+    'learning:4': {
+      bank: 'edcor-310-ch04',
+      canvas: {label: 'Week 2 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051536'}
+    },
     'econ:0': {bank: 'econ-150-ch00'},
     'econ:1': {bank: 'econ-150-ch01'}
   };
