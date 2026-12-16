@@ -17,6 +17,7 @@
   --th-gold-soft:#f6e7c4;
   --th-wash:#eaf3f1;
   position:relative;
+  box-sizing:border-box;
   display:grid;
   grid-template-columns:150px minmax(0,1fr);
   gap:1.15rem 1.4rem;
@@ -73,6 +74,8 @@
 .etb-thinker-terms > span { font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.64rem; color:var(--th-muted); margin-right:.15rem; }
 .etb-thinker-terms a { color:var(--th-deep); text-decoration:none; border:1px solid color-mix(in srgb,var(--th-accent) 45%,#fff); background:#fff; border-radius:999px; padding:.18rem .55rem; }
 .etb-thinker-terms a:hover { background:var(--th-wash); }
+/* A term chip with no link (for chapters without concept anchors, or a term explained right below the card) */
+.etb-thinker-terms .etb-thinker-term { font-style:normal; color:var(--th-deep); border:1px solid color-mix(in srgb,var(--th-accent) 45%,#fff); background:#fff; border-radius:999px; padding:.18rem .55rem; }
 .etb-thinker-confuse { margin:0; padding-top:.6rem; border-top:1px solid var(--th-line); font:400 .84rem/1.5 Arial,Helvetica,sans-serif; color:#3f4d56; }
 .etb-thinker-confuse b { color:#a2412f; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; margin-right:.25rem; }
 
