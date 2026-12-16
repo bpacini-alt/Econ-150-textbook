@@ -56,12 +56,12 @@ When the cards move into the books, the converter becomes a shared tool with ide
 | 4 | Evidence-Based Practice | John Hattie | Decided (Benjamin, December 15: not flawless as a researcher, but probably the person most responsible for bringing evidence-based practice to schools; the card presents his case fairly and points to the chapter's critique of the effect-size averaging, rather than knocking him down). Chapter 6 links back. Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). His card keeps a visible **The catch** line. |
 | 8 | Positive Psychology | Martin Seligman | Decided; Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). |
 | 9 | Parenting | Diana Baumrind | Decided (Benjamin, December 15, 2026); the chapter already names her (parenting styles). Bowlby considered. |
-| 10 | Child Development | Jean Piaget | Decided |
-| 11 | Constructivism | Jerome Bruner | Decided |
-| 12 | Social Learning Theory | Albert Bandura and Lev Vygotsky, a pair | Decided |
-| 13 | Adolescent Development and Moral Foundations | Jonathan Haidt and Lawrence Kohlberg, a pair | Decided |
-| 14 | Identity and Identity Formation | Erik Erikson | Decided; card built |
-| 16 | Agency and Self-Belief | Carol Dweck | Decided |
+| 10 | Child Development | Jean Piaget | Decided; Built and live December 16, 2026 ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). |
+| 11 | Constructivism | Jerome Bruner | Decided; Built and live December 16, 2026 ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). |
+| 12 | Social Learning Theory | Albert Bandura and Lev Vygotsky, a pair | Decided; Built and live December 16, 2026 ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). |
+| 13 | Adolescent Development and Moral Foundations | Jonathan Haidt and Lawrence Kohlberg, a pair | Decided; Built and live December 16, 2026 ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). |
+| 14 | Identity and Identity Formation | Erik Erikson | Decided; Built and live December 16, 2026 ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). |
+| 16 | Agency and Self-Belief | Carol Dweck | Decided; Built and live December 16, 2026 ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). Her card sits just after the growth-mindset misconception box and keeps a visible **The catch** line. |
 | 19 | Extrinsic Motivation & Behaviorism | B. F. Skinner | Decided |
 | 20 | Intrinsic Motivation | Abraham Maslow | Decided |
 | 21 | How the Brain Learns, Part I | John Sweller | Decided |
