@@ -71,12 +71,16 @@
     }
   },
   "erikson": {
-    "source": "AI-generated portrait using this likeness reference: https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/15039459/image/8858711ec5a544fb4ce9e19b88a90091",
+    "source": "Likeness supplied by Benjamin Pacini on December 16, 2026, in the same exchange about AI-generated replacement references. The specific creation method for this supplied image was not stated.",
+    "source_license": "No specific third-party photograph or license identified for the supplied likeness.",
+    "source_rights_status": "no_source_recorded",
+    "changes": "Redrawn in graphite with a head-and-shoulders crop and a plain paper background.",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold",
+    "credit": "Portrait: AI-generated graphite sketch.",
+    "previous_version": {
+      "source": "AI-generated portrait using this likeness reference: https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/15039459/image/8858711ec5a544fb4ce9e19b88a90091",
+      "source_rights_status": "hold"
+    },
     "alternate_version": {
       "branch": "assets/learning-key-thinker-portraits (PR #328)",
       "source": "Smiling close-up reposted on Pinterest",
