@@ -11,7 +11,11 @@
     "credit": "Portrait: AI-generated sketch",
     "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
     "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source_rights_status": "hold",
+    "reference_lead": {
+      "url": "https://commons.wikimedia.org/wiki/File:Albert_Bandura_Psychologist_(headshot).jpg",
+      "note": "Different 2005 headshot supplied by Albert Bandura. Commons lists CC BY-SA 4.0. Redraw from this file and carry forward attribution and ShareAlike."
+    }
   },
   "vygotsky": {
     "source": "AI-generated portrait using this likeness reference: https://www.meisterdrucke.it/stampe-d-arte/Unbekannt/706995/Lev-Semyonovich-Vygotsky-1896-1934.html",
@@ -51,6 +55,10 @@
       "source": "David Worts photograph, copied 1971, Harvard University Archives",
       "url": "https://nrs.harvard.edu/urn-3:HUL.ARCH:903565?buttons=y",
       "source_license": "Unverified for this item. Harvard’s separately cataloged ca. 1985 photo is a different reference. Publication hold."
+    },
+    "reference_lead": {
+      "url": "https://hollisarchives.lib.harvard.edu/catalog/hua34016_hua34016c01879",
+      "note": "Different ca. 1985 photo (Harvard image 957102). The catalog displays a CC BY 4.0 notice with exceptions. Confirm applicability to the photograph itself with Harvard before adapting."
     }
   },
   "erikson": {
@@ -65,6 +73,10 @@
       "source": "Smiling close-up reposted on Pinterest",
       "url": "https://i.pinimg.com/originals/e3/cf/b7/e3cfb7fe2e55048e1b9abe8a4ef20aa5.webp",
       "source_license": "Photographer and adaptation rights unverified. Publication hold."
+    },
+    "reference_lead": {
+      "url": "https://commons.wikimedia.org/wiki/File:Erik_Erikson.jpg",
+      "note": "Commons lists an alternative as U.S. public domain based on a WP Clipart repost, without the original photographer, publication date, or concrete public-domain basis. Permission for either existing sketch remains unverified."
     }
   },
   "dweck": {
@@ -174,12 +186,15 @@
     }
   },
   "piaget": {
-    "source": "AI sketch based on the smiling beret photograph served by La Nación’s image CDN (asset WPUS6S3RLFHNXKYLGMOWEZM4F4).",
+    "source": "https://commons.wikimedia.org/wiki/File:Jean_Piaget_in_Ann_Arbor.png",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
+    "credit": "AI-generated graphite sketch adapted from a photograph in the University of Michigan’s 1968 Michiganensian (p. 91, U.S. public domain).",
     "converted_with": "--sketched --crop 0.5,0.45,0.86 (keeps the whole beret)",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source_license": "U.S. public domain. The Commons record identifies the 1968 Michiganensian publication without a copyright notice. The yearbook photo and the cropped La Nación reference match.",
+    "source_rights_status": "documented",
+    "source_title": "Jean Piaget in Ann Arbor, Michiganensian (1968), p. 91",
+    "source_creator": "Unidentified photographer, University of Michigan yearbook",
+    "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch."
   },
   "bruner": {
     "source": "https://commons.wikimedia.org/wiki/File:Jerome_Bruner_1936.png",
@@ -194,6 +209,10 @@
       "source": "AI sketch based on the late-life seated portrait circulated by Think Cognitive, Think Science: https://thinkcognitive.org/ru/blog/dzheromu-bruneru-ispolnyaetsya-100-let (image https://pbs.twimg.com/media/CEgRSqxW0AA1Olo.jpg).",
       "source_rights_status": "hold",
       "note": "This earlier reference is not covered by the redraw’s rights record. Replace any earlier rendered card portrait and publish the new attribution alongside the new asset."
+    },
+    "reference_lead": {
+      "url": "https://commons.wikimedia.org/wiki/File:Photo_of_Jerome_S._Bruner_published_in_Technology_Review_(1961).jpg",
+      "note": "Alternative mid-career photograph, Technology Review, March 1961, vol. 63 no. 5, p. 12. Commons lists it as U.S. public domain for nonrenewal. No rights found for the late-life seated reference."
     }
   },
   "skinner": {
@@ -222,7 +241,11 @@
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
     "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source_rights_status": "hold",
+    "reference_lead": {
+      "url": "https://www.unsw.edu.au/staff/john-sweller",
+      "note": "Official university headshot. No adaptation license found for this photo or the podcast reference. Ask the photographer or rights holder for permission."
+    }
   },
   "baumrind": {
     "source": "https://commons.wikimedia.org/wiki/File:Diana_Blumberg_Baumrind,_1965.png",
