@@ -49,12 +49,16 @@
     }
   },
   "kohlberg": {
-    "source": "AI-generated portrait using this likeness reference: https://www.pinterest.com/pin/stages-of-moral-development-lawrence-kohlberg-educational-technology--447474912989197354/",
+    "source": "AI-generated likeness supplied by Benjamin Pacini on December 16, 2026. Per Benjamin, multiple references informed the likeness without using a particular photograph as the source.",
+    "source_license": "No specific third-party photographic source identified. No external photograph license claimed.",
+    "source_rights_status": "no_source_recorded",
+    "changes": "Redrawn in graphite with cropped shoulders and a plain paper background.",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold",
+    "credit": "Portrait: AI-generated graphite sketch.",
+    "previous_version": {
+      "source": "AI-generated portrait using this likeness reference: https://www.pinterest.com/pin/stages-of-moral-development-lawrence-kohlberg-educational-technology--447474912989197354/",
+      "source_rights_status": "hold"
+    },
     "alternate_version": {
       "branch": "assets/learning-key-thinker-portraits (PR #328)",
       "source": "David Worts photograph, copied 1971, Harvard University Archives",
