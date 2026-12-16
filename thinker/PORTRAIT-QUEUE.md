@@ -27,8 +27,8 @@ For each new or revised portrait, log the source title, credited creator, source
 The December 16 audit covers all 24 portrait subjects already in the repository or staged in its portrait pull requests. See [the rights records](photo-credits.json) for each subject, including the different Kohlberg and Erikson sketches in PR #328. A checked box records that artwork exists. Publication status is recorded separately.
 
 - **Documented reference rights (11).** Skinner (CC BY 3.0), Haidt (CC BY 2.0), Dweck and Hattie (CC BY-SA 3.0), Bandura (CC BY-SA 4.0), and Maslow, Baumrind, Bruner, Piaget, Smith, and Bentham (U.S. public domain).
-- **Publication hold (1).** Sweller. Resolve before publishing or reusing these images. For a card already using one, retain the card text and prioritize replacing or removing the portrait in a card PR.
-- **No specific third-party reference recorded (12).** Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu, Bloom, Kahneman, Seligman, Kohlberg, Erikson, and Vygotsky. Kohlberg was redrawn from an AI-generated likeness supplied by Benjamin, who reports that it was based on a variety of references without using a particular photograph as the source. Erikson and Vygotsky were redrawn from likenesses supplied by Benjamin whose exact provenance was not stated. No external photo license is claimed for these portraits.
+- **Publication holds (0) for the current versions.** Sweller’s earlier podcast-based version remains flagged in the rights record.
+- **No specific third-party reference recorded (13).** Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu, Bloom, Kahneman, Seligman, Kohlberg, Erikson, Vygotsky, and Sweller. Kohlberg was redrawn from an AI-generated likeness supplied by Benjamin, who reports that it was based on a variety of references without using a particular photograph as the source. Erikson, Vygotsky, and Sweller were redrawn from likenesses supplied by Benjamin whose exact provenance was not stated. No external photo license is claimed for these portraits.
 
 The revised Haidt, Dweck, Hattie, and Bruner source sketches use different, documented references. Rebuild their EDCOR card images from these sketches before applying the new credit lines. Link the original source and license on the card. Distribute the Dweck and Hattie adaptations under CC BY-SA 3.0 to the extent applicable. The canonical Bruner sketch now depicts him in 1961.
 
@@ -71,7 +71,7 @@ The name under the portrait is fine; Claude crops it off. Skinner and Maslow are
 - [x] `dweck` Carol Dweck (born 1946)
 - [x] `skinner` B. F. Skinner (1904–1990)
 - [x] `maslow` Abraham Maslow (1908–1970)
-- [x] `sweller` John Sweller (born 1946). Source sketch exists. Publication on hold until reference rights are confirmed or a replacement is available.
+- [x] `sweller` John Sweller (born 1946). Replacement sketch uses a likeness supplied by Benjamin. Its exact provenance was not stated.
 - [x] `baumrind` Diana Baumrind (1927–2018)
 
 ### Principles of Microeconomics (Econ 150)

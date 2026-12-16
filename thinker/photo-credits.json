@@ -256,11 +256,17 @@
     "source_rights_status": "documented"
   },
   "sweller": {
-    "source": "AI-generated sketch based on the photograph at https://neshnikolic.com/podcast/john-sweller",
+    "source": "Replacement likeness supplied by Benjamin Pacini on December 16, 2026, in the exchange about AI-generated replacement references. The specific creation method for this supplied image was not stated.",
+    "source_license": "No specific third-party photograph or license identified for the supplied likeness.",
+    "source_rights_status": "no_source_recorded",
+    "changes": "Redrawn in graphite with a head-and-shoulders crop on plain paper.",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold",
+    "credit": "Portrait: AI-generated graphite sketch.",
+    "previous_version": {
+      "source": "AI-generated sketch based on the photograph at https://neshnikolic.com/podcast/john-sweller",
+      "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+      "source_rights_status": "hold"
+    },
     "reference_lead": {
       "url": "https://www.unsw.edu.au/staff/john-sweller",
       "note": "Official university headshot. No adaptation license found for this photo or the podcast reference. Ask the photographer or rights holder for permission."
