@@ -23,12 +23,21 @@
     "rights_evidence": "https://commons.wikimedia.org/wiki/File:Lev-Semyonovich-Vygotsky-1896-1934.jpg"
   },
   "haidt": {
-    "source": "AI-generated portrait using this likeness reference: https://www.jonathanhaidt.com/TED2026_20260414_1JR0359.jpg",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Haidt_in_2012.jpg",
+    "source_title": "Jonathan Haidt in 2012 (RS3J6847)",
+    "source_creator": "Miller Center",
+    "source_license": "CC BY 2.0",
+    "source_license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "CC BY 2.0 for the portrait adaptation, to the extent applicable",
+    "portrait_license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "credit": "AI-generated graphite adaptation of Jonathan Haidt in 2012 (RS3J6847) by Miller Center (CC BY 2.0).",
+    "source_rights_status": "documented",
+    "previous_version": {
+      "source": "AI-generated portrait using this likeness reference: https://www.jonathanhaidt.com/TED2026_20260414_1JR0359.jpg",
+      "source_rights_status": "hold",
+      "note": "This earlier reference is not covered by the redraw’s rights record. Replace any earlier rendered card portrait and publish the new attribution alongside the new asset."
+    }
   },
   "kohlberg": {
     "source": "AI-generated portrait using this likeness reference: https://www.pinterest.com/pin/stages-of-moral-development-lawrence-kohlberg-educational-technology--447474912989197354/",
@@ -59,12 +68,21 @@
     }
   },
   "dweck": {
-    "source": "AI-generated portrait using this likeness reference: https://www.asugsvsummit.com/featured-speakers/carol-dweck",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source": "https://commons.wikimedia.org/wiki/File:Carol_Dweck_for_Innovation_documentary.jpg",
+    "source_title": "Carol Dweck for Innovation documentary",
+    "source_creator": "Satheesh Gopalan",
+    "source_license": "CC BY-SA 3.0",
+    "source_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "CC BY-SA 3.0 for the portrait adaptation, to the extent applicable",
+    "portrait_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "AI-generated graphite adaptation of Carol Dweck for Innovation documentary by Satheesh Gopalan (CC BY-SA 3.0).",
+    "source_rights_status": "documented",
+    "previous_version": {
+      "source": "AI-generated portrait using this likeness reference: https://www.asugsvsummit.com/featured-speakers/carol-dweck",
+      "source_rights_status": "hold",
+      "note": "This earlier reference is not covered by the redraw’s rights record. Replace any earlier rendered card portrait and publish the new attribution alongside the new asset."
+    }
   },
   "friedman": {
     "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
@@ -139,12 +157,21 @@
     "source_rights_status": "no_source_recorded"
   },
   "hattie": {
-    "source": "The revised sketch used the Evido interview photograph: https://evido-magazin.de/artikel/professor-john-hattie-im-interview-so-viel-potenzial-geht-verloren. The exact version in the deployed card has not been matched to a reference.",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source": "https://commons.wikimedia.org/wiki/File:John_Hattie.jpeg",
+    "source_title": "John Hattie",
+    "source_creator": "idunius",
+    "source_license": "CC BY-SA 3.0",
+    "source_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "CC BY-SA 3.0 for the portrait adaptation, to the extent applicable",
+    "portrait_license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "AI-generated graphite adaptation of John Hattie by idunius (CC BY-SA 3.0).",
+    "source_rights_status": "documented",
+    "previous_version": {
+      "source": "The revised sketch used the Evido interview photograph: https://evido-magazin.de/artikel/professor-john-hattie-im-interview-so-viel-potenzial-geht-verloren. The exact version in the deployed card has not been matched to a reference.",
+      "source_rights_status": "hold",
+      "note": "This earlier reference is not covered by the redraw’s rights record. Replace any earlier rendered card portrait and publish the new attribution alongside the new asset."
+    }
   },
   "piaget": {
     "source": "AI sketch based on the smiling beret photograph served by La Nación’s image CDN (asset WPUS6S3RLFHNXKYLGMOWEZM4F4).",
@@ -155,12 +182,19 @@
     "source_rights_status": "hold"
   },
   "bruner": {
-    "source": "AI sketch based on the late-life seated portrait circulated by Think Cognitive, Think Science: https://thinkcognitive.org/ru/blog/dzheromu-bruneru-ispolnyaetsya-100-let (image https://pbs.twimg.com/media/CEgRSqxW0AA1Olo.jpg).",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold"
+    "source": "https://commons.wikimedia.org/wiki/File:Jerome_Bruner_1936.png",
+    "source_title": "Jerome Bruner, The Chanticleer (Duke University, 1936)",
+    "source_creator": "Unknown photographer",
+    "source_license": "U.S. public domain (1936 yearbook published without copyright notice, per Wikimedia Commons)",
+    "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "AI-generated artwork based on a U.S. public-domain reference",
+    "credit": "AI-generated graphite adaptation of Jerome Bruner, The Chanticleer (Duke University, 1936) (unknown photographer, U.S. public domain).",
+    "source_rights_status": "documented",
+    "previous_version": {
+      "source": "AI sketch based on the late-life seated portrait circulated by Think Cognitive, Think Science: https://thinkcognitive.org/ru/blog/dzheromu-bruneru-ispolnyaetsya-100-let (image https://pbs.twimg.com/media/CEgRSqxW0AA1Olo.jpg).",
+      "source_rights_status": "hold",
+      "note": "This earlier reference is not covered by the redraw’s rights record. Replace any earlier rendered card portrait and publish the new attribution alongside the new asset."
+    }
   },
   "skinner": {
     "source": "https://commons.wikimedia.org/wiki/File:B.F._Skinner_at_Harvard_circa_1950_(cropped).jpg",
