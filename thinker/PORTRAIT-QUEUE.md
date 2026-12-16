@@ -26,15 +26,15 @@ For each new or revised portrait, log the source title, credited creator, source
 
 The December 16 audit covers all 24 portrait subjects already in the repository or staged in its portrait pull requests. See [the rights records](photo-credits.json) for each subject, including the different Kohlberg and Erikson sketches in PR #328. A checked box records that artwork exists. Publication status is recorded separately.
 
-- **Documented reference rights (10).** Skinner (CC BY 3.0), Haidt (CC BY 2.0), Dweck and Hattie (CC BY-SA 3.0), and Maslow, Baumrind, Bruner, Piaget, Smith, and Bentham (U.S. public domain).
-- **Publication hold (5).** Bandura, Vygotsky, Kohlberg, Erikson, and Sweller. Resolve before publishing or reusing these images. For a card already using one, retain the card text and prioritize replacing or removing the portrait in a card PR.
+- **Documented reference rights (11).** Skinner (CC BY 3.0), Haidt (CC BY 2.0), Dweck and Hattie (CC BY-SA 3.0), Bandura (CC BY-SA 4.0), and Maslow, Baumrind, Bruner, Piaget, Smith, and Bentham (U.S. public domain).
+- **Publication hold (4).** Vygotsky, Kohlberg, Erikson, and Sweller. Resolve before publishing or reusing these images. For a card already using one, retain the card text and prioritize replacing or removing the portrait in a card PR.
 - **No specific third-party reference recorded (9).** Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu, Bloom, Kahneman, and Seligman. The sketches were generated from descriptions. No external photo license is claimed for them.
 
-The revised Haidt, Dweck, Hattie, and Bruner source sketches use different, documented references. Rebuild their EDCOR card images from these sketches before applying the new credit lines. Link the original source and license on the card. Distribute the Dweck and Hattie adaptations under CC BY-SA 3.0 to the extent applicable. Bruner is depicted as a young Duke student in 1936.
+The revised Haidt, Dweck, Hattie, and Bruner source sketches use different, documented references. Rebuild their EDCOR card images from these sketches before applying the new credit lines. Link the original source and license on the card. Distribute the Dweck and Hattie adaptations under CC BY-SA 3.0 to the extent applicable. The canonical Bruner sketch now depicts him in 1961.
 
 ### Additional Reference Leads
 
-The 1968 *Michiganensian* yearbook identifies the same photograph used for the Piaget sketch. Add its source credit to the card. The [1961 Bruner portrait](https://commons.wikimedia.org/wiki/File:Photo_of_Jerome_S._Bruner_published_in_Technology_Review_(1961).jpg) is a mid-career alternative to the yearbook sketch. Commons lists it as U.S. public domain for nonrenewal. [Bandura’s 2005 photograph](https://commons.wikimedia.org/wiki/File:Albert_Bandura_Psychologist_(headshot).jpg) is a redraw candidate listed as CC BY-SA 4.0. The [rights records](photo-credits.json) record leads for Kohlberg, Erikson, and Sweller and the evidence still needed.
+The 1968 *Michiganensian* yearbook identifies the same photograph used for the Piaget sketch. Add its source credit to the card. The [1961 Bruner portrait](https://commons.wikimedia.org/wiki/File:Photo_of_Jerome_S._Bruner_published_in_Technology_Review_(1961).jpg) is the source for the mid-career redraw. Commons lists it as U.S. public domain for nonrenewal. [Bandura’s 2005 photograph](https://commons.wikimedia.org/wiki/File:Albert_Bandura_Psychologist_(headshot).jpg) is the source for the new Bandura redraw and is listed as CC BY-SA 4.0. Carry the source and license links and ShareAlike terms into the card. The [rights records](photo-credits.json) record leads for Kohlberg, Erikson, and Sweller and the evidence still needed.
 
 ## The Prompt
 

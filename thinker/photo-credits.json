@@ -6,15 +6,20 @@
     "credit": "Sketch based on a photo by ..., public domain"
   },
   "bandura": {
-    "source": "AI-generated portrait using this likeness reference: https://www.thechicagoschool.edu/insight/for-our-wellness/a-psychologist-you-should-know-dr-albert-bandura/",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
-    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
-    "source_rights_status": "hold",
-    "reference_lead": {
-      "url": "https://commons.wikimedia.org/wiki/File:Albert_Bandura_Psychologist_(headshot).jpg",
-      "note": "Different 2005 headshot supplied by Albert Bandura. Commons lists CC BY-SA 4.0. Redraw from this file and carry forward attribution and ShareAlike."
+    "source": "https://commons.wikimedia.org/wiki/File:Albert_Bandura_Psychologist_(headshot).jpg",
+    "source_title": "Albert Bandura Psychologist (headshot), 2005",
+    "source_creator": "Albert Bandura (as credited by Wikimedia Commons)",
+    "source_license": "CC BY-SA 4.0",
+    "source_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "CC BY-SA 4.0 for the portrait adaptation, to the extent applicable",
+    "portrait_license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "credit": "AI-generated graphite adaptation of Albert Bandura Psychologist (headshot), credited to Albert Bandura (CC BY-SA 4.0).",
+    "source_rights_status": "documented",
+    "previous_version": {
+      "source": "AI-generated portrait using this likeness reference: https://www.thechicagoschool.edu/insight/for-our-wellness/a-psychologist-you-should-know-dr-albert-bandura/",
+      "source_rights_status": "hold",
+      "note": "Use the revised image for the new credit."
     }
   },
   "vygotsky": {
@@ -197,22 +202,23 @@
     "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch."
   },
   "bruner": {
-    "source": "https://commons.wikimedia.org/wiki/File:Jerome_Bruner_1936.png",
-    "source_title": "Jerome Bruner, The Chanticleer (Duke University, 1936)",
+    "source": "https://commons.wikimedia.org/wiki/File:Photo_of_Jerome_S._Bruner_published_in_Technology_Review_(1961).jpg",
+    "source_title": "Photo of Jerome S. Bruner published in Technology Review, March 1961, vol. 63 no. 5, p. 12",
     "source_creator": "Unknown photographer",
-    "source_license": "U.S. public domain (1936 yearbook published without copyright notice, per Wikimedia Commons)",
+    "source_license": "U.S. public domain for copyright nonrenewal, per the Wikimedia Commons record.",
     "changes": "Redrawn as an AI-generated graphite head-and-shoulders sketch on blank paper.",
     "license": "AI-generated artwork based on a U.S. public-domain reference",
-    "credit": "AI-generated graphite adaptation of Jerome Bruner, The Chanticleer (Duke University, 1936) (unknown photographer, U.S. public domain).",
+    "credit": "AI-generated graphite sketch adapted from a photograph in Technology Review (March 1961, p. 12, U.S. public domain).",
     "source_rights_status": "documented",
     "previous_version": {
       "source": "AI sketch based on the late-life seated portrait circulated by Think Cognitive, Think Science: https://thinkcognitive.org/ru/blog/dzheromu-bruneru-ispolnyaetsya-100-let (image https://pbs.twimg.com/media/CEgRSqxW0AA1Olo.jpg).",
       "source_rights_status": "hold",
       "note": "This earlier reference is not covered by the redraw’s rights record. Replace any earlier rendered card portrait and publish the new attribution alongside the new asset."
     },
-    "reference_lead": {
-      "url": "https://commons.wikimedia.org/wiki/File:Photo_of_Jerome_S._Bruner_published_in_Technology_Review_(1961).jpg",
-      "note": "Alternative mid-career photograph, Technology Review, March 1961, vol. 63 no. 5, p. 12. Commons lists it as U.S. public domain for nonrenewal. No rights found for the late-life seated reference."
+    "alternate_reference": {
+      "source": "https://commons.wikimedia.org/wiki/File:Jerome_Bruner_1936.png",
+      "source_title": "Jerome Bruner, The Chanticleer (Duke University, 1936)",
+      "source_license": "U.S. public domain (1936 yearbook published without copyright notice, per Wikimedia Commons)"
     }
   },
   "skinner": {
