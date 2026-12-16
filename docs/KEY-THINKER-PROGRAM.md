@@ -23,7 +23,20 @@ The tables below are the essentials list. Open items are marked **Open**. An ast
 ChatGPT (or anyone helping) makes the images. Claude turns them into the cards.
 
 1. **Make one portrait per person**, one image per file. Separate files are easier than sheets, which have to be cut apart.
-2. **Keep the style the same for everyone.** Use the same prompt for every image. Benjamin's first six (Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu) set the look: a graphite pencil portrait, head and shoulders, fine cross-hatching, warm off-white paper, no color, no text, no border, face centered. *Benjamin: paste the exact prompt you used here, so every batch matches.*
+2. **Keep the style the same for everyone.** Use the same prompt for every image. Benjamin's first six (Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu) set the look: a graphite pencil portrait, head and shoulders, fine cross-hatching, warm off-white paper, no color, no text, no border, face centered. Every batch from December 15, 2026 on uses this prompt (fill in the name and dates):
+
+    Draw a portrait of [NAME] ([DATES]), as he/she looked in his/her best-known photographs.
+
+    Style (keep exactly the same for every portrait in this set):
+    - Graphite pencil drawing on warm off-white paper, like a fine-art book illustration
+    - Head and shoulders, face centered, looking toward the viewer, a slight natural expression
+    - Fine cross-hatching for shading; soft, realistic likeness; no caricature
+    - Black and gray pencil only: no color
+    - The drawing fades softly into the paper at the shoulders: no frame, no border, no background scene
+    - Square image, at least 1024 × 1024 px
+    - Below the portrait, with clear space between, the person's name in a plain serif font
+
+The name under the portrait identifies the file; Claude crops it off.
 3. **Name each file by its slug** (last name, lowercase: `skinner.png`; `deci-ryan` style for a joint card) and save it as PNG, at least 1024 px on the short side.
 4. **Put the files in `thinker/photos/`** in the Econ 150 repository, for both books for now, on a branch with a pull request titled `Key Thinker portraits: <names>`. Don't push to `main`.
 5. **Add one entry per image to `thinker/photo-credits.json`**, following the existing entries. For AI images, the credit is "Portrait: AI-generated sketch."
@@ -42,7 +55,7 @@ When the cards move into the books, the converter becomes a shared tool with ide
 | 2 | Cognitive Biases | Daniel Kahneman | Decided; Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). |
 | 4 | Evidence-Based Practice | John Hattie | Decided (Benjamin, December 15: not flawless as a researcher, but probably the person most responsible for bringing evidence-based practice to schools; the card presents his case fairly and points to the chapter's critique of the effect-size averaging, rather than knocking him down). Chapter 6 links back. Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). His card keeps a visible **The catch** line. |
 | 8 | Positive Psychology | Martin Seligman | Decided; Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). |
-| 9 | Parenting | John Bowlby *or* Diana Baumrind | **Open** |
+| 9 | Parenting | Diana Baumrind | Decided (Benjamin, December 15, 2026); the chapter already names her (parenting styles). Bowlby considered. |
 | 10 | Child Development | Jean Piaget | Decided |
 | 11 | Constructivism | Jerome Bruner | Decided |
 | 12 | Social Learning Theory | Albert Bandura and Lev Vygotsky, a pair | Decided |
@@ -67,8 +80,9 @@ Placement rule: pro-market voices in the first half (Chapters 1–14), market-cr
 |---|---|---|---|---|
 | Part I opener | Before We Begin | Adam Smith (*Wealth of Nations*), first bookend | Pro | Decided |
 | 1 | Thinking Like an Economist | Thomas Sowell | Pro | Decided |
+| 2 | Consumer Choice | Jeremy Bentham\* (utility: measuring well-being in units and choosing the most) | No side | Decided (Benjamin, December 15, 2026); needs a short passage where utils first appear. The card can note that Bentham's utility could be measured and added, while modern economics only ranks choices; utils are a classroom stand-in for his version. |
 | 3 | Supply and Demand I | Friedrich Hayek | Pro | Decided |
-| 4 | Supply and Demand II | Ludwig von Mises\* (price controls breed more controls) | Pro | **Open** |
+| 4 | Supply and Demand II | Ludwig von Mises\* (price controls breed more controls) | Pro | Decided (Benjamin, December 15, 2026); needs a short passage |
 | 5 | Trade, Specialization, and Efficiency | David Ricardo | Pro | Decided |
 | 6 | Welfare Analysis | Vilfredo Pareto | Pro (draft) | Decided |
 | 8 | Gains from Trade | Frédéric Bastiat | Pro | Decided |
@@ -77,7 +91,7 @@ Placement rule: pro-market voices in the first half (Chapters 1–14), market-cr
 | 14 | Free Market Prescription for Poverty | Milton Friedman | Pro | Decided; card built |
 | 15 | Elasticity | Thorstein Veblen | Critical | Decided |
 | 16 | Institutions | Daron Acemoglu | Center | Decided (Benjamin's exception to the greats rule) |
-| 17 | Externalities | John Stuart Mill\* (the harm principle) | Center | **Open** |
+| 17 | Externalities | John Stuart Mill\* (the harm principle) | Center | Decided (Benjamin, December 15, 2026); needs a short passage. His card can name Bentham as his teacher. |
 | 18 | Tragedy of the Commons | Elinor Ostrom | Center | Decided |
 | 19 | Taxes, Subsidies, and Incentives | A. C. Pigou and Ronald Coase, a pair | Critical / Pro | Decided; cards built |
 | 20 | Economics of Healthcare | Kenneth Arrow and George Akerlof | Critical | Decided; Akerlof card built |
@@ -89,7 +103,7 @@ Placement rule: pro-market voices in the first half (Chapters 1–14), market-cr
 | 26 | The Case for (and Limits of) Markets | Adam Smith returns (*Moral Sentiments*), second bookend | | Decided |
 | ? | Placement open | Karl Marx\* | Critical | **In; chapter open** (lead: Ch 26, as the partner to Smith's return) |
 
-No card: Chapters 0, 2, 7, 9, 10, 12 (and 4, 17, 21 if those stay open).
+No card: Chapters 0, 7, 9, 10, 12 (and 21 if it stays open).
 
 **Considered and cut:** Laffer, Harberger, Baumol, Knight, Clark, Jevons, Menger, Walras, Robbins, Malthus, Schumpeter, Samuelson, Buchanan, Simon, Olson, Hotelling, Cournot, von Neumann and Morgenstern, Schelling, North, Sen, Sandel, Hamilton, Keynes (macro).
 
@@ -97,12 +111,14 @@ No card: Chapters 0, 2, 7, 9, 10, 12 (and 4, 17, 21 if those stay open).
 
 Cards are split. The portrait, name, big idea, and "How to remember" sketch always show; the honor, facts, and term chips open from a **More about …** button. A line that must sit beside the praise, such as Hattie's weak spot, stays visible as a **The catch** line under the idea. The shared files are `thinker/etb-thinker.css` and `thinker/etb-thinker.js`, identical in both repositories.
 
+**The big-idea line (Benjamin, December 16, 2026)** says the most important thing about the person: who they are in a few words, then what they are known for believing or showing. Example (Bloom): "One of the best-known names in educational psychology, he believed almost every student can learn what school teaches, given good instruction and enough time." It is not a classroom lesson; the lesson belongs in **Why teachers care**. Keep praise to claims that can be backed ("one of the best-known," "the founder of"), not "the greatest."
+
 ## Portraits
 
 **Have (10):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu, bloom, kahneman, hattie, seligman
 
-**Ready to request — Learning (11):** piaget, bruner, bandura, vygotsky, haidt, kohlberg, erikson, dweck, skinner, maslow, sweller
+**Ready to request — Learning (12):** piaget, bruner, bandura, vygotsky, haidt, kohlberg, erikson, dweck, skinner, maslow, sweller, baumrind
 
-**Ready to request — Econ (16):** smith, hayek, ricardo, pareto, marshall, becker, veblen, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, marx
+**Ready to request — Econ (19):** smith, hayek, ricardo, pareto, marshall, becker, veblen, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, marx, mises, mill, bentham
 
-**Wait until decided:** bowlby or baumrind, mises, mill, robinson
+**Wait until decided:** robinson
