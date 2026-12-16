@@ -137,5 +137,32 @@
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
     "source_license": "Unverified. Hold this portrait from publication pending permission or a replacement reference."
+  },
+  "baumrind": {
+    "source": "https://commons.wikimedia.org/wiki/File:Diana_Blumberg_Baumrind,_1965.png",
+    "source_title": "Diana Blumberg Baumrind (1965)",
+    "source_creator": "Unknown photographer, U.S. Children’s Bureau",
+    "source_license": "U.S. public domain as a federal government work, per the Commons source record.",
+    "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "AI-generated artwork based on a U.S. public-domain reference",
+    "credit": "AI-generated sketch adapted from 1965 U.S. Children’s Bureau photograph."
+  },
+  "smith": {
+    "source": "https://commons.wikimedia.org/wiki/File:Adam_Smith_The_Muir_portrait.jpg",
+    "source_title": "Adam Smith (the Muir portrait), circa 1800",
+    "source_creator": "Unknown artist, probably after James Tassie",
+    "source_license": "U.S. public domain, faithful reproduction of a historical painting, per the Commons source record.",
+    "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "AI-generated artwork based on a U.S. public-domain reference",
+    "credit": "AI-generated sketch adapted from the public-domain Muir portrait, circa 1800."
+  },
+  "bentham": {
+    "source": "https://commons.wikimedia.org/wiki/File:Jeremy_Bentham_by_Henry_William_Pickersgill.jpg",
+    "source_title": "Jeremy Bentham, exhibited 1829 (National Portrait Gallery NPG 413)",
+    "source_creator": "Henry William Pickersgill",
+    "source_license": "U.S. public domain, faithful reproduction of a historical painting, per the Commons source record.",
+    "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "AI-generated artwork based on a U.S. public-domain reference",
+    "credit": "AI-generated sketch adapted from Henry William Pickersgill’s public-domain portrait, exhibited 1829."
   }
 }

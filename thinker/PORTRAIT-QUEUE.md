@@ -58,14 +58,14 @@ The name under the portrait is fine; Claude crops it off. Skinner and Maslow are
 - [x] `skinner` B. F. Skinner (1904–1990)
 - [x] `maslow` Abraham Maslow (1908–1970)
 - [x] `sweller` John Sweller (born 1946). Source sketch exists. Publication on hold until reference rights are confirmed or a replacement is available.
-- [ ] `baumrind` Diana Baumrind (1927–2018)
+- [x] `baumrind` Diana Baumrind (1927–2018)
 
 ### Principles of Microeconomics (Econ 150)
 
 Friedman, Sowell, Bastiat, Akerlof, Stiglitz, and Acemoglu are already done.
 
-- [ ] `smith` Adam Smith (1723–1790)
-- [ ] `bentham` Jeremy Bentham (1748–1832). Few likenesses exist: check carefully.
+- [x] `smith` Adam Smith (1723–1790)
+- [x] `bentham` Jeremy Bentham (1748–1832). Few likenesses exist: check carefully.
 - [ ] `hayek` Friedrich Hayek (1899–1992)
 - [ ] `mises` Ludwig von Mises (1881–1973)
 - [ ] `ricardo` David Ricardo (1772–1823). Few likenesses exist: check carefully.
