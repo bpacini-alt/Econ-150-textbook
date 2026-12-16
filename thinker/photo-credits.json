@@ -40,5 +40,29 @@
     "license": "Benjamin's own image (AI-generated)",
     "credit": "Portrait: AI-generated sketch",
     "converted_with": "--sketched"
+  },
+  "bloom": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "kahneman": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "seligman": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
+  },
+  "hattie": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped above the name label",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
   }
 }
