@@ -23,13 +23,18 @@
     }
   },
   "vygotsky": {
-    "source": "AI-generated portrait using this likeness reference: https://www.meisterdrucke.it/stampe-d-arte/Unbekannt/706995/Lev-Semyonovich-Vygotsky-1896-1934.html",
+    "source": "Likeness supplied by Benjamin Pacini on December 16, 2026, in the exchange about AI-generated replacement references. The specific creation method for this supplied image was not stated.",
+    "source_license": "No specific third-party photograph or license identified for the supplied likeness.",
+    "source_rights_status": "no_source_recorded",
+    "changes": "Redrawn in graphite as a young adult with a head-and-shoulders crop on plain paper.",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
-    "source_license": "Commons labels the matching ca. 1925 photograph public domain under a life-plus-70 rationale, but its record requests a separate U.S. basis and does not establish first publication. U.S. status unverified. Publication hold.",
-    "source_rights_status": "hold",
-    "rights_evidence": "https://commons.wikimedia.org/wiki/File:Lev-Semyonovich-Vygotsky-1896-1934.jpg"
+    "credit": "Portrait: AI-generated graphite sketch.",
+    "previous_version": {
+      "source": "AI-generated portrait using this likeness reference: https://www.meisterdrucke.it/stampe-d-arte/Unbekannt/706995/Lev-Semyonovich-Vygotsky-1896-1934.html",
+      "source_license": "Commons labels the matching ca. 1925 photograph public domain under a life-plus-70 rationale, but its record requests a separate U.S. basis and does not establish first publication. U.S. status unverified. Publication hold.",
+      "source_rights_status": "hold",
+      "rights_evidence": "https://commons.wikimedia.org/wiki/File:Lev-Semyonovich-Vygotsky-1896-1934.jpg"
+    }
   },
   "haidt": {
     "source": "https://commons.wikimedia.org/wiki/File:Jonathan_Haidt_in_2012.jpg",
