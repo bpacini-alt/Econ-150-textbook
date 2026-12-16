@@ -16,7 +16,13 @@ This is the working list for making the Key Thinker portraits. Benjamin asks Cha
    - Change nothing else: no chapter pages, no `thinker/portraits/`, no other folders.
    - Leave the pull request open. Don't merge it.
 
-## The prompt
+## Reference Rights
+
+Prefer a source whose file or archive record identifies a license that permits adaptations, such as CC BY or CC BY-SA, or states a documented public-domain basis. For commissioned or permission-based sources, record the permission and its scope. Check the actual image record and who is credited with licensing it. An image credit or a link alone supplies provenance.
+
+For each new or revised portrait, log the source title, credited creator, source link, license and license link (or public-domain basis), and how the image was adapted in `photo-credits.json`. Carry the attribution, source and license links, modification disclosure, and any applicable ShareAlike terms through to the published portrait credit. Treat AI disclosure as a separate part of the credit. If rights remain uncertain, mark the candidate as held and keep it off the live book pending permission or a replacement.
+
+## The Prompt
 
 ```
 Draw a portrait of [NAME] ([DATES]), as he/she looked in his/her best-known photographs.
@@ -24,14 +30,14 @@ Draw a portrait of [NAME] ([DATES]), as he/she looked in his/her best-known phot
 Style (keep exactly the same for every portrait in this set):
 - Graphite pencil drawing on warm off-white paper, like a fine-art book illustration
 - Head and shoulders, face centered, looking toward the viewer, a slight natural expression
-- Fine cross-hatching for shading; soft, realistic likeness; no caricature
+- Use visible, tapered graphite strokes and open directional cross-hatching. Leave some paper showing through the highlights, simplify clothing textures, and keep facial proportions and expression faithful to the reference.
 - Black and gray pencil only: no color
 - The drawing fades softly into the paper at the shoulders: no frame, no border, no background scene
 - Square image, at least 1024 × 1024 px
 - Below the portrait, with clear space between, the person's name in a plain serif font
 ```
 
-The name under the portrait is fine; Claude crops it off.
+The name under the portrait is fine; Claude crops it off. Skinner and Maslow are the first examples of the slightly looser graphite style.
 
 ## The list
 
@@ -51,7 +57,7 @@ The name under the portrait is fine; Claude crops it off.
 - [x] `dweck` Carol Dweck (born 1946)
 - [x] `skinner` B. F. Skinner (1904–1990)
 - [x] `maslow` Abraham Maslow (1908–1970)
-- [x] `sweller` John Sweller (born 1946). Few photographs exist: check the likeness carefully.
+- [x] `sweller` John Sweller (born 1946). Source sketch exists. Publication on hold until reference rights are confirmed or a replacement is available.
 - [ ] `baumrind` Diana Baumrind (1927–2018)
 
 ### Principles of Microeconomics (Econ 150)

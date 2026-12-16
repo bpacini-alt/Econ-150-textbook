@@ -1,5 +1,5 @@
 {
-  "_how": "One entry per photo in thinker/photos/, keyed by file name without the extension. Only licenses that allow changes: public domain, CC0, CC BY, CC BY-SA. The credit line is what the book shows under the card.",
+  "_how": "Key entries by portrait slug. For new or revised work, record the reference title, credited creator, source URL, license or public-domain basis, license URL where applicable, and changes. The credit is the public-facing line. Record any unresolved source rights as a publication hold.",
   "_example": {
     "source": "https://commons.wikimedia.org/wiki/File:...",
     "license": "Public domain",
@@ -114,18 +114,28 @@
     "converted_with": "--sketched"
   },
   "skinner": {
-    "source": "AI-generated sketch based on the photograph at https://commons.wikimedia.org/wiki/File:Skinnerphoto2.jpg",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "source": "https://commons.wikimedia.org/wiki/File:B.F._Skinner_at_Harvard_circa_1950_(cropped).jpg",
+    "source_title": "B.F. Skinner at Harvard circa 1950 (cropped)",
+    "source_creator": "Silly rabbit (credited by Wikimedia Commons), edited by Michaelrayw2",
+    "source_license": "CC BY 3.0 (as listed by Wikimedia Commons)",
+    "source_license_url": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "AI-generated artwork adapted from a CC BY 3.0 reference",
+    "credit": "AI-generated sketch adapted from B.F. Skinner at Harvard circa 1950, credited to Silly rabbit with edits by Michaelrayw2 (Wikimedia Commons, CC BY 3.0)."
   },
   "maslow": {
-    "source": "AI-generated sketch based on the photograph at https://www.biography.com/scientists/abraham-maslow",
-    "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "source": "https://commons.wikimedia.org/wiki/File:Photo_of_Abraham_Harold_Maslow_by_William_Carter_(cropped).jpg",
+    "source_title": "Photo of Abraham Harold Maslow by William Carter (cropped)",
+    "source_creator": "William Carter",
+    "source_license": "Public domain in the United States, per Wikimedia Commons (published on a 1971 U.S. dust jacket without a copyright notice).",
+    "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
+    "license": "AI-generated artwork based on a U.S. public-domain reference",
+    "credit": "AI-generated sketch adapted from a photograph by William Carter (1971, U.S. public domain)."
   },
   "sweller": {
     "source": "AI-generated sketch based on the photograph at https://neshnikolic.com/podcast/john-sweller",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "source_license": "Unverified. Hold this portrait from publication pending permission or a replacement reference."
   }
 }
