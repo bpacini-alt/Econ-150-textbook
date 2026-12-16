@@ -111,6 +111,8 @@ No card: Chapters 0, 7, 9, 10, 12 (and 21 if it stays open).
 
 Cards are split. The portrait, name, big idea, and "How to remember" sketch always show; the honor, facts, and term chips open from a **More about …** button. A line that must sit beside the praise, such as Hattie's weak spot, stays visible as a **The catch** line under the idea. The shared files are `thinker/etb-thinker.css` and `thinker/etb-thinker.js`, identical in both repositories.
 
+**The big-idea line (Benjamin, December 16, 2026)** says the most important thing about the person: who they are in a few words, then what they are known for believing or showing. Example (Bloom): "One of the best-known names in educational psychology, he believed almost every student can learn what school teaches, given good instruction and enough time." It is not a classroom lesson; the lesson belongs in **Why teachers care**. Keep praise to claims that can be backed ("one of the best-known," "the founder of"), not "the greatest."
+
 ## Portraits
 
 **Have (10):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu, bloom, kahneman, hattie, seligman
