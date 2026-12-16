@@ -49,9 +49,9 @@ The name under the portrait is fine; Claude crops it off.
 - [x] `kohlberg` Lawrence Kohlberg (1927–1987)
 - [x] `erikson` Erik Erikson (1902–1994)
 - [x] `dweck` Carol Dweck (born 1946)
-- [ ] `skinner` B. F. Skinner (1904–1990)
-- [ ] `maslow` Abraham Maslow (1908–1970)
-- [ ] `sweller` John Sweller (born 1946). Few photographs exist: check the likeness carefully.
+- [x] `skinner` B. F. Skinner (1904–1990)
+- [x] `maslow` Abraham Maslow (1908–1970)
+- [x] `sweller` John Sweller (born 1946). Few photographs exist: check the likeness carefully.
 - [ ] `baumrind` Diana Baumrind (1927–2018)
 
 ### Principles of Microeconomics (Econ 150)

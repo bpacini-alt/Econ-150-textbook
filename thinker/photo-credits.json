@@ -112,5 +112,20 @@
     "license": "Benjamin's own image (AI-generated)",
     "credit": "Portrait: AI-generated sketch",
     "converted_with": "--sketched"
+  },
+  "skinner": {
+    "source": "AI-generated sketch based on the photograph at https://commons.wikimedia.org/wiki/File:Skinnerphoto2.jpg",
+    "license": "AI-generated artwork",
+    "credit": "Portrait: AI-generated sketch"
+  },
+  "maslow": {
+    "source": "AI-generated sketch based on the photograph at https://www.biography.com/scientists/abraham-maslow",
+    "license": "AI-generated artwork",
+    "credit": "Portrait: AI-generated sketch"
+  },
+  "sweller": {
+    "source": "AI-generated sketch based on the photograph at https://neshnikolic.com/podcast/john-sweller",
+    "license": "AI-generated artwork",
+    "credit": "Portrait: AI-generated sketch"
   }
 }
