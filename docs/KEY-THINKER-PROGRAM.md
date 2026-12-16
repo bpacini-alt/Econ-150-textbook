@@ -38,10 +38,10 @@ When the cards move into the books, the converter becomes a shared tool with ide
 
 | Ch | Chapter | Card | Status |
 |---|---|---|---|
-| 1 | The Purpose of Education | Benjamin Bloom | Decided |
-| 2 | Cognitive Biases | Daniel Kahneman | Decided |
-| 4 | Evidence-Based Practice | John Hattie | Decided (Benjamin, December 15: not flawless as a researcher, but probably the person most responsible for bringing evidence-based practice to schools; the card presents his case fairly and points to the chapter's critique of the effect-size averaging, rather than knocking him down). Chapter 6 links back. |
-| 8 | Positive Psychology | Martin Seligman | Decided |
+| 1 | The Purpose of Education | Benjamin Bloom | Decided; Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). |
+| 2 | Cognitive Biases | Daniel Kahneman | Decided; Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). |
+| 4 | Evidence-Based Practice | John Hattie | Decided (Benjamin, December 15: not flawless as a researcher, but probably the person most responsible for bringing evidence-based practice to schools; the card presents his case fairly and points to the chapter's critique of the effect-size averaging, rather than knocking him down). Chapter 6 links back. Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). His card keeps a visible **The catch** line. |
+| 8 | Positive Psychology | Martin Seligman | Decided; Built and live December 15, 2026 ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316)). |
 | 9 | Parenting | John Bowlby *or* Diana Baumrind | **Open** |
 | 10 | Child Development | Jean Piaget | Decided |
 | 11 | Constructivism | Jerome Bruner | Decided |
@@ -93,11 +93,15 @@ No card: Chapters 0, 2, 7, 9, 10, 12 (and 4, 17, 21 if those stay open).
 
 **Considered and cut:** Laffer, Harberger, Baumol, Knight, Clark, Jevons, Menger, Walras, Robbins, Malthus, Schumpeter, Samuelson, Buchanan, Simon, Olson, Hotelling, Cournot, von Neumann and Morgenstern, Schelling, North, Sen, Sandel, Hamilton, Keynes (macro).
 
+## Card layout (Benjamin, December 15, 2026)
+
+Cards are split. The portrait, name, big idea, and "How to remember" sketch always show; the honor, facts, and term chips open from a **More about …** button. A line that must sit beside the praise, such as Hattie's weak spot, stays visible as a **The catch** line under the idea. The shared files are `thinker/etb-thinker.css` and `thinker/etb-thinker.js`, identical in both repositories.
+
 ## Portraits
 
-**Have (6):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu
+**Have (10):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu, bloom, kahneman, hattie, seligman
 
-**Ready to request — Learning (15):** bloom, kahneman, hattie, seligman, piaget, bruner, bandura, vygotsky, haidt, kohlberg, erikson, dweck, skinner, maslow, sweller
+**Ready to request — Learning (11):** piaget, bruner, bandura, vygotsky, haidt, kohlberg, erikson, dweck, skinner, maslow, sweller
 
 **Ready to request — Econ (16):** smith, hayek, ricardo, pareto, marshall, becker, veblen, ostrom, pigou, coase, arrow, stigler, galbraith, nash, thaler, marx
 
