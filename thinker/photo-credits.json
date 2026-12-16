@@ -8,32 +8,38 @@
   "bandura": {
     "source": "AI-generated portrait using this likeness reference: https://www.thechicagoschool.edu/insight/for-our-wellness/a-psychologist-you-should-know-dr-albert-bandura/",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
   },
   "vygotsky": {
     "source": "AI-generated portrait using this likeness reference: https://www.meisterdrucke.it/stampe-d-arte/Unbekannt/706995/Lev-Semyonovich-Vygotsky-1896-1934.html",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
   },
   "haidt": {
     "source": "AI-generated portrait using this likeness reference: https://www.jonathanhaidt.com/TED2026_20260414_1JR0359.jpg",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
   },
   "kohlberg": {
     "source": "AI-generated portrait using this likeness reference: https://www.pinterest.com/pin/stages-of-moral-development-lawrence-kohlberg-educational-technology--447474912989197354/",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
   },
   "erikson": {
     "source": "AI-generated portrait using this likeness reference: https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/15039459/image/8858711ec5a544fb4ce9e19b88a90091",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
   },
   "dweck": {
     "source": "AI-generated portrait using this likeness reference: https://www.asugsvsummit.com/featured-speakers/carol-dweck",
     "license": "AI-generated artwork",
-    "credit": "Portrait: AI-generated sketch"
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
   },
   "friedman": {
     "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
