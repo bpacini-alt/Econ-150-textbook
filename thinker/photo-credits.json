@@ -70,5 +70,11 @@
     "license": "Benjamin's own image (AI-generated)",
     "credit": "Portrait: AI-generated sketch",
     "converted_with": "--sketched --crop 0.5,0.45,0.86 (keeps the whole beret)"
+  },
+  "bruner": {
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped above the name label",
+    "license": "Benjamin's own image (AI-generated)",
+    "credit": "Portrait: AI-generated sketch",
+    "converted_with": "--sketched"
   }
 }
