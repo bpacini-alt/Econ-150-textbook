@@ -22,6 +22,16 @@ Prefer a source whose file or archive record identifies a license that permits a
 
 For each new or revised portrait, log the source title, credited creator, source link, license and license link (or public-domain basis), and how the image was adapted in `photo-credits.json`. Carry the attribution, source and license links, modification disclosure, and any applicable ShareAlike terms through to the published portrait credit. Treat AI disclosure as a separate part of the credit. If rights remain uncertain, mark the candidate as held and keep it off the live book pending permission or a replacement.
 
+### Existing Portraits
+
+The December 16 audit covers all 24 portrait subjects already in the repository or staged in its portrait pull requests. See [the rights records](photo-credits.json) for each subject, including the different Kohlberg and Erikson sketches in PR #328. A checked box records that artwork exists. Publication status is recorded separately.
+
+- **Documented reference rights (5).** Skinner (CC BY 3.0), Maslow, Baumrind, Smith, and Bentham (U.S. public domain).
+- **Publication hold (10).** Bandura, Vygotsky, Haidt, Kohlberg, Erikson, Dweck, Hattie, Piaget, Bruner, and Sweller. Resolve before publishing or reusing these images. For a card already using one, retain the card text and prioritize replacing or removing the portrait in a card PR.
+- **No specific third-party reference recorded (9).** Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu, Bloom, Kahneman, and Seligman. The sketches were generated from descriptions. No external photo license is claimed for them.
+
+Potential redraw references include [Haidt (CC BY 2.0)](https://commons.wikimedia.org/wiki/File:Jonathan_Haidt_in_2012.jpg), [Dweck (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:Carol_Dweck_for_Innovation_documentary.jpg), [Hattie (CC BY-SA 3.0)](https://commons.wikimedia.org/wiki/File:John_Hattie.jpeg), and [Bruner’s 1936 yearbook photo (U.S. public domain as listed by Commons)](https://commons.wikimedia.org/wiki/File:Jerome_Bruner_1936.png). These are different photographs. Use the actual replacement reference when redrawing and crediting the sketch.
+
 ## The Prompt
 
 ```

@@ -9,109 +9,158 @@
     "source": "AI-generated portrait using this likeness reference: https://www.thechicagoschool.edu/insight/for-our-wellness/a-psychologist-you-should-know-dr-albert-bandura/",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "vygotsky": {
     "source": "AI-generated portrait using this likeness reference: https://www.meisterdrucke.it/stampe-d-arte/Unbekannt/706995/Lev-Semyonovich-Vygotsky-1896-1934.html",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
+    "source_license": "Commons labels the matching ca. 1925 photograph public domain under a life-plus-70 rationale, but its record requests a separate U.S. basis and does not establish first publication. U.S. status unverified. Publication hold.",
+    "source_rights_status": "hold",
+    "rights_evidence": "https://commons.wikimedia.org/wiki/File:Lev-Semyonovich-Vygotsky-1896-1934.jpg"
   },
   "haidt": {
     "source": "AI-generated portrait using this likeness reference: https://www.jonathanhaidt.com/TED2026_20260414_1JR0359.jpg",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "kohlberg": {
     "source": "AI-generated portrait using this likeness reference: https://www.pinterest.com/pin/stages-of-moral-development-lawrence-kohlberg-educational-technology--447474912989197354/",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold",
+    "alternate_version": {
+      "branch": "assets/learning-key-thinker-portraits (PR #328)",
+      "source": "David Worts photograph, copied 1971, Harvard University Archives",
+      "url": "https://nrs.harvard.edu/urn-3:HUL.ARCH:903565?buttons=y",
+      "source_license": "Unverified for this item. Harvard’s separately cataloged ca. 1985 photo is a different reference. Publication hold."
+    }
   },
   "erikson": {
     "source": "AI-generated portrait using this likeness reference: https://s3.amazonaws.com/s3.timetoast.com/public/uploads/photo/15039459/image/8858711ec5a544fb4ce9e19b88a90091",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold",
+    "alternate_version": {
+      "branch": "assets/learning-key-thinker-portraits (PR #328)",
+      "source": "Smiling close-up reposted on Pinterest",
+      "url": "https://i.pinimg.com/originals/e3/cf/b7/e3cfb7fe2e55048e1b9abe8a4ef20aa5.webp",
+      "source_license": "Photographer and adaptation rights unverified. Publication hold."
+    }
   },
   "dweck": {
     "source": "AI-generated portrait using this likeness reference: https://www.asugsvsummit.com/featured-speakers/carol-dweck",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)"
+    "converted_with": "--sketched --crop 0.5,0.40,0.78 (drops the name label; sizes the face to match the set)",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "friedman": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "sowell": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "bastiat": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "akerlof": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "stiglitz": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "acemoglu": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026 (made with another AI image tool); cropped from one six-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI-generated sketch supplied by Benjamin Pacini, December 12, 2026; cropped from one six-portrait sheet",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "bloom": {
     "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "kahneman": {
     "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "seligman": {
     "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped from one three-portrait sheet",
-    "license": "Benjamin's own image (AI-generated)",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "No specific third-party visual reference is recorded. No reference license claimed. Verify provenance before new publication if an identifiable source was used.",
+    "source_rights_status": "no_source_recorded"
   },
   "hattie": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped above the name label",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "The revised sketch used the Evido interview photograph: https://evido-magazin.de/artikel/professor-john-hattie-im-interview-so-viel-potenzial-geht-verloren. The exact version in the deployed card has not been matched to a reference.",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "piaget": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped above the name label",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI sketch based on the smiling beret photograph served by La Nación’s image CDN (asset WPUS6S3RLFHNXKYLGMOWEZM4F4).",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched --crop 0.5,0.45,0.86 (keeps the whole beret)"
+    "converted_with": "--sketched --crop 0.5,0.45,0.86 (keeps the whole beret)",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "bruner": {
-    "source": "AI-generated sketch supplied by Benjamin Pacini, December 15, 2026; cropped above the name label",
-    "license": "Benjamin's own image (AI-generated)",
+    "source": "AI sketch based on the late-life seated portrait circulated by Think Cognitive, Think Science: https://thinkcognitive.org/ru/blog/dzheromu-bruneru-ispolnyaetsya-100-let (image https://pbs.twimg.com/media/CEgRSqxW0AA1Olo.jpg).",
+    "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "converted_with": "--sketched"
+    "converted_with": "--sketched",
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "skinner": {
     "source": "https://commons.wikimedia.org/wiki/File:B.F._Skinner_at_Harvard_circa_1950_(cropped).jpg",
@@ -121,7 +170,8 @@
     "source_license_url": "https://creativecommons.org/licenses/by/3.0/",
     "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
     "license": "AI-generated artwork adapted from a CC BY 3.0 reference",
-    "credit": "AI-generated sketch adapted from B.F. Skinner at Harvard circa 1950, credited to Silly rabbit with edits by Michaelrayw2 (Wikimedia Commons, CC BY 3.0)."
+    "credit": "AI-generated sketch adapted from B.F. Skinner at Harvard circa 1950, credited to Silly rabbit with edits by Michaelrayw2 (Wikimedia Commons, CC BY 3.0).",
+    "source_rights_status": "documented"
   },
   "maslow": {
     "source": "https://commons.wikimedia.org/wiki/File:Photo_of_Abraham_Harold_Maslow_by_William_Carter_(cropped).jpg",
@@ -130,13 +180,15 @@
     "source_license": "Public domain in the United States, per Wikimedia Commons (published on a 1971 U.S. dust jacket without a copyright notice).",
     "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
     "license": "AI-generated artwork based on a U.S. public-domain reference",
-    "credit": "AI-generated sketch adapted from a photograph by William Carter (1971, U.S. public domain)."
+    "credit": "AI-generated sketch adapted from a photograph by William Carter (1971, U.S. public domain).",
+    "source_rights_status": "documented"
   },
   "sweller": {
     "source": "AI-generated sketch based on the photograph at https://neshnikolic.com/podcast/john-sweller",
     "license": "AI-generated artwork",
     "credit": "Portrait: AI-generated sketch",
-    "source_license": "Unverified. Hold this portrait from publication pending permission or a replacement reference."
+    "source_license": "Unverified for this exact reference. Publication hold pending permission or replacement.",
+    "source_rights_status": "hold"
   },
   "baumrind": {
     "source": "https://commons.wikimedia.org/wiki/File:Diana_Blumberg_Baumrind,_1965.png",
@@ -145,7 +197,8 @@
     "source_license": "U.S. public domain as a federal government work, per the Commons source record.",
     "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
     "license": "AI-generated artwork based on a U.S. public-domain reference",
-    "credit": "AI-generated sketch adapted from 1965 U.S. Children’s Bureau photograph."
+    "credit": "AI-generated sketch adapted from 1965 U.S. Children’s Bureau photograph.",
+    "source_rights_status": "documented"
   },
   "smith": {
     "source": "https://commons.wikimedia.org/wiki/File:Adam_Smith_The_Muir_portrait.jpg",
@@ -154,7 +207,8 @@
     "source_license": "U.S. public domain, faithful reproduction of a historical painting, per the Commons source record.",
     "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
     "license": "AI-generated artwork based on a U.S. public-domain reference",
-    "credit": "AI-generated sketch adapted from the public-domain Muir portrait, circa 1800."
+    "credit": "AI-generated sketch adapted from the public-domain Muir portrait, circa 1800.",
+    "source_rights_status": "documented"
   },
   "bentham": {
     "source": "https://commons.wikimedia.org/wiki/File:Jeremy_Bentham_by_Henry_William_Pickersgill.jpg",
@@ -163,6 +217,7 @@
     "source_license": "U.S. public domain, faithful reproduction of a historical painting, per the Commons source record.",
     "changes": "Adapted as an AI-generated graphite head-and-shoulders sketch on blank paper.",
     "license": "AI-generated artwork based on a U.S. public-domain reference",
-    "credit": "AI-generated sketch adapted from Henry William Pickersgill’s public-domain portrait, exhibited 1829."
+    "credit": "AI-generated sketch adapted from Henry William Pickersgill’s public-domain portrait, exhibited 1829.",
+    "source_rights_status": "documented"
   }
 }
