@@ -1,0 +1,57 @@
+/* Chapter Statement pilot. Linked by the chapters that use it. */
+.etb .etb-bigidea.etb-chapter-statement {
+  --statement-banner: #172a39;
+  --statement-label: #8ed8ca;
+  --statement-inset: clamp(.95rem, 3vw, 1.6rem);
+  margin: 2.75rem 0 2rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #d9e5e6);
+  border-radius: .55rem;
+  background: var(--paper, #fff);
+  color: var(--text, #273b47);
+  font: normal var(--reader-size, 1.04rem)/1.68 var(--reader-font, Georgia, "Times New Roman", serif);
+  scroll-margin-top: calc(var(--header-height, 0px) + 1rem);
+}
+.etb .etb-bigidea.etb-chapter-statement--learning {
+  --statement-banner: #2e4d67;
+  --statement-label: #f1d5ab;
+}
+.etb .etb-chapter-statement > header {
+  padding: 1.25rem var(--statement-inset);
+  background: var(--statement-banner);
+  color: #fffdfa;
+}
+.etb .etb-chapter-statement .etb-chapter-statement-label {
+  margin: 0 0 .55rem;
+  color: var(--statement-label);
+  font: 700 .69rem/1.25 Arial, Helvetica, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.etb .etb-chapter-statement .etb-chapter-statement-lead {
+  margin: 0;
+  font-size: clamp(1.35em, 3vw, 1.95em);
+  line-height: 1.17;
+  letter-spacing: -.017em;
+  text-wrap: balance;
+}
+.etb .etb-chapter-statement .etb-chapter-statement-body {
+  margin: 0;
+  padding: 1.1rem var(--statement-inset) 1.3rem;
+}
+body[data-view="focus"] .reader .etb-bigidea.etb-chapter-statement {
+  background: transparent;
+  border: 0;
+}
+body[data-view="focus"] .reader .etb-chapter-statement > header {
+  padding-inline: 0;
+  background: transparent;
+  color: inherit;
+}
+body[data-view="focus"] .reader .etb-chapter-statement .etb-chapter-statement-label {
+  color: var(--muted);
+}
+body[data-view="focus"] .reader .etb-chapter-statement .etb-chapter-statement-body {
+  padding-inline: 0;
+}

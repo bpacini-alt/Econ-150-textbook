@@ -6,6 +6,33 @@
 
 **Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
 
+## Learning 6–7 approvals — December 16, 2026
+
+Benjamin approved four lines on December 16, published together in [Learning #327](https://github.com/bpacini-alt/edcor-310-textbook/pull/327). Each card's source is in its Learn more toggle.
+
+| Chapter | Approved wording | Source and placement |
+| --- | --- | --- |
+| Learning 6 | “Real is not the same as important.” | Original line from this bank. Replaces the line of the earlier Hattie card; the old line, “How much did students gain, at what cost, and could we do it at scale?” (adapted from [Kraft, 2020](https://annenberg.brown.edu/publications/interpreting-effect-sizes-education-interventions)), now sits in the card’s explanation. Moved to Concept 1, after the cancer-drug paragraph. |
+| Learning 6 | “Extraordinary claims require extraordinary evidence.” | Carl Sagan, *Broca’s Brain* (1979) and *Cosmos* (1980); earlier wording by Marcello Truzzi, with roots in Hume. Placed in Life-Alpha, after the definition, well before the Thomas and Alma passages. |
+| Learning 7 | “Not a therapist, not a bystander.” | Original line, from the chapter’s own prose on the teacher’s role. Tier 1 Intervention, after “Both positions are dangerous.” |
+| Learning 7 | “Nets are greater than poles.” | Benjamin’s October 26 author idea (inbox item 2 below), with the caveat kept in the explanation: some students still need the pole. Learn more notes the upstream parable credited to Irving Zola. Tier 1 Intervention, “Build Tier I Before a Crisis.” Chapter 24 stays open as a possible second home for the idea in other words. |
+
+Chapter 6 now has two cards and Chapter 7 has three.
+
+## Learning 5–6: additions published December 14–15
+
+[Learning #291](https://github.com/bpacini-alt/edcor-310-textbook/pull/291) placed these additions.
+
+- **Learning 5, Statistical Significance.** “One significant result is a reason to run the study again.” Adapted from R. A. Fisher’s [*The Design of Experiments*](https://gwern.net/doc/statistics/decision/1937-fisher-thedesignofexperiments.pdf#page=27) (2nd ed., 1937, p. 16). It follows the report of the 2015 replication project in Concept 5.
+- **Learning 6, Practical Significance.** “How much did students gain, at what cost, and could we do it at scale?” Adapted from Matthew A. Kraft’s [“Interpreting Effect Sizes of Education Interventions”](https://annenberg.brown.edu/publications/interpreting-effect-sizes-education-interventions) (2020). It follows the principal’s decision about next year’s initiatives in Concept 4. The explanation uses staff time, recurring expense, and coaching capacity to make school-wide adoption concrete. **Superseded December 16:** this line now sits in the explanation under “Real is not the same as important” (see the December 16 section above).
+
+## Learning 4–5: published cards
+
+[Learning #288](https://github.com/bpacini-alt/edcor-310-textbook/pull/288) placed these cards on the public site.
+
+- **Learning 4, Evidence-Based Practice.** “Under what conditions will this work?” is Dylan Wiliam’s wording in [“Improving Learning in Science With Formative Assessment”](https://discovery.ucl.ac.uk/id/eprint/1507211/) (2008), p. 14. The card follows the scripted reading program example in Concept 1. The previously approved “Judge outcomes, not intentions.” is a paraphrase of [Thomas Sowell](https://townhall.com/columnists/thomassowell/2015/07/14/is-the-civil-war-over-n2024855) and follows the decoding case in Concept 5.
+- **Learning 5, Statistical Significance.** “The Earth Is Round (*p* < .05)” is the title of [Jacob Cohen’s 1994 article](https://doi.org/10.1037/0003-066X.49.12.997). The card follows the mindfulness example and the common p-value misconception in Concept 3.
+
 ## Learning 1–2: approvals and placements — December 5, 2026
 
 Benjamin chose these six lines during the Chapter 1–2 revision and they are live. They went in with Mayleigh's revised chapters, [Learning #209](https://github.com/bpacini-alt/edcor-310-textbook/pull/209) (Chapter 1) and [Learning #210](https://github.com/bpacini-alt/edcor-310-textbook/pull/210) (Chapter 2), both merged December 5. Each chapter has three cards, the ceiling, and a matching recap after its synthesis; the build's aphorism check passes.
@@ -145,6 +172,34 @@ Benjamin's direction: a good homo sapiens can learn from homo economicus, but be
 
 > Homo economicus has something to teach homo sapiens: count the costs, compare alternatives, and think beyond the next temptation. Those habits can help us pursue what matters to us more consistently. But a model of consistent choice cannot tell us what is worth choosing. Thaler's prediction is that our models will become more human. Our aim is to help human beings choose more wisely, without mistaking the model for the whole person.
 
+## Learning 7–9, 14–15 and Econ 7, 9, 12–13 — December 14, 2026
+
+Wording collected for the December placement review. Learning 7–9 and 14–15 were published in [Learning #294](https://github.com/bpacini-alt/edcor-310-textbook/pull/294) (merged December 14, 2026), with each card's source in its Learn more toggle.
+
+| Chapter | Wording | Provenance |
+| --- | --- | --- |
+| Learning 7 | “Relief today can reinforce tomorrow’s avoidance.” | Original formulation informed by [Krypotos et al. (2015)](https://doi.org/10.3389/fnbeh.2015.00189). |
+| Learning 8 | “The happiness we make is as real as the happiness we hoped for.” | Adapted from [Dan Gilbert’s TED2004 talk](https://www.ted.com/talks/dan_gilbert_the_surprising_science_of_happiness). The card’s Learn more note quotes “every bit as real and enduring.” |
+| Learning 9 | “A secure base lets children venture out knowing they’ll be welcomed back.” | Adapted from [John Bowlby, *A Secure Base* (1988), p. 11](https://www.increaseproject.eu/images/DOWNLOADS/IO2/HU/CURR_M4-A13_Bowlby_%28EN-only%29_20170920_HU_final.pdf#page=13). |
+| Learning 14 | “Commitment brings structure and joy, but you’re still allowed a second date before you get engaged.” | Benjamin’s dating analogy, informed by [James Marcia (1966)](https://pubmed.ncbi.nlm.nih.gov/5939604/). Uses Benjamin’s latest wording. |
+| Learning 15 | “In some personality tests, everyone gets the same result. You’re unique, like everyone else.” | Benjamin’s wording, inspired by [Bertram Forer (1949)](https://doi.org/10.1037/h0059240). |
+| Econ 7 | “Benefit or burden, the bigger share goes to the side with fewer ways out.” | Benjamin’s benefit-or-burden framing for tax and subsidy incidence. The subsidy example links back to the card. |
+| Econ 9 | “Would you pay the rest if you hadn’t paid the first?” | Original question informed by [Arkes and Blumer (1985)](https://doi.org/10.1016/0749-5978(85)90049-4). |
+| Econ 12 | “The demand for bread is also a demand for ovens.” | Bakery example adapted from [Alfred Marshall, *Principles of Economics*, Book V, Chapter VI](https://www.econlib.org/library/Marshall/marP.html?chapter_num=34). |
+| Econ 13 | “In all such disputes the masters can hold out much longer.” | Direct quotation from [Adam Smith, *The Wealth of Nations*, Book I, Chapter VIII](https://en.wikisource.org/wiki/The_Wealth_of_Nations/Book_I/Chapter_8). |
+
+## Econ 3, 5, 11, 18, and 19 approvals — December 14, 2026
+
+| Chapter | Approved wording | Source and placement |
+| --- | --- | --- |
+| Econ 3 | “A price is a signal wrapped in an incentive.” | Existing textbook and memorization-quiz wording. Place with the price signal and incentive discussion. |
+| Econ 5 | “The tailor does not attempt to make his own shoes, but buys them of the shoemaker.” | Adam Smith, [*The Wealth of Nations*, Book IV, Chapter II](https://pressbooks.library.torontomu.ca/wealthofnations/chapter/2-4/). Place with specialization and explain comparative costs in the note. |
+| Econ 11 | “Profit is a flare.” | Existing textbook and study-guide wording. Place with entry and long-run adjustment. |
+| Econ 18 | “The commons need rules, not necessarily a ruler.” | Textbook wording inspired by [Elinor Ostrom’s commons research](https://pmc.ncbi.nlm.nih.gov/articles/PMC2000497/). Place with community-made rules. |
+| Econ 19 | “If you’re going to tax a good, you may as well tax a bad!” | Benjamin’s wording. Chapter 19 is its sole home, superseding the earlier Chapter 17 placement. Place with Pigouvian taxes. |
+
+Chapter 17 remains open. Hold “A deal can be voluntary and still leave someone else the bill” for now.
+
 ## Decision update — November 9, 2026
 
 Benjamin approved the exact lines below for placement in this reviewable pass. This dated list is the exception to the older rule that a “YES” means wording approval only; it records explicit chapter-placement approval for these lines. Older batch statuses remain historical and unchanged.
@@ -154,7 +209,7 @@ Benjamin approved the exact lines below for placement in this reviewable pass. T
 | **ECON 4** | “You can ration with prices, lines, or luck, but you will still ration.” | Author-written summary of the current chapter and study material. |
 | **ECON 6 and 14** | “Economists aren’t anti-slice. They’re pro-pie.” | Author-written line; use in both chapters with the existing distinction between total surplus and distribution. |
 | **ECON 10** | “ATC keeps score; AVC decides whether to play.” | Study-guide mnemonic; author wording. |
-| **ECON 14** | “The best way to make the world better is luggage.” | Paired with a short Galbraith excerpt. The luggage refrain's origin is uncertain; Benjamin recalls Cowen and Tabarrok, and a similar version appears in an interview with Alex Tabarrok. See the [source verification addendum](APHORISM-SOURCE-FIRST-QUARRY.md). |
+| **ECON 14** | “The best way to make the world better is luggage.” | Paired with a short Galbraith excerpt, which sits in the card's subtext (Benjamin's decision, December 14, 2026; the luggage line alone is the aphorism). The luggage refrain's origin is uncertain; Benjamin recalls Cowen and Tabarrok, and a similar version appears in an interview with Alex Tabarrok. See the [source verification addendum](APHORISM-SOURCE-FIRST-QUARRY.md). |
 | **ECON 15** | “Elasticity = escape.” | Cowen and Tabarrok textbook mnemonic; the book passage is echoed in their [podcast transcript](https://www.mercatus.org/marginal-revolution-podcast/favorite-models-spence-monopolies-harberger-incidence-solow-growth). |
 
 ## Decision update — November 14, 2026
@@ -238,11 +293,11 @@ To Review means pending, not rejected. Apply this status to the remaining unsele
 | ECON 26 · Limits of markets | 3 selections: wants / material abundance and soul / Simon on attention | Placed in PR #215; Simon’s card notes standalone capitalization; at three-card ceiling |
 | EDCOR 1 · Purpose | 3 cards: Bloom paraphrase / Willingham / “Prepare the child for the road” | Placed December 5, 2026 in Learning #209; the road saying replaces Hercules in [Learning #221](https://github.com/bpacini-alt/edcor-310-textbook/pull/221), which also removes the old recap list; at three-card ceiling |
 | EDCOR 2 · Biases | 3 placed: Haidt press secretary / blind spots / Lewis | Placed December 5, 2026 in Learning #210; at three-card ceiling |
-| EDCOR 3 · Empiricism | — | Not started |
+| EDCOR 3 · Empiricism | “All models are wrong, but some are useful.” — George E. P. Box | Wording approved December 13, 2026. Placed with the Chapter 3 revision ([Learning #223](https://github.com/bpacini-alt/edcor-310-textbook/pull/223), merged December 14) and live, next to the Dr. Dibble discussion. |
 | EDCOR 4 · Evidence-based practice | “Judge outcomes, not intentions.” — approved paraphrase of Thomas Sowell | Wording approved; chapter placement and full chapter audit pending |
 | EDCOR 5 · Statistical significance | — | Not started |
-| EDCOR 6 · Practical significance | — | Not started |
-| EDCOR 7 · Mental health | — | Not started |
+| EDCOR 6 · Practical significance | “Real is not the same as important.” · Sagan, “Extraordinary claims require extraordinary evidence.” | Approved and placed December 16, 2026 (Learning #327) |
+| EDCOR 7 · Mental health | “Relief today can reinforce tomorrow’s avoidance.” · “Not a therapist, not a bystander.” · “Nets are greater than poles.” | Placed December 14 and 16, 2026 (Learning #294, #327) |
 | EDCOR 8 · Positive psychology | — | Not started |
 | EDCOR 9 · Parenting | — | Not started |
 | EDCOR 10 · Child development | — | Not started |
@@ -315,7 +370,7 @@ To Review means pending, not rejected. Apply this status to the remaining unsele
 | --- | --- | --- |
 | **1. Purpose** | Purpose, becoming and rigorous thought; *rigor equals suffering or workload*. | “The difficulty is not what you get through. It is what makes you”; “Rigor is about thinking, not suffering”; “A difficult assignment isn't necessarily a demanding one”; “The goal of education isn't the task. It's the person the task helps form”; Bjork desirable-difficulties distinction, VERIFY. |
 | **2. Biases** | Thinking is systematically fallible; education cultivates intuitions and habits, not facts alone; *knowing biases makes you immune*. | “The rider learns the reasons. The elephant learns the habits”; “Knowing your bias doesn't make you immune to it”; “Teaching the right answer isn't the same as cultivating the right instinct”; C. S. Lewis's *irrigating deserts* image, VERIFY. |
-| **3. Empiricism** | Evidence, falsifiability, model simplification and limits of purely factual claims; *imperfect assumptions invalidate the scientific endeavor*. | **EXISTING subtitle, opening story, and synthesis** “The Bomb Worked!” (Dr. Dibble anecdote); “A theory that cannot lose cannot learn”; **Box, VERIFY** “All models are wrong, but some are useful”; “The experiment gets a vote your intuition doesn't”; “The best theory survives contact with reality.” |
+| **3. Empiricism** | Evidence, falsifiability, model simplification and limits of purely factual claims; *imperfect assumptions invalidate the scientific endeavor*. | **EXISTING subtitle, opening story, and synthesis** “The Bomb Worked!” (Dr. Dibble anecdote); “A theory that cannot lose cannot learn”; **BENJAMIN YES — GEORGE E. P. BOX:** “All models are wrong, but some are useful.” Section heading in [*Robustness in the Strategy of Scientific Model Building*](https://gwern.net/doc/statistics/decision/1979-box.pdf#page=2) (1979), p. 202, with capitalization and punctuation normalized. Place after the prose connects Dr. Dibble’s frictionless demonstration to testable predictions. A simplified model earns its use by doing the job it was built for, and friction matters when it changes the prediction. Coordinate placement with [Learning #223](https://github.com/bpacini-alt/edcor-310-textbook/pull/223); “The experiment gets a vote your intuition doesn't”; “The best theory survives contact with reality.” |
 | **4. Evidence-based practice** | Study design and evidentiary standards, professional judgment and values; *an inspiring case study or sincere intention proves efficacy*. | **BENJAMIN YES — PARAPHRASE OF THOMAS SOWELL:** “Judge outcomes, not intentions.” Adapted from Sowell’s statement that policies and practices should be judged by their actual consequences, not their rhetoric ([“Is the Civil War Over?,” July 14, 2015](https://townhall.com/columnists/thomassowell/2015/07/14/is-the-civil-war-over-n2024855)). This is not verbatim; the original column addresses race-policy debates, and applying the principle to teaching is an adaptation. The earlier author-written “Good intentions cannot substitute for good evidence” remains in review history, not as an active alternative. |
 | **5. Statistical significance** | Error, null hypothesis, p values and replication; *significant = certainly true*. | “A statistically significant result can still be wrong”; “Significant doesn't mean certain”; **Cohen, VERIFY** “The earth is round (p < .05)”; “A verdict is only as trustworthy as the trial that produced it.” |
 | **6. Practical significance** | Effect sizes, costs and magnitude, personal and practical stakes; *measurable = important*. | “Real is not the same as important”; “Statistically significant isn't necessarily significant”; “Don't just ask whether it works. Ask how much, for whom, and at what cost”; “A tiny effect can make a big headline.” |
@@ -590,6 +645,8 @@ A targeted current-chapter scan checked whether any of these lines already appea
 - **Caution:** Not every action contains an intentional message. Seek understanding **and** maintain accountability, safety, boundaries, instruction, and support. Evidence/attribution to be researched before publication.
 
 ### 2. “Nets are greater than poles.”
+
+- **Update (December 16, 2026):** Approved and placed in Learning 7 (Tier 1 Intervention) via Learning #327.
 
 - **Author's image, preserved:** Children are swimming in a lake; a couple are swept into a river toward a waterfall. A **net installed upstream** might prevent them from reaching danger, instead of only chasing individual children with a rescue pole after they have already been swept away. “Get to the kid before they get to the waterfall.”
 - **Intellectual mechanism:** Design environments and strong **Tier 1 / universal prevention** before problems escalate; systematic, upstream support can help more learners than relying exclusively on downstream, one-at-a-time rescue. Connect to preventive supports and MTSS when appropriate.

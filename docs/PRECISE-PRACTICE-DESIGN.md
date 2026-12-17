@@ -173,6 +173,14 @@ These should remain distinct from the Econ graph/table practice engine even if t
 
 A future EDCOR test-out might present a fresh classroom situation and student evidence, then ask students to identify the evidence, construct an actionable learning plan, justify the choice, anticipate an outcome, and distinguish competing explanations. This is a hypothesis to test, not a required assessment format.
 
+## Homework test-out and weekly quiz design
+
+- **Econ test-out decision.** The common assessment is one-shot and proctored. A score of **10/10** on that attempt earns full credit for the homework covered by the quiz. Students below the threshold can complete the regular homework. Plan the test-out window so there is time to do that work after receiving the result.
+- **Learning test-out decision.** A qualifying score on the **first attempt** of the weekly quiz can exempt the student from the homework for the chapter it covers. Later attempts can improve the quiz score under the course's repeat-to-target model. Exemption eligibility closes after the first attempt. Use feedback between attempts and comparable fresh questions. Set the qualifying score before the pilot.
+- **Weekly quizzes in both courses.** Match the learning targets and level of thinking that students practiced. Use fresh questions that change the case, data, or representation while keeping the skill and demand comparable. If students get different forms, draw by concept and level of demand so the forms cover comparable work.
+- **What mastery looks like in homework.** Use fresh checks during ordinary practice to show which concepts students can apply independently and which to revisit. The dashboard can record how homework was completed, including an earned test-out, alongside evidence by concept and the graded weekly quiz result.
+- **Delivery question.** Confirm how to record a chapter exemption and align the quiz and homework deadlines in each course.
+
 ## Working design insight: blocked practice, then interleaving (2026-10-31)
 
 **Core hypothesis to preserve for both books:** Give students abundant, approachable chances to practice *one specific distinction or procedure* with feedback, then offer mixed/interleaved practice where they must decide **which** idea or tool applies. Make the transition visible, optional, and responsive to students' needs. The current Econ Chapter 16 pilot's **Mix it up** versus focused practice-style choice is a promising interface; it is a pilot to evaluate, not a mandatory pattern or a validated algorithm.
@@ -247,3 +255,73 @@ A concept's foundational bank is adequate for a strong pilot when:
 2. Pilot the aphorism AI feedback rubric on a small response corpus.
 3. Refine the four foundational engines; test accessibility and delayed transfer.
 4. Build a chapter-level pattern gallery and minimal spiral/dashboard proof of concept only after quality is established.
+
+## Textbook reader and practice analytics brainstorm
+
+**Working notes for both books, December 6, 2026.** The central question is what happens when a student encounters a concept, gets stuck, seeks help, and tries again. Preserve a wide range of possible signals for later discussion. The first-semester proposal is to use reading activity descriptively and base homework evidence on submitted practice and written work. Completion rules, collection scope, and rollout timing are open decisions.
+
+Reader pilots: [Learning Chapters 1–2](https://github.com/bpacini-alt/edcor-310-textbook/pull/224) and [Econ Chapters 0–1](https://github.com/bpacini-alt/Econ-150-textbook/pull/277).
+
+### Reading, navigation, and help
+
+| What we might observe | What it could help us learn |
+| --- | --- |
+| Time a chapter is open, visible time with recent interaction, visible quiet time, and audio playback time | How students divide a chapter into sittings, where they pause, and how different definitions of active time change our conclusions. |
+| Which sections entered the viewport, stayed visible, were passed over quickly, or were revisited | Which parts students have an opportunity to encounter and where they tend to stop or look back. |
+| Entry through the contents drawer, search, a direct chapter link, Practice, or feedback on a missed item | Whether students use a chapter as a lesson, a reference, or a place to get unstuck. |
+| Returns later in the day, on a later day, before a quiz, or directly after feedback | How spacing, rereading, and targeted review relate to performance on a fresh question. |
+| Mental-anchor image visible, context opened, or image revisited | Who encountered the anchor. A later prompt about its meaning can test recall and application. |
+| Worked example opened, graph manipulated, callout expanded, definition revisited, or resource followed | What students reach for when they need help. A related question can show whether the help coincides with better performance. |
+| Listen, text-only, and Focus mode selection or switching, audio start and resume, embedded media progress where available | Which options students use and where particular chapters or devices make them more valuable. |
+| Search with no results, results opened, repeated searches, and resource links followed | What students have trouble finding and where search, labels, or resources need work. Start with result counts and destinations. |
+| Broken links, loading errors, ratings, bug reports, or an optional “I’m stuck” or “this helped” response | Whether a trouble spot is worth reviewing for wording, teaching, assessment, or technical problems. |
+
+Keep time categories separate so different thresholds can be tested later. Quiet visible time includes plausible reading and thinking as well as time away. Section exposure measures an opportunity to read. Audio is a separate signal and can continue while a tab is hidden. [Page visibility](https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API) · [Viewport intersection](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API) · [Time-on-task estimation study](https://doi.org/10.18608/jla.2015.23.6)
+
+### Practice, feedback, and later learning
+
+| What we might observe | What it could help us learn |
+| --- | --- |
+| Item shown, started, submitted, or abandoned, plus concept, item version, tier, response time, and outcome | Where students encounter friction and whether a pattern belongs to one item version or appears across examples. |
+| First answer, distractor or misconception tag, optional confidence, same-item retry, and first attempt on a fresh variant | Which misconceptions persist, how students use feedback on a retry, and whether improvement carries over to a new example. |
+| Hint or explanation opened, linked section revisited, and next item attempted | Which forms of help students seek and how they do afterward. |
+| Tier changes, blocked versus mixed practice, Readiness Check streaks and restarts, and decisions to move on | How students respond to challenge and where they resume or get stuck. |
+| Written response attempted, rubric opened, self-check or revision completed, and possible later rubric result | Whether students can explain their reasoning and improve it after self-review. Timing and progress records can use milestones without storing response text by default. |
+| Pacini’s Mini Paninis earned, balance opened, and practice that follows | Whether the reward is associated with trying fresh or harder items, persisting, or sticking to familiar tasks. |
+| Fresh retrieval prompts days later, transfer examples in later chapters, or matching quiz items if a future connection is approved | Which concepts students retain and can apply in a new context. |
+
+The Learning pilot already produces browser events with concept, item version, tier, attempt, correctness, response timing, and misconception tags when available. Reuse that event stream as the starting point for any future persistence work. [Practice event recorder in the Learning pilot](https://github.com/bpacini-alt/edcor-310-textbook/blob/379a613b10bf7c538bed763070a1cc17f7283ae4/etb-live/practice/pp-core.js)
+
+### First reports and questions to test
+
+1. **Concept recovery.** For each concept, report the most common first mistake, what students did next, and how they did on the next fresh item. Include the count with a follow-up attempt so the result is interpretable.
+2. **Revision candidates.** Look for a recurring mistake across multiple items alongside repeated visits to a relevant passage. Inspect the wording of both the passage and the items before deciding what to revise.
+3. **Placement and help.** Explore embedded versus tab-based practice and what students do after opening examples, hints, or feedback. Consider comparing students with similar starting errors and testing a change in placement for a few concepts. Students who choose to seek help can differ in prior understanding and difficulty.
+4. **Mental anchors and spacing.** Try a brief delayed recall or transfer prompt and see whether outcomes vary with exposure, revisits, or spacing. Use a small cohort to choose questions for follow-up across terms.
+5. **Student progress export.** Explore a by-concept record of submitted practice, revisions, and later successes that a student and instructor could review together at the end of the semester.
+
+### First capture proposal and decisions to revisit
+
+- Start with chapter visits, section exposure and revisits, reading mode changes, deliberate opens of examples and resources, and the existing practice events. Use compact summaries per visit or section for time and coverage.
+- Use stable book, chapter, section, concept, and item IDs and record content versions. Keep enough sequence information to connect a missed item, the help used, and the next fresh attempt across visits. Use an event ID if submissions are synced so retries can be deduplicated.
+- Use a pseudonymous learner key for analysis. Keep the identity link private for progress recovery and authorized individual exports. Decide access, student notice, and retention together with any decision to collect or persist student records.
+- Revisit confidence prompts, search details, media events, written-work evidence, quiz linkage, and experiments once the first reports clarify which questions are worth pursuing.
+
+### Signed-out reminder when account recording is available
+
+- Save reading and practice activity to the course record only while the student is signed in. Keep the textbook and practice available to guests. Ratings and bug reports remain their own deliberate submissions.
+- Try a dismissible reminder after **30 seconds of visible reading** once the reader confirms the visitor is signed out. If the visitor starts practice sooner, show the reminder before their first attempt. Show it once per guest browser session across chapter navigation.
+- **Suggested copy:** “You’re using the textbook as a guest. Your course record only includes reading and practice you do while signed in.” Offer **Sign in** and **Continue as guest**.
+
+### Reader pilot follow-ups
+
+The initial reader rollout covers Econ Chapters 0–1 and Learning Chapters 1–2. Work from the chapter builds linked above when reviewing issues from the pilot.
+
+| Follow-up | What to revisit |
+| --- | --- |
+| Navigation and search | Search currently covers the open chapter. Revisit whole-book search and consider a direct Home link in the drawer if readers need it. Book Contents links to Home today. |
+| Opening and image context | The compact header omits Econ Chapter 1’s old summary line. Its full 47-word image caption is flagged for a wording pass. Check the image, fade, and slower desktop scroll across future chapter openings and check reduced-motion behavior. |
+| Report and Rate | Recheck production delivery from a real submission or an authorized test. Preview verification used synthetic responses. Confirm reports reach the private feedback repository and ratings use the expected book, chapter, and term. |
+| Chapter practice and homework | Review the draft Learning Chapter 1–2 concept banks and Readiness Checks for alignment, feedback, and FRQ coverage. Set a practical homework finish line, the Learning first-attempt exemption threshold, and how exemptions are recorded. The quiz decisions are in the [homework and weekly quiz section](#homework-test-out-and-weekly-quiz-design). |
+| Dashboard and Mini Paninis | The pilot shows browser-local practice counts and experimental points. Revisit the proposal to reward fresh Tier 3 successes and rubric-backed FRQs. Keep homework completion, concept evidence, and growth visible in the dashboard. |
+| Sign-in and analytics | Test account access and cross-device recovery before recording real practice. Build the guest reminder with sign-in, then decide the first capture, instructor export, access, and retention. |
