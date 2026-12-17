@@ -17,6 +17,8 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 ## Current publication state
 
+**Econ Chapter 3:** The approved Department of Food opening image is live ([#281](https://github.com/bpacini-alt/Econ-150-textbook/pull/281)), with the caption “Who’s in charge of London’s bread?” The opening story answers it.
+
 **Econ Chapter 7:** Yacht-yard opener approved for placement. The caption asks who can afford to walk away and the hook develops tax incidence. See the chapter ledger for the placement record.
 
 The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
