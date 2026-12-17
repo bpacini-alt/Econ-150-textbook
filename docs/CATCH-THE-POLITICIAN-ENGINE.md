@@ -1,12 +1,34 @@
 # Catch the Politician: Engine and Content Plan
 
-**Status:** Exploratory design note. This is not yet a live textbook feature.
+**Status (November 30, 2026): Paused exploratory design note.** The standalone prototype is preserved in the archived Econ PR #130 and its branch. It is not live textbook content and is not approved for deployment. No further implementation is planned in the current work round.
 
 ## Purpose
 
 “Catch the Politician” is a possible Hot Text activity for helping students identify when a persuasive policy argument outruns the economic reasoning that supports it.
 
 The activity should teach students to catch reasoning—not ideology. A policy goal can be legitimate, and a student can support or oppose a policy, without that preference determining whether a sentence contains an economic error.
+
+## Current stopping point
+
+We have taken this far enough for a useful first pilot:
+
+- six composite speeches covering price controls, tax cuts, minimum wages, tariffs, housing supply, and public spending;
+- exact-set multi-select sentence catching;
+- commit-before-feedback, retry, navigation, progress, and diagnostic explanations;
+- a single normally wrapping paragraph with inline, keyboard-accessible sentence controls;
+- explicit nonpartisan framing: catch economic reasoning, not policy preferences or political identity.
+
+This version is best understood as a strong **Tier 2 / Tier 2+ precursor**, not yet a finished Tier 3 assessment. It asks students to recognize reasoning traps, but it does not yet require them to classify the failure or repair the argument. The prototype is intentionally paused here so the next work session can begin from a stable, reviewable reference.
+
+## Next iteration: Catch → Name → Repair
+
+When this returns to active development, the recommended Tier 3 sequence is:
+
+1. **Catch it:** select every sentence that deserves a catch.
+2. **Name it:** classify each catch as a causal leap, hidden tradeoff/incidence, opportunity cost erased, conditional result treated as universal, possible mechanism treated as guaranteed, or evidence overstated.
+3. **Repair it:** choose the strongest revision or qualification that preserves the legitimate policy case without making an unsupported claim.
+
+A future Tier 3 bank should not be approved until it has realistic composite arguments, balanced policy directions, varied target locations and numbers, defensible non-target sentences, reviewed answer keys, and enough variants to test transfer rather than memorization.
 
 ## Reusable interaction engine
 
