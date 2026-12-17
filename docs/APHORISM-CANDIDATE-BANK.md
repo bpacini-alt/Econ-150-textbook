@@ -238,7 +238,7 @@ To Review means pending, not rejected. Apply this status to the remaining unsele
 | ECON 26 · Limits of markets | 3 selections: wants / material abundance and soul / Simon on attention | Placed in PR #215; Simon’s card notes standalone capitalization; at three-card ceiling |
 | EDCOR 1 · Purpose | 3 cards: Bloom paraphrase / Willingham / “Prepare the child for the road” | Placed December 5, 2026 in Learning #209; the road saying replaces Hercules in [Learning #221](https://github.com/bpacini-alt/edcor-310-textbook/pull/221), which also removes the old recap list; at three-card ceiling |
 | EDCOR 2 · Biases | 3 placed: Haidt press secretary / blind spots / Lewis | Placed December 5, 2026 in Learning #210; at three-card ceiling |
-| EDCOR 3 · Empiricism | “All models are wrong, but some are useful.” — George E. P. Box | Wording approved December 13, 2026. Placement pending with the Chapter 3 revision in [Learning #223](https://github.com/bpacini-alt/edcor-310-textbook/pull/223). |
+| EDCOR 3 · Empiricism | “All models are wrong, but some are useful.” — George E. P. Box | Wording approved December 13, 2026. Placed with the Chapter 3 revision ([Learning #223](https://github.com/bpacini-alt/edcor-310-textbook/pull/223), merged December 14) and live, next to the Dr. Dibble discussion. |
 | EDCOR 4 · Evidence-based practice | “Judge outcomes, not intentions.” — approved paraphrase of Thomas Sowell | Wording approved; chapter placement and full chapter audit pending |
 | EDCOR 5 · Statistical significance | — | Not started |
 | EDCOR 6 · Practical significance | — | Not started |
