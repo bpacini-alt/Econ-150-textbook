@@ -687,10 +687,14 @@
   const openHold = el('div', {class: 'hold-spacer open-hold', 'aria-hidden': 'true'});
   banner?.append(openHold);
   let retHold = null;
+  const retLead = ret ? Math.min(2, Math.max(0, parseFloat(ret.dataset.lead) || 0)) : 0;
   if (ret) {
     const pin = el('div', {class: 'linger-pin'});
     pin.append(...ret.childNodes);
     retHold = el('div', {class: 'hold-spacer return-hold', 'aria-hidden': 'true'});
+    // A returning image can ask for a longer still moment on black before the lights come
+    // up (data-lead, in screen heights), for a reveal that plays out while it holds.
+    if (retLead) retHold.style.height = `calc(55vh + ${retLead * 100}vh)`;
     ret.append(pin, retHold);
     ret.classList.add('linger');
     new ResizeObserver(() => {
@@ -744,8 +748,9 @@
       let back = 0;
       if (ret && retHold) {
         const pinTop = parseFloat(getComputedStyle(ret).getPropertyValue('--pin-top')) || vh * 0.2;
-        const hold = retHold.offsetHeight;
-        const past = pinTop - ret.getBoundingClientRect().top;
+        const lead = retLead * vh;
+        const hold = retHold.offsetHeight - lead;
+        const past = pinTop - ret.getBoundingClientRect().top - lead;
         back = ease(clamp((past - 0.35 * hold) / (0.65 * hold + 0.2 * vh)));
       } else if (bigStage) {
         // No returning image: the lights come up on the Big Picture, held in the middle
