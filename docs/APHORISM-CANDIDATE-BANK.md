@@ -19,9 +19,16 @@ Benjamin approved four lines on December 16, published together in [Learning #32
 
 Chapter 6 now has two cards and Chapter 7 has three.
 
-## Learning 4–5: approved wording in review
+## Learning 5–6: additions published December 14–15
 
-[Learning #288](https://github.com/bpacini-alt/edcor-310-textbook/pull/288) places these cards for review.
+[Learning #291](https://github.com/bpacini-alt/edcor-310-textbook/pull/291) placed these additions.
+
+- **Learning 5, Statistical Significance.** “One significant result is a reason to run the study again.” Adapted from R. A. Fisher’s [*The Design of Experiments*](https://gwern.net/doc/statistics/decision/1937-fisher-thedesignofexperiments.pdf#page=27) (2nd ed., 1937, p. 16). It follows the report of the 2015 replication project in Concept 5.
+- **Learning 6, Practical Significance.** “How much did students gain, at what cost, and could we do it at scale?” Adapted from Matthew A. Kraft’s [“Interpreting Effect Sizes of Education Interventions”](https://annenberg.brown.edu/publications/interpreting-effect-sizes-education-interventions) (2020). It follows the principal’s decision about next year’s initiatives in Concept 4. The explanation uses staff time, recurring expense, and coaching capacity to make school-wide adoption concrete. **Superseded December 16:** this line now sits in the explanation under “Real is not the same as important” (see the December 16 section above).
+
+## Learning 4–5: published cards
+
+[Learning #288](https://github.com/bpacini-alt/edcor-310-textbook/pull/288) placed these cards on the public site.
 
 - **Learning 4, Evidence-Based Practice.** “Under what conditions will this work?” is Dylan Wiliam’s wording in [“Improving Learning in Science With Formative Assessment”](https://discovery.ucl.ac.uk/id/eprint/1507211/) (2008), p. 14. The card follows the scripted reading program example in Concept 1. The previously approved “Judge outcomes, not intentions.” is a paraphrase of [Thomas Sowell](https://townhall.com/columnists/thomassowell/2015/07/14/is-the-civil-war-over-n2024855) and follows the decoding case in Concept 5.
 - **Learning 5, Statistical Significance.** “The Earth Is Round (*p* < .05)” is the title of [Jacob Cohen’s 1994 article](https://doi.org/10.1037/0003-066X.49.12.997). The card follows the mindfulness example and the common p-value misconception in Concept 3.
