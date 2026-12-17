@@ -28,7 +28,6 @@ The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chap
 ### Open PRs
 
 - Econ [#281](https://github.com/bpacini-alt/Econ-150-textbook/pull/281): Seabright’s Department of Food anchor for Econ 3. Open since December 7. It also edits this handoff file, so rebase it before merging.
-- Econ [#338](https://github.com/bpacini-alt/Econ-150-textbook/pull/338): reader version of the Econ introduction, with the existing Korea-at-night photo revealed against the dark page.
 - Econ [#282](https://github.com/bpacini-alt/Econ-150-textbook/pull/282): draft tracker for the Learning “Read the Research” format. Not an image placement.
 - Econ [#210](https://github.com/bpacini-alt/Econ-150-textbook/pull/210): a November 23 handoff update for Learning 18. Superseded: Learning #168 merged that day, and this file and the ledger already record it. Benjamin decides whether to close it.
 
@@ -44,7 +43,7 @@ Econ #200 and Learning #153 are closed; Learning #175 (the opening-placement sta
 - **Learning 20:** keep the unsolved candle problem in the opening so readers can try it before seeing the solution. The solution image stays with the answer.
 - **Learning 24:** the wheelchair user has a relaxed smile and thumbs-up. An earlier expression appeared angry at the fellow activist and was revised.
 - **Econ 23:** the cafés are differentiated through typography, muted color, and atmosphere while selling the same broad product. **Learning 23:** first-person desk view in aligned exam rows, a proctor with desk/chalkboard/clock, quieter windows, and varied recruits.
-- **Econ intro:** the opening pass retained the existing Korea-at-night photograph; it was not a request to generate a replacement.
+- **Econ intro:** the reader version is live ([#338](https://github.com/bpacini-alt/Econ-150-textbook/pull/338), merged December 17, 2026). Benjamin approved replacing the old Wikimedia satellite view with NASA's 2024 astronaut photograph ISS070-E-80670 (public domain), stored in the book, with HTML labels for North Korea, Pyongyang, the border, Seoul, and South Korea. In the reader the photo holds still in the middle of the screen while it, the labels, a white border, and the caption appear; `data-lead="0.85"` keeps the room dark long enough to read the caption. It is still a real photograph, not a generated image. The Big Picture uses the Chapter Statement format. Source and rights: [`docs/chapter-anchors/econ-intro-korea-at-night.md`](chapter-anchors/econ-intro-korea-at-night.md).
 - **Learning 4:** the frog diptych contrasts a three-cueing prompt (pointing at the picture) with a phonics prompt (pointing at the word). The two-paragraph caption is Benjamin’s approved wording, though the reader flags it as long.
 - **Learning 5:** the chalkboard shows one-sided p-values for a heads streak (50% down to 0.098%), with the 5% line between four and five heads. The animation must not reveal the two-headed coin before the final frame. The column label reads “Odds if fair” even though the values are probabilities; Benjamin may want it changed.
 - **Learning 7:** the playground diptych is an original illustration inspired by Lenore Skenazy’s *Reason* report (November 1, 2021) on German accident insurers and risk competence. Chapter 7 also has a callback paragraph before “Preserve the Goal and Redesign the Path.”
