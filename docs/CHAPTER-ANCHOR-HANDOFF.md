@@ -17,6 +17,8 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 ## Current publication state
 
+**Econ Chapter 7:** Yacht-yard opener approved for placement. The caption asks who can afford to walk away and the hook develops tax incidence. See the chapter ledger for the placement record.
+
 The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
 
 **Learning (published on main):** the study guide and Chapters 1–7, 11–13, and 16–26. Chapters 4, 5, and 7 were placed on December 17, 2026 ([#336](https://github.com/bpacini-alt/edcor-310-textbook/pull/336), [#333](https://github.com/bpacini-alt/edcor-310-textbook/pull/333), [#335](https://github.com/bpacini-alt/edcor-310-textbook/pull/335)), and Chapter 6 on December 16 ([#331](https://github.com/bpacini-alt/edcor-310-textbook/pull/331)). The per-book index is [`docs/chapter-anchors/anchor-index.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/anchor-index.md).
