@@ -17,11 +17,13 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 ## Current publication state
 
+**Optional follow-up (December 17):** the Econ 3 and Econ 7 PNGs are about 3.2 MB each, and the Econ 3, 7, and 8 captions predate the bold-label caption standard (#340). Compress and relabel when convenient.
+
 **Econ Chapter 3:** The approved Department of Food opening image is live ([#281](https://github.com/bpacini-alt/Econ-150-textbook/pull/281)), with the caption “Who’s in charge of London’s bread?” The opening story answers it.
 
 **Econ Chapter 7:** Yacht-yard opener is live ([#342](https://github.com/bpacini-alt/Econ-150-textbook/pull/342)). The caption asks who can afford to walk away and the hook develops tax incidence. See the chapter ledger for the placement record.
 
-**Econ Chapter 8:** The seven-frame Iowa car farm GIF is approved for opening placement. The caption names trade as the machine and the hook explains the reveal.
+**Econ Chapter 8:** The seven-frame Iowa car farm GIF is live ([#343](https://github.com/bpacini-alt/Econ-150-textbook/pull/343)). The caption names trade as the machine and the hook explains the reveal.
 
 The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
 

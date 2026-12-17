@@ -49,6 +49,7 @@ The name under the portrait is fine; Claude crops it off.
 - [x] `kohlberg` Lawrence Kohlberg (1927–1987)
 - [x] `erikson` Erik Erikson (1902–1994)
 - [x] `dweck` Carol Dweck (born 1946)
+- **Note (December 17, 2026):** sources for Skinner, Maslow, and Sweller (plus Baumrind, Bentham, and Smith) were made on the closed PR #330, branch `portraits/2026-12-16`. That PR also replaced eight existing sources, so it was closed. Redo as a fresh PR from main that adds only the new files and their credits.
 - [ ] `skinner` B. F. Skinner (1904–1990)
 - [ ] `maslow` Abraham Maslow (1908–1970)
 - [ ] `sweller` John Sweller (born 1946). Few photographs exist: check the likeness carefully.
