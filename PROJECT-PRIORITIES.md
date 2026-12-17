@@ -265,6 +265,8 @@ Review the current [AP Psychology course framework](https://apcentral.collegeboa
 
 Treat practice design as a high-impact but still exploratory workstream. Keep detailed brainstorming, pilots, and open questions in [the Precise Practice design notebook](docs/PRECISE-PRACTICE-DESIGN.md). It is not a mandatory chapter protocol, and practice/learning design remains tentative and unscored until the system is defined and tested.
 
+The [reader and practice analytics brainstorm](docs/PRECISE-PRACTICE-DESIGN.md#textbook-reader-and-practice-analytics-brainstorm) records possible reading and practice signals, a proposed first capture, and questions to study across both books. Reading activity is proposed as descriptive evidence. Homework completion rules and collection scope are still open.
+
 Current working direction: explore student-choice practice with optional test-out, concept-level Tier 1/Tier 2/Tier 3 possibilities, and distinct Econ/EDCOR applications. Leave the Econ 15 Tayleigh pilot and Econ 16 Benjamin pilot untouched while they are being tested.
 
 **Additional promising idea to test:** Pair student-selected **blocked (focus on one skill)** practice with **interleaved (mix it up)** practice; help students move back and forth, reflect on their readiness, and seek help from the instructor/TAs if confusion persists. Distinguish varied question formats from genuine mixing of concepts. Keep self-reported confidence separate from evidence of understanding; do not change live pilots as part of documentation. See the design notebook for the full rationale.
