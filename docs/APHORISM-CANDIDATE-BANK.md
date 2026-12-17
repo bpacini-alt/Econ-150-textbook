@@ -6,6 +6,19 @@
 
 **Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
 
+## Learning 6–7 approvals — December 16, 2026
+
+Benjamin approved four lines on December 16, published together in [Learning #327](https://github.com/bpacini-alt/edcor-310-textbook/pull/327). Each card's source is in its Learn more toggle.
+
+| Chapter | Approved wording | Source and placement |
+| --- | --- | --- |
+| Learning 6 | “Real is not the same as important.” | Original line from this bank. Replaces the line of the earlier Hattie card; the old line, “How much did students gain, at what cost, and could we do it at scale?” (adapted from [Kraft, 2020](https://annenberg.brown.edu/publications/interpreting-effect-sizes-education-interventions)), now sits in the card’s explanation. Moved to Concept 1, after the cancer-drug paragraph. |
+| Learning 6 | “Extraordinary claims require extraordinary evidence.” | Carl Sagan, *Broca’s Brain* (1979) and *Cosmos* (1980); earlier wording by Marcello Truzzi, with roots in Hume. Placed in Life-Alpha, after the definition, well before the Thomas and Alma passages. |
+| Learning 7 | “Not a therapist, not a bystander.” | Original line, from the chapter’s own prose on the teacher’s role. Tier 1 Intervention, after “Both positions are dangerous.” |
+| Learning 7 | “Nets are greater than poles.” | Benjamin’s October 26 author idea (inbox item 2 below), with the caveat kept in the explanation: some students still need the pole. Learn more notes the upstream parable credited to Irving Zola. Tier 1 Intervention, “Build Tier I Before a Crisis.” Chapter 24 stays open as a possible second home for the idea in other words. |
+
+Chapter 6 now has two cards and Chapter 7 has three.
+
 ## Learning 4–5: approved wording in review
 
 [Learning #288](https://github.com/bpacini-alt/edcor-310-textbook/pull/288) places these cards for review.
@@ -276,8 +289,8 @@ To Review means pending, not rejected. Apply this status to the remaining unsele
 | EDCOR 3 · Empiricism | — | Not started |
 | EDCOR 4 · Evidence-based practice | “Judge outcomes, not intentions.” — approved paraphrase of Thomas Sowell | Wording approved; chapter placement and full chapter audit pending |
 | EDCOR 5 · Statistical significance | — | Not started |
-| EDCOR 6 · Practical significance | — | Not started |
-| EDCOR 7 · Mental health | — | Not started |
+| EDCOR 6 · Practical significance | “Real is not the same as important.” · Sagan, “Extraordinary claims require extraordinary evidence.” | Approved and placed December 16, 2026 (Learning #327) |
+| EDCOR 7 · Mental health | “Relief today can reinforce tomorrow’s avoidance.” · “Not a therapist, not a bystander.” · “Nets are greater than poles.” | Placed December 14 and 16, 2026 (Learning #294, #327) |
 | EDCOR 8 · Positive psychology | — | Not started |
 | EDCOR 9 · Parenting | — | Not started |
 | EDCOR 10 · Child development | — | Not started |
@@ -625,6 +638,8 @@ A targeted current-chapter scan checked whether any of these lines already appea
 - **Caution:** Not every action contains an intentional message. Seek understanding **and** maintain accountability, safety, boundaries, instruction, and support. Evidence/attribution to be researched before publication.
 
 ### 2. “Nets are greater than poles.”
+
+- **Update (December 16, 2026):** Approved and placed in Learning 7 (Tier 1 Intervention) via Learning #327.
 
 - **Author's image, preserved:** Children are swimming in a lake; a couple are swept into a river toward a waterfall. A **net installed upstream** might prevent them from reaching danger, instead of only chasing individual children with a rescue pole after they have already been swept away. “Get to the kid before they get to the waterfall.”
 - **Intellectual mechanism:** Design environments and strong **Tier 1 / universal prevention** before problems escalate; systematic, upstream support can help more learners than relying exclusively on downstream, one-at-a-time rescue. Connect to preventive supports and MTSS when appropriate.
