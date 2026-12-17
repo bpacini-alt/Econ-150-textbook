@@ -117,6 +117,111 @@ Make each book clear, coherent, accessible, and trustworthy before adding substa
 - Put reference lists in expandable/drop-down sections so sources remain available without interrupting the reading flow. Treat this as a substantial evidence-and-sourcing pass: transparency must not become a way to hide inconvenient evidence, and design choices must not reinforce confirmation bias.
 - Identify the chapters where students are most likely to get lost or misunderstand the central idea.
 
+#### Reader standard — chapter opening and hook sequence (decided December 7, 2026; updated December 8)
+
+Benjamin approved the reader design tried on Learning Chapter 1 ([Learning PR #240](https://github.com/bpacini-alt/edcor-310-textbook/pull/240)) as the standard for every chapter from now on, then refined it on December 8 (Learning #242–#244, Econ #285–#287). It lives in the shared reader files (`reader/reader.css` and `reader/reader.js`, identical styles in both books), so each chapter converted to the reader gets it automatically. It's live on Learning 1–2 and Econ 0–1; the remaining chapters convert over Christmas break.
+
+What the standard includes:
+
+- **Opening:** a large chapter image with the title card resting on its lower edge, a lighter palette, a serif title, and the chapter number as a watermark. The image holds in place while the card slides over it. A chapter with no opening image shows the title card alone, like a title page.
+- **The opening sequence:** it plays in this order as the student scrolls, and in reverse when they scroll back up.
+  1. **Lights down.** The page fades gradually to black. The header, outline, and title card fade out early so the middle of the fade isn't cluttered, and scrollbars fade with the page.
+  2. **The hook on black.** The hook stays hidden until the page is fully dark, then appears once, in light type. Nothing sits gray on gray, and no image ever sits behind hook text.
+  3. **The returning image, if the chapter has one.** It rises into the middle of the screen and holds while the lights come back up. Without one, a short dark pause follows the hook instead.
+  4. **The Big Picture alone.** The Big Picture (its label and box) settles in the middle of the screen and fades up there as the lights come back, on an otherwise empty page. It holds, which tells students this is the chapter's main idea. (A Big Picture too tall for the screen scrolls normally instead of holding.)
+  5. **The rest of the chapter.** As the Big Picture moves up, the header, the outline, and the rest of the chapter fade back in.
+- **Turning it off:** students can turn the sequence off under Aa ("Dark opening for the story"). It's a slow fade with no flashing, but the switch matters for students with light or motion sensitivities.
+- **Reading:** running text held near 68 characters a line, with boxes, tables, and widgets left full width; the outline highlights the section being read.
+- **Progress (rebuilt December 10, 2026; see "Progress circles" below):** a practice circle in the header; on wide screens, hovering it shows a card with practice and reading; clicking opens the drawer (right side on wide screens, bottom sheet on phones): "Chapter progress" with two large circles, a "Next up" link, each concept once with a practice circle and a reading circle, one "How the Homework Works" guide, and a link to the Mastery Tracker. "I read this" sits at the end of each concept, with a progress card at the end of the chapter. Saved on the student's browser for now; it moves to a single signed-in student record when sign-in arrives.
+- **Search:** searches the whole book by section (below).
+- **Practice:** "Practice ▸" at the end of a concept opens that practice in a side sheet, with Expand for a large view.
+- **Phones:** a one-row header with a "⋯" menu for Report, Rate, Search, the Mini Paninis, and settings; the header slides away while scrolling down.
+- **One time on the title card:** the reading estimate. The Listen button no longer shows its own length.
+
+**Chapter content the sequence relies on.** Keep the Big Picture outside the `etb-hook`, between the opening story and Essential Vocabulary in reading order. The approved [Chapter Statement format](docs/TEXTBOOK-BOX-TYPES-TRACKER.md#chapter-statement) keeps the label inside the box and sets `id="big-picture"` on the `etb-bigidea` wrapper. Older chapters still use an `etb-slbl` label followed by the `etb-bigidea` box. Check the opening sequence and the Big Picture link when updating a chapter.
+
+**Images.** One opening image per chapter is the standard. A second, returning image ("Returning", shown right after the hook) is a classy extra, not a requirement: the Big Picture now carries the move from the hook back into the chapter. Markup and style rules are in the shared [anchor workflow](docs/CHAPTER-ANCHOR-WORKFLOW.md). Status of the reader chapters: Learning 1 has both images; Learning 2 and Econ 1 have an opening image; Econ 0 has none and stays that way.
+
+**Full-book search (built December 8, 2026).** Search in the reader covers the whole book. It keeps two ideas from Tayleigh's prototype ([Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269)): the search box, and opening a result with every match highlighted. Results point to sections, not whole chapters. This chapter's matches come first; a match in a section title counts most; "elastic" finds "elasticity" but "cost" doesn't find "costume"; and a phrase ("tragedy commons") finds "tragedy of the commons." A result opens at `/chapterN?search=…#concept-3`, with a small bar for stepping through the matches. That works on every page, including chapters not yet in the reader.
+
+- **How it's built:** each book's build (EDCOR 310 `build/build_site.py`, Econ 150 `build/build_front.py`) runs the shared `build/search_index.py`, which writes one `search-index.json` (about 320 KB compressed for Econ, 400 KB for Learning, loaded the first time a student searches). The search itself is the shared `search/book-search.js` and `search/book-search.css`. All three are identical in both books; change them in matching pull requests. It searches the text the reading time counts, so exam practice, free-response prompts, and "Learn more" toggles aren't searched, and manifest pages titled "(DRAFT)" are left out.
+- **After editing chapter text,** run `python3 build/search_index.py --check`, like the reading-time check. Private editor saves skip the build, so the index catches up at the next build.
+- **If phones feel slow,** Pagefind is the off-the-shelf alternative (lighter on phones, better word endings), at the cost of an outside tool in every build.
+
+**Night mode (December 8, 2026).** Chapters set many of their own colors for a white page. In Night mode the reader now checks every piece of chapter text and gives anything below normal reading contrast (4.5:1) a light or dark color to match what's behind it, and table rows lose their white stripes. Practice panels and callout boxes keep their light backgrounds with dark text, which is readable but bright; dark versions of those are a later polish item.
+
+#### Homework guide in the Progress drawer (December 8, 2026)
+
+The Progress drawer has one guide, **How the Homework Works** (it combined How to Finish the Homework and How to Get a Perfect Score on December 10, 2026). Benjamin's aim: students who optimize for the Canvas score should find that the quickest path to it is the path through learning. The guide says so plainly ("a little preaching goes a long way") and is open about what earns progress. The text lives in `reader/reader.js` (the "Homework guides" block). It must stay true to what the code does, so **change the guide whenever the scoring rules change.**
+
+**What the guide tells students counts right now:**
+
+- **EDCOR 310 Chapter 1 (the mastery pilot, `reader/chapter-mastery.js`; new rules December 10, 2026):** only first tries on unseen questions count; Tier 1 can take a concept to Familiar (two thirds of its circle); two first-try successes at Tier 2 or 3 make it Proficient (full, green); a first-try correct answer on the Practice Quiz moves a concept up one level, once per quiz, and is the only way to Mastered (blue); nothing practiced lowers a circle; homework is complete when every concept is Proficient or Mastered; the chapter is mastered when every concept is Mastered and the free-response self-check is done. Mini Paninis: 1, 3, or 5 per correct answer by tier (repeats included), 20 for the self-check, 25 for a perfect Practice Quiz, no penalty. Progress saved before December 10 keeps its level, and its Panini balance carries over.
+- **Every other chapter with practice (the readiness check, `engine/readiness.js` in practice-engines):** five right in a row, each confirmed with "I could explain it"; a miss or "Not yet" restarts the count; every other question comes from an earlier chapter when the chapter offers them; passing opens the final reasoning task; the suggested counts in concept practice are a guide, not a grade. For these chapters the drawer now shows the readiness check's status and each concept's suggested practice by tier, read from the practice engine's own saved progress.
+- **Both:** "This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas" (Benjamin's wording, December 8, 2026: that's how the homework is used); progress is saved on the student's browser and runs on the honor system.
+
+**Where we want it to go (not settled; not yet told to students):**
+
+1. **More weight on high-level practice.** Completion should lean on Tier 3 and applied reasoning, not on volume of Tier 1.
+2. **Interleaving and spiral review that count.** Today spiral review happens only inside the readiness check, and only when a chapter offers earlier chapters. Mixed review across concepts and chapters should count toward completion, not sit beside it as an option.
+3. **Spacing.** A concept stays Mastered only after a successful check on a later day (a short return visit), so cramming in one sitting can't finish a chapter.
+4. **Typed retrieval at Tier 1.** Producing an answer, not only recognizing one (the December 5 retrieval decision).
+5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
+6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
+
+#### Progress circles, the Mastery Tracker, and how practice counts (decided December 10, 2026; updated the same day)
+
+Benjamin worked through a clickable mockup of the progress design with Claude on December 10 (a private design canvas in his Claude account, "Textbook progress: ring, hover, drawer, dashboard"). **Built December 10** on the reader chapters (Learning 1–2, Econ 0–1): the design on all four, the new counting rules and Chapter Quiz rules on Learning 1, and the Mastery Tracker at `/tracker/` in both books (`frontmatter/frontmatter.py`; reads the summaries `reader/reader.js` saves). **Converted December 11:** Learning 2 and Econ 0–1 moved to the mastery model too (no homework is required this semester, so it went ahead before the break), replacing their readiness checks. `reader/chapter-mastery.js` (now identical in both repositories) lists the chapters on the model; Learning 1 keeps its hand-built Practice Quiz, and the others draw ten questions from their bank: one per concept (Tier 3 for a concept already Proficient, otherwise Tier 2), more Tier 3 to fill, mixed with up to three **spiral review** questions from earlier chapters on the model (Learning 2 from Learning 1, Econ 1 from Econ 0). Spiral questions come from concepts already at Proficient or better, longest-unreviewed first, unseen questions first; a first-try right answer moves that concept up a level and a miss moves a Mastered concept back to Proficient. The free-response self-check opens after the quiz. To add a chapter, list it in `chapters` in `reader/chapter-mastery.js` and in the book's build (`MASTERY_BANKS` in `build/build_site.py` or `build/wrap_pages.py`). Not built yet: the custom GPT pilot and the challenge. The Econ tracker lists Chapter 0 in a "Getting Started" panel. It replaces the progress parts of the reader standard above once it is, and it settles items 1, 2, and 5 of "Where we want it to go" for the Learning Chapter 1 mastery model. The readiness-check chapters are set aside for now; Learning Chapter 1 is the working prototype.
+
+**The design (approved direction):**
+
+- **Circles are the motif.** The header keeps one small circle, for practice only.
+- **Hover (wide screens):** a small card with two circles, Practice and Reading, a "Next up" line, and a link to the Mastery Tracker. Phones have no hover, so a tap opens the drawer.
+- **Click: the chapter drawer.** It opens with a **Chapter progress** header and two large circles (Practice and Reading), then **By concept**: each concept listed once, with a practice circle and a reading circle side by side. Then a key to the level colors, the reading controls, one combined guide (**How the Homework Works**, replacing the two separate guides), and a **Mastery Tracker** button.
+- **Mastery Tracker:** the whole-book page ("tracker," not "dashboard": it's the student's own record). Two book-wide circles (Practice and Reading), a "Pick up where you left off" banner, active reading time, and a table for each unit with each chapter's reading and practice.
+- **Marking reading done (honor system).** Reading circles still fill on their own from active reading time. Students can also mark a section read by tapping its reading circle in the drawer, with an **I read this** button at the end of each concept, and with **I read this chapter** at the end of the chapter (next to a summary of both circles and "Go to practice"). Self-marked chapters show a dashed "Marked read" check on the Mastery Tracker so students can see which checks came from the timer.
+- **Colors.** Practice levels: Not Started (gray), **Practiced** (sand; this renames "Attempted"), Familiar (medium green), Proficient (deep green), Mastered (blue). Familiar and Proficient differ in lightness as well as hue. Reading circles are dark slate, since blue now means Mastered.
+
+**How practice counts (decided):**
+
+1. **A concept's circle is a completion meter by level, not points.** Practiced fills a third, Familiar two thirds, Proficient fills it in green (homework done for that concept), Mastered keeps it full and turns it blue. This replaces the 40% / 65% / +20% point scheme, which made homework-complete read as 65%.
+2. **The chapter circle is the average of its concept circles,** with a line such as "2 of 6 concepts proficient." The book circle on the Mastery Tracker works the same way across chapters.
+3. **Only first tries on questions the student hasn't seen count** toward the levels. Wrong answers never lower a circle.
+4. **Harder, interleaved questions are the fastest way up.** Tier 1 alone can reach Familiar but no further, so grinding easy items can't finish a concept. Mixed practice is labeled as the faster route, following Duolingo's finding that labeling hard exercises led learners to seek them out.
+5. **Concept level and chapter level do different jobs.**
+   - **Concept practice** (each concept's practice panel) can take a concept to **Proficient**: two first-try successes at Tier 2 or above. That is enough to finish the homework.
+   - **The Chapter Quiz** is the route to **Mastered**: ten questions, about seven mixed across this chapter's concepts and about three spiral questions from earlier chapters. A first-try correct answer moves that concept up one level (Proficient to Mastered). A perfect quiz is the fastest path to mastery.
+6. **Only a spiral question can lower a level.** Practice never lowers anything. Missing a spiral question on a Mastered concept drops it to Proficient, and no further, so homework a student already submitted never turns incomplete.
+7. **Spiral review (new; there was no plan before).** Spiral questions come only from concepts the student already has at Proficient or above on this browser, oldest-reviewed first (a simple form of spacing), and only questions the student hasn't seen. When there aren't enough (Chapter 1, or a student who skipped earlier chapters), the slots go to current-chapter questions. For EDCOR 310, "earlier" should mean earlier weeks, since the Canvas quizzes cover chapters in pairs. This uses up unseen Tier 2 and Tier 3 items quickly, so banks need depth (see Learning PR #249 for Chapter 1).
+8. **FRQs are the top step for a chapter.** A chapter counts as Mastered when every concept is Mastered and the chapter's FRQ is done. They don't hold up homework-complete.
+9. **The Mini Paninis become the energy points.** Like Khan Academy's energy points, they reward practicing and never move a circle: **1** for a correct Tier 1 answer, **3** for Tier 2, **5** for Tier 3, repeats included; **20** for an FRQ; a bonus for a perfect Chapter Quiz. Wrong answers no longer cost Paninis, since a penalty steers students away from Tier 3. Keep the sandwich icon.
+10. **Open: the challenge.** Possibly a **Golden Panino** for a perfect Chapter Quiz, folding the challenge, the Panini party, and the gold ring into one reward. Name and rule to decide.
+
+**FRQ feedback idea (worth developing; not decided).** Pilot a custom GPT (ChatGPT) for the Learning Chapter 1 FRQ: the student copies a prompt in, gets a score and feedback, and pastes back a code saying whether the answer was wrong, mostly right, or fully right. Judge the pilot on the quality of its feedback. Known limits: an AI-made code can be faked or shared (fine for the honor system, not secure); students can try to talk the grade up, so the rubric lives in the GPT's own instructions and the scale stays at three levels; it needs a ChatGPT account and sends student writing to OpenAI, so the rubric self-check stays as an alternative; the copy-paste steps lose some students. If the feedback is good, a later version could grade inside the book through a Cloudflare Worker that calls an AI model with the rubric (a few cents an answer, no copy-paste, a result the student can't edit).
+
+**When this is built,** rewrite the How the Homework Works guide in `reader/reader.js` to match, and update the Learning Chapter 1 line under "What the guide tells students counts right now."
+
+#### Priority — Challenge mode and the Panini party (recorded December 10, 2026)
+
+Benjamin loves the idea of a **challenge**: an opt-in run of tougher questions (Tier 3, mixed across concepts) where students earn a lot of Paninis, or a big jump in mastery, at once. A gold ring around the concept's circle, or a small trophy, marks a challenge passed, in the spirit of Duolingo's gold and legendary levels. A **Panini party** for the tougher questions belongs here too. Leading idea (December 10): make the perfect Chapter Quiz the challenge, rewarded with a Golden Panino and the gold ring. This needs real development (question supply, rules, how it interacts with first-try credit and Mastered), so it comes after the progress circles and the new counting rules above are built.
+
+**Three kinds of Panini (Benjamin's idea, December 11; liked, not decided):** **Mini Paninis** for effort (practicing at all, as now); **Paninis** for hard work (Tier 3 answers and FRQs); a **Golden Panini** for excellence (passing the challenge quiz, the only way to "legendary"). Claude's suggestions: make legendary a chapter badge (a gold ring around the chapter's circle), not a sixth concept level, so it doesn't compete with Mastered; and keep Mini Paninis as the main count, with a Tier 3 answer earning its 5 Mini Paninis *and* a Panini, so nothing students already have is taken away.
+
+#### Econ 25 — Rebuild the behavioral economics chapter (Benjamin, December 9, 2026)
+
+Econ 25 is notably lighter, less organized, and less developed than it should be. Rebuild it as a rich, coherent account of major behavioral-economics findings, explaining what standard rational-choice models predict, where actual behavior departs from those predictions, and what the evidence does and does not establish.
+
+Organize the chapter around five connected strands, using the named findings below as examples rather than treating every effect as a separate law:
+
+1. **Fairness and social preferences:** use the capuchin-monkey cucumber-and-grape experiment as an accessible opening case, and include the ultimatum game as a clear example of how people respond to unfair offers. Ask what these findings can tell us about human fairness and the limits of a model that assumes people care only about their own material payoff.
+2. **Limited attention and beliefs:** explain rational ignorance as a sensible response to scarce time and attention, and develop Bryan Caplan's argument about rational irrationality and the social or tribal rewards some beliefs can provide. Distinguish this argument from simply calling people irrational.
+3. **Reference points and mental accounting:** cover risk aversion, loss aversion, framing effects, the endowment effect, and status-quo effects. Distinguish risk aversion, which standard expected-utility models can represent, from loss aversion, where losses loom larger than comparable gains relative to a reference point. Explain how ownership, defaults, and the way a choice is framed can change how people evaluate the same options.
+4. **Relative thinking and the cost of a bargain:** include mental accounting and the tendency to judge a saving relative to the item's price. Use the familiar bargain example: someone may haggle over a small absolute amount on a low-cost purchase yet overlook a comparable saving on a much larger purchase. Connect this to the opportunity cost of time and the effort spent searching or bargaining. The practical lesson is to compare the expected dollar benefit, chance of success, time, and hassle with the next-best use of that effort—not to assume search time should increase mechanically with the item's price. Close with a short student reflection on where the feeling of getting a bargain may outweigh the actual value of the savings, and how to budget search effort across decisions.
+5. **Choices over time and choice architecture:** explain present bias and commitment devices, sunk costs (including when past spending is relevant information rather than truly sunk), and nudges such as defaults. Show how each can shape a decision, and discuss the limits and evidence behind the proposed effects.
+For each theme, identify the behavior or finding, show where a simple model falls short, and include appropriate nuance about study design, replication, scope, and competing explanations. Avoid treating one striking experiment as proof of a universal rule or implying that behavioral economics makes economic models useless.
+
+End with the framing from the Ed Psych textbook: **the bomb worked.** Behavioral findings reveal real limits in simplified models and help us use them more carefully; they do not erase the useful things economics can explain or predict. Make clear why both parts of that conclusion matter.
+
 #### Deferred workstream — Develop a references and citation strategy
 
 At a later stage, establish a consistent, maintainable sourcing system for both textbooks. Decide:
@@ -168,13 +273,20 @@ Current working direction: explore student-choice practice with optional test-ou
 
 The immediate goal is not to standardize every chapter. It is to learn from a few careful pilots, then decide what deserves to scale.
 
-### Priority 2 companion — Retrieval practice and misconception cards (both books, decided December 5, 2026)
+### Priority 2 companion — Retrieval practice and misconception callouts (both books, decided December 5, 2026; callouts revised December 10)
 
 **Benjamin's decision:** replaces the November 9 draft ("Standard retrieval practice"). The full standard, with examples and the research behind it, is in the [retrieval and misconception standard](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/RETRIEVAL-AND-MISCONCEPTION-STANDARD.md). Per-chapter status is in the [master chapter tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md#retrieval-boxes-and-misconception-cards).
 
 1. **Fold the Retrieval Practice boxes into the chapter practice.** A chapter's boxes come off the page only when its Tier 1 practice includes deliberate retrieval, where students come up with the answer before they see it. Matching and recognition alone aren't enough. A way for students to produce or type answers still has to be developed in the practice engine.
-2. **Rebuild the misconception boxes as cards:** **Fact** (blue) beside **Common mistake** (red), then **Why it's wrong** and a **Rule of thumb** underneath. Always open, about 60–90 words, at most one per concept. The order follows *The Debunking Handbook 2020*.
+2. **Rebuild the misconception boxes as slim callouts** (revised December 10, 2026): the prose names and refutes the mistake; a three-line, always-open callout follows with **Common mistake** (red), **Fact** (blue, heavier type), and a **Rule of thumb**, about 30–40 words, at most one per concept, with a "Practice this" link; the practice takes the mistake through Tier 1 (tap the mistake: tap the wrong part of a statement, then pick the fix), Tier 2 (fix it in a case), and Tier 3 (catch it unlabeled in a realistic case). Mistake first, because the old idea needs to be active when the correction arrives; tested head to head, correction order mattered little, and the one difference found favored myth-first.
 3. **Roll out chapter by chapter, as chapters are revised.** Learning Chapter 1 is first. Decide about the rest of both books once the approach has proven itself.
+
+### Priority 2 companion — Key Thinker cards (both books, December 12, 2026)
+
+- A new callout that teaches a name the first time a chapter leans on it: a pencil-sketch portrait, the big idea in one sentence, any Nobel and what it was for, a few facts, the terms, and a "How to remember" mental anchor. Econ cards add a small pro-market to market-critical map.
+- Essentials only: a card goes to someone big in the field whose idea the chapter teaches, so many chapters have none. The picks, portrait status, and the portrait workflow are in Econ 150's [`docs/KEY-THINKER-PROGRAM.md`](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/KEY-THINKER-PROGRAM.md). The design is the prototype in Econ 150's `docs/textbook-box-previews/key-thinker-box.html` (Econ #307).
+- Next: Benjamin confirms the picks; ChatGPT makes the portraits in one consistent style; Claude converts them and builds the cards chapter by chapter, as chapters are revised.
+- Status (December 15, 2026): EDCOR 310's Unit 1 cards are live: Bloom (Ch 1), Kahneman (Ch 2), Hattie (Ch 4), Seligman (Ch 8) ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316), [Econ #323](https://github.com/bpacini-alt/Econ-150-textbook/pull/323)). Cards are split: the idea and the sketch show, the rest opens from **More about …**. The card's styles and script are the shared `thinker/` files. Next: the remaining Learning picks as their portraits arrive; Econ cards once its build links the shared files.
 
 ### Priority 2 — Make every chapter practice-rich
 
@@ -518,6 +630,14 @@ The Joy of Learning and Joy of Econ menus moved from Word into `menus/` (see `me
 
 17. **Audit Joy reading times and clarify recommended stopping points (both books).** Make a pass through every Joy of Econ and Joy of Learning entry to distinguish (a) the source's actual length, (b) a realistic estimate of the student's total reading/listening/viewing time, and (c) the amount we recommend before switching to something else. Correct plainly wrong estimates—for example, never label a 15-minute video as 5 minutes. When a long podcast or video has a useful stopping point, say so directly (for example, “Feel free to listen to the first 30 minutes”) rather than hiding that advice inside an ambiguous “~25 minutes.” A time such as “~25 minutes” should clearly communicate a recommended stopping point based on diminishing returns, not a claim that the source ends there. Use consistent wording across both menus.
 ## Cool ideas for later
+
+### Consider — An "Alongside the lesson" side rail (from Tayleigh's prototype)
+
+Tayleigh's Chapter 17 redesign ([Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269), closed December 10, 2026) put a rail beside the reading on wide screens with short cards that follow the section being read: a video, a "Remember" card, and an "Everyday example" card. Everything else from her prototype that we wanted is now in the reader (full-book search, the Progress drawer and its homework guide, Night mode fixes, reader settings).
+
+Worth weighing during the Christmas conversion: does a side rail help students connect the reading to examples and video, or does it compete with the text and the Progress drawer for attention? Questions to settle first: what earns a card, how it collapses on phones (where there's no room for a rail), and whether it fights the outline on the left and the drawer on the right.
+
+**Status:** Consider, not implement. Benjamin asked that this be kept as an idea to weigh, not a planned build.
 
 ### Student chapter feedback and ratings
 

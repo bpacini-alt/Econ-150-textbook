@@ -22,7 +22,7 @@
 <div class="tools">
 <button type="button" class="feedback-action" aria-label="Report a problem" title="Report a problem" data-reader-report=""><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2M9 3l1 1m5-1-1 1M4 8l3.5 2.5M4 13h3.5M4 18l3.5-2m9-5.5L20 8m-3.5 5H20m-3.5 3 3.5 2M12 11v8"></path></svg><span class="feedback-label" aria-hidden="true">Report</span></button>
 <button type="button" class="feedback-action" aria-label="Rate this page" title="Rate this page" data-reader-rate=""><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span class="feedback-label" aria-hidden="true">Rate</span></button>
-<button type="button" class="feedback-action" id="search-toggle" aria-label="Search this chapter" title="Search this chapter"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
+<button type="button" class="feedback-action" id="search-toggle" aria-label="Search the book" title="Search the book"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
 <button type="button" id="panini-toggle" data-open-dialog="paninis" aria-haspopup="dialog" aria-controls="paninis" aria-label="Pacini’s Mini Paninis" title="Pacini’s Mini Paninis"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 6.6 7a4 4 0 0 1 2.8-1.1h7.2a4 4 0 0 1 3.8 2.8l.6 1.8H3ZM8 9l1.5-1.5M11.5 9 13 7.5M15 9l1.5-1.5M3 13.3l3 1.1 3-1.1 3 1.1 3-1.1 3 1.1 3-1.1M3.5 16.8h17v.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-.4Z"></path></svg></button>
 <button type="button" id="settings-toggle" data-open-dialog="settings" aria-label="Reader settings" title="Reader settings">Aa</button>
 </div>
@@ -50,15 +50,15 @@
 <button type="button" class="dialog-done" data-close-dialog>Done</button>
 </dialog>
 <dialog id="search" aria-labelledby="search-title">
-<div class="dialog-head"><h2 id="search-title">Search This Chapter</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close chapter search">×</button></div>
-<input class="search-input" type="search" aria-label="Search chapter text" placeholder="Search for a term or section">
+<div class="dialog-head"><h2 id="search-title">Search the Book</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close search">×</button></div>
+<input class="search-input" type="search" aria-label="Search the whole book" placeholder="Search for a term, idea, or name" autocomplete="off" enterkeyhint="search">
 <p class="search-status" aria-live="polite" hidden></p>
-<ul class="search-results"></ul>
+<div class="search-groups"></div>
 </dialog>
 <dialog id="paninis" aria-labelledby="paninis-title">
 <div class="dialog-head"><h2 id="paninis-title">Pacini’s Mini Paninis</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close Mini Paninis">×</button></div>
 <p class="panini-balance"><span>Balance</span><output data-panini-balance aria-label="Mini Panini balance">0</output></p>
-<p class="progress-summary">Earn 1, 2, or 3 Mini Paninis for a correct concept-practice answer in Tiers 1, 2, or 3. Every two incorrect answers cost 3 Mini Paninis.</p>
+<p class="progress-summary">Mini Paninis are for effort. Earn 1, 3, or 5 for each correct concept-practice answer in Tiers 1, 2, or 3, repeats included. Wrong answers don’t cost any, and Paninis don’t change your progress.</p>
 <table class="paninis-counts"><thead><tr><th scope="col">Tier</th><th scope="col">Correct</th><th scope="col">Incorrect</th></tr></thead><tbody>
 <tr><th scope="row">Tier 1</th><td data-tier-right="1">0</td><td data-tier-wrong="1">0</td></tr>
 <tr><th scope="row">Tier 2</th><td data-tier-right="2">0</td><td data-tier-wrong="2">0</td></tr>
@@ -79,7 +79,6 @@
     .map(item => item.textContent.trim()).find(item => /\d+\s+min read/i.test(item));
   const chapterNumber = config.chapter;
   const narrow = matchMedia('(max-width: 850px)');
-  const motion = matchMedia('(min-width:34rem) and (min-height:28rem) and (prefers-reduced-motion:no-preference)');
   const originalEdit = document.querySelector('.etb-author-edit, .etb-site-nav a[href^="/editor/"]');
 
   header.querySelector('.brand').textContent = config.bookTitle;
@@ -273,6 +272,9 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = title;
+    if (window.ETBChapterMastery) {
+      button.dataset.practiceConcept = new URL(node.querySelector('iframe').src).searchParams.get('concept');
+    }
     const li = document.createElement('li');
     li.append(button);
     list.append(li);
@@ -319,6 +321,7 @@
   walletButton.textContent = 'Pacini’s Mini Paninis';
   walletButton.addEventListener('click', () => wallet.showModal());
   stats.append(progressSummary, walletButton);
+  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, wallet, frq, book: config.book, number: chapterNumber});
   const statsKey = `textbook-reader-progress:${config.book}:${chapterNumber}`;
   const scores = [1, 2, 3].map(() => ({right:0, wrong:0}));
   try {
@@ -328,17 +331,16 @@
     }
   } catch {}
   function showScores() {
+    // Mini Paninis are effort points (December 10, 2026): 1, 3, or 5 per correct answer by tier, no penalty.
     let points = 0;
-    let misses = 0;
     let total = 0;
     for (const [i, score] of scores.entries()) {
-      points += (i + 1) * score.right;
-      misses += score.wrong;
+      points += [1, 3, 5][i] * score.right;
       total += score.right + score.wrong;
       wallet.querySelector(`[data-tier-right="${i + 1}"]`).textContent = score.right;
       wallet.querySelector(`[data-tier-wrong="${i + 1}"]`).textContent = score.wrong;
     }
-    wallet.querySelector('[data-panini-balance]').textContent = points - 3 * Math.floor(misses / 2);
+    wallet.querySelector('[data-panini-balance]').textContent = points;
     progressSummary.textContent = total === 1 ? '1 scored answer on this device.' : `${total} scored answers on this device.`;
   }
   const observed = new WeakSet();
@@ -351,6 +353,10 @@
     const record = engine.recordEvent;
     engine.recordEvent = function (...args) {
       const event = record.apply(this, args);
+      if (mastery) {
+        mastery.record(event);
+        return event;
+      }
       const score = scores[Number(event?.tier) - 1];
       if (score && typeof event.correct === 'boolean' && Number(event.concept) > 0) {
         score[event.correct ? 'right' : 'wrong']++;
@@ -361,11 +367,12 @@
     };
   }
   for (const node of panels) {
+    if (!node.isConnected) continue;
     const frame = node.querySelector('iframe');
     frame.addEventListener('load', () => watchAttempts(frame));
     watchAttempts(frame);
   }
-  showScores();
+  if (!mastery) showScores();
 
   const drawerToggle = header.querySelector('#outline-toggle');
   const settingsToggle = header.querySelector('#settings-toggle');
@@ -468,17 +475,75 @@
   }
   placeTextOnly();
 
+  /* Search: the whole book, by section (search/book-search.js). This chapter's matches come first. */
   const input = search.querySelector('input');
-  const results = search.querySelector('.search-results');
+  const groups = search.querySelector('.search-groups');
   const searchStatus = search.querySelector('.search-status');
-  function find() {
-    const terms = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-    const matches = concepts.filter(({node}) => {
+  let searchTurn = 0;
+  function say(text) {
+    searchStatus.hidden = !text;
+    searchStatus.textContent = text;
+  }
+  function chapterMatches(terms) {
+    // Used only if the book's index can't load: this chapter's sections, by title and text.
+    return concepts.filter(({node}) => {
       const text = node.textContent.toLowerCase().replace(/\s+/g, ' ');
       return terms.every(term => text.includes(term));
     });
-    results.replaceChildren();
-    for (const {node,title} of matches) {
+  }
+  function resultList(label, items, query, terms) {
+    const section = document.createElement('section');
+    section.className = 'search-group';
+    const h = document.createElement('h3');
+    h.textContent = label;
+    const ul = document.createElement('ul');
+    ul.className = 'search-results';
+    for (const result of items) {
+      const li = document.createElement('li');
+      const a = link('', window.ETBSearch.href(result, query));
+      const where = document.createElement('span');
+      where.className = 'search-where';
+      where.textContent = label === 'In this chapter' ? result.section.h : `${result.page.t} · ${result.section.h}`;
+      const text = document.createElement('span');
+      text.className = 'search-snippet';
+      text.append(window.ETBSearch.snippet(result, terms));
+      a.replaceChildren(where, text);
+      a.addEventListener('click', event => {
+        event.preventDefault();
+        search.close();
+        window.ETBSearch.go(result, query);
+      });
+      li.append(a);
+      ul.append(li);
+    }
+    section.append(h, ul);
+    return section;
+  }
+  async function find() {
+    const turn = ++searchTurn;
+    const query = input.value;
+    groups.replaceChildren();
+    if (query.trim().length < 2) { say(''); return; }
+    if (!window.ETBSearch) { fallback(query); return; }
+    say('Searching…');
+    let found;
+    try {
+      found = await window.ETBSearch.find(query);
+    } catch {
+      if (turn === searchTurn) fallback(query);
+      return;
+    }
+    if (turn !== searchTurn) return;
+    const {terms, thisChapter, elsewhere} = found;
+    if (thisChapter.length) groups.append(resultList('In this chapter', thisChapter, query, terms));
+    if (elsewhere.length) groups.append(resultList('Elsewhere in the book', elsewhere, query, terms));
+    say(thisChapter.length || elsewhere.length ? '' : 'No matches in the book. Try fewer or different words.');
+  }
+  function fallback(query) {
+    const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const ul = document.createElement('ul');
+    ul.className = 'search-results';
+    for (const {node, title} of chapterMatches(terms)) {
       const li = document.createElement('li');
       const a = link(title, '#' + node.id);
       a.addEventListener('click', event => {
@@ -486,17 +551,27 @@
         if (a.hash === location.hash) { event.preventDefault(); openTarget(node.id); }
       });
       li.append(a);
-      results.append(li);
+      ul.append(li);
     }
-    searchStatus.hidden = matches.length > 0;
-    searchStatus.textContent = matches.length ? '' : 'No matching chapter sections.';
+    groups.replaceChildren(ul);
+    say(ul.childElementCount ? 'The rest of the book couldn’t be searched just now. These are this chapter’s matches.'
+      : 'No matches in this chapter, and the rest of the book couldn’t be searched just now.');
   }
+  let searchTimer = 0;
   header.querySelector('#search-toggle').addEventListener('click', () => {
+    window.ETBSearch?.load().catch(() => {});
     find();
     search.showModal();
     input.focus();
+    input.select();
   });
-  input.addEventListener('input', find);
+  input.addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(find, 120); });
+  input.addEventListener('keydown', event => {
+    if (event.key !== 'Enter') return;
+    event.preventDefault();
+    clearTimeout(searchTimer);
+    find().then(() => search.querySelector('.search-results a')?.focus());
+  });
 
   let pending = false;
   function paintScroll() {
@@ -506,18 +581,881 @@
       pending = false;
       const bodyHeight = Math.max(1, document.documentElement.scrollHeight - innerHeight);
       header.querySelector('.read-progress span').style.transform = `scaleX(${Math.min(1, scrollY / bodyHeight)})`;
-      if (!opener) return;
-      const overlap = Math.max(0, header.getBoundingClientRect().bottom - banner.getBoundingClientRect().top);
-      const offset = motion.matches && document.body.dataset.view === 'textbook'
-        ? Math.min(overlap / 2, opener.offsetHeight / 2, 320) : 0;
-      opener.style.transform = offset ? `translateY(${offset}px)` : '';
     });
   }
   addEventListener('scroll', paintScroll, {passive:true});
-  motion.addEventListener('change', paintScroll);
   new ResizeObserver(() => {
     root.style.setProperty('--header-height', header.offsetHeight + 'px');
     paintScroll();
   }).observe(header);
   navigate();
+})();
+
+/* ── Chapter opening, hook sequence, progress and practice drawers (December 2026) ──
+   From the Learning Chapter 1 trial (PR #240); the styles are at the end of reader.css.
+   Runs after the reader above has built the page. Adds: the hook sequence (the page
+   darkens for the opening story and comes back after it), an outline that follows the
+   reader, a one-row phone header, a Progress drawer, and practice in a side sheet.
+   Reading progress is saved on this browser only. */
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const chapter = document.querySelector('.etb.reader');
+  const header = document.querySelector('.topbar');
+  const outline = document.querySelector('#outline');
+  if (!chapter || !header || !outline) return;
+
+  const script = document.querySelector('script[src*="reader.js"]');
+  const chapterNumber = script?.dataset.chapter || '1';
+  const readingKey = `etb:reading:${script?.dataset.book || 'book'}:${chapterNumber}:v1`;
+  const read = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* stays in this page */ } };
+  const el = (tag, attrs = {}, text = '') => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    if (text) node.textContent = text;
+    return node;
+  };
+
+  /* ── Reader setting: the dark opening can be turned off in Aa ─────── */
+  const settingsDialog = document.querySelector('#settings');
+  const darkKey = 'textbook-reader-dark-opening';
+  const darkLabel = el('label');
+  const darkBox = el('input', {type: 'checkbox', id: 'dark-opening'});
+  darkLabel.append(darkBox, ' Dark opening for the story');
+  const focusHint = settingsDialog?.querySelector('#focus-description');
+  focusHint?.after(darkLabel);
+  darkBox.checked = read(darkKey, true) !== false;
+  darkBox.addEventListener('change', () => { write(darkKey, darkBox.checked); applyHook(); });
+
+  /* ── Sections: the same list the outline shows ───────────────────── */
+  const links = [...outline.querySelectorAll('li a[href^="#"]')];
+  const sections = links.map(link => ({link, id: link.hash.slice(1), node: document.getElementById(link.hash.slice(1))}))
+    .filter(section => section.node && chapter.contains(section.node));
+  for (const [i, section] of sections.entries()) {
+    const range = document.createRange();
+    range.setStartBefore(section.node);
+    const next = sections[i + 1]?.node;
+    if (next) range.setEndBefore(next); else range.setEndAfter(section.node);
+    const words = range.toString().trim().split(/\s+/).filter(Boolean).length;
+    section.words = words;
+    section.minutes = Math.max(1, Math.round(words / 180));            // the book's reading-time rule
+    section.goal = Math.max(15, Math.round(words / 180 * 60 / 3));     // a check after a third of that time
+  }
+  const reading = Object.assign({active: 0, sections: {}}, read(readingKey, {}));
+
+  function currentSection() {
+    const line = innerHeight * 0.35;
+    let current = null;
+    for (const section of sections) {
+      if (section.node.getBoundingClientRect().top <= line) current = section;
+    }
+    return current || sections[0];
+  }
+
+  /* ── The hook sequence ───────────────────────────────────────────
+     Everything is driven by scroll position, so it plays the same forward and back:
+     1. The opening image holds near the top while the title card slides over it.
+     2. The page darkens gradually, finishing before the hook reaches reading height.
+     3. The hook is read on black. No image ever sits behind its text.
+     4. The "Returning" image comes up and holds, still on black.
+     5. The page lightens back to white during that hold; the chapter fades back in. */
+  const hook = chapter.querySelector('.etb-hook');
+  const opening = chapter.querySelector('.reader-banner:not(.chapter-return)');
+  const banner = opening?.querySelector('.chapter-banner');
+  const ret = chapter.querySelector('.chapter-return');
+  const hasImage = Boolean(banner?.querySelector('.chapter-banner-art'));
+  // A chapter can leave the dark opening off (data-dark-opening="off" on the reader script). Benjamin turns it
+  // on for a chapter only after he has reviewed the whole chapter (December 14, 2026).
+  const chapterFade = script?.dataset.darkOpening !== 'off';
+  darkLabel.hidden = !hook || !chapterFade;
+  function applyHook() {
+    root.dataset.hook = hook && chapterFade && darkBox.checked ? 'dark' : 'plain';
+    sizeHold();
+    paint();
+  }
+  // Without an opening image, the title card stands alone like a title page: the hold
+  // after it is sized so the hook starts just below the screen and the page can darken
+  // before any of the hook shows.
+  function sizeHold() {
+    if (hasImage || root.dataset.hook !== 'dark') { openHold.style.height = ''; return; }
+    openHold.style.height = '0px';
+    const hookTop = hook.getBoundingClientRect().top + scrollY;
+    openHold.style.height = `${Math.max(0.35 * innerHeight, 1.15 * innerHeight - hookTop)}px`;
+  }
+  addEventListener('resize', sizeHold);
+  const openHold = el('div', {class: 'hold-spacer open-hold', 'aria-hidden': 'true'});
+  banner?.append(openHold);
+  let retHold = null;
+  const retLead = ret ? Math.min(2, Math.max(0, parseFloat(ret.dataset.lead) || 0)) : 0;
+  if (ret) {
+    const pin = el('div', {class: 'linger-pin'});
+    pin.append(...ret.childNodes);
+    retHold = el('div', {class: 'hold-spacer return-hold', 'aria-hidden': 'true'});
+    // A returning image can ask for a longer still moment on black before the lights come
+    // up (data-lead, in screen heights), for a reveal that plays out while it holds.
+    if (retLead) retHold.style.height = `calc(55vh + ${retLead * 100}vh)`;
+    ret.append(pin, retHold);
+    ret.classList.add('linger');
+    new ResizeObserver(() => {
+      ret.style.setProperty('--pin-top', `${Math.max(header.offsetHeight + 16, (innerHeight - pin.offsetHeight) / 2)}px`);
+    }).observe(pin);
+  }
+  // Without a returning image, a dark pause after the hook gives the lights time to come
+  // back before the Big Picture reaches the screen.
+  let endHold = null;
+  if (hook && !ret) {
+    endHold = el('div', {class: 'hold-spacer end-hold', 'aria-hidden': 'true'});
+    hook.after(endHold);
+  }
+  // Everything after the returning image (or the pause) fades back in as the lights come up.
+  for (let after = (ret || endHold || hook)?.nextElementSibling; after; after = after.nextElementSibling) after.classList.add('after-hook');
+  // The Big Picture (its label and box) comes back first, on its own: it holds in the
+  // middle of the screen while the lights come up, then moves on as the rest returns.
+  const bigPicture = chapter.querySelector('.etb-bigidea.after-hook');
+  const bigLabel = bigPicture?.previousElementSibling?.matches('.etb-slbl') ? bigPicture.previousElementSibling : null;
+  let bigStage = null;
+  let bigHold = null;
+  if (bigPicture) {
+    bigStage = el('div', {class: 'big-stage after-hook big-picture'});
+    const bigPin = el('div', {class: 'big-pin'});
+    bigHold = el('div', {class: 'hold-spacer big-hold', 'aria-hidden': 'true'});
+    (bigLabel || bigPicture).before(bigStage);
+    for (const node of [bigLabel, bigPicture]) if (node) { node.classList.remove('after-hook'); bigPin.append(node); }
+    bigStage.append(bigPin, bigHold);
+    endHold?.classList.add('short');
+    new ResizeObserver(() => {
+      const room = innerHeight - header.offsetHeight - 32;
+      bigStage.classList.toggle('too-tall', bigPin.offsetHeight > room);
+      bigStage.style.setProperty('--big-top', `${Math.max(header.offsetHeight + 16, (innerHeight - bigPin.offsetHeight) / 2)}px`);
+    }).observe(bigPin);
+  }
+  const bigPast = vh => {
+    // How far the Big Picture has travelled since it settled in the middle of the screen.
+    const top = parseFloat(getComputedStyle(bigStage).getPropertyValue('--big-top')) || vh * 0.25;
+    return top - bigStage.getBoundingClientRect().top;
+  };
+
+  const clamp = value => Math.min(1, Math.max(0, value));
+  const ease = value => value * value * (3 - 2 * value);
+  function sequence() {
+    let dark = 0;
+    let rest = 1;
+    if (root.dataset.hook === 'dark' && !chapter.hidden) {
+      const vh = innerHeight;
+      const hookTop = hook.getBoundingClientRect().top;
+      const into = ease(clamp((1.2 * vh - hookTop) / (0.65 * vh))) * clamp(scrollY / (0.1 * vh));
+      let back = 0;
+      if (ret && retHold) {
+        const pinTop = parseFloat(getComputedStyle(ret).getPropertyValue('--pin-top')) || vh * 0.2;
+        const lead = retLead * vh;
+        const hold = retHold.offsetHeight - lead;
+        const past = pinTop - ret.getBoundingClientRect().top - lead;
+        back = ease(clamp((past - 0.35 * hold) / (0.65 * hold + 0.2 * vh)));
+      } else if (bigStage) {
+        // No returning image: the lights come up on the Big Picture, held in the middle
+        // of the screen, during the first part of its hold.
+        back = ease(clamp(bigPast(vh) / (0.5 * bigHold.offsetHeight)));
+      } else {
+        // No returning image and no Big Picture: the lights come up during the pause.
+        const pauseTop = endHold.getBoundingClientRect().top;
+        back = ease(clamp((0.5 * vh - pauseTop) / (0.4 * vh)));
+      }
+      if (back > 0) root.dataset.phase = 'out'; else delete root.dataset.phase;
+      dark = into * (1 - back);
+      // Once the hook is over, everything but the Big Picture waits; it fades back in
+      // over the end of the Big Picture's hold and as the Big Picture moves up.
+      if (bigStage && hook.getBoundingClientRect().bottom < 0.5 * vh) {
+        const hold = bigHold.offsetHeight;
+        rest = ease(clamp((bigPast(vh) - 0.65 * hold) / (0.35 * hold + 0.25 * vh)));
+      }
+    }
+    root.style.setProperty('--r', rest.toFixed(3));
+    if (rest < 0.995) root.dataset.staged = ''; else delete root.dataset.staged;
+    root.style.setProperty('--d', dark.toFixed(3));
+    root.style.setProperty('--dl', clamp((dark - 0.25) / 0.5).toFixed(3));
+    root.style.setProperty('--dc', clamp(dark * 2.2).toFixed(3));
+    root.style.setProperty('--dh', clamp((dark - 0.9) / 0.1).toFixed(3));
+    // On the way out, the hook fades with the dark instead of switching ink.
+    root.style.setProperty('--dho', clamp((dark - 0.55) / 0.35).toFixed(3));
+    // Type switches from dark to light only while it is faded out, so it never sits gray on gray.
+    if (dark >= 0.48) root.dataset.ink = 'light'; else delete root.dataset.ink;
+    if (dark > 0.02) root.dataset.dark = ''; else delete root.dataset.dark;
+  }
+
+  /* ── Outline follows the reader ──────────────────────────────────── */
+  let shown = null;
+  function follow() {
+    const section = chapter.hidden ? null : currentSection();
+    if (section === shown) return;
+    shown = section;
+    for (const {link} of sections) {
+      if (link === section?.link) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+
+  /* ── Phone header: one row, extra tools in a menu, tucks away on scroll ── */
+  const tools = header.querySelector('.tools');
+  const moveable = [...tools.children];
+  const more = el('button', {type: 'button', id: 'more-tools', class: 'feedback-action', 'aria-label': 'More tools', 'aria-expanded': 'false', title: 'More tools'});
+  more.innerHTML = '<svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>';
+  const menu = el('div', {class: 'more-menu', role: 'group', 'aria-label': 'More tools'});
+  const phone = matchMedia('(max-width: 680px)');
+  function placeTools() {
+    if (phone.matches) {
+      for (const node of moveable) menu.append(node);
+      for (const node of moveable) if (node.id === 'panini-toggle') node.dataset.moreLabel = 'Mini Paninis';
+      for (const node of moveable) if (node.id === 'settings-toggle') node.dataset.moreLabel = ' Reader settings';
+      tools.append(progressWrap, more, menu);
+    } else {
+      header.classList.remove('more-open');
+      for (const node of moveable) { delete node.dataset.moreLabel; tools.append(node); }
+      tools.prepend(progressWrap);
+      more.remove(); menu.remove();
+    }
+  }
+  more.addEventListener('click', () => {
+    const open = !header.classList.contains('more-open');
+    header.classList.toggle('more-open', open);
+    more.setAttribute('aria-expanded', String(open));
+  });
+  menu.addEventListener('click', event => {
+    if (event.target.closest('button')) { header.classList.remove('more-open'); more.setAttribute('aria-expanded', 'false'); }
+  });
+  document.addEventListener('click', event => {
+    if (!header.classList.contains('more-open') || header.contains(event.target)) return;
+    header.classList.remove('more-open');
+    more.setAttribute('aria-expanded', 'false');
+  });
+  let lastY = scrollY;
+  function tuck() {
+    const down = scrollY > lastY + 6;
+    const up = scrollY < lastY - 6;
+    if (phone.matches && down && scrollY > 160 && !header.classList.contains('more-open') && sheet.hidden && practiceSheet.hidden) root.dataset.headerTucked = '';
+    if (!phone.matches || up || scrollY < 160) delete root.dataset.headerTucked;
+    if (down || up) lastY = scrollY;
+  }
+
+  /* ── Progress: circles, hover card, drawer (December 10, 2026) ──────
+     The header circle shows practice. Hovering it (wide screens) shows a small card with practice and
+     reading; clicking opens the drawer: "Chapter progress" with two large circles, then each concept once
+     with a practice circle and a reading circle. The rules for what counts are in PROJECT-PRIORITIES.md
+     ("Progress circles, the Mastery Tracker, and how practice counts"). Everything is saved on this browser.
+     A short summary of each chapter is saved too, for the Mastery Tracker page (/tracker/). */
+  const bookKey = script?.dataset.book || 'book';
+  const chapterTitle = script?.dataset.chapterTitle || '';
+  const chapterReadKey = `etb:chapter-read:${bookKey}:${chapterNumber}`;
+  const summaryKey = `etb:summary:${bookKey}:${chapterNumber}`;
+  const trackerHref = '/tracker/';
+  const svgNS = 'http://www.w3.org/2000/svg';
+  // A progress circle. set(fill, tone, done): fill 0–1; tone names a color in reader.css; done shows a filled
+  // disk with a check (used for reading).
+  function makeRing(size, stroke, className = '') {
+    const r = (size - stroke) / 2;
+    const c = 2 * Math.PI * r;
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+    svg.setAttribute('width', size);
+    svg.setAttribute('height', size);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('class', `pring ${className}`);
+    const circle = cls => {
+      const node = document.createElementNS(svgNS, 'circle');
+      for (const [k, v] of Object.entries({cx: size / 2, cy: size / 2, r, class: cls})) node.setAttribute(k, v);
+      return node;
+    };
+    const track = circle('pring-track');
+    const fill = circle('pring-fill');
+    fill.setAttribute('stroke-dasharray', c.toFixed(2));
+    fill.setAttribute('transform', `rotate(-90 ${size / 2} ${size / 2})`);
+    const disk = circle('pring-disk');
+    disk.setAttribute('r', (size / 2 - 1).toFixed(2));
+    const check = document.createElementNS(svgNS, 'path');
+    const s = size / 40;
+    check.setAttribute('d', `M${13.5 * s} ${20.5 * s}l${4.2 * s} ${4 * s}L${26.5 * s} ${15.5 * s}`);
+    check.setAttribute('class', 'pring-check');
+    for (const node of [track, fill, disk, check]) node.style.setProperty('stroke-width', node === check ? Math.max(2, 2.6 * s) : stroke);
+    svg.append(track, fill, disk, check);
+    return {
+      svg,
+      set(value, tone, done = false) {
+        svg.dataset.tone = tone || 'none';
+        svg.dataset.done = String(done);
+        fill.setAttribute('stroke-dashoffset', (c * (1 - Math.min(1, Math.max(0, value || 0)))).toFixed(2));
+      }
+    };
+  }
+
+  const progressButton = el('button', {type: 'button', id: 'progress-toggle', class: 'feedback-action', 'aria-controls': 'progress-sheet', 'aria-expanded': 'false'});
+  const headerRing = makeRing(26, 3.4, 'ring');
+  progressButton.append(headerRing.svg, el('span', {class: 'label'}, 'Progress'));
+  // The hover card: wide screens with a mouse only. Phones and touch go straight to the drawer.
+  const progressWrap = el('span', {class: 'progress-wrap'});
+  const peek = el('div', {class: 'progress-peek', id: 'progress-peek'});
+  peek.innerHTML = `<p class="peek-kicker">Chapter progress</p>
+<div class="peek-rings"><div class="peek-item" data-peek="practice"><span class="peek-ring"></span><span><b></b><small>Practice</small></span></div>
+<div class="peek-item" data-peek="reading"><span class="peek-ring"></span><span><b></b><small>Sections read</small></span></div></div>
+<p class="peek-next"></p>
+<p class="peek-foot"><span>Click for details</span><a href="${trackerHref}">Mastery Tracker →</a></p>`;
+  const peekPractice = makeRing(44, 5);
+  const peekReading = makeRing(44, 5);
+  peek.querySelector('[data-peek="practice"] .peek-ring').append(peekPractice.svg);
+  peek.querySelector('[data-peek="reading"] .peek-ring').append(peekReading.svg);
+  progressWrap.append(progressButton, peek);
+
+  const sheet = el('aside', {class: 'reader-sheet', id: 'progress-sheet', 'aria-labelledby': 'progress-sheet-title', hidden: ''});
+  sheet.innerHTML = `
+<div class="sheet-head"><div><h2 id="progress-sheet-title">Chapter progress</h2><p class="sheet-sub"></p></div><button type="button" class="sheet-close" aria-label="Close progress">×</button></div>
+<div class="big-rings">
+<div class="big-ring" data-big="practice"><span class="big-art"><b></b></span><span class="big-label">Practice</span><span class="big-sub"></span></div>
+<div class="big-ring" data-big="reading"><span class="big-art"><b></b></span><span class="big-label">Reading</span><span class="big-sub"></span></div>
+</div>
+<p class="sheet-status" role="status"></p>
+<button type="button" class="next-up" hidden></button>
+<div class="by-head"><div><h3>By concept</h3><p class="by-hint">Tap a reading circle to mark a section read.</p></div><div class="by-cols" aria-hidden="true"><span>Practice</span><span>Reading</span></div></div>
+<ul class="by-concept"></ul>
+<p class="ring-key"></p>
+<button type="button" class="mark-chapter"></button>
+<p class="sheet-note">Reading circles fill on their own as you read (about a third of a section’s reading time, counted only while you’re scrolling, reading, or listening). If you read a section somewhere else, like print or audio, mark it yourself. Saved on this browser, on your honor.</p>
+<div class="sheet-guides"></div>
+<a class="tracker-link" href="${trackerHref}"><span><b>Mastery Tracker</b><small>Every chapter in the book</small></span><span aria-hidden="true">→</span></a>`;
+  sheet.querySelector('.sheet-sub').textContent = `Chapter ${chapterNumber}${chapterTitle ? ' · ' + chapterTitle : ''}`;
+  document.querySelector('.workspace').append(sheet);
+  const bigPractice = makeRing(84, 9);
+  const bigReading = makeRing(84, 9);
+  sheet.querySelector('[data-big="practice"] .big-art').prepend(bigPractice.svg);
+  sheet.querySelector('[data-big="reading"] .big-art').prepend(bigReading.svg);
+  const conceptList = sheet.querySelector('.by-concept');
+  const nextUp = sheet.querySelector('.next-up');
+  const status = sheet.querySelector('.sheet-status');
+  const markChapterButton = sheet.querySelector('.mark-chapter');
+
+  function setSheet(open) {
+    sheet.hidden = !open;
+    document.body.dataset.progress = open ? 'open' : 'closed';
+    progressButton.setAttribute('aria-expanded', String(open));
+    if (open) { render(); delete root.dataset.headerTucked; }
+  }
+  progressButton.addEventListener('click', () => setSheet(sheet.hidden));
+  progressWrap.addEventListener('mouseenter', () => render());
+  sheet.querySelector('.sheet-close').addEventListener('click', () => { setSheet(false); progressButton.focus(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !sheet.hidden && !document.querySelector('dialog[open]')) { setSheet(false); progressButton.focus(); }
+  });
+
+  function goPractice(number) {
+    setSheet(window.matchMedia('(min-width: 1280px)').matches && !sheet.hidden);
+    if (location.hash !== '#practice') location.hash = 'practice';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelector(`.practice-list button[data-practice-concept="${number}"]`)?.click();
+    }));
+  }
+
+  /* ── Reading: what's read, and marking it read yourself ─────────────
+     A section counts as read after about a third of its reading time, or when the student marks it.
+     "I read this chapter" (here, at the end of the chapter, or on the Mastery Tracker) marks them all. */
+  reading.marked ||= {};
+  const secondsIn = section => reading.sections[section.id] || 0;
+  const autoRead = section => secondsIn(section) >= section.goal;
+  const chapterMarked = () => read(chapterReadKey, false) === true;
+  const isRead = section => autoRead(section) || Boolean(reading.marked[section.id]) || chapterMarked();
+  const readShare = section => isRead(section) ? 1 : Math.min(1, secondsIn(section) / section.goal);
+  function setRead(list, on) {
+    if (!on && chapterMarked()) {
+      // Unmarking one section of a chapter marked read as a whole: keep the others marked.
+      for (const section of sections) reading.marked[section.id] = true;
+      write(chapterReadKey, false);
+    }
+    for (const section of list) {
+      if (on) reading.marked[section.id] = true;
+      else delete reading.marked[section.id];
+    }
+    reading.updated = new Date().toISOString();
+    write(readingKey, reading);
+    refreshReading();
+  }
+  function markChapter(on) {
+    write(chapterReadKey, on);
+    if (!on) reading.marked = {};
+    write(readingKey, reading);
+    refreshReading();
+  }
+  markChapterButton.addEventListener('click', () => markChapter(!chapterMarked()));
+
+  // Rows: the chapter opening and Big Picture together, then each concept once.
+  const intro = sections.filter(section => !/^concept-\d+$/.test(section.id));
+  const rows = [];
+  if (intro.length) rows.push({name: intro.length > 1 ? 'Opening & Big Picture' : intro[0].link.textContent.trim(), sections: intro, href: '#' + intro[0].id});
+  for (const section of sections.filter(section => /^concept-\d+$/.test(section.id))) {
+    rows.push({name: section.link.textContent.trim().replace(/^\d+\.\s*/, ''), sections: [section], href: '#' + section.id, number: Number(section.id.split('-')[1])});
+  }
+  for (const row of rows) {
+    const li = el('li', {class: 'by-row'});
+    const text = el('div', {class: 'by-text'});
+    const name = el('a', {href: row.href, class: 'by-name'}, row.name);
+    name.addEventListener('click', () => { if (!window.matchMedia('(min-width: 1280px)').matches) setSheet(false); });
+    const sub = el('span', {class: 'by-sub'});
+    text.append(name, sub);
+    const practiceButton = el('button', {type: 'button', class: 'ring-btn'});
+    row.practiceRing = makeRing(40, 4.5);
+    practiceButton.append(row.practiceRing.svg);
+    if (row.number) practiceButton.addEventListener('click', () => row.openPractice?.());
+    const practiceSlot = el('span', {class: 'ring-slot'});
+    practiceSlot.append(practiceButton);
+    const readButton = el('button', {type: 'button', class: 'ring-btn'});
+    row.readRing = makeRing(40, 4.5);
+    readButton.append(row.readRing.svg);
+    readButton.addEventListener('click', () => {
+      const auto = row.sections.every(autoRead);
+      if (auto) return;
+      setRead(row.sections, !row.sections.every(isRead));
+    });
+    li.append(text, practiceSlot, readButton);
+    conceptList.append(li);
+    Object.assign(row, {sub, practiceButton, readButton});
+  }
+
+  // "I read this" at the end of each concept, and a progress card at the end of the chapter.
+  const endMarks = [];
+  for (const row of rows.filter(row => row.number)) {
+    const node = row.sections[0].node;
+    const mark = el('div', {class: 'read-mark', 'data-section': row.sections[0].id});
+    const ring = makeRing(40, 4.5);
+    const words = el('div', {class: 'read-mark-text'});
+    const title = el('b');
+    const note = el('span');
+    words.append(title, note);
+    const button = el('button', {type: 'button', class: 'read-mark-button'});
+    button.addEventListener('click', () => setRead(row.sections, !row.sections.every(isRead)));
+    mark.append(ring.svg, words, button);
+    if (node.classList.contains('after-hook')) mark.classList.add('after-hook');
+    node.after(mark);
+    endMarks.push({row, ring, title, note, button});
+  }
+  const endCard = el('section', {class: 'read-end', 'aria-labelledby': 'read-end-title'});
+  endCard.innerHTML = `<p class="read-end-kicker">End of Chapter ${chapterNumber}</p>
+<h2 id="read-end-title">Your Chapter Progress</h2>
+<div class="read-end-rings"><div data-end="practice"><span></span><span><b></b><small>Practice</small></span></div><div data-end="reading"><span></span><span><b></b><small>Sections read</small></span></div></div>
+<div class="read-end-actions"><button type="button" class="read-end-mark"></button><a class="read-end-go" href="#practice">Go to practice →</a></div>`;
+  const endPractice = makeRing(56, 6);
+  const endReading = makeRing(56, 6);
+  endCard.querySelector('[data-end="practice"] span').append(endPractice.svg);
+  endCard.querySelector('[data-end="reading"] span').append(endReading.svg);
+  const endMark = endCard.querySelector('.read-end-mark');
+  endMark.addEventListener('click', () => markChapter(!chapterMarked()));
+  const endBefore = document.getElementById('chapter-practice-quiz')
+    || [...chapter.children].find(node => node.matches('.etb-references, .etb-sources, .etb-page-rating, [data-page-rating]'));
+  if (endBefore) endBefore.before(endCard); else chapter.append(endCard);
+  if (endCard.previousElementSibling?.classList.contains('after-hook')) endCard.classList.add('after-hook');
+  const quizAnchor = document.getElementById('chapter-practice-quiz');
+  if (quizAnchor) endCard.querySelector('.read-end-go').href = '#chapter-practice-quiz';
+
+  function readingTotals() {
+    const done = sections.filter(isRead).length;
+    const share = sections.length ? sections.reduce((sum, section) => sum + readShare(section), 0) / sections.length : 0;
+    return {done, total: sections.length, share};
+  }
+  function refreshReading() {
+    const {done, total, share} = readingTotals();
+    const minutes = Math.floor(reading.active / 60);
+    bigReading.set(share, 'reading');
+    sheet.querySelector('[data-big="reading"] b').textContent = `${Math.round(100 * share)}%`;
+    sheet.querySelector('[data-big="reading"] .big-sub').textContent = `${done} of ${total} sections · ${minutes} min`;
+    peekReading.set(share, 'reading');
+    peek.querySelector('[data-peek="reading"] b').textContent = `${done} of ${total}`;
+    endReading.set(share, 'reading');
+    endCard.querySelector('[data-end="reading"] b').textContent = `${done} of ${total}`;
+    const allRead = done === total;
+    markChapterButton.textContent = allRead && chapterMarked() ? 'Chapter marked read ✓ · Undo' : allRead ? 'Chapter read ✓' : 'Mark the whole chapter read';
+    markChapterButton.disabled = allRead && !chapterMarked();
+    endMark.textContent = allRead && chapterMarked() ? 'Chapter marked read ✓ · Undo' : allRead ? 'Chapter read ✓' : 'I read this chapter';
+    endMark.disabled = allRead && !chapterMarked();
+    for (const row of rows) {
+      const auto = row.sections.every(autoRead);
+      const readNow = row.sections.every(isRead);
+      const shareNow = row.sections.reduce((sum, section) => sum + readShare(section), 0) / row.sections.length;
+      row.readRing.set(shareNow, 'reading', readNow);
+      row.readNote = auto ? 'Read' : readNow ? 'Marked read' : shareNow > 0 ? 'Reading' : 'Not read';
+      row.readButton.disabled = auto;
+      row.readButton.setAttribute('aria-label', `${row.name}: ${auto ? 'read' : readNow ? 'marked read. Tap to unmark.' : 'not read yet. Tap to mark it read.'}`);
+    }
+    for (const {row, ring, title, note, button} of endMarks) {
+      const auto = row.sections.every(autoRead);
+      const readNow = row.sections.every(isRead);
+      ring.set(row.sections.reduce((sum, section) => sum + readShare(section), 0) / row.sections.length, 'reading', readNow);
+      title.textContent = readNow ? `${row.name} · ${auto ? 'Read' : 'Marked read'}` : `Done reading ${row.name}?`;
+      note.textContent = readNow ? 'Next: practice this concept, or keep reading.' : 'The circle fills on its own as you read. You can also mark it yourself.';
+      button.hidden = auto;
+      button.textContent = readNow ? 'Undo' : 'I read this';
+      button.classList.toggle('quiet', readNow);
+    }
+    for (const row of rows) row.sub.textContent = [row.practiceLabel, row.readNote].filter(Boolean).join(' · ');
+    saveSummary();
+  }
+
+  /* ── Night mode: keep chapter text readable ─────────────────────────
+     Chapters set many of their own colors (dark headings, light table rows, colored boxes), and those
+     were chosen for a white page. In Night mode, any chapter text below normal reading contrast (4.5:1)
+     gets a light or dark color to match what is behind it. Switching themes puts the original back. */
+  const nightFixes = [];
+  const rgba = value => {
+    // Computed colors come as rgb()/rgba(), or as color(srgb r g b / a) with 0–1 channels (color-mix).
+    const m = value?.match(/rgba?\(([^)]+)\)/) || value?.match(/color\(srgb ([^)]+)\)/);
+    if (!m) return null;
+    const scale = m[0].startsWith('color') ? 255 : 1;
+    const [r, g, b, a = 1] = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+    return a < 0.5 ? null : [r * scale, g * scale, b * scale];
+  };
+  const lum = ([r, g, b]) => [r, g, b].map(v => (v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+    .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  function behind(node) {
+    for (let e = node; e && e !== document.documentElement; e = e.parentElement) {
+      const style = getComputedStyle(e);
+      const color = rgba(style.backgroundColor) || (/gradient/.test(style.backgroundImage) ? rgba(style.backgroundImage) : null);
+      if (color) return lum(color);
+    }
+    return lum(rgba(getComputedStyle(document.body).backgroundColor) || [28, 41, 51]);
+  }
+  function fixNight() {
+    for (const [node, value, priority] of nightFixes.splice(0)) {
+      if (value) node.style.setProperty('color', value, priority);
+      else node.style.removeProperty('color');
+    }
+    if (root.dataset.theme !== 'night') return;
+    for (const node of chapter.querySelectorAll('*')) {
+      if (node.closest('svg, iframe, .chapter-banner-art, .etb-title-watermark, .etb-hook, mark')) continue;
+      if (![...node.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim())) continue;
+      const fg = rgba(getComputedStyle(node).color);
+      if (!fg) continue;
+      const a = lum(fg);
+      const b = behind(node);
+      if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5) continue;
+      nightFixes.push([node, node.style.getPropertyValue('color'), node.style.getPropertyPriority('color')]);
+      node.style.setProperty('color', b < 0.18 ? '#eef4f4' : '#1d2730', 'important');
+    }
+  }
+  new MutationObserver(() => requestAnimationFrame(fixNight)).observe(root, {attributes: true, attributeFilter: ['data-theme']});
+  requestAnimationFrame(fixNight);
+
+  /* ── How the Homework Works ───────────────────────────────────────
+     One guide (it replaced "How to Finish the Homework" and "How to Get a Perfect Score" on December 10,
+     2026). Students who optimize for the Canvas score should find that the quickest path to it is the path
+     through learning. Keep it true to what the code does: the mastery rules are in reader/chapter-mastery.js
+     (EDCOR 310 Chapter 1) and the readiness check is engine/readiness.js in practice-engines. When either
+     changes, change this text with it. */
+  const guides = sheet.querySelector('.sheet-guides');
+  const readyFrame = () => document.querySelector('iframe[src*="precise-practice.html"][src*="concept=ready"]');
+  const studyTips = `<h4>How to Study So It Sticks</h4><ul>
+<li><b>Answer before you look.</b> A guess made just to see the answer uses up your first try and teaches you less than a real attempt.</li>
+<li><b>When you miss one, stop.</b> Read the explanation and say to yourself why the right answer is right before you go on.</li>
+<li><b>Mix it up.</b> Once a concept feels easy, switch to another one and come back to it later. Mixing feels harder than drilling one thing, and it’s what the quiz does.</li>
+<li><b>Come back another day.</b> Do a few questions tomorrow. What you can still do a day later is what you’ll be able to do on the quiz.</li></ul>`;
+  const why = `<h4>Why It Works This Way</h4><p>This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas. Your progress here is saved on this browser, and it runs on your honor.</p>
+<p>Your quizzes in Canvas ask you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>
+<p><b>Mini Paninis</b> are for effort: 1 for each correct Tier 1 answer, 3 for Tier 2, and 5 for Tier 3. They never change your circles.</p>`;
+  function writeGuides(mode, need = 5) {
+    if (!mode) { guides.replaceChildren(); return; }
+    const steps = mode === 'mastery' ? `<ol>
+<li><b>Read the chapter.</b> Each concept’s reading circle fills as you read. If you read a section somewhere else, mark it read.</li>
+<li><b>Practice each concept.</b> Tier 1 can fill a concept’s circle two thirds of the way (Familiar). Two first-try right answers at Tier 2 or 3 fill it (Proficient, green).</li>
+<li><b>Homework is complete when every concept is Proficient.</b> Every circle is green.</li>
+<li><b>Take the Practice Quiz.</b> Each concept you get right on the first try moves up one level. It’s the fastest way up, and the only way to Mastered (blue). Each new try favors questions you haven’t seen.</li>
+<li><b>Write the free-response answer and finish its self-check.</b> The chapter counts as mastered when every concept is Mastered and the self-check is done.</li></ol>
+<h4>What Counts</h4><ul>
+<li><b>First tries on new questions.</b> Getting one right after a miss, or answering one you’ve already gotten right, still helps you learn, but it doesn’t move your circle.</li>
+<li><b>Harder questions.</b> Tier 1 stops at Familiar. Tier 2 and 3, and the mixed questions on the Practice Quiz, are the fast way up.</li>
+<li><b>Nothing you practice can lower a circle.</b> A wrong answer costs nothing.</li></ul>` : `<ol>
+<li><b>Read the chapter.</b> Each concept’s reading circle fills as you read. If you read a section somewhere else, mark it read.</li>
+<li><b>Practice each concept.</b> Each concept’s practice suggests how many questions to do at each tier. Move up a tier when the one you’re on feels easy.</li>
+<li><b>Pass the readiness check near the end of the chapter.</b> Get ${need} right in a row, and after each one, say honestly whether you could explain it without looking. A miss or a “Not yet” starts the count over.</li>
+<li><b>Write the final reasoning task.</b> Passing the readiness check opens it. Check your answer against its rubric.</li></ol>
+<h4>What Counts</h4><ul>
+<li><b>Answers you could explain.</b> The readiness check counts a right answer only when you say you could explain it. Saying yes when you couldn’t gets you to the reasoning task sooner, but no closer to being ready for the quiz.</li>
+<li><b>A real streak.</b> One miss starts the count over, so ${need} in a row is good evidence and not luck.</li>
+<li><b>Earlier chapters.</b> When a chapter offers them, every other readiness question comes from an earlier chapter. Leave them switched on.</li>
+<li><b>Suggested amounts.</b> The counts in each concept’s practice are a guide, not a grade.</li></ul>`;
+    guides.innerHTML = `<details class="sheet-guide"><summary>How the Homework Works</summary>${steps}${why}${studyTips}</details>`;
+  }
+
+  // Practice as the drawer shows it. Every mode returns the same shape:
+  // {mode, share 0–1, tone, status, done, next: {label, go} | null, concepts: Map(number → {share, tone, label, open})}
+  const levelTones = ['none', 'started', 'familiar', 'proficient', 'mastered'];
+  function practiceFromMastery(snap) {
+    const concepts = new Map();
+    let total = 0;
+    for (const concept of snap.concepts) {
+      const share = snap.fills[concept.level];
+      total += share;
+      concepts.set(concept.number, {share, tone: levelTones[concept.level], label: snap.levels[concept.level], open: () => goPractice(concept.number)});
+    }
+    const count = snap.concepts.length || 1;
+    const ready = snap.concepts.filter(concept => concept.level >= 3).length;
+    const allMastered = snap.concepts.every(concept => concept.level === 4);
+    const top = allMastered ? 4 : Math.min(3, Math.max(0, ...snap.concepts.map(concept => concept.level)));
+    const statusText = snap.mastered ? 'Chapter mastered'
+      : allMastered ? 'Every concept Mastered · finish the free-response self-check'
+      : snap.homeworkComplete ? 'Homework complete · the Practice Quiz takes concepts to Mastered'
+      : `Homework in progress · ${ready} of ${snap.concepts.length} concepts proficient`;
+    let next = null;
+    const behind = snap.concepts.find(concept => concept.level < 3);
+    const quiz = document.getElementById('chapter-practice-quiz');
+    const frq = document.querySelector('#pp-frq-wrap, .etb-frq');
+    if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
+    else if (!allMastered && quiz) next = {label: 'Next up: the Practice Quiz →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
+    else if (snap.frq && !snap.frqDone && frq) next = {label: 'Next up: the free-response self-check →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
+    return {
+      mode: 'mastery', share: total / count, tone: levelTones[top], status: statusText,
+      done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
+      label: `${ready} of ${snap.concepts.length} concepts proficient`, key: true
+    };
+  }
+
+  /* Chapters without the mastery pilot: read the practice engine's own saved state for this bank,
+     so the drawer can show the readiness check and how much suggested practice is done. */
+  let practiceInfo = null;
+  let practiceLoading = null;
+  function loadPractice() {
+    const frame = readyFrame() || document.querySelector('iframe[src*="precise-practice.html"]');
+    if (!frame || practiceLoading) return practiceLoading;
+    const src = new URL(frame.getAttribute('src'), location.href);
+    const bankId = src.searchParams.get('bank');
+    if (!/^[a-z0-9-]+$/.test(bankId || '')) return null;
+    practiceLoading = new Promise((resolve, reject) => {
+      if (window.PP_BANKS?.[bankId]) { resolve(); return; }
+      window.PP_BANKS ||= {};
+      const tag = el('script', {src: new URL(`banks/${bankId}.js`, src).href});
+      tag.onload = resolve;
+      tag.onerror = reject;
+      document.head.append(tag);
+    }).then(() => {
+      const bank = window.PP_BANKS[bankId];
+      if (!bank) return;
+      practiceInfo = {bankId, bank, key: `pp:${bankId}:${bank.storage_version || 1}`};
+      render();
+    }).catch(() => {});
+    return practiceLoading;
+  }
+  function openPanelFor(frame) {
+    const name = frame?.closest('details.pp-panel, .pp-ready')?.querySelector('.pp-name')?.textContent.trim() || 'Readiness Check';
+    setSheet(window.matchMedia('(min-width: 1280px)').matches && !sheet.hidden);
+    if (location.hash !== '#practice') location.hash = 'practice';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      [...document.querySelectorAll('.practice-list button')].find(b => b.textContent.trim() === name)?.click();
+    }));
+  }
+  function practiceFromEngine() {
+    const {bank, key} = practiceInfo;
+    const data = read(key, {});
+    const goals = bank.settings?.goals || {1: 10, 2: 5, 3: 3};
+    const need = bank.readiness?.streak || 5;
+    const ready = data.ready || {};
+    const hasReady = !!readyFrame();
+    const concepts = new Map();
+    let total = 0;
+    let first = null;
+    for (const frame of document.querySelectorAll('iframe[src*="precise-practice.html"]')) {
+      const number = Number(new URL(frame.getAttribute('src'), location.href).searchParams.get('concept'));
+      const concept = bank.concepts?.find(c => Number(c.number) === number);
+      if (!concept) continue;
+      const tiers = [1, 2, 3, 4].filter(t => concept.activities?.some(a => a.tier === t));
+      const done = data.concepts?.[concept.id]?.counts || {};
+      const shares = tiers.map(t => Math.min(1, (done[t] || 0) / (goals[t] || 5)));
+      const share = shares.length ? shares.reduce((a, b) => a + b, 0) / shares.length : 0;
+      total += share;
+      if (!first && share < 1) first = {frame, name: concept.name};
+      const detail = tiers.map(t => `T${t} ${Math.min(done[t] || 0, goals[t] || 5)}/${goals[t] || 5}`).join(' · ');
+      concepts.set(number, {share, tone: share >= 1 ? 'proficient' : share > 0 ? 'started' : 'none', label: detail, open: () => openPanelFor(frame)});
+    }
+    // Suggested practice until the readiness check is passed; passing it fills the circle.
+    const share = ready.unlocked ? 1 : concepts.size ? total / concepts.size : 0;
+    const percent = Math.floor(100 * share);
+    const statusText = !hasReady ? `Suggested practice: ${percent}% done`
+      : ready.unlocked ? 'Readiness check passed · the final reasoning task is open'
+      : ready.started || ready.streak ? `Readiness check: ${ready.streak || 0} of ${need} in a row`
+      : `Readiness check not started · suggested practice ${percent}% done`;
+    const frq = document.querySelector('#pp-frq-wrap, .etb-frq');
+    let next = null;
+    if (ready.unlocked && frq) next = {label: 'Next up: the final reasoning task →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
+    else if (hasReady && !ready.unlocked && (ready.started || ready.streak || !first)) next = {label: 'Next up: the readiness check →', go: () => openPanelFor(readyFrame())};
+    else if (first) next = {label: `Next up: ${first.name} practice →`, go: () => openPanelFor(first.frame)};
+    return {
+      mode: 'readiness', share, tone: share >= 1 ? 'proficient' : share > 0 ? 'started' : 'none', status: statusText,
+      done: Boolean(ready.unlocked), mastered: false, next, concepts, need,
+      label: hasReady ? (ready.unlocked ? 'Readiness check passed' : `${percent}% of suggested practice`) : `${percent}% of suggested practice`
+    };
+  }
+  function practiceNow() {
+    const mastery = window.ETBChapterMastery?.active;
+    if (mastery) return practiceFromMastery(mastery.snapshot());
+    if (practiceInfo) return practiceFromEngine();
+    const hasPractice = Boolean(document.querySelector('iframe[src*="precise-practice.html"]'));
+    if (hasPractice) loadPractice();
+    return {
+      mode: hasPractice ? 'loading' : 'none', share: 0, tone: 'none', concepts: new Map(), next: null, done: false, mastered: false,
+      status: hasPractice ? 'Loading your practice…' : 'This chapter’s practice isn’t set up yet. Use the self-checks in the chapter.',
+      label: hasPractice ? 'Loading…' : 'No practice yet'
+    };
+  }
+
+  let guideMode;
+  let latest = null;
+  function render() {
+    const practice = practiceNow();
+    latest = practice;
+    const percent = Math.floor(100 * practice.share);
+    headerRing.set(practice.share, practice.tone);
+    bigPractice.set(practice.share, practice.tone);
+    peekPractice.set(practice.share, practice.tone);
+    endPractice.set(practice.share, practice.tone);
+    sheet.querySelector('[data-big="practice"] b').textContent = practice.mode === 'none' ? '—' : `${percent}%`;
+    sheet.querySelector('[data-big="practice"] .big-sub').textContent = practice.label;
+    peek.querySelector('[data-peek="practice"] b').textContent = practice.mode === 'none' ? '—' : `${percent}%`;
+    endCard.querySelector('[data-end="practice"] b').textContent = practice.mode === 'none' ? '—' : `${percent}%`;
+    status.textContent = practice.status;
+    status.dataset.done = String(practice.done);
+    nextUp.hidden = !practice.next;
+    if (practice.next) { nextUp.textContent = practice.next.label; nextUp.onclick = practice.next.go; }
+    peek.querySelector('.peek-next').textContent = practice.next ? practice.next.label.replace(/ →$/, '') : practice.status;
+    const ringLabel = practice.mode === 'mastery' ? `${percent}% of practice, ${practice.label}`
+      : practice.mode === 'readiness' ? practice.label : practice.status;
+    progressButton.setAttribute('aria-label', `Your progress: ${ringLabel}`);
+    progressButton.title = `Your progress: ${ringLabel}`;
+    for (const row of rows) {
+      const concept = row.number ? practice.concepts.get(row.number) : null;
+      row.practiceButton.hidden = !concept;
+      row.practiceLabel = concept ? concept.label : '';
+      if (concept) {
+        row.practiceRing.set(concept.share, concept.tone);
+        row.openPractice = concept.open;
+        row.practiceButton.setAttribute('aria-label', `${row.name} practice: ${concept.label}. Open its practice.`);
+      }
+    }
+    sheet.querySelector('.by-cols').hidden = !practice.concepts.size;
+    const key = sheet.querySelector('.ring-key');
+    key.hidden = practice.mode !== 'mastery' && practice.mode !== 'readiness';
+    if (guideMode !== practice.mode) {
+      guideMode = practice.mode;
+      key.innerHTML = practice.mode === 'mastery'
+        ? ['none|Not started', 'started|Practiced', 'familiar|Familiar', 'proficient|Proficient', 'mastered|Mastered'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
+        : ['none|Not started', 'started|In progress', 'proficient|Suggested practice done'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('');
+      writeGuides(practice.mode === 'mastery' ? 'mastery' : practice.mode === 'readiness' ? 'readiness' : null, practice.need);
+    }
+    refreshReading();
+  }
+
+  // The chapter's summary for the Mastery Tracker page.
+  function saveSummary() {
+    if (!latest) return;
+    const {done, total, share} = readingTotals();
+    write(summaryKey, {
+      v: 1, title: chapterTitle, updated: new Date().toISOString(), active: reading.active,
+      reading: {done, total, share: Number(share.toFixed(3))},
+      practice: {mode: latest.mode, share: Number(latest.share.toFixed(3)), tone: latest.tone, label: latest.label, done: latest.done, mastered: latest.mastered}
+    });
+  }
+
+  document.addEventListener('etb:progress', () => requestAnimationFrame(render));
+  // The practice panels are frames on this site, so their saves reach this page as storage events.
+  addEventListener('storage', event => {
+    if (event.key === chapterReadKey) { refreshReading(); return; }
+    if (!practiceInfo || event.key !== practiceInfo.key) return;
+    requestAnimationFrame(render);
+  });
+
+  /* ── Practice in a side sheet: small by default, with Expand ─────── */
+  const practiceSheet = el('aside', {class: 'reader-sheet practice-sheet', id: 'practice-sheet', 'aria-labelledby': 'practice-sheet-title', hidden: ''});
+  practiceSheet.innerHTML = `
+<div class="sheet-head"><div><p class="sheet-kicker"></p><h2 id="practice-sheet-title"></h2></div>
+<div class="sheet-actions"><button type="button" class="sheet-expand" aria-pressed="false">Expand</button><button type="button" class="sheet-close" aria-label="Close practice">×</button></div></div>
+<div class="sheet-frame"></div>`;
+  document.querySelector('.workspace').append(practiceSheet);
+  const scrim = el('div', {class: 'sheet-scrim', hidden: ''});
+  document.body.append(scrim);
+  const expand = practiceSheet.querySelector('.sheet-expand');
+  let borrowed = null;
+  function setExpanded(on) {
+    practiceSheet.classList.toggle('expanded', on);
+    expand.setAttribute('aria-pressed', String(on));
+    expand.textContent = on ? 'Shrink' : 'Expand';
+    scrim.hidden = !on;
+    if (!practiceSheet.hidden) document.body.dataset.progress = on ? 'expanded' : 'open';
+  }
+  function closePractice() {
+    if (borrowed) { borrowed.marker.replaceWith(borrowed.frame); borrowed.opener.focus({preventScroll: true}); borrowed = null; }
+    setExpanded(false);
+    practiceSheet.hidden = true;
+    if (sheet.hidden) document.body.dataset.progress = 'closed';
+  }
+  function openPractice(panel) {
+    const iframe = panel.querySelector('iframe');
+    if (!iframe) return;
+    closePractice();
+    setSheet(false);
+    practiceSheet.querySelector('.sheet-kicker').textContent = panel.querySelector('.pp-kicker')?.textContent.trim() || 'Practice';
+    practiceSheet.querySelector('h2').textContent = panel.querySelector('.pp-name')?.textContent.trim() || '';
+    const marker = document.createComment('practice frame');
+    iframe.before(marker);
+    iframe.loading = 'eager';
+    practiceSheet.querySelector('.sheet-frame').append(iframe);
+    borrowed = {frame: iframe, marker, opener: panel.querySelector('summary')};
+    practiceSheet.hidden = false;
+    document.body.dataset.progress = 'open';
+    practiceSheet.querySelector('.sheet-close').focus({preventScroll: true});
+  }
+  for (const panel of chapter.querySelectorAll('details.pp-panel')) {
+    const summary = panel.querySelector('summary');
+    const show = summary?.querySelector('.pp-show');
+    if (show) show.textContent = 'Practice ▸';
+    summary?.addEventListener('click', event => {
+      if (chapter.hidden || !panel.closest('.etb.reader')) return; // the Practice tab keeps its own view
+      event.preventDefault();
+      openPractice(panel);
+    });
+  }
+  expand.addEventListener('click', () => setExpanded(!practiceSheet.classList.contains('expanded')));
+  scrim.addEventListener('click', () => setExpanded(false));
+  practiceSheet.querySelector('.sheet-close').addEventListener('click', closePractice);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || practiceSheet.hidden || document.querySelector('dialog[open]')) return;
+    if (practiceSheet.classList.contains('expanded')) setExpanded(false); else closePractice();
+  });
+  addEventListener('hashchange', () => { if (location.hash === '#practice' || location.hash === '#resources') closePractice(); });
+  progressButton.addEventListener('click', () => { if (!practiceSheet.hidden) closePractice(); }, {capture: true});
+
+  /* Active reading time: counts only while the page is visible and the reader has
+     scrolled, typed, pointed, or touched in the last two minutes, or audio is playing. */
+  let lastActivity = Date.now();
+  for (const type of ['scroll', 'keydown', 'pointermove', 'pointerdown', 'touchstart', 'wheel']) {
+    addEventListener(type, () => { lastActivity = Date.now(); }, {passive: true});
+  }
+  let ticks = 0;
+  setInterval(() => {
+    const listening = [...document.querySelectorAll('audio')].some(audio => !audio.paused);
+    const active = document.visibilityState === 'visible' && !chapter.hidden &&
+      (listening || Date.now() - lastActivity < 120000);
+    if (!active) return;
+    reading.active += 1;
+    const section = currentSection();
+    if (section) reading.sections[section.id] = (reading.sections[section.id] || 0) + 1;
+    reading.updated = new Date().toISOString();
+    if (++ticks % 10 === 0) write(readingKey, reading);
+    if (ticks % 5 === 0) { if (!sheet.hidden) render(); else refreshReading(); }
+  }, 1000);
+  addEventListener('pagehide', () => { write(readingKey, reading); saveSummary(); });
+
+  /* ── Wire up ─────────────────────────────────────────────────────── */
+  let pending = false;
+  function paint() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(() => { pending = false; sequence(); follow(); tuck(); });
+  }
+  addEventListener('scroll', paint, {passive: true});
+  addEventListener('resize', paint);
+  addEventListener('hashchange', () => { shown = undefined; paint(); });
+  phone.addEventListener('change', placeTools);
+  placeTools();
+  applyHook();
+  render();
 })();

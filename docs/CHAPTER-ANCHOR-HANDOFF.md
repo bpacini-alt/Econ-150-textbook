@@ -1,8 +1,8 @@
 # Chapter Anchor Handoff
 
-**Snapshot:** November 23, 2026.
+**Snapshot:** December 17, 2026.
 
-**Verified main commits:** Econ `1eda97ba31c4d25337a8c8545a2e02342f6f7afc`; Learning `5ecc2710551ce4b35d3946d5cd4be3167313a84d`.
+**Verified main commits:** Econ `e335e671109b56628993dc98e0afae349be63f5e`; Learning `77f250ea9f4f89069acaccce748852d3b505e033`.
 
 This is enough context to resume in a new chat. Recheck current branches, chapter text, and PR status when resuming; this snapshot is not a permanent statement of repository state.
 
@@ -17,57 +17,23 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 ## Current publication state
 
-**Published on main at this snapshot:** 25 unique approved image files across 23 chapter/front-matter pages: 9 Econ chapters, 13 Learning chapters, and the Learning study guide. Econ #217 (Chapter 20), #222 (Chapter 25), and #223 (placement standard) are merged. Learning #174 published the Chapter 19 hallway-routine opener.
+**Econ Chapter 3:** The approved Department of Food opening image is in [#281](https://github.com/bpacini-alt/Econ-150-textbook/pull/281), with the caption “Who’s in charge of London’s bread?” The opening story answers it.
 
-- Learning [#162](https://github.com/bpacini-alt/edcor-310-textbook/pull/162): approved highlighter and elephant–rider v2 images, source notes, and generated pages — merged.
-- Econ [#208](https://github.com/bpacini-alt/Econ-150-textbook/pull/208): shared tracker update for those Learning approvals — merged.
-- Learning [#161](https://github.com/bpacini-alt/edcor-310-textbook/pull/161): candle-problem image pair — merged.
-- Learning [#163](https://github.com/bpacini-alt/edcor-310-textbook/pull/163): moved the unsolved candle image to Chapter 20's opening — merged.
-- Learning [#160](https://github.com/bpacini-alt/edcor-310-textbook/pull/160): Chapter 22 text/forgetting-curve revision — merged; this does not approve the old proposed Four-Slot Workbench mental anchor.
-- Learning [#166](https://github.com/bpacini-alt/edcor-310-textbook/pull/166): Chapter 22 pass-counting opener and gorilla reveal — merged.
-- Learning [#168](https://github.com/bpacini-alt/edcor-310-textbook/pull/168): Robbers Cave / Eagles and Rattlers in Learning 18 — merged.
-- Learning [#169](https://github.com/bpacini-alt/edcor-310-textbook/pull/169): Fryer in Learning 21, Semmelweis in Learning 25, and the Hercules return callback in Learning 26 — merged.
-- Learning [#174](https://github.com/bpacini-alt/edcor-310-textbook/pull/174): approved hallway-routine opener in Chapter 19 — merged.
-- Econ [#213](https://github.com/bpacini-alt/Econ-150-textbook/pull/213): Midas and the golden phone in Econ 26 — merged.
-- Econ [#223](https://github.com/bpacini-alt/Econ-150-textbook/pull/223): common chapter-anchor opening standard and Econ 1, 2, and 26 placements — merged.
+The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
 
-### Approved placements awaiting merge
+**Learning (published on main):** the study guide and Chapters 1–7, 11–13, and 16–26. Chapters 4, 5, and 7 were placed on December 17, 2026 ([#336](https://github.com/bpacini-alt/edcor-310-textbook/pull/336), [#333](https://github.com/bpacini-alt/edcor-310-textbook/pull/333), [#335](https://github.com/bpacini-alt/edcor-310-textbook/pull/335)), and Chapter 6 on December 16 ([#331](https://github.com/bpacini-alt/edcor-310-textbook/pull/331)). The per-book index is [`docs/chapter-anchors/anchor-index.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/anchor-index.md).
 
-| Book / chapter | Approved image | Placement PR |
-| --- | --- | --- |
-| Learning placement standard | Move published anchors to the common opening position; update Learning pages and generated site | [PR #175](https://github.com/bpacini-alt/edcor-310-textbook/pull/175) |
+**Econ (published on main):** Chapters 1, 2, 4, 5, 6, and 20–26. Econ 25 now opens with the Capuchin’s Cucumber Wind-Up; the earlier free-trial image is kept as history.
 
-Learning [#174](https://github.com/bpacini-alt/edcor-310-textbook/pull/174) is merged; its Chapter 19 opener already follows the common standard. Learning [#175](https://github.com/bpacini-alt/edcor-310-textbook/pull/175) is the remaining placement-standard PR. Econ [#223](https://github.com/bpacini-alt/Econ-150-textbook/pull/223) has merged.
+**Ledger gaps to reconcile:** Econ 4 (drug-war cycle GIF and poster) and Learning 16 (learned helplessness and math-drill images) are on main, but their ledger rows still say “Not started.” Read their source notes and placement PRs before updating those rows; don’t guess the approval history.
 
-Older [Econ #200](https://github.com/bpacini-alt/Econ-150-textbook/pull/200) and [Learning #153](https://github.com/bpacini-alt/edcor-310-textbook/pull/153) remain open as tracker-related drafts. Econ [#210](https://github.com/bpacini-alt/Econ-150-textbook/pull/210) is an open handoff-only PR prepared before Learning #168 merged; it is not an image placement. Recheck these branches before acting on them. Do not close or delete them without Benjamin's instruction.
+### Open PRs
 
-### Approved artwork already in main
+- Econ [#281](https://github.com/bpacini-alt/Econ-150-textbook/pull/281): Seabright’s Department of Food anchor for Econ 3. Open since December 7. It also edits this handoff file, so rebase it before merging.
+- Econ [#282](https://github.com/bpacini-alt/Econ-150-textbook/pull/282): draft tracker for the Learning “Read the Research” format. Not an image placement.
+- Econ [#210](https://github.com/bpacini-alt/Econ-150-textbook/pull/210): a November 23 handoff update for Learning 18. Superseded: Learning #168 merged that day, and this file and the ledger already record it. Benjamin decides whether to close it.
 
-| Page | Approved anchor | Asset / publication record |
-| --- | --- | --- |
-| Econ 1 | Broken window and unbought suit | [Approved asset](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/images/chapter-anchors/ch01-broken-window.png) · [Merged PR](https://github.com/bpacini-alt/Econ-150-textbook/pull/206) |
-| Econ 2 | Diamond–water shop windows; corrected bottle scale | [Approved asset](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/images/chapter-anchors/ch02-diamond-water.png) · [Merged PR](https://github.com/bpacini-alt/Econ-150-textbook/pull/206) |
-| Econ 21 | Standard Oil refinery / rail network | [Approved asset](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/images/chapter-anchors/ch21-standard-oil-monopoly.png) · [Merged PR](https://github.com/bpacini-alt/Econ-150-textbook/pull/207) |
-| Econ 22 | Bell System / natural monopoly | [Approved asset](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/images/chapter-anchors/ch22-bell-system-natural-monopoly.png) · [Merged PR](https://github.com/bpacini-alt/Econ-150-textbook/pull/207) |
-| Econ 23 | Differentiated cafés with distinct fonts and muted awnings | [Approved asset](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/images/chapter-anchors/ch23-monopolistic-competition-cafes.png) · [Merged PR](https://github.com/bpacini-alt/Econ-150-textbook/pull/203) |
-| Econ 26 | Midas and the golden phone | [Approved asset](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/etb-live/images/chapter-anchors/ch26-midas-golden-distraction.png) · [Merged PR](https://github.com/bpacini-alt/Econ-150-textbook/pull/213) |
-| Learning study guide | Highlighter and mostly blank recall page; v2 proportions | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/intro-highlighter-retrieval.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/162) |
-| Learning 1 | Hercules departure / return pair | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch01-hercules-departure.webp) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/155) |
-| Learning 2 | Elephant and rider; approved plain-clothed fable revision | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch02-elephant-rider.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/162) |
-| Learning 11 | Baseball prior-knowledge study | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch11-baseball-prior-knowledge.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/157) |
-| Learning 18 | Eagles and Rattlers at Robbers Cave | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch18-robbers-cave-eagles-rattlers.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/168) |
-| Learning 19 | Preschool hallway routine | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch19-hallway-routine.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/174) |
-| Learning 21 | Roland Fryer rewards the steps | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch21-fryer-rewards-the-steps.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/169) |
-| Learning 20 | Candle puzzle and solution pair; puzzle moved into opening | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch20-candle-problem-unsolved.webp) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/163) |
-| Learning 22 | Pass-counting task and gorilla reveal | [Approved pair](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch22-selective-attention-task.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/166) |
-| Learning 23 | First-person Army intelligence-test room | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch23-intelligence-test-recruits.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/154) |
-| Learning 25 | Semmelweis handwashing | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch25-semmelweis-handwashing.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/169) |
-| Learning 26 | Hercules return callback; reuses the Chapter 1 return image | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch01-hercules-return.webp) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/169) |
-| Learning 24 | Berkeley curb ramp; relaxed smile/thumbs-up revision | [Approved asset](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/etb-live/images/chapter-anchors/ch24-curb-cut-access.png) · [Merged PR](https://github.com/bpacini-alt/edcor-310-textbook/pull/157) |
-
-Paired imagery: the Hercules departure/return figures open Learning 1, and Learning 26 reuses the return image as its opening callback. The candle task opens Learning 20 while its solution stays with the answer; the pass-counting task opens Learning 22 while the gorilla reveal stays with its explanation.
-
-This inventory has **25 unique approved image files across 23 chapter/front-matter pages**: 9 Econ chapters, 13 Learning chapters, and the Learning study guide. Learning 26 reuses the already published Hercules return image. Learning 19's approved image was published in PR #174.
+Econ #200 and Learning #153 are closed; Learning #175 (the opening-placement standard) is merged.
 
 ## Decisions the next chat must preserve
 
@@ -79,36 +45,27 @@ This inventory has **25 unique approved image files across 23 chapter/front-matt
 - **Learning 20:** keep the unsolved candle problem in the opening so readers can try it before seeing the solution. The solution image stays with the answer.
 - **Learning 24:** the wheelchair user has a relaxed smile and thumbs-up. An earlier expression appeared angry at the fellow activist and was revised.
 - **Econ 23:** the cafés are differentiated through typography, muted color, and atmosphere while selling the same broad product. **Learning 23:** first-person desk view in aligned exam rows, a proctor with desk/chalkboard/clock, quieter windows, and varied recruits.
-- **Econ intro:** the opening pass retained the existing Korea-at-night photograph; it was not a request to generate a replacement.
+- **Econ intro:** the reader version is live ([#338](https://github.com/bpacini-alt/Econ-150-textbook/pull/338), merged December 17, 2026). Benjamin approved replacing the old Wikimedia satellite view with NASA's 2024 astronaut photograph ISS070-E-80670 (public domain), stored in the book, with HTML labels for North Korea, Pyongyang, the border, Seoul, and South Korea. In the reader the photo holds still in the middle of the screen while it, the labels, a white border, and the caption appear; `data-lead="0.85"` keeps the room dark long enough to read the caption. It is still a real photograph, not a generated image. The Big Picture uses the Chapter Statement format. Source and rights: [`docs/chapter-anchors/econ-intro-korea-at-night.md`](chapter-anchors/econ-intro-korea-at-night.md).
+- **Learning 4:** the frog diptych contrasts a three-cueing prompt (pointing at the picture) with a phonics prompt (pointing at the word). The two-paragraph caption is Benjamin’s approved wording, though the reader flags it as long.
+- **Learning 5:** the chalkboard shows one-sided p-values for a heads streak (50% down to 0.098%), with the 5% line between four and five heads. The animation must not reveal the two-headed coin before the final frame. The column label reads “Odds if fair” even though the values are probabilities; Benjamin may want it changed.
+- **Learning 7:** the playground diptych is an original illustration inspired by Lenore Skenazy’s *Reason* report (November 1, 2021) on German accident insurers and risk competence. Chapter 7 also has a callback paragraph before “Preserve the Goal and Redesign the Path.”
+- **Reader openings:** the reader crops opening images to 16:9 (4:3 on phones). Check that the key detail survives the crop, or add a chapter-specific override as Learning 5 does.
 - Exact-image approval, chapter-concept selection, and PR merge/publication are distinct states. Keep prompts, revisions, source citations, and actual dimensions in GitHub.
 
-Recent source/prompt notes: [Econ 1](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/chapter-anchors/econ-ch01-broken-window.md), [Econ 2](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/chapter-anchors/econ-ch02-diamond-water.md), [Learning guide](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/intro-highlighter-retrieval.md), [Learning 2](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/ch02-elephant-rider.md). Older approved assets may rely on their chapter figures, merged PRs, and tracker entries rather than a complete archived prompt.
+Recent source/prompt notes are linked from each ledger row.
 
 ## Agreed next work
 
-- Review the Learning [#175](https://github.com/bpacini-alt/edcor-310-textbook/pull/175) preview before merging. Econ #223 is merged.
-- Learning 19's approved opener was published in #174 and already follows the standard.
-- Econ 3 and Learning 3 remain the next anchor-development batch after this placement work.
-
-## Later directions already discussed
-
-These concepts have progressed since the older planning notes:
-
-- **Econ 25:** the approved Fine-Print Free Trial image is published in Econ PR #222.
-- **Learning 25:** Semmelweis handwashing is approved and published through Learning #169.
-- **Econ 26:** Midas and the golden phone are approved and published through Econ #213.
-- **Learning 26:** Hercules return callback is approved and published through Learning #169, reusing the Chapter 1 return image.
+- **Learning 8:** options only (the Weeded Garden, Above Zero, the Barn Raising). Benjamin wanted more ideas before choosing.
+- **Learning 9, 10, 14, and 15:** not started.
+- **Econ 3:** review and merge [#281](https://github.com/bpacini-alt/Econ-150-textbook/pull/281). **Econ 17 and 18:** concepts proposed. Most other Econ chapters (7–16 and 19) are not started.
+- Reconcile the Econ 4 and Learning 16 ledger rows (see above).
+- Optional: compress the 2.2 MB Learning 6 PNG.
 
 ## Suggested new-chat prompt
 
-> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, handoff, tracker, both repositories' AGENTS.md files, current main commits, and open PRs. The cross-book chapter-anchor opening standard is in review in Learning #175; its Econ companion PR #223 is merged. Learning 19's hallway-routine opener is published in #174. Econ 20 (#217) and Econ 25 (#222) are published. Learning Chapters 20–26 and Econ Chapters 21–24 and 26 already have approved, published anchors. Preserve the exact-image approval and publication states separately.
+> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, this handoff, the cross-book ledger, both repositories’ AGENTS.md files, current main commits, and open PRs. Learning’s study guide and Chapters 1–7, 11–13, and 16–26 have published anchors; Econ’s Chapters 1, 2, 4, 5, 6, and 20–26 do. Econ 3 is waiting in #281. Next: more ideas for Learning 8, then concepts for Learning 9, 10, 14, and 15. Keep Econ’s sparse charcoal style and Learning’s bright painterly realistic-cartoon style, keep exact-image approval separate from publication, and propose specific scenes before generating anything.
 
 ## Keep this handoff useful
 
 After each batch, update the current ledger and source notes, record the exact approved assets and merge routes, and refresh the next-work/pending-work sections. Keep older research candidates as history rather than presenting them as current approvals. A future chat should not need this original conversation.
-
-## Current update — December 6, 2026: Econ Chapter 3
-
-- Benjamin approved the U.S. Department of Food directory as the Chapter 3 anchor. The exact approved image is `etb-live/images/chapter-anchors/ch03-seabright-food-bureau.png`; the placement branch is `anchors/econ-ch03-food-bureau-20261207`. It goes after the title card and before the opening hook. See `docs/chapter-anchors/econ-ch03-food-bureau.md`.
-- **Tracker follow-up:** Econ PR #280 currently edits `docs/CHAPTER-MENTAL-ANCHOR-TRACKER.md` and `docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md` for Learning Chapter 3. Keep this placement change separate, then update those shared trackers with Econ Chapter 3’s selected/approved/placement status after #280 is resolved.
-- The Econ Chapter 4 “Kingpin Conveyor” is a revised visual candidate and still needs an exact-image decision.

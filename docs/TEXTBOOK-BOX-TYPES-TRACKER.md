@@ -11,7 +11,7 @@ Use this tracker to decide what each box does, review an individual chapter, and
 
 | Format | Job and placement |
 | --- | --- |
-| **The Big Picture** | One chapter opener that gives readers the central question or argument. |
+| **The Big Picture** | Use the approved [Chapter Statement](#chapter-statement) to give readers the chapter's central claim or question after the hook and before Essential Vocabulary. |
 | **Essential Vocabulary** | One vocabulary group. Put the terms students need for the chapter in the shared format. |
 | **In the Classroom / In Your Career** | One section that draws chapter-level implications for practice. Use the Teaching Strategy format separately in Learning when teaching one repeatable move. |
 | **Key Aphorism** | Individual reminders placed where they help students remember an idea. The established target is one or two per chapter, with an occasional third. |
@@ -19,7 +19,7 @@ Use this tracker to decide what each box does, review an individual chapter, and
 | **On the Exam** | One common heading for assessment preparation, with course-specific prompts and examples. FRQ Practice belongs here as a section or tab. Econ can keep its AP content inside it. |
 | **Dig Deeper** | The shared label for interesting, optional information. Group optional readings, examples, videos, and commentary in one place, normally at the chapter end. Quizzes and tests draw from the core chapter. |
 | **Concept Practice** | The common practice component, including opportunities to recall, attempt, and receive feedback. Chapter-specific content lives inside it. |
-| **Fact / Common Mistake** | Use the approved open card with Fact, Common mistake, Why it's wrong, and Rule of thumb. At most one per concept, where the misconception is common. |
+| **Common Mistake callout** | Use the approved slim, open callout: Common mistake, Fact, Rule of thumb, and a Practice this link (revised December 10, 2026). The explanation goes in the prose. At most one per concept, where the misconception is common. |
 
 ## Book-specific formats
 
@@ -41,6 +41,7 @@ Use this tracker to decide what each box does, review an individual chapter, and
 | **Research Study** | Keep purple as the preferred shared style. Show what researchers compared, what they found, and what the finding supports. Keep a needed limitation with the finding. A real-world case belongs here when students are examining it as evidence. |
 | **Evidence Note** | Prefer prose or a sentence in the Research Study. Use the gold Important Note when the condition or exception changes an inference students are likely to make. Put evidence evaluation tasks into Concept Practice. A separate Evidence Note design can be folded away. |
 | **Research Side Quest** | Keep the instructor video format distinct from the supplemental videos in Dig Deeper. Place it next to the concept it teaches, with a visible takeaway and research notes. An assessed takeaway is available in the text. The current Learning format is the starting point. |
+| **Key Thinker** | **Prototype, December 12, 2026.** Both books. A card that teaches a name the first time a chapter leans on it: a pencil-sketch portrait, name and years, the big idea in one sentence, honor line (Nobel first, with what it was for), two or three facts, the terms that come from the person, and a "How to remember" mental anchor at the end (a picture of the idea that draws itself when the reader reaches it, plus one line). Portraits go through `thinker/sketch_portrait.py` so the set matches. Econ adds a mini map: pro-market to market-critical, and economist or other field. Goes inside the concept that teaches the idea, after the paragraph that introduces the person; one card per person per book; counts as a standalone callout. Only for people whose name is part of the idea. Sort-by-thinker items wait for these cards. See the [prototype](textbook-box-previews/key-thinker-box.html). The per-chapter picks, portrait status, and how portraits come in are in the [Key Thinker program](KEY-THINKER-PROGRAM.md); cards go only to essentials, people big in the field whose idea the chapter teaches. |
 | **FRQ Practice** | **Placement agreed.** Use a section or tab within On the Exam. Keep Econ scoring guides and prompts appropriate to each course. The exact Learning prompt and rubric format are open. |
 
 A case and a study use the same situation for different tasks. Choose the box based on what students are meant to do. **Case Study** asks them to reason through the situation. **Research Study** asks them to understand a finding and judge what the evidence can support.
@@ -51,7 +52,7 @@ A case and a study use the same situation for different tasks. Choose the box ba
 | --- | --- |
 | **Key Aphorisms Recap** | Retired. Keep individual cards. The paired removal held Learning 1–2 for separate review. |
 | **Retrieval Practice / Quick Check** | Fold into Concept Practice. Move useful prompts with feedback. Remove the older boxes as chapters are revised once every concept has deliberate Tier 1 recall. |
-| **Common Misconception** | Replace the old accordion with the open Fact / Common Mistake card. Link the misconception to a practice item with feedback as the approved standard specifies. |
+| **Common Misconception** | Replace the old accordion with a refuting paragraph in the prose plus the slim Common Mistake callout. Link it to Tier 1–2 practice with feedback as the approved standard specifies. |
 | **Interactive Practice** | Replace the older practice panels with Concept Practice in both books. |
 | **Learn More / Go Deeper** | Move optional material into Dig Deeper and put any essential teaching point in the core reading. |
 
@@ -77,16 +78,28 @@ These samples make the categories usable during review. Preserve the approved de
 | **Important Note** | Pale gold #fff7e4 with a gold rule #aa7314. Give the condition a short title and say what changes when it applies. | Econ 4, When a Price Ceiling Binds. A ceiling below the market-clearing price changes the model's prediction. At or above the clearing price, trade can still take place at that price. | Gold favored for conditions and exceptions. Treatment for review. |
 | **Case Study** | White panel and slate outline #c8d2dc. Use a concrete situation and one application or judgment. | Econ 4, Two Renters in the Same City. One already lives in a controlled unit and the other is searching for housing. Ask how the cap could affect them differently. | Candidate. Use prose when the story only illustrates a point. |
 | **Research Study** | Lavender #f5f0fe and purple label #6d4aaa. Explain the comparison, finding, and limits. | Econ 4, What Happened in San Francisco? Show which buildings the researchers compared and what the findings tell us about that expansion of rent control. | Purple is the preferred style. Put the limitation beside the finding. |
+| **Key Thinker** | Warm paper with graphite ink and the book's own accent (navy in Learning, teal in Econ); dark "Key thinker" tab on the top edge. Portrait in the circle; the face sweeps in with the card, and the "How to remember" sketch draws itself at the end (each once, about two seconds, off with reduced motion). Gold Nobel line. | Learning 14, Erikson. Econ 19, Pigou and Coase as a market-critical and pro-market pair, each card showing the other on its mini map. | Prototype for review. Decided December 12: portraits in the circle, "How to remember" replaces "Don't confuse with." Open: checking AI-generated faces, the credit line, the Econ y-axis, map placements, and the name. |
 | **Evidence Note** | Prose or a sentence within Research Study. Use Important Note when the qualification changes how students should apply the idea. | In the rent-control example, explain that the estimate reflects the buildings and policy studied. Keep that sentence with the result. | Prefer folding into prose or an existing box. |
 | **Research Side Quest** | Keep the authored media card with a visible takeaway and expandable research notes. | Learning 16, the instructor video on timed math tests. Put the takeaway where the concept teaches it. | Instructor video treatment favored. Keep it visually distinct from Dig Deeper. |
 | **Dig Deeper** | A quiet, neutral section at the end, with descriptive links or disclosures. | An extra article or video students can skip without losing material they need for a quiz or test. | Shared optional-information label. |
 | **On the Exam / FRQ Practice** | A shared heading with course-specific tasks. Place FRQ Practice inside it as a section or tab. | Econ can keep its AP questions and scoring guides. Learning’s exact prompt and rubric are still to settle. | FRQ placement agreed. |
+
+### Chapter Statement
+
+Approved December 8, 2026 as the shared format for **The Big Picture**. Use it when adding or revising a Big Picture.
+
+- Put **The Big Picture** and one complete sentence in the dark banner. The sentence should convey the chapter's main claim or frame its central question on its own. Put the supporting introduction in upright serif type below.
+- Use slate blue and soft gold on warm cream for Learning. Use charcoal and teal on white for Econ. Both books use the same [component stylesheet](../reader/chapter-statement.css).
+- Keep `etb-bigidea etb-chapter-statement` and `id="big-picture"` on the wrapper. Add `etb-chapter-statement--learning` in Learning. Link the stylesheet and follow the chapter examples for the heading and lead markup. Keep the block outside the hook so the reader can reveal it as a unit.
+
+Live examples are available in [Learning 1](https://learning.benjaminpacini.com/chapter1#big-picture), [Learning 2](https://learning.benjaminpacini.com/chapter2#big-picture), [Econ 1](https://econ.benjaminpacini.com/Chapter1#big-picture), and [Econ 2](https://econ.benjaminpacini.com/Chapter2#big-picture).
 
 ### HTML review examples
 
 - [Box gallery](textbook-box-previews/textbook-box-gallery.html) surveys the styles found across both books and shows the proposed replacements.
 - [Four callout designs](textbook-box-previews/textbook-callout-designs.html) compares the Gospel Lens, Important Note, Case Study, and Research Study.
 - [Copper Teaching Strategy template](textbook-box-previews/teaching-strategy-box.html) includes the research accordion and an optional video template.
+- [Key Thinker prototype](textbook-box-previews/key-thinker-box.html) shows Erikson, Pigou and Coase in their chapters, the Econ mini map, and a draft book-wide Econ thinker map.
 - [Learning Chapters 1–8 Teaching Strategy drafts](textbook-box-previews/teaching-strategies-chapters-1-8.html) shows the approved format with draft chapter copy.
 
 Download an HTML file from GitHub and open it in a browser to see the layout. The examples are for editorial review.
@@ -183,7 +196,7 @@ This is a source snapshot of the 52 numbered chapters at Learning a63875fd and E
 | **Retrieval practice** | Gold accordion | 50 chapters · .etb-retrieval. [Learning 1](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
 | **Quick check / Answer reveal** | Small gray or blue-gray disclosure | 26 Econ chapters use .etb-reveal for several purposes; 2 use .etb-check. [Econ 3](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter3.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
 | **Common misconception** | Red accordion | 34 chapters include .etb-misc; some instances use other labels. [Learning 1](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
-| **Fact / Common mistake card** | Blue fact and red mistake above an open explanation | Approved shared rollout on chapter revision |
+| **Common mistake callout** | Red mistake beside a blue fact, rule of thumb underneath, always open | Approved shared rollout on chapter revision (slim version, December 10, 2026) |
 | **Concept practice** | White interactive panel and teal-blue top rule | 26 Econ chapters · .pp-panel. [Econ 1](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
 | **Interactive practice / Intuition builder** | Pale blue activity frame | Learning 5–6 and Econ 15 · .etb-practice. [Learning 5](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter5.html), [Learning 6](https://github.com/bpacini-alt/edcor-310-textbook/blob/a63875fd/etb-live/chapter6.html), [Econ 15](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter15.html) |
 | **On the exam / AP Micro practice** | Slate header over a white tabbed panel | 25 Econ chapters · .etb-exam. [Econ 1](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter1.html), [Econ 4](https://github.com/bpacini-alt/Econ-150-textbook/blob/634baa7b/etb-live/Chapter4.html) |
