@@ -49,7 +49,7 @@ Safe reversible improvements—such as fixing links, clarifying documentation, s
 These PRs contain useful experiments, but they are not current merge candidates. Before closing them, preserve the following restart points. Any future implementation should begin from current `main`, not from the old branch.
 
 - **Econ PR #118 — Chapter 15 elasticity Tier 3 pilot.** This was a stacked, review-only pilot containing a Chapter 15 elasticity bank, 68 legacy elasticity items placed in Tier 3/AP-style practice, answer randomization, feedback, progress tracking, accordion embedding, a standalone page, and an end-of-practice reflection. The items were intentionally legacy and unreviewed. The pilot is superseded by the current Chapter 15/16 practice-engine work. **Do not merge as-is.** If precise practice is revived, use the current practice engine and review the item bank afresh.
-- **Econ PR #130 — “Catch the Politician” Hot Text prototype.** The reusable interaction and content guardrails are preserved in [the Catch the Politician engine note](docs/CATCH-THE-POLITICIAN-ENGINE.md). The six preliminary speeches are topic prototypes, not approved instructional content. Preserve the engine pattern—multi-select sentence catching, commit/retry/navigation, diagnostic feedback, accessibility, and nonpartisan framing—but develop examples in a future focused PR.
+- **Econ PR #130 — “Catch the Politician” Hot Text prototype (deferred; revisit at medium priority).** The reusable interaction and content guardrails are preserved in [the Catch the Politician engine note](docs/CATCH-THE-POLITICIAN-ENGINE.md). The six preliminary speeches are topic prototypes, not approved instructional content and should not be merged as live textbook material. Preserve the engine pattern—multi-select sentence catching, commit/retry/navigation, diagnostic feedback, accessibility, and nonpartisan framing. When resumed, build the next Tier 3 iteration as **Catch → Name → Repair**: select the reasoning traps, classify each failure, and choose the strongest repair or qualification. Resume only in a focused PR with reviewed answer keys, balanced policy directions, varied examples, and a transfer-oriented question bank.
 - **Econ PR #137 — Chapter 15 price-and-quantity-effects bank update.** Most of the underlying Chapter 15 bank has since landed through the newer practice work. The distinctive idea worth preserving is the “Which effect wins?” sorter, plus the two applied review items. The PR depended on practice-engines #26 and had no completed QA. If that activity remains desirable, rebuild it as a small, focused PR from current `main`; do not merge the stale generated bank wholesale.
 
 Closing these PRs means “defer and preserve,” not “reject the ideas.”
@@ -265,6 +265,8 @@ Review the current [AP Psychology course framework](https://apcentral.collegeboa
 
 Treat practice design as a high-impact but still exploratory workstream. Keep detailed brainstorming, pilots, and open questions in [the Precise Practice design notebook](docs/PRECISE-PRACTICE-DESIGN.md). It is not a mandatory chapter protocol, and practice/learning design remains tentative and unscored until the system is defined and tested.
 
+The [reader and practice analytics brainstorm](docs/PRECISE-PRACTICE-DESIGN.md#textbook-reader-and-practice-analytics-brainstorm) records possible reading and practice signals, a proposed first capture, and questions to study across both books. Reading activity is proposed as descriptive evidence. Homework completion rules and collection scope are still open.
+
 Current working direction: explore student-choice practice with optional test-out, concept-level Tier 1/Tier 2/Tier 3 possibilities, and distinct Econ/EDCOR applications. Leave the Econ 15 Tayleigh pilot and Econ 16 Benjamin pilot untouched while they are being tested.
 
 **Additional promising idea to test:** Pair student-selected **blocked (focus on one skill)** practice with **interleaved (mix it up)** practice; help students move back and forth, reflect on their readiness, and seek help from the instructor/TAs if confusion persists. Distinguish varied question formats from genuine mixing of concepts. Keep self-reported confidence separate from evidence of understanding; do not change live pilots as part of documentation. See the design notebook for the full rationale.
@@ -280,6 +282,14 @@ The immediate goal is not to standardize every chapter. It is to learn from a fe
 1. **Fold the Retrieval Practice boxes into the chapter practice.** A chapter's boxes come off the page only when its Tier 1 practice includes deliberate retrieval, where students come up with the answer before they see it. Matching and recognition alone aren't enough. A way for students to produce or type answers still has to be developed in the practice engine.
 2. **Rebuild the misconception boxes as slim callouts** (revised December 10, 2026): the prose names and refutes the mistake; a three-line, always-open callout follows with **Common mistake** (red), **Fact** (blue, heavier type), and a **Rule of thumb**, about 30–40 words, at most one per concept, with a "Practice this" link; the practice takes the mistake through Tier 1 (tap the mistake: tap the wrong part of a statement, then pick the fix), Tier 2 (fix it in a case), and Tier 3 (catch it unlabeled in a realistic case). Mistake first, because the old idea needs to be active when the correction arrives; tested head to head, correction order mattered little, and the one difference found favored myth-first.
 3. **Roll out chapter by chapter, as chapters are revised.** Learning Chapter 1 is first. Decide about the rest of both books once the approach has proven itself.
+
+### Priority 2 companion — Key Thinker cards (both books, December 12, 2026)
+
+- A new callout that teaches a name the first time a chapter leans on it: a pencil-sketch portrait, the big idea in one sentence, any Nobel and what it was for, a few facts, the terms, and a "How to remember" mental anchor. Econ cards add a small pro-market to market-critical map.
+- Essentials only: a card goes to someone big in the field whose idea the chapter teaches, so many chapters have none. The picks, portrait status, and the portrait workflow are in Econ 150's [`docs/KEY-THINKER-PROGRAM.md`](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/KEY-THINKER-PROGRAM.md). The design is the prototype in Econ 150's `docs/textbook-box-previews/key-thinker-box.html` (Econ #307).
+- Next: Benjamin confirms the picks; ChatGPT makes the portraits in one consistent style; Claude converts them and builds the cards chapter by chapter, as chapters are revised.
+- Status (December 15, 2026): EDCOR 310's Unit 1 cards are live: Bloom (Ch 1), Kahneman (Ch 2), Hattie (Ch 4), Seligman (Ch 8) ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316), [Econ #323](https://github.com/bpacini-alt/Econ-150-textbook/pull/323)). Cards are split: the idea and the sketch show, the rest opens from **More about …**. The card's styles and script are the shared `thinker/` files. Next: the remaining Learning picks as their portraits arrive; Econ cards once its build links the shared files.
+- Status (December 16, 2026): eight more EDCOR 310 cards are live: Piaget (Ch 10), Bruner (Ch 11), Bandura and Vygotsky (Ch 12), Kohlberg and Haidt (Ch 13), Erikson (Ch 14), Dweck (Ch 16) ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). The big-idea line now says who the person is and what they're known for (all 12 cards; [Learning #320](https://github.com/bpacini-alt/edcor-310-textbook/pull/320)). Remaining portraits come in through `thinker/PORTRAIT-QUEUE.md`.
 
 ### Priority 2 — Make every chapter practice-rich
 
@@ -489,6 +499,22 @@ When we next revise the Econ 150 textbook's firm-behavior unit, change the chapt
 The reasoning is that students should first understand how firms turn inputs into output and make production decisions, then derive and interpret costs, and only afterward apply those ideas to short-run and long-run profit maximization.
 
 **Status:** Record for later; do not implement yet. When this becomes active work, create a GitHub issue to track the structural revision, then use a pull request for the actual chapter and navigation changes.
+
+**Update November 18, 2026:** if this happens at the Fall 2026 → Winter 2027 break, merge it in the same pass as the Unit 3 reorder below, so chapter numbers change only once.
+
+### Econ 150 — Reorder Unit 3 into weekly pairs (decided November 18, 2026)
+
+Benjamin decided Unit 3 jumps around and should be taught in three weekly pairs:
+
+- **Week 8, markets need rules:** 15 Institutions (now 16), 16 The Tragedy of the Commons (now 18)
+- **Week 9, spillovers and how to fix them:** 17 Externalities (unchanged), 18 Pigouvian Taxes, Subsidies, and Incentives (now 19)
+- **Week 10, when you can't walk away, or can't see:** 19 Elasticity (now 15), 20 Healthcare with information problems (unchanged)
+
+The full change map is in [`docs/UNIT-3-REORDER.md`](docs/UNIT-3-REORDER.md): file moves, practice-bank spiral fixes, the prose that needs rewriting (the main one: the commons chapter assumes externalities are already taught), every chapter-number reference to change, the course-side changes, and four open questions.
+
+**Timing:** nothing students can see changes during Fall 2026. Draft the prose rewrites in a preview pull request before the break; do the file renumber as one scripted step on a fresh `main` at the break, and keep a frozen Fall 2026 copy for Incompletes. Takes effect Winter 2027.
+
+**Status:** Recorded; not started. When work begins, open a GitHub issue to track it.
 
 ### Both books: Add recorded narration in Benjamin's voice (ElevenLabs)
 

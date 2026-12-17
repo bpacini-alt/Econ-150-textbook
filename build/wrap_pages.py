@@ -44,6 +44,7 @@ SKIP = {"index.html"}  # already a complete page
 # reader/chapter-mastery.js (shared with EDCOR 310).
 MASTERY_BANKS = {0: "econ-150-ch00", 1: "econ-150-ch01"}
 READER_PILOT = {
+    "introduction.html": ("intro", "", "/Chapter0.html"),
     "Chapter0.html": (0, "", "/Chapter1.html"),
     "Chapter1.html": (1, "/Chapter0.html", "/Chapter2.html"),
 }
