@@ -8,18 +8,18 @@
   const chapters = {
     'learning:1': {
       bank: 'edcor-310-ch01', blueprint: 'ETBChapterOneQuiz', frqReward: 'chapter1-reasoning-self-check',
-      canvas: {label: 'Week 1 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051504'},
-      note: 'Once every concept is Proficient or Mastered, we think you’re ready to try the Week 1 quiz in Canvas. You may still need to study more.',
-      prep: {
-        title: 'Prepare for the Week 1 Quiz',
-        text: 'Rehearse Bloom’s levels and learning domains, corrective instruction and reassessment, and how to judge rigor and educational purpose. Week 1 in Canvas also covers Chapter 2 and its short review on evidence, values, and brain myths.',
-        links: [['Chapter 1 concept practice', '#practice'], ['Chapter 2 concept practice', '/chapter2#practice'],
-          ['Chapter 2 review on evidence, values, and brain myths', '/chapter2#week1-quiz-bridge']]
-      }
+      canvas: {label: 'Week 1 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051504'}
     },
     'learning:2': {
       bank: 'edcor-310-ch02',
-      canvas: {label: 'Week 1 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051504'}
+      canvas: {label: 'Week 1 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051504'},
+      note: 'Once every concept in Chapters 1 and 2 is Proficient or Mastered, we think you’re ready to try the Week 1 quiz in Canvas. You may still need to study more.',
+      prep: {
+        title: 'Prepare for the Week 1 Quiz',
+        text: 'The Week 1 quiz in Canvas covers Chapters 1 and 2. Rehearse the concepts from both chapters, plus Chapter 2’s short review on evidence, values, and brain myths.',
+        links: [['Chapter 1 concept practice', '/chapter1#practice'], ['Chapter 2 concept practice', '#practice'],
+          ['Chapter 2 review on evidence, values, and brain myths', '#week1-quiz-bridge']]
+      }
     },
     'learning:3': {
       bank: 'edcor-310-ch03',
