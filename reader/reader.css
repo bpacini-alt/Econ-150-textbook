@@ -320,7 +320,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 
 :root[data-book="learning"] .reader .reader-banner { --banner-bg:#2e4d67; }
 :root[data-book="learning"] .reader .chapter-banner .etb-title-unit { color:#f1d5ab; }
-.reader .chapter-banner-art img[src$="ch02-elephant-rider.png"] { object-position:center top; }
+.reader .chapter-banner-art img[src*="ch02-elephant-rider."] { object-position:center top; }
 .reader .reader-banner figcaption { width:100%; max-width:none; }
 
 /* ── Chapter opening, hook sequence, progress and practice drawers (December 2026) ──

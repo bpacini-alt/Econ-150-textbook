@@ -90,6 +90,8 @@ After explicit image approval, proceed with the requested placement/PR work. Pre
 
 Use descriptive stable asset filenames, such as `ch02-elephant-rider.png`. Preserve the approved source file by default; do not crop or recompress an approved image silently.
 
+**Serve a WebP display copy (December 17, 2026).** Keep the approved PNG or GIF in the repository as the original, and point the page at a WebP copy with the same name and dimensions: quality 90 for stills, and for animations quality 80–88 with the original frame timings (for long animations, allow sparse keyframes: `kmin=9, kmax=300`). Check any lettering side by side at 2× before filing, and confirm an animation's frame count and timings match. The copy is announced in the PR, so it is never a silent recompression. A 2.5–3 MB opening PNG typically becomes 0.2–0.5 MB. Learning #341 and the matching December 17 PRs in both books converted every existing opening image this way.
+
 Use a semantic `figure` with:
 
 - Descriptive alt text for the visible scene.
