@@ -133,7 +133,7 @@
     imageFrame.className = 'chapter-banner-art';
     opener.removeAttribute('style');
     opener.loading = 'eager';
-    imageFrame.append(opener);
+    imageFrame.append(opener.closest('picture') || opener);
     banner.append(imageFrame);
     if (caption) {
       caption.removeAttribute('style');
