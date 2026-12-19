@@ -9,6 +9,14 @@
 **Chapter-status location:** Use the [shared textbook chapter quality tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md) for current completion status across both books. This file remains the detailed record of exact wording, counts, placement, and history. The master summarizes counts as dated snapshots and applies the current 1–2 target, with a distinct occasional third allowed and three as the ceiling.
 
 
+## Econ 1, 2, and 8 — December 19, 2026
+
+| Chapter | Published cards | Current target status | Current status / next step |
+| --- | ---: | ---: | --- |
+| Econ 1 | 1 (pending merge) | Meets target | Sowell, “There are no solutions. There are only trade-offs.” |
+| Econ 2 | 0 | Below target | Deferred by Benjamin to a later search; see the candidate bank. |
+| Econ 8 | 3 (pending merge) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
+
 ## Chapters 1–2 placement status — December 5, 2026
 
 Both chapters were revised and merged on December 5 ([Learning #209](https://github.com/bpacini-alt/edcor-310-textbook/pull/209), [#210](https://github.com/bpacini-alt/edcor-310-textbook/pull/210)). Exact wording and sources are in the [candidate bank](APHORISM-CANDIDATE-BANK.md).
