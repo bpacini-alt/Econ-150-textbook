@@ -6,6 +6,21 @@
 
 **Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
 
+## Econ 1 and 8 approvals; Econ 2 deferred — December 19, 2026
+
+Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356), pending his approval of the preview.
+
+| Chapter | Exact wording | Source and placement |
+| --- | --- | --- |
+| Econ 1 | “There are no solutions. There are only trade-offs.” | Thomas Sowell ([source](https://capitalismmagazine.com/2004/02/housing-hurdles-the-solution/)); same wording as the Econ 20 card, which now reads as a deliberate return. Concept 1 (Scarcity), after the trade-offs-in-policy paragraph. The prose quotation it replaces was trimmed so the line appears once. |
+| Econ 8 | “Trade turns somebody else’s advantage into yours.” | Batch 6 original (previously not rated). Concept 1 (The World Price), after the world-price paragraph. |
+| Econ 8 | “Trade can grow the pie without giving everyone a bigger slice.” | Working-bank original. Concept 2 (Importers, Exporters, and Who Loses), after the compensation paragraph. |
+| Econ 8 | “Trade is a technology for turning what we make into what we want.” | Working-bank original, restating the chapter's Iowa car-farm parable (Landsburg, crediting David Friedman). Concept 5 (Protectionism), after Bastiat's candlemakers. Three cards is the chapter maximum. |
+
+**Econ 2 deferred:** Benjamin: “Let's come back to this when we're ready. I think we need to haggle and search a bit more.” Offered and not chosen on Dec 19: “Total value doesn't tell you what the next unit is worth,” “Decisions are made at the margin,” “The next one matters more than the last one.”
+
+Not chosen for Econ 1: “Every yes is a no to something else,” “The unseen cost is still a cost.” Not chosen for Econ 8: “A tariff doesn't bring jobs home for free.”
+
 ## Learning 6–7 approvals — December 16, 2026
 
 Benjamin approved four lines on December 16, published together in [Learning #327](https://github.com/bpacini-alt/edcor-310-textbook/pull/327). Each card's source is in its Learn more toggle.
