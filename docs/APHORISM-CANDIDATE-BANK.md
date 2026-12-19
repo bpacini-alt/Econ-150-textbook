@@ -8,7 +8,7 @@
 
 ## Econ 1 and 8 approvals; Econ 2 deferred — December 19, 2026
 
-Benjamin picked these from a short slate on December 19. Placed in [Econ PR (aphorisms 1 and 8)](https://github.com/bpacini-alt/Econ-150-textbook/pulls), pending his approval of the preview.
+Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356), pending his approval of the preview.
 
 | Chapter | Exact wording | Source and placement |
 | --- | --- | --- |
