@@ -1,6 +1,6 @@
 # Aphorism Coverage Tracker — Econ 150 and EDCOR 310
 
-**Last full-book count:** November 18, 2026; **Chapters 20–26 refreshed:** November 27, 2026  
+**Last full-book count:** November 18, 2026; **Chapters 20–26 refreshed:** November 27, 2026; **EDCOR 3–15 refreshed:** December 19, 2026  
 **Scope:** The 52 numbered chapters: Econ 150 Chapters 1–26 and EDCOR 310 Chapters 1–26.  
 **Decision record:** The [cross-book candidate bank](APHORISM-CANDIDATE-BANK.md) keeps wording, source, and chapter-placement decisions. This file tracks per-chapter coverage and review status.
 
@@ -16,6 +16,30 @@
 | Econ 1 | 1 (pending merge) | Meets target | Sowell, “There are no solutions. There are only trade-offs.” |
 | Econ 2 | 0 | Below target | Deferred by Benjamin to a later search; see the candidate bank. |
 | Econ 8 | 3 (pending merge) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
+
+## EDCOR 3–15 placement status — December 19, 2026
+
+**Verified December 19, 2026** against the current `etb-live/` chapter sources in `edcor-310-textbook` (`main` at `a53d7b0`). The November 18 ledger below was well behind for this range: 11 of these 13 chapters now have live cards (23 cards in all). Like the other dated tables, this counts live Key aphorism cards and doesn't claim a full editorial audit. Candidates for the open chapters are in the Learning repo's [Chapters 3–15 brainstorm](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/APHORISM-CH3-15-BRAINSTORM.md).
+
+| Chapter | Published cards | Current target status | Live lines |
+| --- | ---: | ---: | --- |
+| EDCOR 3 | 2 | Target met | “Certainty is a feeling. Evidence is a test.”; Box, “All models are wrong, but some are useful.” |
+| EDCOR 4 | 2 | Target met | “Under what conditions will this work?”; “Judge outcomes, not intentions.” |
+| EDCOR 5 | 2 | Target met | Cohen’s title, “The Earth Is Round (p < .05).”; “One significant result is a reason to run the study again.” |
+| EDCOR 6 | 2 | Target met | “Real is not the same as important.”; “Extraordinary claims require extraordinary evidence.” |
+| EDCOR 7 | 3 | At occasional maximum of 3 | “Relief today can reinforce tomorrow’s avoidance.”; “Not a therapist, not a bystander.”; “Nets are greater than poles.” (this card has no explanation line under it) |
+| EDCOR 8 | 2 | Target met | “Very little that is positive is solitary.”; “The happiness we make is as real as the happiness we hoped for.” |
+| EDCOR 9 | 1 | Meets target | “A secure base lets children venture out knowing they’ll be welcomed back.” (Ridley’s “Nature via Nurture” is not placed.) |
+| EDCOR 10 | 0 | Below target | No card. Brainstorm top pick: Vygotsky on collaboration today, independence tomorrow. |
+| EDCOR 11 | 3 | At occasional maximum of 3 | Unchanged: “We build our understanding.”; associative brain; red carpet. |
+| EDCOR 12 | 1 | Meets target | Unchanged: “Students learn more than what we teach; they learn what we model.” |
+| EDCOR 13 | 0 | Below target | No card. Brainstorm top picks: Erikson on freedom to choose; Haidt, “Morality binds and blinds.” |
+| EDCOR 14 | 1 | Meets target | “Commitment brings structure and joy, but you’re still allowed a second date before you get engaged.” |
+| EDCOR 15 | 1 | Meets target | “In some personality tests, everyone gets the same result. You’re unique, like everyone else.” The ledger’s “Feeling seen is not the same as being measured” is **not** on the page. |
+
+**Still open in this range:** EDCOR 10 and 13 have no card. Every other chapter is within the 1–3 range.
+
+**Collisions with the brainstorm:** Box’s “all models are wrong” is already live in Ch. 3, so his Ch. 6 variant would repeat it. Cohen’s paper title is already a Ch. 5 card, so his Ch. 5 and Ch. 6 lines should be checked for fit beside it. Haidt is already a card in Ch. 2.
 
 ## Chapters 1–2 placement status — December 5, 2026
 
