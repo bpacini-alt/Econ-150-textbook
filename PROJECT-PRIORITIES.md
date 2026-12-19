@@ -171,7 +171,7 @@ The Progress drawer has one guide, **How the Homework Works** (it combined How t
 5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
 6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
 
-#### Progress circles, the Mastery Tracker, and how practice counts (decided December 10, 2026; updated the same day)
+#### Progress circles, the Mastery Tracker, and how practice counts (decided December 10, 2026; updated the same day; partly revised December 19, see the next section)
 
 Benjamin worked through a clickable mockup of the progress design with Claude on December 10 (a private design canvas in his Claude account, "Textbook progress: ring, hover, drawer, dashboard"). **Built December 10** on the reader chapters (Learning 1–2, Econ 0–1): the design on all four, the new counting rules and Chapter Quiz rules on Learning 1, and the Mastery Tracker at `/tracker/` in both books (`frontmatter/frontmatter.py`; reads the summaries `reader/reader.js` saves). **Converted December 11:** Learning 2 and Econ 0–1 moved to the mastery model too (no homework is required this semester, so it went ahead before the break), replacing their readiness checks. `reader/chapter-mastery.js` (now identical in both repositories) lists the chapters on the model; Learning 1 keeps its hand-built Practice Quiz, and the others draw ten questions from their bank: one per concept (Tier 3 for a concept already Proficient, otherwise Tier 2), more Tier 3 to fill, mixed with up to three **spiral review** questions from earlier chapters on the model (Learning 2 from Learning 1, Econ 1 from Econ 0). Spiral questions come from concepts already at Proficient or better, longest-unreviewed first, unseen questions first; a first-try right answer moves that concept up a level and a miss moves a Mastered concept back to Proficient. The free-response self-check opens after the quiz. To add a chapter, list it in `chapters` in `reader/chapter-mastery.js` and in the book's build (`MASTERY_BANKS` in `build/build_site.py` or `build/wrap_pages.py`). Not built yet: the custom GPT pilot and the challenge. The Econ tracker lists Chapter 0 in a "Getting Started" panel. It replaces the progress parts of the reader standard above once it is, and it settles items 1, 2, and 5 of "Where we want it to go" for the Learning Chapter 1 mastery model. The readiness-check chapters are set aside for now; Learning Chapter 1 is the working prototype.
 
@@ -202,6 +202,54 @@ Benjamin worked through a clickable mockup of the progress design with Claude on
 **FRQ feedback idea (worth developing; not decided).** Pilot a custom GPT (ChatGPT) for the Learning Chapter 1 FRQ: the student copies a prompt in, gets a score and feedback, and pastes back a code saying whether the answer was wrong, mostly right, or fully right. Judge the pilot on the quality of its feedback. Known limits: an AI-made code can be faked or shared (fine for the honor system, not secure); students can try to talk the grade up, so the rubric lives in the GPT's own instructions and the scale stays at three levels; it needs a ChatGPT account and sends student writing to OpenAI, so the rubric self-check stays as an alternative; the copy-paste steps lose some students. If the feedback is good, a later version could grade inside the book through a Cloudflare Worker that calls an AI model with the rubric (a few cents an answer, no copy-paste, a result the student can't edit).
 
 **When this is built,** rewrite the How the Homework Works guide in `reader/reader.js` to match, and update the Learning Chapter 1 line under "What the guide tells students counts right now."
+
+#### End-of-chapter quizzing and the finish line (decided December 19, 2026)
+
+Benjamin and Claude worked through how the book's practice, the end-of-chapter quiz, and the Canvas quizzes fit together. **Decided.** This revises items 5, 8, 9, and 10 of "How practice counts" above. Not built yet; build it for Winter 2027 in both books' reader chapters (`reader/chapter-mastery.js` and the How the Homework Works guide in `reader/reader.js`).
+
+**What each place is for**
+
+- **The book: engage.** The book's practice makes students engage with, retrieve, and work with the core ideas. It should line up with the Canvas quizzes, but it's interactive practice first, not quiz prep.
+- **Canvas: prepare and check.** Weekly quizzes stay in Canvas, along with a weekly practice of some kind in the quiz's own format.
+- **Class:** Top Hat, the workbook, and discussion.
+- **Winter 2027: book homework counts.** Students do the homework until they get a clear signal that they've finished.
+
+**The ladder**
+
+| Level | Meaning | Look |
+|---|---|---|
+| Familiar | Getting there | Partly filled circle |
+| **Proficient** | **Finished.** The counted minimum, with a check mark | Full circle |
+| Mastered | The concept held up on the mixed end-of-chapter quiz | Blue |
+| Legendary | A written or spoken challenge; requirement not decided | Gold fill and a small trophy |
+
+**Reaching each level**
+
+1. **Proficient comes from concept practice, through a level-up set:** four fresh questions on one concept, mixing tiers (for example, one recall, two application, one Tier 3). **4 of 4** makes the concept Proficient; **3 of 4** makes it Familiar. Replaces "two first-try successes at Tier 2 or above," which a guesser can hit about 1 time in 9. Free practice stays open for engaging with the ideas, but only level-up sets move the circle. Modeled on Khan Academy, where 70–99% on an exercise gives Familiar and 100% gives Proficient. Banks need enough items per concept for several fresh sets.
+2. **One end-of-chapter quiz does two jobs.** Ten questions, including some spiral review.
+   - **Below Proficient, it's a test-out.** A perfect or near-perfect score (10 of 10, or close; exact bar to set) makes every concept Proficient. More useful in Econ than EDCOR, but both books share the code.
+   - **From Proficient, it's the route to Mastered.** Getting a concept's questions right moves it to Mastered.
+   - **Say plainly that it can be gamed:** be finished when you understand, not when you're trying to be finished with homework.
+   - **The last question** is a version of "Do you actually get this?" It earns credit either way (the Top Hat pattern). "Not yet" sends the student back to concept practice.
+3. **Moving down.** A missed quiz question can lower a concept's circle, so Mastered or Legendary takes more work. A student never loses **finished** or its check mark once earned. Practice still never lowers a circle.
+4. **Reading** stays measured by active reading time (a section's circle fills after about a third of its reading time, counted only while the student is scrolling, typing, pointing, touching, or listening), plus the honor-system "I read this." It doesn't count toward finished.
+
+**Paninis**
+
+- **Paninis are energy points:** credit for attempting, nothing more. They never move a circle, and the totals can get ridiculous (a student might finish the course with 814,159). This replaces the per-tier reward for correct answers in item 9 above. Exact earning rule to set.
+- **The Golden Panini is undecided.** It likely goes with Legendary. Candidates Benjamin named:
+  - A **"naivebot"** plugin that questions the student about a concept until they can explain it well.
+  - **FRQs and essays.**
+  - An **oral exam:** mic ready, a random topic from the unit, then explain the key terms, judge a teacher move, and add nuance. Possibly a file students give to any AI, on the honor system, pasting the chat link later as evidence.
+
+  The common problem is grading. Each option likely means building a plugin or tool. Needs development.
+
+**Still open**
+
+- **Spiral review.** Agreed it's needed, but not where it lives. Claude's suggestion, not decided: interleaving in the end-of-chapter quiz; spacing in the Canvas weekly quiz and Top Hat, where retention is actually measured.
+- **FRQs and essays.** Their role and how they're scored. They don't count toward finished until there's a real way to score them.
+- **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter, possibly an honor-system completion code students paste into a weekly Canvas assignment, until sign-in exists.
+- **Names.** Settle once each piece has one job (today: "readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz).
 
 #### Priority — Challenge mode and the Panini party (recorded December 10, 2026)
 
