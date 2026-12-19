@@ -124,6 +124,27 @@
   }
 
   const storageKeyFor = (book, number) => `etb:chapter-mastery:${book}:${number}:v1`;
+
+  /* Practice log (December 2026): one line per answer, kept in this browser beside the progress it
+     explains. My Data exports it with the progress, so a progress file shows when and how the work was
+     done, and import can tell which device practiced a chapter most recently. Each entry is
+       [time (ms), chapter, concept, tier, question id, right (1/0), first try (1/0), kind]
+     where kind is "p" chapter practice, "q" Practice Quiz, "s" spiral review (logged under the earlier
+     chapter it reviews), or "f" the written self-check. The oldest entries drop off past LOG_LIMIT. */
+  const LOG_FIELDS = ['time', 'chapter', 'concept', 'tier', 'question', 'right', 'firstTry', 'kind'];
+  const LOG_LIMIT = 6000;
+  const logKeyFor = book => `etb:log:${book}:v1`;
+  function logAnswer(book, chapter, concept, tier, question, right, firstTry, kind) {
+    try {
+      const key = logKeyFor(book);
+      const saved = read(key);
+      const log = saved?.v === 1 && Array.isArray(saved.entries) ? saved : {v: 1, fields: LOG_FIELDS, entries: []};
+      log.entries.push([Date.now(), Number(chapter), Number(concept) || 0, Number(tier) || 0, String(question || ''),
+        right ? 1 : 0, firstTry ? 1 : 0, kind]);
+      if (log.entries.length > LOG_LIMIT) log.entries.splice(0, log.entries.length - LOG_LIMIT);
+      localStorage.setItem(key, JSON.stringify(log));
+    } catch { /* The log is a record, never a reason for practice to fail. */ }
+  }
   const frqRewardFor = (book, number) => chapters[`${book}:${number}`]?.frqReward || `${book}-chapter${number}-reasoning-self-check`;
 
   // Tier 2 and Tier 3 multiple-choice items for a concept: what a drawn Practice Quiz and spiral review use.
@@ -354,6 +375,7 @@
       currentState();
       const evidence = stateFor(state, concept);
       const fresh = attempt === 1 && !state.seen.includes(unit);
+      logAnswer(book, number, concept, tier, unit, correct, fresh, 'p');
       recordResult(evidence, tier, unit, correct, fresh);
       save();
     }
@@ -567,6 +589,8 @@
         return {...part, option, correct: option === part.answer, fresh: !seen(part.id)};
       });
       if (question.review) {
+        logAnswer(book, question.review.chapter, question.review.concept, parts[0].tier, parts[0].id,
+          parts[0].correct, parts[0].fresh, 's');
         const change = applyReview(parts[0], question.review);
         return {parts, correct: parts[0].correct, credited: new Set(), raised: new Map(), review: {...question.review, change}};
       }
@@ -574,6 +598,7 @@
       const raised = new Map();
       const before = new Map(parts.map(part => [part.concept, levelOf(part.concept)]));
       for (const {concept, tier, id, correct, fresh} of parts) {
+        logAnswer(book, number, concept, tier, id, correct, fresh, 'q');
         const evidence = stateFor(state, concept);
         if (recordResult(evidence, tier, id, correct, fresh)) credited.add(concept);
         if (tier === 2 && correct && fresh) evidence.application = true;
@@ -806,6 +831,7 @@
         }
         currentState();
         if (!state.paninis.includes(frqReward)) {
+          logAnswer(book, number, 0, 3, frqReward, true, true, 'f');
           state.paninis.push(frqReward);
           state.energy = (state.energy || 0) + frqPaninis;
         }

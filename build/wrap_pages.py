@@ -146,6 +146,9 @@ def main():
 
     for name in ("reader.js", "reader.css", "chapter-statement.css", "chapter-mastery.js", "chapter-mastery.css"):
         shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
+    # My Data (export, combine, delete); mydata/ is the one place to edit it (shared with EDCOR 310).
+    for name in ("my-data.js", "my-data.css"):
+        shutil.copyfile(ROOT / "mydata" / name, ASSETS / name)
     # Full-book search; search/ is the one place to edit it (shared with EDCOR 310).
     for name in ("book-search.js", "book-search.css"):
         shutil.copyfile(ROOT / "search" / name, ASSETS / name)
