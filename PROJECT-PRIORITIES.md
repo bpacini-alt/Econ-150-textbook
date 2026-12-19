@@ -251,6 +251,51 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 - **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter, possibly an honor-system completion code students paste into a weekly Canvas assignment, until sign-in exists.
 - **Names.** Settle once each piece has one job (today: "readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz).
 
+#### Idea worth developing soon — Rich assessments: an oral exam and a teachable agent (recorded December 19, 2026; considering for Winter 2027)
+
+Benjamin's brainstorm with Claude, December 19. Nothing here is decided, and none of it blocks the Winter 2027 build of "End-of-chapter quizzing and the finish line" above. Benjamin wants it remembered without getting sidetracked. **He is considering using some of it in Winter 2027.**
+
+**Two separate assessments.** An **oral exam** (AI-graded) and **FRQs and essays** serve different purposes and need different builds, so design them separately. Points and Paninis get decided after.
+
+| | Oral exam | FRQs and essays |
+|---|---|---|
+| What it shows | Explaining on the spot, without notes, and holding up when pushed | A careful argument built with time to think |
+| Natural size | A unit: a random topic from across several chapters | A chapter (short FRQ) or a unit or exam (essay) |
+| Weak spot | Setup friction: mic, accounts, privacy | Writing done at home is easy to hand off to an AI |
+
+**Potentials: the oral exam**
+
+- **The task:** a random topic from the unit. The student explains the key terms, judges a teacher move, and adds nuance. Lean: once per unit.
+- **Where it lives:** possibly on the Canvas side, required and graded. A solid performance earns the A; a **Golden Panino** marks something beyond that, a distinction, not a requirement.
+- **Capture:** a live AI voice conversation is expensive. Speaking, then grading the transcript as text, is cheap. Options:
+  - **Zoom.** A solo cloud recording with camera on and screen shared. The student reads each prompt aloud, then answers, so the transcript stands on its own. BYU-Idaho cloud recordings go to My Media (Kaltura). Zoom's own transcripts need a Business, Education, or Enterprise license with audio transcription turned on. **First step: test a student-style account,** or ask IT, to see whether students can get a transcript.
+  - **A page on Benjamin's site.** It shows a random prompt only after the student starts, runs a timer, and turns speech into text for free using the browser's built-in speech recognition (Chrome, Edge, Safari; not Firefox).
+  - **Both together:** the page randomizes and transcribes, and Zoom adds video for spot-checks.
+- **Follow-ups:** a recording can't ask follow-up questions, and those are what make oral exams hard to fake. A cheap fix is a second round: an AI reads round one's transcript, asks one or two follow-ups aimed at whatever was thin, and the student records answers right away.
+- **Grading:** an AI grades the transcript against a rubric, and Benjamin or a TA spot-checks a few. A version that needs no build: one file with the rubric and the moves, which students take to any AI, pasting the chat link back as evidence (honor system).
+- **Open:** whether video evidence matters. If it does, Zoom stays and the transcript test comes first. If honor plus a transcript is enough, the page alone is simpler.
+
+**Potentials: the teachable agent ("naivebot," in the spirit of Betty's Brain)**
+
+- **The idea:** students teach a bot that's generally knowledgeable but knows none of the book's core concepts until taught, until it can answer quiz questions. Possibly a **group teach** where everyone contributes. A redo starts over from scratch, so students rebuild the explanation instead of patching it. Could replace or extend the in-class "teaches."
+- **Evidence:** Betty's Brain (Stanford and Vanderbilt) found the **protégé effect**: students worked harder to learn for an agent they were teaching than for themselves (Chase, Chin, Oppezzo, & Schwartz, 2009). Preparing to teach plus actually teaching produced the most long-term learning (Fiorella & Mayer, 2014). Teaching with no back-and-forth has mixed results, and the naivebot is interactive.
+- **Design notes:**
+  - **Split the bot in two** so its ignorance is real. One half chats and asks naive questions. A fresh test-taker sees only the group's teaching transcript and must say "nobody taught me that" when the transcript doesn't cover something.
+  - **Test it on unseen questions** from the bank, leaning toward application items, so students can't just teach "if they ask X, say B."
+  - **A no-paste rule,** or a check for long copied passages.
+  - **Misconception twist:** the bot arrives holding the chapter's misconception, and students have to talk it out of it. This uses the book's misconception callouts.
+  - **Rotating roles** in a group (teacher, questioner, checker), so contributions are visible.
+  - **Typed, not spoken,** to keep it cheap. One student types while the group talks.
+  - **Needs a small tool** on Benjamin's site (like the Report a problem worker) calling an AI model, likely a few cents per session. A prompt pasted into ChatGPT can't hide the quiz questions or enforce starting over.
+- **Open:** what it is in the course: the in-class teaches, an alternative to the oral exam, or the Golden Panino challenge.
+
+**Potentials: FRQs and essays**
+
+- Because writing at home is easy to hand off to an AI, graded writing may belong in class or on exams. The book's chapter FRQ could stay ungraded, self-checked practice.
+- **Open:** whether the book's FRQ is the same thing as the graded essays or practice for them; where graded writing happens.
+
+**If any of this is used in Winter 2027,** the oral exam is the likeliest candidate: it can run on a prompt file and transcripts with no build. The teachable agent needs a tool built first.
+
 #### Priority — Challenge mode and the Panini party (recorded December 10, 2026)
 
 Benjamin loves the idea of a **challenge**: an opt-in run of tougher questions (Tier 3, mixed across concepts) where students earn a lot of Paninis, or a big jump in mastery, at once. A gold ring around the concept's circle, or a small trophy, marks a challenge passed, in the spirit of Duolingo's gold and legendary levels. A **Panini party** for the tougher questions belongs here too. Leading idea (December 10): make the perfect Chapter Quiz the challenge, rewarded with a Golden Panino and the gold ring. This needs real development (question supply, rules, how it interacts with first-try credit and Mastered), so it comes after the progress circles and the new counting rules above are built.
