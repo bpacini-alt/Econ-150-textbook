@@ -919,7 +919,8 @@
 <button type="button" class="mark-chapter"></button>
 <p class="sheet-note">Reading circles fill on their own as you read (about a third of a section’s reading time, counted only while you’re scrolling, reading, or listening). If you read a section somewhere else, like print or audio, mark it yourself. Saved on this browser, on your honor.</p>
 <div class="sheet-guides"></div>
-<a class="tracker-link" href="${trackerHref}"><span><b>Mastery Tracker</b><small>Every chapter in the book</small></span><span aria-hidden="true">→</span></a>`;
+<a class="tracker-link" href="${trackerHref}"><span><b>Mastery Tracker</b><small>Every chapter in the book</small></span><span aria-hidden="true">→</span></a>
+<a class="tracker-link" href="${trackerHref}#my-data"><span><b>My Data</b><small>Save, move, or turn in your progress</small></span><span aria-hidden="true">→</span></a>`;
   sheet.querySelector('.sheet-sub').textContent = `Chapter ${chapterNumber}${chapterTitle ? ' · ' + chapterTitle : ''}`;
   document.querySelector('.workspace').append(sheet);
   const bigPractice = makeRing(84, 9);
@@ -1207,7 +1208,10 @@
     return {
       mode: 'mastery', share: total / count, tone: levelTones[top], status: statusText,
       done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
-      label: `${ready} of ${snap.concepts.length} concepts proficient`, key: true
+      label: `${ready} of ${snap.concepts.length} concepts proficient`, key: true,
+      // For the Mastery Tracker summary, so a My Data export can list each concept's level.
+      list: snap.concepts.map(concept => ({n: concept.number, name: concept.name, level: snap.levels[concept.level]})),
+      paninis: snap.energy || 0
     };
   }
 
@@ -1351,7 +1355,8 @@
     write(summaryKey, {
       v: 1, title: chapterTitle, updated: new Date().toISOString(), active: reading.active,
       reading: {done, total, share: Number(share.toFixed(3))},
-      practice: {mode: latest.mode, share: Number(latest.share.toFixed(3)), tone: latest.tone, label: latest.label, done: latest.done, mastered: latest.mastered}
+      practice: {mode: latest.mode, share: Number(latest.share.toFixed(3)), tone: latest.tone, label: latest.label, done: latest.done, mastered: latest.mastered,
+        ...(latest.list ? {concepts: latest.list, paninis: latest.paninis} : {})}
     });
   }
 

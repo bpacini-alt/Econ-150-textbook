@@ -132,7 +132,7 @@ What the standard includes:
   5. **The rest of the chapter.** As the Big Picture moves up, the header, the outline, and the rest of the chapter fade back in.
 - **Turning it off:** students can turn the sequence off under Aa ("Dark opening for the story"). It's a slow fade with no flashing, but the switch matters for students with light or motion sensitivities.
 - **Reading:** running text held near 68 characters a line, with boxes, tables, and widgets left full width; the outline highlights the section being read.
-- **Progress (rebuilt December 10, 2026; see "Progress circles" below):** a practice circle in the header; on wide screens, hovering it shows a card with practice and reading; clicking opens the drawer (right side on wide screens, bottom sheet on phones): "Chapter progress" with two large circles, a "Next up" link, each concept once with a practice circle and a reading circle, one "How the Homework Works" guide, and a link to the Mastery Tracker. "I read this" sits at the end of each concept, with a progress card at the end of the chapter. Saved on the student's browser for now; it moves to a single signed-in student record when sign-in arrives.
+- **Progress (rebuilt December 10, 2026; see "Progress circles" below):** a practice circle in the header; on wide screens, hovering it shows a card with practice and reading; clicking opens the drawer (right side on wide screens, bottom sheet on phones): "Chapter progress" with two large circles, a "Next up" link, each concept once with a practice circle and a reading circle, one "How the Homework Works" guide, and a link to the Mastery Tracker. "I read this" sits at the end of each concept, with a progress card at the end of the chapter. Saved on the student's browser; students move, back up, or turn in their progress with My Data (see "Student sign-in and lightweight progress tracking").
 - **Search:** searches the whole book by section (below).
 - **Practice:** "Practice ▸" at the end of a concept opens that practice in a side sheet, with Expand for a large view.
 - **Phones:** a one-row header with a "⋯" menu for Report, Rate, Search, the Mini Paninis, and settings; the header slides away while scrolling down.
@@ -169,7 +169,7 @@ The Progress drawer has one guide, **How the Homework Works** (it combined How t
 3. **Spacing.** A concept stays Mastered only after a successful check on a later day (a short return visit), so cramming in one sitting can't finish a chapter.
 4. **Typed retrieval at Tier 1.** Producing an answer, not only recognizing one (the December 5 retrieval decision).
 5. **One rule across both books.** Learning Chapter 1 uses tier levels and Proficient/Mastered; the other chapters use the readiness check. Pick one completion rule, or a clear combination, before the Christmas conversion spreads either.
-6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, then the signed-in student record when sign-in arrives).
+6. **Credit in Canvas.** Decide whether finishing the textbook homework earns anything in Canvas, and how it's verified (a low-friction completion code on the honor system, or the sealed My Data progress file uploaded to Canvas).
 
 #### Progress circles, the Mastery Tracker, and how practice counts (decided December 10, 2026; updated the same day; partly revised December 19, see the next section)
 
@@ -248,7 +248,7 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 
 - **Spiral review.** Agreed it's needed, but not where it lives. Claude's suggestion, not decided: interleaving in the end-of-chapter quiz; spacing in the Canvas weekly quiz and Top Hat, where retention is actually measured.
 - **FRQs and essays.** Their role and how they're scored. They don't count toward finished until there's a real way to score them.
-- **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter, possibly an honor-system completion code students paste into a weekly Canvas assignment, until sign-in exists.
+- **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter: students upload their sealed My Data progress file to a weekly Canvas assignment, and Benjamin or a TA checks a class's files at benjaminpacini.com/check/.
 - **Names.** Settle once each piece has one job (today: "readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz).
 
 #### Idea worth developing soon — Rich assessments: an oral exam and a teachable agent (recorded December 19, 2026; considering for Winter 2027)
@@ -821,9 +821,9 @@ Explore a simple Google sign-in system for students, ideally restricted to verif
 
 A student dashboard could eventually show a student's own progress, but that is secondary. Instructor dashboards, grade passback, homework management, roster synchronization, and Canvas integration are explicitly out of scope for the first experiment.
 
-**Possible first experiment:** a hidden preview page with Google sign-in and one saved sample score. Test whether BYU-Idaho accounts work cleanly, whether scores persist across devices, and whether the experience is worth maintaining before expanding it.
+**What happened (December 2026):** the sign-in experiment was built on benjaminpacini.com (Google sign-in for `@byui.edu`, a student record, a hidden test page at `/signin/test/`, privacy and terms pages). BYU-Idaho's Google settings block outside sites from signing in (`admin_policy_enforced`), and IT declined to approve it because of FERPA: they want student data tied to a system the university has a contract with. The sign-in stays live but unused, and the Google project is kept, in case IT approves later.
 
-**Status:** Interesting but deferrable; revisit later. Do not begin until the higher-priority textbook work is in good shape.
+**Current direction: students keep their own data (My Data, live in both books December 2026).** Progress stays in the student's browser. The **My Data** panel on the Mastery Tracker page exports one sealed file (summary, practice log, progress), combines one or more files chapter by chapter, and deletes. Students upload their file to a weekly Canvas assignment, which keeps student data in the university's own system. Benjamin and TAs check a class's files at benjaminpacini.com/check/: seals, week-to-week consistency, answers or devices shared between students, and work from before the semester. See `mydata/README.md`.
 
 ### Playful fluency-drill arcade mode (recorded November 2, 2026)
 
