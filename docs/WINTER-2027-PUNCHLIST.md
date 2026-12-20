@@ -41,6 +41,10 @@ The design is decided: see "End-of-chapter quizzing and the finish line" in eith
 - [ ] **Paninis:** switch from per-tier rewards for correct answers to rewards for attempting.
 - [ ] **Rewrite How the Homework Works** in `reader/reader.js` to match, and check that My Data's export still reads the new levels.
 
+## Quick wins
+
+- [ ] **Update the privacy policy** (benjaminpacini.com/privacy/, in the `benjaminpacini-site` repository) for My Data: students keep their own progress in their browser, export it as a file, and turn it in through Canvas; Benjamin and the TAs check uploaded files at benjaminpacini.com/check/, in the browser, without storing them. Keep or trim the sign-in sections depending on whether sign-in stays parked.
+
 ## Known limits to keep in mind
 
 - Only chapters on the new reader record answers in the practice log (Learning 1–8 and Econ 0–1 as of December 19, 2026). Other chapters' progress still exports, but without the log, so week-to-week checks see less of it. Each chapter joins as it's converted.
