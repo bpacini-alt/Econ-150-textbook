@@ -296,6 +296,16 @@ Benjamin's brainstorm with Claude, December 19. Nothing here is decided, and non
 
 **If any of this is used in Winter 2027,** the oral exam is the likeliest candidate: it can run on a prompt file and transcripts with no build. The teachable agent needs a tool built first.
 
+**Follow-up notes (December 19, 2026)**
+
+- **Zoom works for students.** Benjamin confirmed that BYU-Idaho student accounts can get a transcript from a Zoom cloud recording. He wondered about Otter.ai so students could record in chunks. Claude's note: Zoom can do chunks too, with each prompt or the follow-up round as its own short recording and transcript, and it keeps student voices and video in the university's systems. Otter would need an account per student and puts recordings on a third party's servers, so clear it with the university before using it. Not decided.
+- **A research idea (Benjamin's): randomize who students teach,** a peer or the naivebot, and compare. Claude's design notes, not decided:
+  - **Randomize by concept, not by student.** With about 70 students, two groups only catch big differences. Instead, every student teaches peers for some concepts and the naivebot for others, counterbalanced, so each student is their own comparison and nobody misses either experience.
+  - **Outcome:** later exam or spiral items on the taught concepts, on unseen questions.
+  - **Also capture effort and experience** (time, redos, a short "how hard did you work" question), since the protégé effect is mainly about effort.
+  - **Limit spillover** from in-class peer teaching by keeping each group's taught concepts separate.
+  - **Constraints for Winter 2027:** if results might be published or presented, get an IRB determination before any data is collected (see the practice-engines priorities). The naivebot doesn't exist yet, so Winter is realistically a pilot of the bot, with the randomized comparison in a later semester.
+
 #### Priority — Challenge mode and the Panini party (recorded December 10, 2026)
 
 Benjamin loves the idea of a **challenge**: an opt-in run of tougher questions (Tier 3, mixed across concepts) where students earn a lot of Paninis, or a big jump in mastery, at once. A gold ring around the concept's circle, or a small trophy, marks a challenge passed, in the spirit of Duolingo's gold and legendary levels. A **Panini party** for the tougher questions belongs here too. Leading idea (December 10): make the perfect Chapter Quiz the challenge, rewarded with a Golden Panino and the gold ring. This needs real development (question supply, rules, how it interacts with first-try credit and Mastered), so it comes after the progress circles and the new counting rules above are built.
