@@ -228,11 +228,11 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 **Reaching each level**
 
 1. **Proficient comes from concept practice, through a level-up set:** four fresh questions on one concept, mixing tiers (for example, one recall, two application, one Tier 3). **4 of 4** makes the concept Proficient; **3 of 4** makes it Familiar. Replaces "two first-try successes at Tier 2 or above," which a guesser can hit about 1 time in 9. Free practice stays open for engaging with the ideas, but only level-up sets move the circle. Modeled on Khan Academy, where 70–99% on an exercise gives Familiar and 100% gives Proficient. Banks need enough items per concept for several fresh sets.
-2. **One end-of-chapter quiz does two jobs.** Ten questions, including some spiral review.
-   - **Below Proficient, it's a test-out.** A perfect or near-perfect score (10 of 10, or close; exact bar to set) makes every concept Proficient. More useful in Econ than EDCOR, but both books share the code.
-   - **From Proficient, it's the route to Mastered.** Getting a concept's questions right moves it to Mastered.
-   - **Say plainly that it can be gamed:** be finished when you understand, not when you're trying to be finished with homework.
-   - **The last question** is a version of "Do you actually get this?" It earns credit either way (the Top Hat pattern). "Not yet" sends the student back to concept practice.
+2. **Testing out happens in Canvas, not the book** (revised December 20, 2026). **A 10 of 10 on the first attempt of the weekly Canvas quiz** finishes that week's book homework. That's a stronger incentive, and it keeps the book clear of test-out rules. It revives the "first-attempt homework exemption" from the Chapter 1 pilot.
+   - **The book's end-of-chapter quiz has one job:** the route to Mastered. Ten questions, including some spiral review. Getting a concept's questions right moves it from Proficient to Mastered.
+   - **Say plainly in the book that the practice can be gamed:** be finished when you understand, not when you're trying to be finished with homework.
+   - **The book quiz's last question** is a version of "Do you actually get this?" It earns credit either way (the Top Hat pattern). "Not yet" sends the student back to concept practice.
+   - **To settle with the TAs:** how the exemption is recorded (for example, a TA marks that week's progress-file assignment complete or excused), and whether the quiz opens before the homework is due.
 3. **Moving down.** A missed quiz question can lower a concept's circle, so Mastered or Legendary takes more work. A student never loses **finished** or its check mark once earned. Practice still never lowers a circle.
 4. **Reading** stays measured by active reading time (a section's circle fills after about a third of its reading time, counted only while the student is scrolling, typing, pointing, touching, or listening), plus the honor-system "I read this." It doesn't count toward finished.
 
