@@ -24,16 +24,17 @@ My Data is live in both books (December 19, 2026): students export a sealed prog
 
 The design is decided: see "End-of-chapter quizzing and the finish line" in either book's `PROJECT-PRIORITIES.md`. Not started. Build it before Week 1 in every chapter on the new reader (Learning 1–8 and Econ 0–1 as of December 19, 2026).
 
-**Set these two rules first:**
+**Set these rules first:**
 
-- [ ] **Test-out bar:** 10 of 10, or 9 of 10?
+- [x] **Test-out bar:** decided December 20. Testing out happens in Canvas: 10 of 10 on the first attempt of the weekly quiz finishes that week's book homework. Nothing to build in the book.
 - [ ] **Paninis per attempt:** how many an attempt earns. They're energy points for attempting only.
 
 **Then build:**
 
 - [ ] **Level-up sets:** four fresh questions on one concept, mixing tiers. 4 of 4 makes the concept Proficient; 3 of 4 makes it Familiar. Free practice stays open but doesn't move the circle.
 - [ ] **Check bank depth:** each concept needs enough items for several fresh sets. Chapter 1 has plenty; list the chapters that are thin.
-- [ ] **One end-of-chapter quiz, two jobs:** below Proficient it's a test-out that makes every concept Proficient; from Proficient it's the route to Mastered. Include some spiral review. Tell students plainly that it can be gamed.
+- [ ] **End-of-chapter quiz:** the route to Mastered only (getting a concept's questions right moves it from Proficient to Mastered). Include some spiral review. Tell students plainly that the practice can be gamed.
+- [ ] **Canvas test-out, with the TAs:** decide how a first-attempt 10 of 10 on the weekly quiz is recorded (for example, the TA marks that week's progress-file assignment complete or excused), check that the quiz opens before the homework is due, and say it in the student directions and the syllabus.
 - [ ] **Last quiz question:** a version of "Do you actually get this?" It earns credit either way, and "Not yet" sends the student back to practice.
 - [ ] **Lock finished:** a missed quiz question can lower a circle, but finished and its check mark stay.
 - [ ] **Legendary look:** gold fill and a small trophy. The requirement is still undecided, so this can wait or go in as a placeholder.
