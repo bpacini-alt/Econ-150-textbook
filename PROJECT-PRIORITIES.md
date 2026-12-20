@@ -3,6 +3,8 @@
 **Status:** Initial strategic roadmap  
 **Purpose:** Keep textbook development focused on the changes most likely to improve student learning and use right now.
 
+**Time-bound work for the start of Winter 2027** (for both courses) is on the [Winter 2027 punchlist](docs/WINTER-2027-PUNCHLIST.md), not here.
+
 ## The governing question
 
 Whenever a new idea, task, or request appears, ask:
