@@ -13,9 +13,9 @@
 
 | Chapter | Published cards | Current target status | Current status / next step |
 | --- | ---: | ---: | --- |
-| Econ 1 | 1 (pending merge) | Meets target | Sowell, “There are no solutions. There are only trade-offs.” |
+| Econ 1 | 1 (live, Econ #356) | Meets target | Sowell, “There are no solutions. There are only trade-offs.” |
 | Econ 2 | 0 | Below target | Deferred by Benjamin to a later search; see the candidate bank. |
-| Econ 8 | 3 (pending merge) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
+| Econ 8 | 3 (live, Econ #356) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
 
 ## EDCOR 3–15 placement status — December 19, 2026
 
