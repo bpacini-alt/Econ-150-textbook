@@ -2,6 +2,7 @@
 
 **Status:** Draft working list — *all candidates are proposals and require a full repository-wide check before publishing.*\
 **Source checked:** `econ.benjaminpacini.com` (contents + Ch. 2), `docs/APHORISM-COVERAGE-TRACKER.md`, and `docs/APHORISM-CANDIDATE-BANK.md` (Dec 19, 2026).\
+**Live check (Dec 19, 2026):** Checked against the chapter files, and most of the "0 live cards" statuses below are out of date. Chapters 5, 7, 9, 11, 12, 13, 18, and 19 already have a live card. **Among Chapters 1–19, only Ch. 2, 16, and 17 are open.** Claude's picks for those three, and the Econ 16 "rules of the game" correction (North, not Romer), are recorded in the [candidate bank](APHORISM-CANDIDATE-BANK.md) under "Econ 16 and 17 recommendations." The tables below are kept as originally drafted.\
 **Verification gap:** GitHub requires sign-in for full repo-wide Code Search, so prose-level duplicates outside the tracker and candidate bank still need to be confirmed.
 
 ---
