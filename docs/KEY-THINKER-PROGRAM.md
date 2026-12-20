@@ -22,6 +22,8 @@ The tables below are the essentials list. Open items are marked **Open**. An ast
 
 ChatGPT (or anyone helping) makes the images. Claude turns them into the cards.
 
+The portraits are made in Benjamin's ChatGPT conversation, https://chatgpt.com/c/6b1d9e10-5078-83e8-9b04-31fab6916ca8, which opens only in his account. The working list and submit steps are in [`thinker/PORTRAIT-QUEUE.md`](../thinker/PORTRAIT-QUEUE.md).
+
 1. **Make one portrait per person**, one image per file. Separate files are easier than sheets, which have to be cut apart.
 2. **Keep the style the same for everyone.** Use the same prompt for every image. Benjamin's first six (Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu) set the look: a graphite pencil portrait, head and shoulders, fine cross-hatching, warm off-white paper, no color, no text, no border, face centered. Every batch from December 15, 2026 on uses this prompt (fill in the name and dates):
 
@@ -112,6 +114,12 @@ No card: Chapters 0, 7, 9, 10, 12 (and 21 if it stays open).
 Cards are split. The portrait, name, big idea, and "How to remember" sketch always show; the honor, facts, and term chips open from a **More about …** button. A line that must sit beside the praise, such as Hattie's weak spot, stays visible as a **The catch** line under the idea. The shared files are `thinker/etb-thinker.css` and `thinker/etb-thinker.js`, identical in both repositories.
 
 **The big-idea line (Benjamin, December 16, 2026)** says the most important thing about the person: who they are in a few words, then what they are known for believing or showing. Example (Bloom): "One of the best-known names in educational psychology, he believed almost every student can learn what school teaches, given good instruction and enough time." It is not a classroom lesson; the lesson belongs in **Why teachers care**. Keep praise to claims that can be backed ("one of the best-known," "the founder of"), not "the greatest."
+
+## Claude handoff — recovered portrait source batch
+
+The December 16 source batch was recovered into a fresh pull request after its original PR was closed. It updates 14 portrait files and the rights ledger. Claude still needs to convert the new/revised source art, refresh the associated live card assets and credit lines, and update the built/live statuses after completing the work. See `thinker/PORTRAIT-QUEUE.md` for the exact asset list and handoff steps, and `thinker/photo-credits.json` for per-image attribution and rights status. Piaget's existing portrait also needs its newly documented source credit.
+
+The source-rights ledger distinguishes documented permissive references from likenesses supplied by Benjamin without a specific third-party source record. Those entries do not claim that a photographer's rights have been cleared.
 
 ## Portraits
 
