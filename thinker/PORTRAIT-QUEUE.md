@@ -2,6 +2,8 @@
 
 This is the working list for making the Key Thinker portraits. Benjamin asks ChatGPT to make them one at a time and put each one in this repository. Claude then checks them, converts them, and builds the cards. Which thinkers get a card, and why, is decided in `docs/KEY-THINKER-PROGRAM.md`; this file only tracks the portraits.
 
+**Where the portraits get made:** Benjamin's ChatGPT conversation for this set is https://chatgpt.com/c/6b1d9e10-5078-83e8-9b04-31fab6916ca8 (December 20, 2026). It only opens in Benjamin's ChatGPT account, so Claude can't read it; continue new batches there so the style stays the same.
+
 ## For ChatGPT: how to make and submit a portrait
 
 1. Take the next unchecked name from the list below.

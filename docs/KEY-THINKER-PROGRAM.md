@@ -22,6 +22,8 @@ The tables below are the essentials list. Open items are marked **Open**. An ast
 
 ChatGPT (or anyone helping) makes the images. Claude turns them into the cards.
 
+The portraits are made in Benjamin's ChatGPT conversation, https://chatgpt.com/c/6b1d9e10-5078-83e8-9b04-31fab6916ca8, which opens only in his account. The working list and submit steps are in [`thinker/PORTRAIT-QUEUE.md`](../thinker/PORTRAIT-QUEUE.md).
+
 1. **Make one portrait per person**, one image per file. Separate files are easier than sheets, which have to be cut apart.
 2. **Keep the style the same for everyone.** Use the same prompt for every image. Benjamin's first six (Friedman, Sowell, Bastiat, Akerlof, Stiglitz, Acemoglu) set the look: a graphite pencil portrait, head and shoulders, fine cross-hatching, warm off-white paper, no color, no text, no border, face centered. Every batch from December 15, 2026 on uses this prompt (fill in the name and dates):
 
