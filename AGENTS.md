@@ -97,3 +97,7 @@ Anything students read should be clear and simple, in a plain human voice. Use A
 ## Open decision
 
 The two books are built differently (see "How this book is built"). Benjamin has not yet decided whether to make them match. Until he does, follow each repository's own method and don't convert one to the other.
+
+## Closing out a chat
+
+When Benjamin says "close out," or a chat shifts to an unrelated topic, follow the close-out protocol in his `stewardship-system` repo (`CLOSE-OUT.md`). ChatGPT: if you haven't discussed that protocol with Benjamin yet, read the note for ChatGPT in that repo's `AGENTS.md` and ask him before adopting it.
