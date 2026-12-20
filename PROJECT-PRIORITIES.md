@@ -250,8 +250,18 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 
 - **Spiral review.** Agreed it's needed, but not where it lives. Claude's suggestion, not decided: interleaving in the end-of-chapter quiz; spacing in the Canvas weekly quiz and Top Hat, where retention is actually measured.
 - **FRQs and essays.** Their role and how they're scored. They don't count toward finished until there's a real way to score them.
+- **Building it** is on the Winter 2027 punchlist (Econ 150 repository, `docs/WINTER-2027-PUNCHLIST.md`). The other open items below are a high priority (next section).
 - **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter: students upload their sealed My Data progress file to a weekly Canvas assignment, and Benjamin or a TA checks a class's files at benjaminpacini.com/check/.
 - **Names.** Settle once each piece has one job (today: "readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz).
+
+#### High priority — Settle the open design questions from December 19 (recorded December 20, 2026)
+
+These don't block the Winter 2027 build (on the Winter 2027 punchlist), but they shape everything after it:
+
+- **Spiral review:** where it lives. Claude's suggestion, not decided: interleaving in the end-of-chapter quiz; spacing in the Canvas weekly quiz and Top Hat.
+- **FRQs and essays:** their role, how they're scored, and whether the book's FRQ is practice for the graded essays.
+- **Legendary:** what it requires (candidates: the oral exam, the naivebot, FRQs and essays; see "Rich assessments" below).
+- **Names:** one name per job, once each piece has one ("readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz today).
 
 #### Idea worth developing soon — Rich assessments: an oral exam and a teachable agent (recorded December 19, 2026; considering for Winter 2027)
 
