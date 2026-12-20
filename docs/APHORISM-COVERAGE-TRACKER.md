@@ -17,6 +17,8 @@
 | Econ 2 | 0 | Below target | Deferred by Benjamin to a later search; see the candidate bank. |
 | Econ 8 | 3 (live, Econ #356) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
 
+**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter has at least one live card except **Econ 2, 16, and 17**. Claude's picks for those are in the candidate bank, awaiting Benjamin's decision.
+
 ## EDCOR 3–15 placement status — December 19, 2026
 
 **Verified December 19, 2026** against the current `etb-live/` chapter sources in `edcor-310-textbook` (`main` at `a53d7b0`). The November 18 ledger below was well behind for this range: 11 of these 13 chapters now have live cards (23 cards in all). Like the other dated tables, this counts live Key aphorism cards and doesn't claim a full editorial audit. Candidates for the open chapters are in the Learning repo's [Chapters 3–15 brainstorm](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/APHORISM-CH3-15-BRAINSTORM.md).
