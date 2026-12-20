@@ -20,6 +20,26 @@ My Data is live in both books (December 19, 2026): students export a sealed prog
 - [ ] Combine a phone's file into a laptop, and the other way around.
 - [ ] Note anything confusing for the student directions.
 
+## Build the finish line in the readers (both books; recorded December 20, 2026)
+
+The design is decided: see "End-of-chapter quizzing and the finish line" in either book's `PROJECT-PRIORITIES.md`. Not started. Build it before Week 1 in every chapter on the new reader (Learning 1–8 and Econ 0–1 as of December 19, 2026).
+
+**Set these two rules first:**
+
+- [ ] **Test-out bar:** 10 of 10, or 9 of 10?
+- [ ] **Paninis per attempt:** how many an attempt earns. They're energy points for attempting only.
+
+**Then build:**
+
+- [ ] **Level-up sets:** four fresh questions on one concept, mixing tiers. 4 of 4 makes the concept Proficient; 3 of 4 makes it Familiar. Free practice stays open but doesn't move the circle.
+- [ ] **Check bank depth:** each concept needs enough items for several fresh sets. Chapter 1 has plenty; list the chapters that are thin.
+- [ ] **One end-of-chapter quiz, two jobs:** below Proficient it's a test-out that makes every concept Proficient; from Proficient it's the route to Mastered. Include some spiral review. Tell students plainly that it can be gamed.
+- [ ] **Last quiz question:** a version of "Do you actually get this?" It earns credit either way, and "Not yet" sends the student back to practice.
+- [ ] **Lock finished:** a missed quiz question can lower a circle, but finished and its check mark stay.
+- [ ] **Legendary look:** gold fill and a small trophy. The requirement is still undecided, so this can wait or go in as a placeholder.
+- [ ] **Paninis:** switch from per-tier rewards for correct answers to rewards for attempting.
+- [ ] **Rewrite How the Homework Works** in `reader/reader.js` to match, and check that My Data's export still reads the new levels.
+
 ## Known limits to keep in mind
 
 - Only chapters on the new reader record answers in the practice log (Learning 1–8 and Econ 0–1 as of December 19, 2026). Other chapters' progress still exports, but without the log, so week-to-week checks see less of it. Each chapter joins as it's converted.
