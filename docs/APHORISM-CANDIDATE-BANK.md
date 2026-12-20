@@ -8,7 +8,7 @@
 
 ## Econ 1 and 8 approvals; Econ 2 deferred — December 19, 2026
 
-Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356), pending his approval of the preview.
+Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356); Benjamin checked the preview and approved it, and it merged December 19.
 
 | Chapter | Exact wording | Source and placement |
 | --- | --- | --- |
@@ -18,6 +18,14 @@ Benjamin picked these from a short slate on December 19. Placed in [Econ #356](h
 | Econ 8 | “Trade is a technology for turning what we make into what we want.” | Working-bank original, restating the chapter's Iowa car-farm parable (Landsburg, crediting David Friedman). Concept 5 (Protectionism), after Bastiat's candlemakers. Three cards is the chapter maximum. |
 
 **Econ 2 deferred:** Benjamin: “Let's come back to this when we're ready. I think we need to haggle and search a bit more.” Offered and not chosen on Dec 19: “Total value doesn't tell you what the next unit is worth,” “Decisions are made at the margin,” “The next one matters more than the last one.”
+
+**Econ 2, second slate (December 19, offered for haggling, no decision yet).** Claude's pick is 1, alone or with 3:
+
+1. “Nobody buys all the water. You buy the next glass.” Adapted from the chapter's own Marginal Thinking prose; Concept 1, after the diamond–water paragraph.
+2. “A price measures the next one, not the whole thing.” Shortens the chapter's own line; reaches the kidney concept too; not-this-but-that form.
+3. “Value is nothing inherent in goods.” Carl Menger, *Principles of Economics* (1871); abstract on its own.
+4. “Make your last dollar work as hard everywhere.” Original; Concept 3 (Utility Maximization), the per-dollar rule.
+5. “Outlawing a price doesn't outlaw the shortage.” Kidney concept; Claude advised against it (overlaps the Econ 4 rationing card and leans to one side where the chapter leaves economists split).
 
 Not chosen for Econ 1: “Every yes is a no to something else,” “The unseen cost is still a cost.” Not chosen for Econ 8: “A tariff doesn't bring jobs home for free.”
 
