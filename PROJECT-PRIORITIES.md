@@ -146,6 +146,16 @@ What the standard includes:
 
 **Image weight (done December 17, 2026).** Every opening image in both books now loads as a WebP display copy, with the approved PNG or GIF kept as the original. Learning: 23 files (including two reduced-motion stills), 55.0 MB down to 7.4 MB, in Learning #341 and #351. Econ: 17 files (including the Chapter 4 poster), 45.8 MB down to 6.7 MB, in Econ #348. The Chapter 4 animation went from 5.5 to 2.2 MB, and the rest dropped 84–95%. New opening images follow the same rule, recorded in `docs/CHAPTER-ANCHOR-WORKFLOW.md` (section 6).
 
+**Chapter-anchor follow-ups (December 21, 2026; ChatGPT Unit 2 chapter-anchor discussion).**
+
+- **Econ 9 · One oven, more cooks:** the approved v3 GIF and animated WebP are live ([PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372), merged December 21, 2026). The opening image, caption, and hook were checked on the live page.
+- **Econ 11 · Profit is a flare (possible GIF):** a profitable shop draws entrants, and open entry erodes unusual economic profit. Next: reread the long-run firm chapter and storyboard entry, rivalry, and profit disappearing without implying every successful firm fails.
+- **Econ 14 · The raise that leaves less (possible GIF):** the illustrative $30,000 income plus $9,000 benefits falls to $31,000 total resources after a raise crosses a hypothetical eligibility threshold. Next: verify the chapter’s current example and frame the threshold as illustrative, not a typical benefit schedule.
+- **Econ 10 · Short-run shutdown:** a restaurant may open on a loss-making night when revenue covers avoidable variable costs and contributes toward rent already owed. Next: reread the shutdown section and choose whether this deserves an anchor.
+- **Econ 12 · Derived demand:** customers at a bakery prompt the owner to lease another oven and hire a worker. Next: reread the factor-market section and choose whether this scene makes input demand clear.
+- **Econ 13 · Jackie Robinson and the 1945 Red Sox tryout:** a possible anchor about the opportunity Boston passed up. Next: verify the historical account with primary sources before choosing or illustrating the scene.
+- **Econ 4 · Kingpin Cycle source note:** the poster and animation are on main without a source/approval record. Next: recover the production and approval history and add the chapter source note.
+
 **Full-book search (built December 8, 2026).** Search in the reader covers the whole book. It keeps two ideas from Tayleigh's prototype ([Econ issue #269](https://github.com/bpacini-alt/Econ-150-textbook/issues/269)): the search box, and opening a result with every match highlighted. Results point to sections, not whole chapters. This chapter's matches come first; a match in a section title counts most; "elastic" finds "elasticity" but "cost" doesn't find "costume"; and a phrase ("tragedy commons") finds "tragedy of the commons." A result opens at `/chapterN?search=…#concept-3`, with a small bar for stepping through the matches. That works on every page, including chapters not yet in the reader.
 
 - **How it's built:** each book's build (EDCOR 310 `build/build_site.py`, Econ 150 `build/build_front.py`) runs the shared `build/search_index.py`, which writes one `search-index.json` (about 320 KB compressed for Econ, 400 KB for Learning, loaded the first time a student searches). The search itself is the shared `search/book-search.js` and `search/book-search.css`. All three are identical in both books; change them in matching pull requests. It searches the text the reading time counts, so exam practice, free-response prompts, and "Learn more" toggles aren't searched, and manifest pages titled "(DRAFT)" are left out.
@@ -581,18 +591,18 @@ These are broken now, so they count as Priority 0. Fix them in the GitHub copies
 
 ### Found October 23, 2026 (high: fix now)
 
-1. **Econ 150 Chapter 13 missing figure shapes (High).** Fifteen shapes in the callback-rate, earnings-by-education, and pay-gap charts still have no width or height. They were left alone because open drafts edit Chapter 13 (Econ 150 #40 and #55). Fix them once those drafts are merged or closed: size each shape from points already drawn in its figure, then render and compare with the caption. Chapter 11's two drag-the-curve homework graphs contain size-less shapes, but the homework code redraws those graphs when the page loads, so they need no fix.
+1. **Econ 150 Chapter 13 missing figure shapes (High).** The former hold for drafts #40 and #55 is cleared: both PRs closed without merge on October 31, 2026. Recheck the current Chapter 13 source to confirm which chart shapes still lack width or height, then size each from points already drawn in its figure and compare the rendered result with its caption. Chapter 11's two drag-the-curve homework graphs contain size-less shapes, but the homework code redraws them when the page loads, so they need no fix.
 
-2. **Remaining unit-label decisions.** Chapters 13 and 14 in both books still need their title-card labels settled after the current drafts (EDCOR 310 #34 and #53; Econ 150 #40 and #55). Econ 150's Canvas course card also still says "Tradeoffs" and should match the approved subtitle, "The Science of Choice, **Incentives**, and Human Flourishing."
+2. **Remaining unit-label decisions.** Recheck the title-card labels for Chapters 13 and 14 in both books. The previous editorial and practice drafts closed without merge on October 31, 2026 (EDCOR 310 #34 and #53; Econ 150 #40 and #55), so review the current chapter text directly. Econ 150's Canvas course card also still says "Tradeoffs" and should match the approved subtitle, "The Science of Choice, **Incentives**, and Human Flourishing."
 
 3. **Save the old Google Site's images (`benjaminpacini-site`).** The archive in `archive/google-site-2026-10-20/` has every page's HTML and every embedded Drive file, but not the pictures shown on the pages. About 40 pages still load their images from Google's servers, so the archive would lose them if the Google Site were deleted. Download the images into the archive, using a browser (Claude's shell can't reach Google Sites), and point the archived pages, or the manifest, at the local copies. **Don't delete the Google Site until this is done.**
 
-### Waiting on Benjamin's review (recorded October 29, 2026)
+### Closed review drafts preserved as history (status checked December 21, 2026)
 
-These items are paused on purpose. Each needs a careful read or a decision, not a quick merge. Leave the pull requests open. Don't close, rewrite, or work around them.
+The following review holds are no longer open: PRs #40 and #55 both closed without merge on October 31, 2026. Their branches are historical drafts, not current review candidates. If either idea is revived, rebuild from the current `main` and review it as new work.
 
-1. **Econ 150 Chapters 13–14 editorial pass (pull request #40).** Softens the welfare-cliff example, adds "illustration, not a forecast" caveats to the growth figures, and updates the EITC, stablecoin, Saver's Match, and child-account details. It changes a lot of content, so Benjamin wants time to read it in the preview. It is up to date with `main` and merges cleanly.
-2. **Econ 150 Chapters 13–14 practice bank (pull request #55).** Provisional practice questions; review after #40. #40 and #55 both edit Chapter 14, so whichever merges second needs a merge from `main` first.
+1. **Econ 150 Chapters 13–14 editorial pass (PR #40).** The draft proposed softening the welfare-cliff example, adding "illustration, not a forecast" caveats to growth figures, and updating EITC, stablecoin, Saver's Match, and child-account details.
+2. **Econ 150 Chapters 13–14 provisional practice bank (PR #55).** The draft contained provisional questions and was intended for review after #40.
 3. **Econ 150 Chapter 16 redraft (reader report textbook-feedback#5).** A reader said the chapter reads like a draft. Benjamin plans to redraft it this week.
    **Done October 31, 2026** (Econ 150 #105, with the companion Chapter 12 changes in #106). Chapter 16 rebuilt from six concepts to four; textbook-feedback#5 closed. Follow-ups are tracked in `review/CH16-REBUILD.md`.
 
