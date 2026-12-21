@@ -25,7 +25,7 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 **Econ Chapter 8:** The seven-frame Iowa car farm GIF is live ([#343](https://github.com/bpacini-alt/Econ-150-textbook/pull/343)). The caption names trade as the machine and the hook explains the reveal.
 
-**Econ Chapter 9:** Benjamin approved the exact seven-frame v3 one-oven animation on December 21, 2026. The opening placement and a short hook bridge are proposed in `chapter-anchor/econ-09-one-oven-output`, awaiting PR review and merge. The first six cooks match the chapter table; the seventh is explicitly illustrative. The approved GIF stays in the repository, with a lighter animated WebP display copy. See [source and approval](chapter-anchors/econ-ch09-one-oven-output.md).
+**Econ Chapter 9:** Benjamin approved the exact seven-frame v3 one-oven animation on December 21, 2026. The opening placement and a short hook bridge are proposed in [Econ PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372), awaiting review and merge. The first six cooks match the chapter table; the seventh is explicitly illustrative. The approved GIF stays in the repository, with a lighter animated WebP display copy. See [source and approval](chapter-anchors/econ-ch09-one-oven-output.md).
 
 The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
 
@@ -65,7 +65,7 @@ Recent source/prompt notes are linked from each ledger row.
 
 - **Learning 16:** Benjamin's final decision on the opening pair (mastery tracker and motivational messages), placed as a preview on November 24.
 - **Learning 9, 10, 14, and 15:** not started.
-- **Econ 17 and 18:** concepts proposed. **Econ 0, 10–16, and 19:** not started. **Econ 9:** exact image approved; placement pending merge.
+- **Econ 17 and 18:** concepts proposed. **Econ 0, 10–16, and 19:** not started. **Econ 9:** exact image approved; [placement PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) pending merge.
 - **Econ 4:** write the source note for the Kingpin Cycle animation.
 - Optional: slim the remaining 2.5–3.2 MB opening PNGs in both books the same way as Learning 4–6.
 
