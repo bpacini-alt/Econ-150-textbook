@@ -105,6 +105,19 @@
     estimate.textContent = readingTime.replace(/^~\s+/, '~');
     summary.append(estimate);
   }
+  const chapterNav = document.createElement('nav');
+  chapterNav.className = 'chapter-card-nav';
+  chapterNav.setAttribute('aria-label', 'Chapter navigation');
+  for (const [url, label, accessibleName] of [
+    [config.previous, '‹ Previous', 'Previous chapter'],
+    [config.next, 'Next ›', 'Next chapter']
+  ]) {
+    if (!url) continue;
+    const chapterLink = link(label, url);
+    chapterLink.setAttribute('aria-label', accessibleName);
+    chapterNav.append(chapterLink);
+  }
+  if (chapterNav.childElementCount) summary.append(chapterNav);
   if (formerUnit) formerUnit.replaceWith(summary);
   else card.prepend(summary);
   metadata?.remove();
