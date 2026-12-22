@@ -341,6 +341,8 @@ End with the framing from the Ed Psych textbook: **the bomb worked.** Behavioral
 
 #### Redesign the purple Research Study box (both books, recorded December 22, 2026)
 
+**Done (December 22, 2026).** Benjamin approved one design for the research, blue, and green boxes: `boxes/etb-boxes.css`, shared by both books. Live in Learning Chapters 1–2 and the Econ Introduction and Chapter 0 once this merges. Next: Econ Chapter 1, Learning Chapter 8 (research and classroom boxes), then other chapters as they are revised. The notes below are the original request.
+
 Benjamin: the purple research box is fine, but it could look more up to date, and it should be a fairly easy win. Came up while finishing Learning Chapter 8.
 
 - **Keep:** purple as the shared color for research, and the box's job: what researchers compared, what they found, and what it supports, with any limit beside the finding.

@@ -62,6 +62,7 @@ HEADER = """<!doctype html>
 <link rel="stylesheet" href="assets/etb-audio.css">
 <link rel="stylesheet" href="assets/page-rating.css">
 <link rel="stylesheet" href="assets/etb-aphorism.css">
+<link rel="stylesheet" href="assets/etb-boxes.css">
 <style>
 /* Keeps hidden hover definitions from making the page wider than a phone screen. */
 .etb{{overflow-x:clip}}
@@ -143,6 +144,8 @@ def main():
     shutil.copyfile(ROOT / "feedback" / "page-rating.css", ASSETS / "page-rating.css")
     # Key aphorism boxes; aphorism/etb-aphorism.css is the one place to style them (shared with EDCOR 310).
     shutil.copyfile(ROOT / "aphorism" / "etb-aphorism.css", ASSETS / "etb-aphorism.css")
+    # The box family; boxes/etb-boxes.css is the one place to style it (shared with EDCOR 310).
+    shutil.copyfile(ROOT / "boxes" / "etb-boxes.css", ASSETS / "etb-boxes.css")
 
     for name in ("reader.js", "reader.css", "chapter-statement.css", "chapter-mastery.js", "chapter-mastery.css"):
         shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
