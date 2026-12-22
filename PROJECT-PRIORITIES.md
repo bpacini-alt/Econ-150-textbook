@@ -594,14 +594,16 @@ The default strategy should be to focus on the book, chapter, or feature with th
 
 These are broken now, so they count as Priority 0. Fix them in the GitHub copies when the chapters move to the new site. Leave the EdTechBooks copies alone for now.
 
-### Found October 23, 2026 (high: fix now)
+### Found October 23, 2026 (resolved December 22, 2026, except one Canvas check)
 
 1. **Econ 150 Chapter 13 missing figure shapes (High).** Fifteen shapes in the callback-rate, earnings-by-education, and pay-gap charts still have no width or height. They were left alone because open drafts edit Chapter 13 (Econ 150 #40 and #55). Fix them once those drafts are merged or closed: size each shape from points already drawn in its figure, then render and compare with the caption. Chapter 11's two drag-the-curve homework graphs contain size-less shapes, but the homework code redraws those graphs when the page loads, so they need no fix.
    **Update December 22, 2026:** #40 and #55 were closed without merging on October 31, so nothing blocks this anymore. The 15 bars were still missing their sizes; the fix is in [Econ #378](https://github.com/bpacini-alt/Econ-150-textbook/pull/378) (sizes rebuilt from each chart's own labels), waiting for Benjamin's approval. **Done December 22, 2026:** Econ #378 merged; the 15 bars now draw.
 
 2. **Remaining unit-label decisions.** Chapters 13 and 14 in both books still need their title-card labels settled after the current drafts (EDCOR 310 #34 and #53; Econ 150 #40 and #55). Econ 150's Canvas course card also still says "Tradeoffs" and should match the approved subtitle, "The Science of Choice, **Incentives**, and Human Flourishing."
+   **Done December 22, 2026:** Benjamin confirmed the labels now on the title cards (Econ 150 Chapters 13–14: "Unit 2 · The Logic of Competition"; EDCOR 310 Chapter 13: "Unit 2 · Developmental Psychology", Chapter 14: "Unit 3 · The Developing Learner"). **Still open:** check the Econ 150 Canvas course card and change "Tradeoffs" to "Incentives" if it hasn't been.
 
 3. **Save the old Google Site's images (`benjaminpacini-site`).** The archive in `archive/google-site-2026-10-20/` has every page's HTML and every embedded Drive file, but not the pictures shown on the pages. About 40 pages still load their images from Google's servers, so the archive would lose them if the Google Site were deleted. Download the images into the archive, using a browser (Claude's shell can't reach Google Sites), and point the archived pages, or the manifest, at the local copies. **Don't delete the Google Site until this is done.**
+   **Moved December 22, 2026** to the `benjaminpacini-site` README ("Open tasks"), where the archive lives. Still not done: the archive has the pages and Drive files but no images.
 
 ### Waiting on Benjamin's review (recorded October 29, 2026)
 
