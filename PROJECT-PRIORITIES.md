@@ -593,6 +593,7 @@ These are broken now, so they count as Priority 0. Fix them in the GitHub copies
 ### Found October 23, 2026 (high: fix now)
 
 1. **Econ 150 Chapter 13 missing figure shapes (High).** Fifteen shapes in the callback-rate, earnings-by-education, and pay-gap charts still have no width or height. They were left alone because open drafts edit Chapter 13 (Econ 150 #40 and #55). Fix them once those drafts are merged or closed: size each shape from points already drawn in its figure, then render and compare with the caption. Chapter 11's two drag-the-curve homework graphs contain size-less shapes, but the homework code redraws those graphs when the page loads, so they need no fix.
+   **Update December 22, 2026:** #40 and #55 were closed without merging on October 31, so nothing blocks this anymore. The 15 bars were still missing their sizes; the fix is in [Econ #378](https://github.com/bpacini-alt/Econ-150-textbook/pull/378) (sizes rebuilt from each chart's own labels), waiting for Benjamin's approval.
 
 2. **Remaining unit-label decisions.** Chapters 13 and 14 in both books still need their title-card labels settled after the current drafts (EDCOR 310 #34 and #53; Econ 150 #40 and #55). Econ 150's Canvas course card also still says "Tradeoffs" and should match the approved subtitle, "The Science of Choice, **Incentives**, and Human Flourishing."
 
@@ -603,7 +604,9 @@ These are broken now, so they count as Priority 0. Fix them in the GitHub copies
 These items are paused on purpose. Each needs a careful read or a decision, not a quick merge. Leave the pull requests open. Don't close, rewrite, or work around them.
 
 1. **Econ 150 Chapters 13–14 editorial pass (pull request #40).** Softens the welfare-cliff example, adds "illustration, not a forecast" caveats to the growth figures, and updates the EITC, stablecoin, Saver's Match, and child-account details. It changes a lot of content, so Benjamin wants time to read it in the preview. It is up to date with `main` and merges cleanly.
+   **No longer waiting (December 22, 2026):** pull request #40 was closed without merging on October 31, 2026. Nothing here is pending.
 2. **Econ 150 Chapters 13–14 practice bank (pull request #55).** Provisional practice questions; review after #40. #40 and #55 both edit Chapter 14, so whichever merges second needs a merge from `main` first.
+   **No longer waiting (December 22, 2026):** pull request #55 was closed without merging on October 31, 2026. Nothing here is pending.
 3. **Econ 150 Chapter 16 redraft (reader report textbook-feedback#5).** A reader said the chapter reads like a draft. Benjamin plans to redraft it this week.
    **Done October 31, 2026** (Econ 150 #105, with the companion Chapter 12 changes in #106). Chapter 16 rebuilt from six concepts to four; textbook-feedback#5 closed. Follow-ups are tracked in `review/CH16-REBUILD.md`.
 
