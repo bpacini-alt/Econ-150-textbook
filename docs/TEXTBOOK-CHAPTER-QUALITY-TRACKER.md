@@ -21,7 +21,7 @@ Use the [textbook box master tracker](TEXTBOOK-BOX-TYPES-TRACKER.md) for box lab
 - **Textbook Precise Practice:** build practice for every numbered chapter, inspect it in its embedded context, and record quality/coverage/feedback follow-up. Built is not verified: a person who didn't write the items (Benjamin, Mayleigh, or a TA) checks each activity, and that progress is kept in each book's practice verification tracker (Learning: [`docs/PRACTICE-VERIFICATION-TRACKER.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/PRACTICE-VERIFICATION-TRACKER.md); Econ: not started yet), not in this file. Use the [Precise Practice design agreement](https://github.com/bpacini-alt/practice-engines/blob/main/docs/PRECISE-PRACTICE-ASSESSMENT-DESIGN.md) and [bank-size standard](https://github.com/bpacini-alt/practice-engines/blob/main/docs/BANK-SIZE-STANDARD.md). Those size rules apply to textbook practice, not Canvas banks.
 - **Reading level:** review each chapter for first-year college students; retain formula scores as diagnostics only and record a human judgment with evidence.
 - **Teaching strategy:** EDCOR-only workstream. Target one practical, chapter-specific teaching strategy per chapter; a second or third is optional when meaningfully distinct, with a maximum of three. Econ is marked not applicable.
-- **Retrieval boxes and misconception cards:** when a chapter is revised, fold its Retrieval Practice boxes into the chapter practice and rebuild its misconception boxes as a refuting paragraph in the prose plus a slim Common mistake / Fact / Rule of thumb callout. Follow the [retrieval and misconception standard](RETRIEVAL-AND-MISCONCEPTION-STANDARD.md) and record progress in [the table below](#retrieval-boxes-and-misconception-cards).
+- **Retrieval boxes and misconception cards:** when a chapter is revised, fold its Retrieval Practice boxes into the chapter practice and rebuild its misconception boxes as a refuting paragraph in the prose plus a slim Misconception / Fact / Rule of thumb callout. Follow the [retrieval and misconception standard](RETRIEVAL-AND-MISCONCEPTION-STANDARD.md) and record progress in [the table below](#retrieval-boxes-and-misconception-cards).
 - **Key Thinker card (added December 15, 2026):** only where the [Key Thinker program](KEY-THINKER-PROGRAM.md) lists one. The card is built from the approved design, its portrait is checked against a real photo and carries a credit line, it sits in the concept that teaches the thinker's idea, and its live placement is verified. A chapter the program marks "No card" meets this item; many chapters have none, by design. An Open pick blocks the item until Benjamin decides.
 - **Canvas crosswalk:** record related bank(s) in the bank tracker. This crosswalk does not merge Canvas banks into textbook practice.
 
@@ -104,14 +104,14 @@ Added December 5, 2026. Follow the [retrieval and misconception standard](RETRIE
 For each chapter, the work is done when:
 
 1. **Retrieval:** every concept's Tier 1 practice includes deliberate retrieval (students come up with the answer before seeing it), the good box prompts are harvested into the bank, and the Retrieval Practice boxes are gone from the page. Boxes stay until the practice meets that condition.
-2. **Misconceptions:** each real misconception (at most one per concept) is refuted in the prose and marked with a Common mistake / Fact / Rule of thumb callout, and each one also has a practice item with explanatory feedback.
+2. **Misconceptions:** each real misconception (at most one per concept) is refuted in the prose and marked with a Misconception / Fact / Rule of thumb callout, and each one also has a practice item with explanatory feedback.
 
 The counts are the boxes on the page as of December 5, 2026 (243 Retrieval Practice boxes and 69 misconception boxes in the chapters below). Update a row when its chapter is converted: set the counts left to 0, and link the pull requests.
 
 | ID | Retrieval boxes left | Misconception boxes left | Status |
 |---|---:|---:|---|
-| ECON-01 | 4 | 1 | Not started; convert when the chapter is next revised |
-| ECON-02 | 4 | 2 | Not started; convert when the chapter is next revised |
+| ECON-01 | 4 | 1 | **In progress (December 22, 2026).** Approved callouts: Scarcity, Rationality, Opportunity Cost. |
+| ECON-02 | 4 | 2 | **In progress (December 22, 2026).** Approved callouts: Value at the Margin, Utility Maximization, Kidney Markets ("greedy and selfish"); "the rich will buy up the kidneys" moves to prose and Tier 2. |
 | ECON-03 | 5 | 2 | Not started; convert when the chapter is next revised |
 | ECON-04 | 3 | 1 | Not started; convert when the chapter is next revised |
 | ECON-05 | 3 | 1 | Not started; convert when the chapter is next revised |
