@@ -339,6 +339,17 @@ For each theme, identify the behavior or finding, show where a simple model fall
 
 End with the framing from the Ed Psych textbook: **the bomb worked.** Behavioral findings reveal real limits in simplified models and help us use them more carefully; they do not erase the useful things economics can explain or predict. Make clear why both parts of that conclusion matter.
 
+#### Redesign the purple Research Study box (both books, recorded December 22, 2026)
+
+Benjamin: the purple research box is fine, but it could look more up to date, and it should be a fairly easy win. Came up while finishing Learning Chapter 8.
+
+- **Keep:** purple as the shared color for research, and the box's job: what researchers compared, what they found, and what it supports, with any limit beside the finding.
+- **Improve:** the look. The current box uses a small badge, small sans-serif text, and an outline, and it now looks dated next to the Teaching Strategy box, the Misconception callouts, and the Key Thinker cards.
+- **Keep clutter down:** the new design should be quieter on the page than the old one. Benjamin is cutting boxes that don't earn their place.
+- **Settle one label.** Chapters now use "Research," "Research study," and "Go deeper" for the same box.
+- **Build it once:** one shared stylesheet used by both books, as the Key aphorism boxes and Key Thinker cards do, so chapters stop carrying their own copies.
+- **First step:** mock up two or three versions using Learning Chapter 8's "Does Money Buy Happiness?" box. Benjamin picks one before any chapter changes. Record the choice in the [textbook box master tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-BOX-TYPES-TRACKER.md).
+
 #### Deferred workstream — Develop a references and citation strategy
 
 At a later stage, establish a consistent, maintainable sourcing system for both textbooks. Decide:
