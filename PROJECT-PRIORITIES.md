@@ -418,6 +418,10 @@ The immediate goal is not to standardize every chapter. It is to learn from a fe
 - Next: Benjamin confirms the picks; ChatGPT makes the portraits in one consistent style; Claude converts them and builds the cards chapter by chapter, as chapters are revised.
 - Status (December 15, 2026): EDCOR 310's Unit 1 cards are live: Bloom (Ch 1), Kahneman (Ch 2), Hattie (Ch 4), Seligman (Ch 8) ([Learning #316](https://github.com/bpacini-alt/edcor-310-textbook/pull/316), [Econ #323](https://github.com/bpacini-alt/Econ-150-textbook/pull/323)). Cards are split: the idea and the sketch show, the rest opens from **More about …**. The card's styles and script are the shared `thinker/` files. Next: the remaining Learning picks as their portraits arrive; Econ cards once its build links the shared files.
 - Status (December 16, 2026): eight more EDCOR 310 cards are live: Piaget (Ch 10), Bruner (Ch 11), Bandura and Vygotsky (Ch 12), Kohlberg and Haidt (Ch 13), Erikson (Ch 14), Dweck (Ch 16) ([Learning #319](https://github.com/bpacini-alt/edcor-310-textbook/pull/319)). The big-idea line now says who the person is and what they're known for (all 12 cards; [Learning #320](https://github.com/bpacini-alt/edcor-310-textbook/pull/320)). Remaining portraits come in through `thinker/PORTRAIT-QUEUE.md`.
+- **Econ next actions (December 22, 2026, from the close-out of the Key Thinker prototype chat):**
+  - **Decide (Benjamin):** Joan Robinson for Ch 21, yes or no; where Marx goes (lead: Ch 26, as the partner to Smith's return). Their portraits wait on these.
+  - **Decide (Benjamin), before the first Econ card goes live:** the map's second axis (economist or other field as two bands, or the era of their key work as a timeline), and sign-off on every thinker's lean in `docs/KEY-THINKER-PROGRAM.md`.
+  - **Build (Claude):** link the shared `thinker/etb-thinker.css` and `thinker/etb-thinker.js` in the Econ build, then write the short passages the cards need (Bentham Ch 2, Mises Ch 4, Marshall Ch 11, Mill Ch 17, Stiglitz Ch 22, Galbraith Ch 23), then place cards as portraits arrive.
 
 ### Priority 2 — Make every chapter practice-rich
 
@@ -593,7 +597,7 @@ These are broken now, so they count as Priority 0. Fix them in the GitHub copies
 ### Found October 23, 2026 (high: fix now)
 
 1. **Econ 150 Chapter 13 missing figure shapes (High).** Fifteen shapes in the callback-rate, earnings-by-education, and pay-gap charts still have no width or height. They were left alone because open drafts edit Chapter 13 (Econ 150 #40 and #55). Fix them once those drafts are merged or closed: size each shape from points already drawn in its figure, then render and compare with the caption. Chapter 11's two drag-the-curve homework graphs contain size-less shapes, but the homework code redraws those graphs when the page loads, so they need no fix.
-   **Update December 22, 2026:** #40 and #55 were closed without merging on October 31, so nothing blocks this anymore. The 15 bars were still missing their sizes; the fix is in [Econ #378](https://github.com/bpacini-alt/Econ-150-textbook/pull/378) (sizes rebuilt from each chart's own labels), waiting for Benjamin's approval.
+   **Update December 22, 2026:** #40 and #55 were closed without merging on October 31, so nothing blocks this anymore. The 15 bars were still missing their sizes; the fix is in [Econ #378](https://github.com/bpacini-alt/Econ-150-textbook/pull/378) (sizes rebuilt from each chart's own labels), waiting for Benjamin's approval. **Done December 22, 2026:** Econ #378 merged; the 15 bars now draw.
 
 2. **Remaining unit-label decisions.** Chapters 13 and 14 in both books still need their title-card labels settled after the current drafts (EDCOR 310 #34 and #53; Econ 150 #40 and #55). Econ 150's Canvas course card also still says "Tradeoffs" and should match the approved subtitle, "The Science of Choice, **Incentives**, and Human Flourishing."
 
@@ -663,6 +667,11 @@ Full details, costs, and file-size limits are in `audio/README.md` under "Stage 
 
 ### Both books: "Worth remembering" aphorism boxes (recorded October 24, 2026)
 
+**Archived December 22, 2026 (Benjamin, close-out).** Superseded: the boxes are now **Key aphorism** cards, with no recap lists, and that work lives in the cross-book aphorism program (`docs/APHORISM-EDITORIAL-PROGRAM.md` and `docs/APHORISM-CANDIDATE-BANK.md` in Econ 150). The old record is kept below for history.
+
+<details>
+<summary>Old record (October 24 to December 6, 2026)</summary>
+
 **Update, November 15, 2026 (Benjamin):** the label is **Key aphorism** everywhere (**Key aphorisms** for a recap list of several). Step 1 is done in both books: the box styles live in `aphorism/etb-aphorism.css`, shared and linked by each build, and `aphorism/check_aphorisms.py` warns about wrong labels, recaps that don't match their cards, and leftover per-chapter styles. (In Econ 150, the five chapters' aphorism styles had been pasted into the generated page header, so the next `wrap_pages.py` run would have dropped them; they now come from the shared file.) The cross-book program in `docs/` is the record of approved lines. Benjamin will review all current aphorisms with Claude next.
 
 **Benjamin's view:** a clever turn of phrase makes a real difference to what students remember. Each chapter's big ideas should get a short, memorable line, shown in a "Worth remembering" box right where the idea is taught, with a recap of all of them after the chapter synthesis.
@@ -680,6 +689,8 @@ Full details, costs, and file-size limits are in `audio/README.md` under "Stage 
 **Status:** Record for later; start when there is time. EDCOR 310 Chapter 11 is done (once #35 is merged).
 
 **Update, December 6, 2026 (Benjamin):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter **Key aphorisms** recap list. This supersedes the earlier direction to add recap lists after the chapter synthesis. Existing recap lists are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up.
+
+</details>
 
 ### Both books: Read answers aloud after a pause (recorded October 28, 2026)
 
@@ -780,6 +791,10 @@ The Joy of Learning and Joy of Econ menus moved from Word into `menus/` (see `me
 
 17. **Audit Joy reading times and clarify recommended stopping points (both books).** Make a pass through every Joy of Econ and Joy of Learning entry to distinguish (a) the source's actual length, (b) a realistic estimate of the student's total reading/listening/viewing time, and (c) the amount we recommend before switching to something else. Correct plainly wrong estimates—for example, never label a 15-minute video as 5 minutes. When a long podcast or video has a useful stopping point, say so directly (for example, “Feel free to listen to the first 30 minutes”) rather than hiding that advice inside an ambiguous “~25 minutes.” A time such as “~25 minutes” should clearly communicate a recommended stopping point based on diminishing returns, not a claim that the source ends there. Use consistent wording across both menus.
 ## Cool ideas for later
+
+### Econ: a book-wide thinker map (recorded December 22, 2026)
+
+Once most Econ Key Thinker cards are live, collect them on one page (or a Contents panel): every carded thinker as a portrait on the pro-market to market-critical map. A draft is at the end of `docs/textbook-box-previews/key-thinker-box.html`. Next action: revisit when Unit III's cards are built.
 
 ### Consider — An "Alongside the lesson" side rail (from Tayleigh's prototype)
 
