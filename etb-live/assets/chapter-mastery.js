@@ -16,9 +16,9 @@
       note: 'Once every concept in Chapters 1 and 2 is Proficient or Mastered, we think you’re ready to try the Week 1 quiz in Canvas. You may still need to study more.',
       prep: {
         title: 'Prepare for the Week 1 Quiz',
-        text: 'The Week 1 quiz in Canvas covers Chapters 1 and 2. Rehearse the concepts from both chapters, plus Chapter 2’s short review on evidence, values, and brain myths.',
+        text: 'The Week 1 quiz in Canvas covers Chapters 1 and 2. Rehearse the concepts from both chapters. Don’t skip the parts of Chapter 2 on brain myths and on facts and values.',
         links: [['Chapter 1 concept practice', '/chapter1#practice'], ['Chapter 2 concept practice', '#practice'],
-          ['Chapter 2 review on evidence, values, and brain myths', '#week1-quiz-bridge']]
+          ['Chapter 2: brain myths, facts, and values', '#brain-myths']]
       }
     },
     'learning:3': {
