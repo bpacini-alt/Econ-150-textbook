@@ -22,23 +22,23 @@ My Data is live in both books (December 19, 2026): students export a sealed prog
 
 ## Build the finish line in the readers (both books; recorded December 20, 2026)
 
-The design is decided, and was revised December 24: see "The ladder and Legendary: revised" and "End-of-chapter quizzing and the finish line" in either book's `PROJECT-PRIORITIES.md`. Not started. Build it before Week 1 in every chapter on the new reader (Learning 1–8 and Econ 0–1 as of December 19, 2026).
+The design is decided, and was revised December 24: see "The ladder and Legendary: revised" and "End-of-chapter quizzing and the finish line" in either book's `PROJECT-PRIORITIES.md`. Partly built December 24 (checked items below). Finish it before Week 1 in every chapter on the new reader (Learning 1–8 and Econ 0–1 as of December 19, 2026).
 
 **Set these rules first:**
 
 - [x] **Test-out bar:** decided December 20. Testing out happens in Canvas: 10 of 10 on the first attempt of the weekly quiz finishes that week's book homework. Nothing to build in the book.
-- [ ] **Proficient rule:** four in a row on new questions (at least one Tier 2 and one Tier 3), or the four-question level-up set. Benjamin is leaning toward four in a row but isn't sure yet.
+- [x] **Proficient rule:** built December 24 as four in a row on new questions (at least one Tier 2 and one Tier 3). Easy to change if Benjamin prefers something else.
 - [ ] **Paninis per attempt:** how many an attempt earns. They're energy points for attempting only.
 
 **Then build:**
 
-- [ ] **Practiced:** rename Familiar, and require at least one right answer.
-- [ ] **Proficient:** build whichever rule Benjamin picks above. Free practice stays open.
+- [x] **Practiced:** rename Familiar, and require at least one right answer.
+- [x] **Proficient:** build whichever rule Benjamin picks above. Free practice stays open.
 - [ ] **Check bank depth:** each concept needs enough unseen Tier 2 and Tier 3 questions for several tries. List the chapters that are thin.
-- [ ] **End-of-chapter quiz:** the only route to Mastered. Ten Tier 3 questions; 9 or 10 right masters every Proficient concept except one the student missed. Take the spiral questions out (they move to the unit reviews). Tell students plainly that the practice can be gamed.
+- [x] **End-of-chapter quiz:** the only route to Mastered. Ten Tier 3 questions; 9 or 10 right masters every Proficient concept except one the student missed. Take the spiral questions out (they move to the unit reviews). Tell students plainly that the practice can be gamed.
 - [ ] **Canvas test-out, with the TAs:** decide how a first-attempt 10 of 10 on the weekly quiz is recorded (for example, the TA marks that week's progress-file assignment complete or excused), check that the quiz opens before the homework is due, and say it in the student directions and the syllabus.
 - [ ] **Last quiz question:** a version of "Do you actually get this?" It earns credit either way, and "Not yet" sends the student back to practice.
-- [ ] **Nothing drops:** finished, Mastered, and Legendary stay once earned.
+- [x] **Nothing drops:** finished, Mastered, and Legendary stay once earned.
 - [ ] **Legendary pilot (Learning Unit 1):** before students reach the Chapter 8 review. Unlocks when the whole unit is Mastered; earned by chapter with a perfect run that includes a Tier 4 case. Needs a run mode on the review page, a way to show Tier 4 cases, its own cases, and the trophy.
 - [ ] **Paninis:** switch from per-tier rewards for correct answers to rewards for attempting.
 - [ ] **Rewrite How the Homework Works** in `reader/reader.js` to match, and check that My Data's export still reads the new levels.

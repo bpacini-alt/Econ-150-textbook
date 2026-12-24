@@ -2,12 +2,11 @@
   'use strict';
 
   // The reader chapters on the mastery model, by book and chapter (the reader's data-book and data-chapter).
-  // Each needs its Precise Practice bank loaded on the page. A chapter with a "blueprint" uses that hand-built
-  // Practice Quiz; the others draw one from their bank (drawQuiz). Spiral review questions come from the
-  // earlier chapters listed here for the same book. This file is shared by both textbook repositories.
+  // Each needs its Precise Practice bank loaded on the page; the Practice Quiz is drawn from it (drawQuiz).
+  // This file is shared by both textbook repositories.
   const chapters = {
     'learning:1': {
-      bank: 'edcor-310-ch01', blueprint: 'ETBChapterOneQuiz', frqReward: 'chapter1-reasoning-self-check',
+      bank: 'edcor-310-ch01', frqReward: 'chapter1-reasoning-self-check',
       canvas: {label: 'Week 1 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051504'}
     },
     'learning:2': {
@@ -49,13 +48,14 @@
     'econ:1': {bank: 'econ-150-ch01'}
   };
   const quizLength = 10;
-  const spiralSlots = 3;
-  // Levels and how full each one makes a concept's circle (decided December 10, 2026; see PROJECT-PRIORITIES.md,
-  // "Progress circles, the Mastery Tracker, and how practice counts"). Proficient and Mastered are both full;
-  // Mastered turns the circle blue.
-  const levels = ['Not Started', 'Practiced', 'Familiar', 'Proficient', 'Mastered'];
-  const masteryTones = ['unstarted', 'started', 'familiar', 'practiced', 'mastered'];
-  const fills = [0, 1 / 3, 2 / 3, 1, 1];
+  const quizPass = 9;
+  const streakNeeded = 4;
+  // Levels and how full each one makes a concept's circle (decided December 24, 2026; see PROJECT-PRIORITIES.md,
+  // "The ladder and Legendary: revised"). Proficient and Mastered are both full; Mastered turns the circle blue.
+  // Level 1 is retired (it meant "attempted"). The numbers stay put so saved progress and exports keep working.
+  const levels = ['Not Practiced', 'Not Practiced', 'Practiced', 'Proficient', 'Mastered'];
+  const masteryTones = ['unstarted', 'unstarted', 'started', 'practiced', 'mastered'];
+  const fills = [0, 0, 1 / 2, 1, 1];
   const masteryCap = 100;
   // Mini Paninis are effort points: they never move a circle.
   const paniniForTier = {1: 1, 2: 3, 3: 5};
@@ -83,16 +83,33 @@
   }
 
   function stateFor(state, concept) {
-    return state.concepts[concept] ||= {attempted: false, familiar: false, quiz: false, independent: [], advanced: []};
+    return state.concepts[concept] ||= {tries: 0, streak: {count: 0, tiers: []}, independent: [], advanced: []};
   }
 
-  // What concept practice alone can earn. Only first tries on questions the student hasn't seen count.
-  // Tier 1 can reach Familiar; two first-try successes at Tier 2 or 3 reach Proficient. Practice never
-  // reaches Mastered: only the Practice Quiz does (see checkQuestion).
+  // What practice alone can earn. Practiced: at least two tries and one right answer. Proficient: a streak in
+  // concept practice (see recordStreak). Practice never reaches Mastered: only passing the Practice Quiz does.
   function practiceLevel(evidence) {
-    if (evidence.independent.length >= 2) return 3;
-    if (evidence.familiar) return 2;
-    return evidence.attempted ? 1 : 0;
+    if (evidence.proficient) return 3;
+    return evidence.tries >= 2 && evidence.correct?.length ? 2 : 0;
+  }
+
+  // Proficient takes four right in a row on questions the student hasn't seen, including at least one at
+  // Tier 2 and one at Tier 3 (or whichever of those the concept has). A miss starts the streak over.
+  function recordStreak(evidence, tier, correct, needed) {
+    const streak = evidence.streak ||= {count: 0, tiers: []};
+    if (!correct) {
+      evidence.streak = {count: 0, tiers: []};
+      return;
+    }
+    streak.count++;
+    if (!streak.tiers.includes(tier)) streak.tiers.push(tier);
+    if (streak.count >= streakNeeded && needed.every(t => streak.tiers.includes(t))) evidence.proficient = true;
+  }
+
+  // The rule from December 10 to 24, 2026. Used once, so nobody loses a level they had already earned.
+  function levelBeforeStreaks(evidence) {
+    if (evidence.independent?.length >= 2) return 3;
+    return evidence.familiar ? 2 : 0;
   }
 
   // The rule before December 10, 2026. Used once, so nobody loses a level they had already earned.
@@ -103,19 +120,29 @@
     return evidence.attempted ? 1 : 0;
   }
 
-  // Version 2 (December 10, 2026) stores each concept's level and a Panini count. Earlier progress keeps
-  // the level it had, and its Panini balance carries over.
+  // Version 2 (December 10, 2026) stores each concept's level and a Panini count. Version 3 (December 24,
+  // 2026) moves to the streak rule. Earlier progress keeps the level it had, and its Panini balance carries over.
   function upgrade(saved) {
     saved.concepts ||= {};
     saved.seen ||= [];
     saved.paninis ||= [];
-    if (saved.v === 2) return saved;
     saved.levels ||= {};
-    for (const [number, evidence] of Object.entries(saved.concepts)) {
-      saved.levels[number] = Math.max(saved.levels[number] || 0, legacyLevel({independent: [], advanced: [], ...evidence}));
+    if (saved.v === 3) return saved;
+    if (saved.v !== 2) {
+      for (const [number, evidence] of Object.entries(saved.concepts)) {
+        saved.levels[number] = Math.max(saved.levels[number] || 0, legacyLevel({independent: [], advanced: [], ...evidence}));
+      }
+      saved.energy = (saved.energy || 0) + saved.paninis.length;
     }
-    saved.energy = (saved.energy || 0) + saved.paninis.length;
-    saved.v = 2;
+    for (const [number, evidence] of Object.entries(saved.concepts)) {
+      const level = Math.max(saved.levels[number] || 0, levelBeforeStreaks(evidence));
+      saved.levels[number] = level >= 2 ? level : 0;
+      evidence.independent ||= [];
+      evidence.advanced ||= [];
+      evidence.correct ||= [...evidence.independent];
+      evidence.tries = evidence.correct.length ? 2 : evidence.attempted ? 1 : 0;
+    }
+    saved.v = 3;
     return saved;
   }
 
@@ -129,8 +156,8 @@
      explains. My Data exports it with the progress, so a progress file shows when and how the work was
      done, and import can tell which device practiced a chapter most recently. Each entry is
        [time (ms), chapter, concept, tier, question id, right (1/0), first try (1/0), kind]
-     where kind is "p" chapter practice, "q" Practice Quiz, "s" spiral review (logged under the earlier
-     chapter it reviews), or "f" the written self-check. The oldest entries drop off past LOG_LIMIT. */
+     where kind is "p" chapter practice, "q" Practice Quiz, or "f" the written self-check. ("s", spiral
+     review inside the Practice Quiz, was used until December 24, 2026.) The oldest entries drop off past LOG_LIMIT. */
   const LOG_FIELDS = ['time', 'chapter', 'concept', 'tier', 'question', 'right', 'firstTry', 'kind'];
   const LOG_LIMIT = 6000;
   const logKeyFor = book => `etb:log:${book}:v1`;
@@ -147,7 +174,7 @@
   }
   const frqRewardFor = (book, number) => chapters[`${book}:${number}`]?.frqReward || `${book}-chapter${number}-reasoning-self-check`;
 
-  // Tier 2 and Tier 3 multiple-choice items for a concept: what a drawn Practice Quiz and spiral review use.
+  // Tier 2 and Tier 3 multiple-choice items for a concept: what the Practice Quiz uses.
   function choiceItems(concept, tier) {
     return concept.activities
       .filter(activity => activity.tier === tier && (activity.type || activity.kind) === 'choice')
@@ -155,10 +182,10 @@
       .filter(item => Array.isArray(item.options) && Number.isInteger(item.answer));
   }
 
-  // A Practice Quiz drawn from the chapter's bank: one question per concept (Tier 3 for a concept that is
-  // already Proficient, otherwise Tier 2), then more Tier 3 questions to fill, all mixed together with any
-  // spiral review questions. Questions the student hasn't tried come first.
-  function drawQuiz(bank, tried, shuffle, levelOf, slots) {
+  // The Practice Quiz, drawn from the chapter's bank: all Tier 3, spread evenly so every concept has a
+  // question, then mixed together. (A concept with no Tier 3 choice items uses Tier 2.) Questions the student
+  // hasn't tried come first.
+  function drawQuiz(bank, tried) {
     const used = new Set();
     const questions = [];
     function take(concept, tier) {
@@ -167,35 +194,16 @@
       const item = shuffle(fresh.length ? fresh : pool)[0];
       if (!item) return false;
       used.add(item.id);
-      const number = Number(concept.number);
-      questions.push({title: concept.name, tier, parts: [{...item, concept: number, tier, kind: 'choice'}]});
+      questions.push({title: concept.name, tier, parts: [{...item, concept: Number(concept.number), tier, kind: 'choice'}]});
       return true;
     }
-    for (const concept of shuffle(bank.concepts)) {
-      if (questions.length >= slots) break;
-      if (levelOf(Number(concept.number)) >= 3) take(concept, 3) || take(concept, 2);
-      else take(concept, 2) || take(concept, 3);
-    }
-    for (let pass = 0; questions.length < slots && pass < 6; pass++) {
+    for (let pass = 0; questions.length < quizLength && pass < quizLength; pass++) {
       for (const concept of shuffle(bank.concepts)) {
-        if (questions.length >= slots) break;
+        if (questions.length >= quizLength) break;
         take(concept, 3) || take(concept, 2);
       }
     }
-    return questions;
-  }
-
-  // Load another chapter's bank (for spiral review) from the same folder as this chapter's bank.
-  function loadBank(id, nextTo) {
-    if (window.PP_BANKS?.[id]) return Promise.resolve(window.PP_BANKS[id]);
-    const here = document.querySelector(`script[src*="banks/${nextTo}.js"]`);
-    const src = here ? new URL(`${id}.js`, here.src).href : `/practice/banks/${id}.js`;
-    return new Promise(resolve => {
-      const tag = element('script', '', {src});
-      tag.onload = () => resolve(window.PP_BANKS?.[id] || null);
-      tag.onerror = () => resolve(null);
-      document.head.append(tag);
-    });
+    return shuffle(questions);
   }
 
   function makeMasteryMeter(label, max) {
@@ -220,7 +228,7 @@
     const bankId = config.bank;
     const bank = window.PP_BANKS?.[bankId];
     const concepts = bank?.concepts;
-    if (!concepts?.length || (config.blueprint && !window[config.blueprint])) return null;
+    if (!concepts?.length) return null;
     const storageKey = storageKeyFor(book, number);
     const frqReward = frqRewardFor(book, number);
 
@@ -237,6 +245,8 @@
         }
       }
     }
+    const tiersNeeded = new Map(concepts.map(concept =>
+      [Number(concept.number), [2, 3].filter(tier => concept.activities.some(activity => activity.tier === tier))]));
     const practiceButtons = new Map();
     for (const concept of concepts) {
       const button = list.querySelector(`button[data-practice-concept="${concept.number}"]`);
@@ -254,8 +264,10 @@
     const guide = element('details', '', {class: 'mastery-note'});
     guide.append(element('summary', 'How progress works'),
       element('p', 'Homework is complete when every concept is Proficient or Mastered.'),
-      element('p', 'Only first tries on questions you haven’t seen count. Tier 1 can take a concept to Familiar. Two first-try successes at Tier 2 or 3 make it Proficient.'),
-      element('p', 'A first-try correct answer on the Practice Quiz moves that concept up one level, once per quiz. The quiz is the only way to Mastered.'),
+      element('p', 'A concept is Practiced after at least two tries and one right answer.'),
+      element('p', 'It’s Proficient when you get four new questions right in a row, with at least one from Tier 2 and one from Tier 3. A miss starts the count over. Questions you’ve already seen don’t count either way.'),
+      element('p', 'To reach Mastered, get 9 or 10 out of 10 on the Practice Quiz. Every Proficient concept moves up, except one you missed.'),
+      element('p', 'You never lose a level you’ve earned.'),
       element('p', 'Progress is saved in this browser from practice done in the chapter.'));
     progressSummary.setAttribute('role', 'status');
     const oldWalletCopy = wallet.querySelector('.progress-summary');
@@ -308,7 +320,7 @@
       progressRows.set(concept.number, {meter, cells});
     }
     table.append(element('caption', 'Distinct correct responses by tier'), tableHead, tableBody);
-    const tierNote = element('p', 'Tier 1 practice can take a concept to Familiar (two thirds). Two first-try successes at Tier 2 or 3 make it Proficient (full). The Practice Quiz takes a Proficient concept to Mastered.');
+    const tierNote = element('p', 'Four new questions right in a row, with at least one from Tier 2 and one from Tier 3, make a concept Proficient. Passing the Practice Quiz makes it Mastered.');
     progressDetails.append(progressSummary, quizStanding, table, tierNote, guide);
     panel.append(progressToggle, masteryLabel, chapterMeter.wrapper, progressDetails);
     const placeProgress = () => {
@@ -317,6 +329,16 @@
     };
     addEventListener('hashchange', placeProgress);
     placeProgress();
+
+    // The streak toward Proficient, and which tier it still needs once it's long enough.
+    function streakText(evidence, number) {
+      const {count = 0, tiers = []} = evidence.streak || {};
+      if (!count) return '';
+      const missing = tiersNeeded.get(Number(number)).filter(tier => !tiers.includes(tier));
+      return count >= streakNeeded && missing.length
+        ? `${count} in a row; still needs Tier ${missing.join(' and Tier ')}`
+        : `${count} of ${streakNeeded} in a row`;
+    }
 
     function renderProgress() {
       let chapterMastery = 0;
@@ -335,8 +357,8 @@
         chapterMastery += conceptMastery;
         badge.textContent = levels[score];
         badge.dataset.level = score;
-        correct.textContent = total ? `${total} distinct correct` : '';
-        correct.hidden = !total;
+        correct.textContent = score < 3 ? streakText(evidence, concept.number) : total ? `${total} distinct correct` : '';
+        correct.hidden = !correct.textContent;
         const {meter, cells} = progressRows.get(concept.number);
         updateMasteryMeter(meter, conceptMastery, score);
         cells[0].textContent = levels[score];
@@ -377,25 +399,20 @@
       const fresh = attempt === 1 && !state.seen.includes(unit);
       logAnswer(book, number, concept, tier, unit, correct, fresh, 'p');
       recordResult(evidence, tier, unit, correct, fresh);
+      if (fresh) recordStreak(evidence, tier, correct, tiersNeeded.get(Number(concept)));
       save();
     }
 
     function recordResult(evidence, tier, unit, correct, fresh) {
-      evidence.attempted = true;
-      let credited = false;
-      if (correct) state.energy = (state.energy || 0) + (paniniForTier[tier] || 0);
-      if (correct && fresh) evidence.familiar = true;
+      evidence.tries = (evidence.tries || 0) + 1;
+      evidence.correct ||= [...evidence.independent];
       if (correct) {
-        evidence.correct ||= [...evidence.independent];
-        if (!evidence.correct.includes(unit)) {
-          evidence.correct.push(unit);
-          credited = true;
-        }
+        state.energy = (state.energy || 0) + (paniniForTier[tier] || 0);
+        if (!evidence.correct.includes(unit)) evidence.correct.push(unit);
+        if (fresh && tier >= 2) evidence.independent.push(unit);
+        if (fresh && tier === 3) evidence.advanced.push(unit);
       }
-      if (correct && fresh && tier >= 2) evidence.independent.push(unit);
-      if (correct && tier === 3 && fresh) evidence.advanced.push(unit);
       if (!state.seen.includes(unit)) state.seen.push(unit);
-      return credited;
     }
 
     const quiz = element('section', '', {id: 'chapter-practice-quiz', class: 'panel-block chapter-practice-quiz read-anchor'});
@@ -440,26 +457,19 @@
       showMarkers();
       quizStage.replaceChildren(
         element('p', 'Check each answer for feedback. You can start anywhere and come back to any question using the numbered markers.'),
-        element('p', 'Each concept you get right on the first try moves up one level. Some questions may review earlier chapters; missing one of those moves a Mastered concept back to Proficient.'),
+        element('p', 'Ten Tier 3 questions, mixed across the chapter. Get 9 or 10 right, and every Proficient concept becomes Mastered, except one you missed.'),
+        element('p', 'If you don’t pass, you keep everything you’ve earned. Each new try favors questions you haven’t seen.'),
         start
       );
     }
 
-    let starting = false;
-    async function startQuiz() {
-      if (starting) return;
-      starting = true;
+    function startQuiz() {
       currentState();
-      let review = [];
-      try { review = await spiralQuestions(); } catch { /* No review questions this time. */ }
-      starting = false;
-      const questions = config.blueprint
-        ? [...window[config.blueprint].draw(bank, alreadyTried(), shuffle), ...review]
-        : shuffle([...drawQuiz(bank, alreadyTried(), shuffle, levelOf, quizLength - review.length), ...review]);
+      const questions = drawQuiz(bank, alreadyTried());
       const choices = new Map(questions.flatMap(question => question.parts)
         .filter(part => part.kind === 'choice')
         .map(part => [part.id, shuffle(part.options.map((_, index) => index))]));
-      round = {questions, choices, results: [], answers: [], index: -1, finished: false, raised: new Set()};
+      round = {questions, choices, results: [], answers: [], index: -1, finished: false};
       week.hidden = true;
       renderProgress();
       showQuestion(0);
@@ -545,6 +555,7 @@
             state.energy = (state.energy || 0) + perfectQuizPaninis;
             state.perfectQuizzes = (state.perfectQuizzes || 0) + 1;
           }
+          applyQuiz();
         }
         save();
         showMarkers(index);
@@ -583,139 +594,40 @@
 
     function checkQuestion(question, answers) {
       currentState();
-      const seen = question.review ? question.review.tried : alreadyTried();
+      const seen = alreadyTried();
       const parts = question.parts.map(part => {
         const option = Number(answers.get(part.id));
         return {...part, option, correct: option === part.answer, fresh: !seen(part.id)};
       });
-      if (question.review) {
-        logAnswer(book, question.review.chapter, question.review.concept, parts[0].tier, parts[0].id,
-          parts[0].correct, parts[0].fresh, 's');
-        const change = applyReview(parts[0], question.review);
-        return {parts, correct: parts[0].correct, credited: new Set(), raised: new Map(), review: {...question.review, change}};
-      }
-      const credited = new Set();
-      const raised = new Map();
-      const before = new Map(parts.map(part => [part.concept, levelOf(part.concept)]));
       for (const {concept, tier, id, correct, fresh} of parts) {
         logAnswer(book, number, concept, tier, id, correct, fresh, 'q');
-        const evidence = stateFor(state, concept);
-        if (recordResult(evidence, tier, id, correct, fresh)) credited.add(concept);
-        if (tier === 2 && correct && fresh) evidence.application = true;
+        recordResult(stateFor(state, concept), tier, id, correct, fresh);
       }
-      if (question.tier === 1 && parts.every(part => part.correct && part.fresh)) {
-        stateFor(state, parts[0].concept).foundation = true;
-      }
-      // The quiz moves a concept up one level for a first-try correct answer, once per quiz. Tier 1 parts
-      // can raise a concept only as far as Familiar; Tier 2 and 3 can take a Proficient concept to Mastered.
-      for (const {concept, tier, correct, fresh} of parts) {
-        if (!correct || !fresh || round.raised.has(concept)) continue;
-        const target = Math.min(tier >= 2 ? 4 : 2, before.get(concept) + 1);
-        if (target <= levelOf(concept)) continue;
-        state.levels[concept] = target;
-        round.raised.add(concept);
-        raised.set(concept, target);
-      }
-      return {parts, correct: parts.every(part => part.correct), credited, raised};
+      return {parts, correct: parts.every(part => part.correct)};
     }
 
-    /* Spiral review: up to three questions from earlier chapters on the mastery model, from concepts the
-       student already has at Proficient or better, longest-unreviewed first, using questions they haven't
-       tried. A first-try right answer moves that concept up one level (once per quiz); a miss moves a
-       Mastered concept back to Proficient. Nothing else in practice lowers a level. The result is saved in
-       that chapter's own progress, and its Mastery Tracker summary is updated. */
-    async function spiralQuestions() {
-      const earlier = Object.entries(chapters)
-        .filter(([id]) => id.startsWith(book + ':') && Number(id.split(':')[1]) < Number(number))
-        .map(([id, chapterConfig]) => ({chapter: id.split(':')[1], config: chapterConfig}));
-      const candidates = [];
-      for (const {chapter: earlierNumber, config: earlierConfig} of earlier) {
-        const key = storageKeyFor(book, earlierNumber);
-        const saved = read(key);
-        if (!saved) continue;
-        upgrade(saved);
-        const numbers = new Set([...Object.keys(saved.concepts), ...Object.keys(saved.levels || {})]);
-        for (const concept of numbers) {
-          if (levelIn(saved, concept) < 3) continue;
-          candidates.push({chapter: earlierNumber, config: earlierConfig, key, concept: Number(concept), reviewed: saved.reviewed?.[concept] || ''});
-        }
+    // Passing the quiz (9 or 10 of 10) moves every Proficient concept to Mastered, except one the student
+    // missed. Nothing in the quiz lowers a level.
+    function applyQuiz() {
+      const {results} = round;
+      const right = results.filter(result => result.correct).length;
+      const missed = new Set(results.filter(result => !result.correct).flatMap(result => result.parts.map(part => part.concept)));
+      const asked = new Set(results.flatMap(result => result.parts.map(part => part.concept)));
+      round.passed = right >= quizPass;
+      round.mastered = [];
+      if (!round.passed) return;
+      state.quizzesPassed = (state.quizzesPassed || 0) + 1;
+      for (const concept of concepts) {
+        const id = Number(concept.number);
+        if (!asked.has(id) || missed.has(id) || levelOf(id) !== 3) continue;
+        state.levels[id] = 4;
+        round.mastered.push(concept.name);
       }
-      const picks = shuffle(candidates).sort((a, b) => a.reviewed.localeCompare(b.reviewed)).slice(0, spiralSlots);
-      const questions = [];
-      for (const pick of picks) {
-        const earlierBank = await loadBank(pick.config.bank, bankId);
-        const concept = earlierBank?.concepts.find(c => Number(c.number) === pick.concept);
-        if (!concept) continue;
-        const saved = upgrade(read(pick.key) || {});
-        const attempts = read(`pp:${pick.config.bank}:${earlierBank.storage_version || 1}`)?.attempts || {};
-        const tried = id => saved.seen.includes(id) || attempts[id] > 0;
-        const pool = [...choiceItems(concept, 3), ...choiceItems(concept, 2)];
-        const fresh = pool.filter(item => !tried(item.id));
-        const item = shuffle(fresh.length ? fresh : pool)[0];
-        if (!item) continue;
-        const tier = choiceItems(concept, 3).includes(item) ? 3 : 2;
-        questions.push({
-          title: `Review from Chapter ${pick.chapter}: ${concept.name}`, tier,
-          review: {chapter: pick.chapter, concept: pick.concept, name: concept.name, key: pick.key, bank: earlierBank, config: pick.config, tried},
-          parts: [{...item, concept: pick.concept, tier, kind: 'choice'}]
-        });
-      }
-      return questions;
-    }
-
-    function applyReview(part, review) {
-      const saved = upgrade(read(review.key) || {});
-      const evidence = stateFor(saved, review.concept);
-      const before = levelIn(saved, review.concept);
-      evidence.attempted = true;
-      if (part.correct && part.fresh) evidence.familiar = true;
-      if (part.correct && part.fresh && part.tier >= 2) evidence.independent.push(part.id);
-      if (!saved.seen.includes(part.id)) saved.seen.push(part.id);
-      saved.reviewed ||= {};
-      saved.reviewed[review.concept] = new Date().toISOString();
-      let change = null;
-      const raisedKey = `${review.chapter}:${review.concept}`;
-      if (part.correct && part.fresh && !round.raised.has(raisedKey) && before < 4) {
-        saved.levels[review.concept] = before + 1;
-        round.raised.add(raisedKey);
-        change = before + 1;
-      } else if (!part.correct && before === 4) {
-        saved.levels[review.concept] = 3;
-        change = 3;
-      }
-      // Mini Paninis go to this chapter, where the work was done.
-      if (part.correct) state.energy = (state.energy || 0) + (paniniForTier[part.tier] || 0);
-      try { localStorage.setItem(review.key, JSON.stringify(saved)); } catch { /* Progress stays in this page. */ }
-      // Keep that chapter's Mastery Tracker summary current.
-      const summaryKey = `etb:summary:${book}:${review.chapter}`;
-      const summary = read(summaryKey);
-      if (summary?.practice) {
-        const list = review.bank.concepts.map(concept => levelIn(saved, Number(concept.number)));
-        const all4 = list.every(level => level === 4);
-        summary.practice.share = Number((list.reduce((sum, level) => sum + fills[level], 0) / list.length).toFixed(3));
-        summary.practice.tone = ['none', 'started', 'familiar', 'proficient', 'mastered'][all4 ? 4 : Math.min(3, Math.max(...list))];
-        summary.practice.done = list.every(level => level >= 3);
-        summary.practice.mastered = all4 && saved.paninis.includes(frqRewardFor(book, review.chapter));
-        summary.practice.label = `${list.filter(level => level >= 3).length} of ${list.length} concepts proficient`;
-        try { localStorage.setItem(summaryKey, JSON.stringify(summary)); } catch { /* Progress stays in this page. */ }
-      }
-      return change;
     }
 
     function questionFeedback(result) {
       const feedback = element('div', '', {class: 'chapter-quiz-feedback', role: 'status', tabindex: '-1', 'data-result': result.correct ? 'correct' : 'missed'});
       feedback.append(element('strong', result.correct ? 'Correct.' : 'Review the parts you missed.'));
-      const moved = concepts.filter(concept => result.raised?.has(concept.number))
-        .map(concept => `${concept.name} is now ${levels[result.raised.get(concept.number)]}`);
-      if (moved.length) feedback.append(element('p', `Moved up: ${moved.join('; ')}.`));
-      const review = result.review;
-      if (review?.change && result.correct) {
-        feedback.append(element('p', `Review: ${review.name} (Chapter ${review.chapter}) is now ${levels[review.change]}.`));
-      } else if (review?.change === 3) {
-        feedback.append(element('p', `Review: ${review.name} (Chapter ${review.chapter}) moved back to Proficient. A first-try right answer on a later quiz brings it back to Mastered.`));
-      } else if (review) {
-        feedback.append(element('p', `Review from Chapter ${review.chapter}: ${review.name}.`));
-      }
       const notes = element('ul');
       for (const {prompt, options, answer, why, correct, kind} of result.parts) {
         if (correct) continue;
@@ -744,10 +656,15 @@
       showFrq();
       showMarkers();
       const heading = element('h3', `${correctCount} of ${questions.length} correct`, {tabindex: '-1'});
-      quizStage.replaceChildren(heading, element('p', progressSummary.textContent));
+      const outcome = round.passed ? 'You passed.' : `You need ${quizPass} of ${questions.length} to pass. You keep everything you’ve earned, so try again when you’re ready.`;
+      quizStage.replaceChildren(heading, element('p', outcome));
+      if (round.mastered.length) quizStage.append(element('p', `Now Mastered: ${round.mastered.join('; ')}.`));
+      const notYet = concepts.filter(concept => levelOf(concept.number) < 3);
+      if (round.passed && notYet.length) quizStage.append(element('p', 'Concepts that aren’t Proficient yet don’t move up. Finish their practice, then take the quiz again.'));
+      quizStage.append(element('p', progressSummary.textContent));
       if (frq) quizStage.append(element('p', 'Next, try the draft free-response question below.'));
       if (results.some(result => result.parts.some(part => !part.fresh))) {
-        quizStage.append(element('p', 'This round included review questions. Fresh answers can add new proficiency evidence.'));
+        quizStage.append(element('p', 'Some of these were questions you’ve seen before.'));
       }
       const next = element('ul', '', {class: 'practice-list'});
       for (const concept of concepts) {
