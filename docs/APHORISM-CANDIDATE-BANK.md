@@ -15,7 +15,7 @@ Benjamin approved seven lines, published in [Learning #407](https://github.com/b
 | Learning 9 | “Every child needs at least one adult who is irrationally crazy about him or her.” | Labeled a paraphrase of Urie Bronfenbrenner. Concept 4. |
 | Learning 10 | “Patience stoutly resists pulling up the daisies to see how the roots are doing.” | Neal A. Maxwell, [“Patience,”](https://speeches.byu.edu/talks/neal-a-maxwell/patience/) BYU devotional, November 27, 1979. The image is older than he is. Concept 1. |
 | Learning 10 | “‘That’s normal for his age’ is an explanation. You still need a plan.” | Mayleigh's draft. End of Concept 5. |
-| Learning 12 | “Children aren’t very good at listening to their elders, but ‘they have never failed to imitate them.’” | James Baldwin, [“Fifth Avenue, Uptown”](https://wist.info/baldwin-james/1232) (1960), first half paraphrased. Benjamin approved Baldwin's full sentence instead; still to be placed. Observational Learning. |
+| Learning 12 | “Children have never been very good at listening to their elders, but they have never failed to imitate them.” | James Baldwin, [“Fifth Avenue, Uptown”](https://wist.info/baldwin-james/1232) (1960). Observational Learning. |
 | Learning 12 | “What the child can do in cooperation today he can do alone tomorrow.” | Lev Vygotsky, *Thought and Language* (1962), p. 104. Zone of Proximal Development. |
 | Learning 13 | “Morality is caught more than taught.” | Common saying, with Thomas Lickona, *Educating for Character* (1991), p. 51, underneath. Concept 5. |
 | Learning 13 | “We become just by doing just acts.” | Aristotle, *Nicomachean Ethics*, Book II, ch. 1 (Ross). Concept 5. |
