@@ -25,7 +25,7 @@
 
 | Chapter | Published cards | Current target status | Live lines |
 | --- | ---: | ---: | --- |
-| EDCOR 3 | 2 | Target met | “Certainty is a feeling. Evidence is a test.”; Box, “All models are wrong, but some are useful.” |
+| EDCOR 3 | 3 | Target met | Box, “All models are wrong, but some are useful.”; Dennett, “There is no such thing as philosophy-free science…”; “Yes, it works. What does it work for?” (adapted from Biesta). “Certainty is a feeling. Evidence is a test.” was cut (Benjamin, December 24, 2026; Learning #412). |
 | EDCOR 4 | 2 | Target met | “Under what conditions will this work?”; “Judge outcomes, not intentions.” |
 | EDCOR 5 | 2 | Target met | Cohen’s title, “The Earth Is Round (p < .05).”; “One significant result is a reason to run the study again.” |
 | EDCOR 6 | 2 | Target met | “Real is not the same as important.”; “Extraordinary claims require extraordinary evidence.” |
