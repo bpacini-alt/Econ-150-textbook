@@ -205,7 +205,41 @@ Benjamin worked through a clickable mockup of the progress design with Claude on
 
 **When this is built,** rewrite the How the Homework Works guide in `reader/reader.js` to match, and update the Learning Chapter 1 line under "What the guide tells students counts right now."
 
+#### The ladder and Legendary: revised (decided December 24, 2026)
+
+Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. Not built yet.
+
+| Level | How a student earns it |
+|---|---|
+| Not Practiced | Nothing right yet |
+| **Practiced** (replaces Familiar) | At least a couple of attempts, with at least one right answer |
+| **Proficient** (finished) | Concept practice. The exact rule is still open (below) |
+| **Mastered** | The end-of-chapter quiz only: 9 or 10 of 10, all Tier 3. A pass masters every Proficient concept in the chapter except one the student missed |
+| **Legendary** | The unit review only, by chapter, with a perfect run that includes a Tier 4 case |
+
+**Decided**
+
+- **Legendary belongs to a chapter,** not a concept.
+- **It's an unlock.** Legendary runs open once everything in the unit is Mastered. Once open, they stay open.
+- **Medals are permanent.** Nothing takes back Legendary. (Claude's reading: Mastered doesn't drop either, now that spiral questions leave the chapter quiz. This replaces "Moving down" below.)
+- **Spiral review lives in the unit reviews,** after Chapters 8, 14, 20, and 26, not in the chapter quiz. Each review is comprehensive, so later ones include some questions from earlier units.
+- **Tier 4 is scored by computer.** It's the five-step case described in [practice-engines #275](https://github.com/bpacini-alt/practice-engines/pull/275) (`canvas-banks/TIER-4.md`). Benjamin is still working on Tier 5 (written responses), which may or may not join Legendary later.
+
+**Still open**
+
+- **Proficient:** leaning toward four in a row on new questions, with at least one Tier 2 and one Tier 3. Benjamin isn't sure yet. Until he decides, the December 19 rule (4 of 4 on a level-up set) stands.
+- **What a perfect run means with a Tier 4 case in it.** Claude's suggestion: nine Tier 3 questions plus one Tier 4 case from the chapter being earned. The first three cases have 14 to 22 separate judgments each, so decide whether the case needs full marks or, say, 9 of its 10 points.
+- **Case supply.** The Tier 4 plan starts with three cases per chapter (24 for a Unit 1 of eight chapters), and a case can't share a scenario with chapter practice. Legendary runs need their own cases, separate from any used in Canvas.
+
+**Build order**
+
+1. The new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
+2. A Legendary pilot on Learning Unit 1. Its review page (`/unit-1-review`) already mixes Chapters 1–8 but isn't connected to the mastery circles. It needs a Legendary run mode, that connection, the unlock, a way to show Tier 4 cases, and the trophy.
+3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
+
 #### End-of-chapter quizzing and the finish line (decided December 19, 2026)
+
+**Partly replaced December 24, 2026:** see "The ladder and Legendary: revised" above for the current levels, Mastered, Legendary, and spiral review.
 
 Benjamin and Claude worked through how the book's practice, the end-of-chapter quiz, and the Canvas quizzes fit together. **Decided.** This revises items 5, 8, 9, and 10 of "How practice counts" above. Not built yet; build it for Winter 2027 in both books' reader chapters (`reader/chapter-mastery.js` and the How the Homework Works guide in `reader/reader.js`).
 
@@ -248,7 +282,7 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 
 **Still open**
 
-- **Spiral review.** Agreed it's needed, but not where it lives. Claude's suggestion, not decided: interleaving in the end-of-chapter quiz; spacing in the Canvas weekly quiz and Top Hat, where retention is actually measured.
+- **Spiral review.** Settled December 24: it lives in the unit reviews (see the section above).
 - **FRQs and essays.** Their role and how they're scored. They don't count toward finished until there's a real way to score them.
 - **Building it** is on the Winter 2027 punchlist (Econ 150 repository, `docs/WINTER-2027-PUNCHLIST.md`). The other open items below are a high priority (next section).
 - **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter: students upload their sealed My Data progress file to a weekly Canvas assignment, and Benjamin or a TA checks a class's files at benjaminpacini.com/check/.
@@ -258,9 +292,9 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 
 These don't block the Winter 2027 build (on the Winter 2027 punchlist), but they shape everything after it:
 
-- **Spiral review:** where it lives. Claude's suggestion, not decided: interleaving in the end-of-chapter quiz; spacing in the Canvas weekly quiz and Top Hat.
+- **Spiral review:** settled December 24. It lives in the unit reviews.
 - **FRQs and essays:** their role, how they're scored, and whether the book's FRQ is practice for the graded essays.
-- **Legendary:** what it requires (candidates: the oral exam, the naivebot, FRQs and essays; see "Rich assessments" below).
+- **Legendary:** mostly settled December 24 (see "The ladder and Legendary: revised"). Still open: how a Tier 4 case is scored in a perfect run.
 - **Names:** one name per job, once each piece has one ("readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz today).
 
 #### Idea worth developing soon — Rich assessments: an oral exam and a teachable agent (recorded December 19, 2026; considering for Winter 2027)
