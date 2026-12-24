@@ -1195,7 +1195,9 @@
     const ready = snap.concepts.filter(concept => concept.level >= 3).length;
     const allMastered = snap.concepts.every(concept => concept.level === 4);
     const top = allMastered ? 4 : Math.min(3, Math.max(0, ...snap.concepts.map(concept => concept.level)));
-    const statusText = snap.mastered ? 'Chapter mastered'
+    const legendary = Boolean(read(`etb:legendary:${script?.dataset.book}:${chapterNumber}`, null)?.earned);
+    const statusText = legendary ? 'This chapter is Legendary'
+      : snap.mastered ? 'Chapter mastered'
       : allMastered ? 'Every concept Mastered · finish the free-response self-check'
       : snap.homeworkComplete ? 'Homework complete · pass the Practice Quiz to reach Mastered'
       : `Homework in progress · ${ready} of ${snap.concepts.length} concepts proficient`;
@@ -1206,8 +1208,10 @@
     if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
     else if (!allMastered && quiz) next = {label: 'Next up: the Practice Quiz →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
     else if (snap.frq && !snap.frqDone && frq) next = {label: 'Next up: the free-response self-check →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
+    // A chapter whose unit has Legendary runs (see legendary/etb-legendary.js) points there once it's mastered.
+    else if (!legendary && script?.dataset.book === 'learning' && Number(chapterNumber) <= 8) next = {label: 'Next up: go for Legendary →', go: () => { location.href = '/unit-1-review#legendary'; }};
     return {
-      mode: 'mastery', share: total / count, tone: levelTones[top], status: statusText,
+      mode: 'mastery', share: legendary ? 1 : total / count, tone: legendary ? 'legendary' : levelTones[top], status: statusText,
       done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
       label: `${ready} of ${snap.concepts.length} concepts proficient`, key: true,
       // For the Mastery Tracker summary, so a My Data export can list each concept's level.
@@ -1342,7 +1346,7 @@
     if (guideMode !== practice.mode) {
       guideMode = practice.mode;
       key.innerHTML = practice.mode === 'mastery'
-        ? ['none|Not Practiced', 'started|Practiced', 'proficient|Proficient', 'mastered|Mastered'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
+        ? ['none|Not Practiced', 'started|Practiced', 'proficient|Proficient', 'mastered|Mastered', 'legendary|Legendary chapter'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
         : ['none|Not started', 'started|In progress', 'proficient|Suggested practice done'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('');
       writeGuides(practice.mode === 'mastery' ? 'mastery' : practice.mode === 'readiness' ? 'readiness' : null, practice.need);
     }

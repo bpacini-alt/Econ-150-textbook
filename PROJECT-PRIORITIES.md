@@ -207,7 +207,7 @@ Benjamin worked through a clickable mockup of the progress design with Claude on
 
 #### The ladder and Legendary: revised (decided December 24, 2026)
 
-Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. **Step 1 of the build order (the level rules) was built December 24 in matching pull requests;** the Legendary pilot is next.
+Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. **Step 1 of the build order (the level rules) was built December 24 in matching pull requests;** the Legendary pilot (step 2) followed the same day.
 
 | Level | How a student earns it |
 |---|---|
@@ -228,13 +228,19 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 **Still open**
 
 - **Proficient:** leaning toward four in a row on new questions, with at least one Tier 2 and one Tier 3. Built that way December 24, after Benjamin said to go ahead with the plan; he can still change it. The rule is in one place (`recordStreak` in `reader/chapter-mastery.js`). Only first tries on unseen questions count, and a miss starts the streak over.
-- **What a perfect run means with a Tier 4 case in it.** Claude's suggestion: nine Tier 3 questions plus one Tier 4 case from the chapter being earned. The first three cases have 14 to 22 separate judgments each, so decide whether the case needs full marks or, say, 9 of its 10 points.
-- **Case supply.** The Tier 4 plan starts with three cases per chapter (24 for a Unit 1 of eight chapters), and a case can't share a scenario with chapter practice. Legendary runs need their own cases, separate from any used in Canvas.
+- **Case supply.** The pilot has one Legendary case per chapter in Learning Unit 1 (eight), so a student who misses the case sees the same one again. The goal is three per chapter. Claude wrote and checked these eight; nobody has reviewed them independently.
+
+**How a run works (built December 24 for the pilot)**
+
+- Nine Tier 3 questions, at least one from every chapter in the unit, then one Tier 4 case from the chapter being earned.
+- The nine must be perfect. The run ends at the first miss and explains the answer.
+- The case needs 9 of its 10 points.
+- Legendary cases are the book's own (`items/edcor-310/legendary/` in practice-engines, IDs starting `LG-`). **The book is public, so never use them in Canvas, and never put a Canvas case in the book.**
 
 **Build order**
 
 1. **Built December 24:** the new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
-2. A Legendary pilot on Learning Unit 1. Its review page (`/unit-1-review`) already mixes Chapters 1–8 but isn't connected to the mastery circles. It needs a Legendary run mode, that connection, the unlock, a way to show Tier 4 cases, and the trophy.
+2. **Built December 24, waiting for Benjamin to try it:** the Legendary pilot on Learning Unit 1, at the bottom of `/unit-1-review` (`legendary/` in the Learning repository). Add `?try=1` to the address to open every run without the unlock and save nothing.
 3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
 
 #### End-of-chapter quizzing and the finish line (decided December 19, 2026)
@@ -294,7 +300,7 @@ These don't block the Winter 2027 build (on the Winter 2027 punchlist), but they
 
 - **Spiral review:** settled December 24. It lives in the unit reviews.
 - **FRQs and essays:** their role, how they're scored, and whether the book's FRQ is practice for the graded essays.
-- **Legendary:** mostly settled December 24 (see "The ladder and Legendary: revised"). Still open: how a Tier 4 case is scored in a perfect run.
+- **Legendary:** mostly settled December 24 (see "The ladder and Legendary: revised"). Still open: more cases, and whether written work joins in.
 - **Names:** one name per job, once each piece has one ("readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz today).
 
 #### Idea worth developing soon — Rich assessments: an oral exam and a teachable agent (recorded December 19, 2026; considering for Winter 2027)

@@ -254,12 +254,14 @@
   const key = "econ";
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
-  const tones = {none: 'transparent', started: '#c09a55', familiar: '#5fa97c', proficient: '#2a7a4f', mastered: '#2c6188', reading: '#3d4f60'};
+  const tones = {none: 'transparent', started: '#c09a55', familiar: '#5fa97c', proficient: '#2a7a4f', mastered: '#2c6188', legendary: '#b8860b', reading: '#3d4f60'};
   function ring(size, stroke, share, tone, done) {
     const r = (size - stroke) / 2, c = 2 * Math.PI * r, h = size / 2, s = size / 40;
     if (done) return `<svg class="tk-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${h - 1}" fill="${tones[tone]}"/><path d="M${13.5 * s} ${20.5 * s}l${4.2 * s} ${4 * s}L${26.5 * s} ${15.5 * s}" fill="none" stroke="#fff" stroke-width="${Math.max(2, 2.6 * s)}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     return `<svg class="tk-ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="#e3e0d8" stroke-width="${stroke}"/><circle cx="${h}" cy="${h}" r="${r}" fill="none" stroke="${tones[tone] || tones.none}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - Math.min(1, share || 0))).toFixed(2)}" transform="rotate(-90 ${h} ${h})"/></svg>`;
   }
+  // A Legendary chapter: a gold circle with a trophy (medals come from the unit review pages).
+  const trophy = `<svg class="tk-ring" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="${tones.legendary}"/><g transform="translate(8 8)" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5.5H4.2c0 3 1.2 4.6 3.4 5M17 5.5h2.8c0 3-1.2 4.6-3.4 5M12 14v3M8.5 20h7"/></g></svg>`;
   const rows = [...document.querySelectorAll('.tk-table tbody tr')];
   function paint() {
     let practiceSum = 0, readSum = 0, complete = 0, started = 0, readCount = 0, marked = 0, active = 0, latest = null;
@@ -296,7 +298,9 @@
       practiceSum += pShare;
       if (p?.done) complete++;
       else if (pShare > 0) started++;
-      if (!p || p.mode === 'none' || p.mode === 'loading') {
+      if (read(`etb:legendary:${key}:${n}`)?.earned) {
+        pracCell.innerHTML = `<span class="tk-p">${trophy}<span>Legendary</span></span>`;
+      } else if (!p || p.mode === 'none' || p.mode === 'loading') {
         pracCell.innerHTML = `<span class="tk-none">${p?.mode === 'none' ? 'No practice yet' : 'Not started'}</span>`;
       } else {
         const text = p.mastered ? 'Chapter mastered' : p.done ? (p.mode === 'mastery' ? 'Homework complete' : 'Readiness check passed') : `${Math.floor(100 * pShare)}%`;

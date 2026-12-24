@@ -594,13 +594,14 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 :root.reader-enabled .outline li a { transition: background .2s, color .2s; }
 
 /* ── Progress circles, hover card, and drawer (December 10, 2026) ─────
-   Level colors: Practiced sand, Familiar medium green, Proficient deep green, Mastered blue.
+   Level colors: Practiced sand, Proficient deep green, Mastered blue, Legendary chapter gold.
    Reading circles are dark slate, so blue only ever means Mastered. */
 :root.reader-enabled {
   --tone-started: #c09a55;
   --tone-familiar: #5fa97c;
   --tone-proficient: #2a7a4f;
   --tone-mastered: #2c6188;
+  --tone-legendary: #b8860b;
   --tone-reading: #3d4f60;
 }
 :root.reader-enabled[data-theme="night"] {
@@ -608,6 +609,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
   --tone-familiar: #9fd8b3;
   --tone-proficient: #6cc792;
   --tone-mastered: #8ec9ef;
+  --tone-legendary: #f0c04f;
   --tone-reading: #c9d6e2;
 }
 .pring { display: block; flex: none; overflow: visible; }
@@ -623,6 +625,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 .pring[data-tone="familiar"] { --tone: var(--tone-familiar); }
 .pring[data-tone="proficient"] { --tone: var(--tone-proficient); }
 .pring[data-tone="mastered"] { --tone: var(--tone-mastered); }
+.pring[data-tone="legendary"] { --tone: var(--tone-legendary); }
 .pring[data-tone="reading"] { --tone: var(--tone-reading); }
 
 #progress-toggle { gap: .4rem; }
@@ -776,6 +779,7 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 .reader-sheet .ring-key [data-tone="familiar"] { --dot: var(--tone-familiar); }
 .reader-sheet .ring-key [data-tone="proficient"] { --dot: var(--tone-proficient); }
 .reader-sheet .ring-key [data-tone="mastered"] { --dot: var(--tone-mastered); }
+.reader-sheet .ring-key [data-tone="legendary"] { --dot: var(--tone-legendary); }
 .reader-sheet .mark-chapter {
   display: block;
   width: 100%;
