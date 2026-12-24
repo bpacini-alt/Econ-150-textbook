@@ -1,6 +1,6 @@
 # Aphorism Coverage Tracker — Econ 150 and EDCOR 310
 
-**Last full-book count:** November 18, 2026; **Chapters 20–26 refreshed:** November 27, 2026; **EDCOR 3–15 refreshed:** December 19, 2026  
+**Last full-book count:** November 18, 2026; **Chapters 20–26 refreshed:** November 27, 2026; **EDCOR 3–15 refreshed:** December 24, 2026  
 **Scope:** The 52 numbered chapters: Econ 150 Chapters 1–26 and EDCOR 310 Chapters 1–26.  
 **Decision record:** The [cross-book candidate bank](APHORISM-CANDIDATE-BANK.md) keeps wording, source, and chapter-placement decisions. This file tracks per-chapter coverage and review status.
 
@@ -31,15 +31,15 @@
 | EDCOR 6 | 2 | Target met | “Real is not the same as important.”; “Extraordinary claims require extraordinary evidence.” |
 | EDCOR 7 | 3 | At occasional maximum of 3 | “Relief today can reinforce tomorrow’s avoidance.”; “Not a therapist, not a bystander.”; “Nets are greater than poles.” (this card has no explanation line under it) |
 | EDCOR 8 | 2 | Target met | “Very little that is positive is solitary.”; “The happiness we make is as real as the happiness we hoped for.” |
-| EDCOR 9 | 1 | Meets target | “A secure base lets children venture out knowing they’ll be welcomed back.” (Ridley’s “Nature via Nurture” is not placed.) |
-| EDCOR 10 | 0 | Below target | No card. Brainstorm top pick: Vygotsky on collaboration today, independence tomorrow. |
+| EDCOR 9 | 2 (second added December 24, Learning #407) | Target met | “A secure base lets children venture out knowing they’ll be welcomed back.”; “Every child needs at least one adult who is irrationally crazy about him or her.” (paraphrase of Bronfenbrenner). (Ridley’s “Nature via Nurture” is not placed.) |
+| EDCOR 10 | 2 (December 24, Learning #407 and #415) | Target met | Maxwell, “Patience stoutly resists pulling up the daisies to see how the roots are doing.”; “‘That’s normal for his age’ is an explanation. You still need a plan.” |
 | EDCOR 11 | 3 | At occasional maximum of 3 | Unchanged: “We build our understanding.”; associative brain; red carpet. |
-| EDCOR 12 | 1 | Meets target | Unchanged: “Students learn more than what we teach; they learn what we model.” |
-| EDCOR 13 | 0 | Below target | No card. Brainstorm top picks: Erikson on freedom to choose; Haidt, “Morality binds and blinds.” |
+| EDCOR 12 | 3 (two added December 24, Learning #407) | At occasional maximum of 3 | “Students learn more than what we teach; they learn what we model.”; Baldwin on children, elders and imitation (first half paraphrased; Benjamin approved his full sentence, still to be placed); Vygotsky, “What the child can do in cooperation today he can do alone tomorrow.” |
+| EDCOR 13 | 2 (December 24, Learning #407 and #415) | Target met | “Morality is caught more than taught.” (Lickona underneath); Aristotle, “We become just by doing just acts.” |
 | EDCOR 14 | 1 | Meets target | “Commitment brings structure and joy, but you’re still allowed a second date before you get engaged.” |
 | EDCOR 15 | 1 | Meets target | “In some personality tests, everyone gets the same result. You’re unique, like everyone else.” The ledger’s “Feeling seen is not the same as being measured” is **not** on the page. |
 
-**Still open in this range:** EDCOR 10 and 13 have no card. Every other chapter is within the 1–3 range.
+**Updated December 24, 2026:** seven cards went live in Chapters 9, 10, 12 and 13 ([Learning #407](https://github.com/bpacini-alt/edcor-310-textbook/pull/407), three revised in [#415](https://github.com/bpacini-alt/edcor-310-textbook/pull/415)). **No chapter in this range is open.** Every Learning chapter now has one to three live cards, 59 in all (counted from `etb-live/` after #415).
 
 **Collisions with the brainstorm:** Box’s “all models are wrong” is already live in Ch. 3, so his Ch. 6 variant would repeat it. Cohen’s paper title is already a Ch. 5 card, so his Ch. 5 and Ch. 6 lines should be checked for fit beside it. Haidt is already a card in Ch. 2.
 

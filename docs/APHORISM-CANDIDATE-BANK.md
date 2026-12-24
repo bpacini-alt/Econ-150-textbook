@@ -6,6 +6,20 @@
 
 **Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
 
+## Learning 9, 10, 12 and 13 approvals — December 24, 2026
+
+Benjamin approved seven lines, published in [Learning #407](https://github.com/bpacini-alt/edcor-310-textbook/pull/407). [Learning #415](https://github.com/bpacini-alt/edcor-310-textbook/pull/415) revised the Maxwell, Vygotsky and Aristotle cards. Full source notes are in the Learning repo's [`docs/APHORISM-BANK.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/APHORISM-BANK.md).
+
+| Chapter | Wording | Source and placement |
+| --- | --- | --- |
+| Learning 9 | “Every child needs at least one adult who is irrationally crazy about him or her.” | Labeled a paraphrase of Urie Bronfenbrenner. Concept 4. |
+| Learning 10 | “Patience stoutly resists pulling up the daisies to see how the roots are doing.” | Neal A. Maxwell, [“Patience,”](https://speeches.byu.edu/talks/neal-a-maxwell/patience/) BYU devotional, November 27, 1979. The image is older than he is. Concept 1. |
+| Learning 10 | “‘That’s normal for his age’ is an explanation. You still need a plan.” | Mayleigh's draft. End of Concept 5. |
+| Learning 12 | “Children aren’t very good at listening to their elders, but ‘they have never failed to imitate them.’” | James Baldwin, [“Fifth Avenue, Uptown”](https://wist.info/baldwin-james/1232) (1960), first half paraphrased. Benjamin approved Baldwin's full sentence instead; still to be placed. Observational Learning. |
+| Learning 12 | “What the child can do in cooperation today he can do alone tomorrow.” | Lev Vygotsky, *Thought and Language* (1962), p. 104. Zone of Proximal Development. |
+| Learning 13 | “Morality is caught more than taught.” | Common saying, with Thomas Lickona, *Educating for Character* (1991), p. 51, underneath. Concept 5. |
+| Learning 13 | “We become just by doing just acts.” | Aristotle, *Nicomachean Ethics*, Book II, ch. 1 (Ross). Concept 5. |
+
 ## Econ 1 and 8 approvals; Econ 2 deferred — December 19, 2026
 
 Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356); Benjamin checked the preview and approved it, and it merged December 19.
