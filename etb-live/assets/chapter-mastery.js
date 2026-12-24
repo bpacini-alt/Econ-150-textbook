@@ -44,6 +44,8 @@
       bank: 'edcor-310-ch08',
       canvas: {label: 'Week 4 Quiz in Canvas', href: 'https://byui.instructure.com/courses/423438/modules/items/45051594'}
     },
+    'learning:9': {bank: 'edcor-310-ch09'},
+    'learning:10': {bank: 'edcor-310-ch10'},
     'econ:0': {bank: 'econ-150-ch00'},
     'econ:1': {bank: 'econ-150-ch01'}
   };
@@ -183,7 +185,7 @@
   }
 
   // The Practice Quiz, drawn from the chapter's bank: all Tier 3, spread evenly so every concept has a
-  // question, then mixed together. (A concept with no Tier 3 choice items uses Tier 2.) Questions the student
+  // question, then mixed together. The concept isn't named until the answer is checked, since naming it is a hint. (A concept with no Tier 3 choice items uses Tier 2.) Questions the student
   // hasn't tried come first.
   function drawQuiz(bank, tried) {
     const used = new Set();
@@ -194,7 +196,7 @@
       const item = shuffle(fresh.length ? fresh : pool)[0];
       if (!item) return false;
       used.add(item.id);
-      questions.push({title: concept.name, tier, parts: [{...item, concept: Number(concept.number), tier, kind: 'choice'}]});
+      questions.push({tier, parts: [{...item, concept: Number(concept.number), tier, kind: 'choice'}]});
       return true;
     }
     for (let pass = 0; questions.length < quizLength && pass < quizLength; pass++) {
@@ -507,7 +509,6 @@
       const position = element('p', `Question ${index + 1} of ${round.questions.length}`, {class: 'chapter-quiz-step', tabindex: '-1'});
       const form = element('form');
       const fieldset = element('fieldset', '', {class: 'chapter-quiz-question', 'data-tier': question.tier});
-      fieldset.append(element('legend', question.title));
       for (const part of question.parts) {
         fieldset.append(renderPart(part, round.choices.get(part.id)));
       }
@@ -628,6 +629,8 @@
     function questionFeedback(result) {
       const feedback = element('div', '', {class: 'chapter-quiz-feedback', role: 'status', tabindex: '-1', 'data-result': result.correct ? 'correct' : 'missed'});
       feedback.append(element('strong', result.correct ? 'Correct.' : 'Review the parts you missed.'));
+      const names = concepts.filter(concept => result.parts.some(part => part.concept === Number(concept.number))).map(concept => concept.name);
+      feedback.append(element('p', `Concept: ${names.join('; ')}`));
       const notes = element('ul');
       for (const {prompt, options, answer, why, correct, kind} of result.parts) {
         if (correct) continue;
