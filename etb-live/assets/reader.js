@@ -1051,6 +1051,7 @@
   if (endCard.previousElementSibling?.classList.contains('after-hook')) endCard.classList.add('after-hook');
   const quizAnchor = document.getElementById('chapter-practice-quiz');
   if (quizAnchor) endCard.querySelector('.read-end-go').href = '#chapter-practice-quiz';
+  if (script?.dataset.next) endCard.querySelector('.read-end-actions').append(el('a', {class: 'read-end-next', href: script.dataset.next}, 'Next chapter →'));
 
   function readingTotals() {
     const done = sections.filter(isRead).length;
@@ -1450,12 +1451,44 @@
   }, 1000);
   addEventListener('pagehide', () => { write(readingKey, reading); saveSummary(); });
 
+  /* ── Chapter pill: Previous / this chapter / Next (December 24, 2026) ──
+     Hidden while the reader scrolls down, so it never sits on the text being read. It comes back on
+     scrolling up and at the bottom of the page. It stays away from the title card, the dark opening,
+     the Practice and Resources tabs, and anything open on top. See docs/CHAPTER-NAVIGATION-STANDARD.md. */
+  const pill = el('nav', {class: 'chapter-pill', 'aria-label': 'Previous and next chapter'});
+  const {previous: previousUrl, next: nextUrl} = script?.dataset || {};
+  if (previousUrl) pill.append(el('a', {href: previousUrl, 'aria-label': 'Previous chapter'}, '‹ Previous'));
+  pill.append(el('span', {}, /^\d+$/.test(chapterNumber) ? `Chapter ${chapterNumber}` : 'Introduction'));
+  if (nextUrl) pill.append(el('a', {href: nextUrl, 'aria-label': 'Next chapter'}, 'Next ›'));
+  if (previousUrl || nextUrl) document.body.append(pill);
+  const titleCard = chapter.querySelector('.etb-title-card');
+  const smallScreen = matchMedia('(max-width: 850px)');
+  let pillY = scrollY;
+  let pillWanted = false;
+  function placePill() {
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 48;
+    if (atEnd || scrollY < pillY - 12) pillWanted = true;
+    else if (scrollY > pillY + 6) pillWanted = false;
+    if (Math.abs(scrollY - pillY) > 12 || (scrollY > pillY + 6)) pillY = scrollY;
+    const blocked = chapter.hidden || titleCard.getBoundingClientRect().bottom > 0
+      || 'dark' in root.dataset || 'staged' in root.dataset
+      || !sheet.hidden || !practiceSheet.hidden || header.classList.contains('more-open')
+      || (smallScreen.matches && !outline.hidden) || document.querySelector('dialog[open]');
+    // Sit just above the audio player when it is open.
+    const player = document.querySelector('.etb-ap.is-open');
+    pill.style.setProperty('--pill-lift', `${player ? player.offsetHeight : 0}px`);
+    pill.classList.toggle('is-shown', !blocked && (pillWanted || pill.contains(document.activeElement)));
+  }
+  // Opening a sheet, the outline, a dialog, or the audio player changes the page without a scroll.
+  new MutationObserver(records => { if (records.some(record => !pill.contains(record.target))) paint(); })
+    .observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden', 'open', 'class']});
+
   /* ── Wire up ─────────────────────────────────────────────────────── */
   let pending = false;
   function paint() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(() => { pending = false; sequence(); follow(); tuck(); });
+    requestAnimationFrame(() => { pending = false; sequence(); follow(); tuck(); placePill(); });
   }
   addEventListener('scroll', paint, {passive: true});
   addEventListener('resize', paint);
