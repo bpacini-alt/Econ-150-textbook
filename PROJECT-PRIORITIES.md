@@ -207,7 +207,7 @@ Benjamin worked through a clickable mockup of the progress design with Claude on
 
 #### The ladder and Legendary: revised (decided December 24, 2026)
 
-Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. Not built yet.
+Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. **Step 1 of the build order (the level rules) was built December 24 in matching pull requests;** the Legendary pilot is next.
 
 | Level | How a student earns it |
 |---|---|
@@ -227,13 +227,13 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Still open**
 
-- **Proficient:** leaning toward four in a row on new questions, with at least one Tier 2 and one Tier 3. Benjamin isn't sure yet. Until he decides, the December 19 rule (4 of 4 on a level-up set) stands.
+- **Proficient:** leaning toward four in a row on new questions, with at least one Tier 2 and one Tier 3. Built that way December 24, after Benjamin said to go ahead with the plan; he can still change it. The rule is in one place (`recordStreak` in `reader/chapter-mastery.js`). Only first tries on unseen questions count, and a miss starts the streak over.
 - **What a perfect run means with a Tier 4 case in it.** Claude's suggestion: nine Tier 3 questions plus one Tier 4 case from the chapter being earned. The first three cases have 14 to 22 separate judgments each, so decide whether the case needs full marks or, say, 9 of its 10 points.
 - **Case supply.** The Tier 4 plan starts with three cases per chapter (24 for a Unit 1 of eight chapters), and a case can't share a scenario with chapter practice. Legendary runs need their own cases, separate from any used in Canvas.
 
 **Build order**
 
-1. The new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
+1. **Built December 24:** the new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
 2. A Legendary pilot on Learning Unit 1. Its review page (`/unit-1-review`) already mixes Chapters 1–8 but isn't connected to the mastery circles. It needs a Legendary run mode, that connection, the unlock, a way to show Tier 4 cases, and the trophy.
 3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
 
