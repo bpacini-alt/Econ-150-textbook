@@ -6,6 +6,24 @@
 
 **Presentation standard (December 6, 2026):** Keep the individual **Key aphorism** cards; do not add a separate end-of-chapter recap list. Existing recaps are being removed, with Learning Chapters 1–2 held for Benjamin's follow-up. Older references to recaps below record earlier decisions.
 
+## Econ 2, 16, and 17 approvals — December 25, 2026
+
+Benjamin approved the Econ 2 line, the first Econ 16 line, and the Econ 17 line on December 25. He suggested moving the fist line to Econ 16 (“Maybe the fist line goes better under institutions”), so its card is there for him to see in place. He has approved the wording of the lines; the cards' explanations and the merge are his to review in the pull request that adds this section.
+
+| Chapter | Exact wording | Source and placement |
+| --- | --- | --- |
+| Econ 2 | “Nobody buys all the water. You buy the next glass.” | The book's own line, adapted from the Marginal Thinking prose. End of Concept 1, after the marginal revolution paragraph. |
+| Econ 16 | “A market is not what is left when the rules are gone. It is one of the things the rules build.” | The book's own line. It used to open Concept 1 as prose; it moved into the card, after “markets are built,” so it appears once. |
+| Econ 16 | “Your right to swing your fist ends where my nose begins.” | Old saying; sourcing below. Concept 2 (Property Rights), after Friedman's airplane and “Somebody has to draw that line.” |
+| Econ 17 | “A society grows great when old men plant trees in whose shade they know they shall never sit.” | Modern saying, often called a Greek proverb; sourcing below. Concept 4 (Positive Externalities), after the underproduction paragraph. |
+
+**Econ 17 still needs a line for its main point,** that a deal can harm someone outside it. Benjamin turned down “Both sides said yes. The neighbor never got a vote.” as not very intuitive.
+
+**Sourcing for the two outside lines.** Neither carries the attribution it usually gets:
+
+- **“Your right to swing your fist ends where my nose begins.”** Not Oliver Wendell Holmes Jr.; [WIST](https://wist.info/?p=1932) marks that credit spurious. The earliest version found is by Prohibition speaker John B. Finch, 1882 ([Quote Investigator](https://quoteinvestigator.com/2011/10/15/liberty-fist-nose/)). Zechariah Chafee Jr. quoted an unnamed judge saying “Your right to swing your arms ends just where the other man's nose begins” in “Freedom of Speech in Wartime,” 32 *Harvard Law Review* 932, 957 (1919). Used in Econ 16 rather than 17: the right number of punches is zero, while the efficient amount of a polluting product usually isn't.
+- **“A society grows great when old men plant trees in whose shade they know they shall never sit.”** No ancient Greek source has been found, and the “Greek proverb” label is recent. Joycelyn Elders used nearly this wording in 1992, saying she had borrowed it. An earlier, looser match is Elton Trueblood, *The Life We Prize* (1951) ([Roger Pearse](https://www.roger-pearse.com/weblog/2017/08/26/a-society-grows-great-when-old-men-plant-trees-in-whose-shade-they-know-they-shall-never-sit-an-ancient-greek-proverb/)). The idea is old: Cicero credits Caecilius Statius with a line about planting trees for another age ([Quote Investigator](https://quoteinvestigator.com/2020/04/29/tree-shade/)). 
+
 ## Learning 9, 10, 12 and 13 approvals — December 24, 2026
 
 Benjamin approved seven lines, published in [Learning #407](https://github.com/bpacini-alt/edcor-310-textbook/pull/407). [Learning #415](https://github.com/bpacini-alt/edcor-310-textbook/pull/415) revised the Maxwell, Vygotsky and Aristotle cards. Full source notes are in the Learning repo's [`docs/APHORISM-BANK.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/APHORISM-BANK.md).
@@ -33,7 +51,7 @@ Benjamin picked these from a short slate on December 19. Placed in [Econ #356](h
 
 **Econ 2 deferred:** Benjamin: “Let's come back to this when we're ready. I think we need to haggle and search a bit more.” Offered and not chosen on Dec 19: “Total value doesn't tell you what the next unit is worth,” “Decisions are made at the margin,” “The next one matters more than the last one.”
 
-**Econ 2, second slate (December 19, offered for haggling, no decision yet).** Claude's pick is 1, alone or with 3:
+**Econ 2, second slate (December 19; Benjamin chose option 1 on December 25).** Claude's pick is 1, alone or with 3:
 
 1. “Nobody buys all the water. You buy the next glass.” Adapted from the chapter's own Marginal Thinking prose; Concept 1, after the diamond–water paragraph.
 2. “A price measures the next one, not the whole thing.” Shortens the chapter's own line; reaches the kidney concept too; not-this-but-that form.
@@ -43,7 +61,7 @@ Benjamin picked these from a short slate on December 19. Placed in [Econ #356](h
 
 In a separate December 19 pass through the [remaining-chapters brainstorm](APHORISM-REMAINING-CHAPTERS-BRAINSTORM.md), Claude's pick for Econ 2 was the chapter's own sentence, “Price tracks the margin, not the total.” (Option 2 above is a shortened form of it.) If it becomes the card, cut the sentence from the paragraph. Whately's pearls line is the strongest outside quote, but the chapter never sets up the cost-of-production view it answers. Mankiw's “Rational people think at the margin” is ruled out: the phrase is already in Econ 1 and 9 prose, and it asserts that the margin matters without explaining it.
 
-**Econ 16 and 17 recommendations (December 19, no decision yet).** These came from the same brainstorm pass, after the live recount showed that only Econ 2, 16, and 17 lack a card among Chapters 1–19.
+**Econ 16 and 17 recommendations (December 19; Benjamin chose the Econ 16 runner-up on December 25 and turned down the Econ 17 pick).** These came from the same brainstorm pass, after the live recount showed that only Econ 2, 16, and 17 lack a card among Chapters 1–19.
 
 - **Econ 16, Claude's pick:** Ha-Joon Chang, “A market looks free only because we so unconditionally accept its underlying restrictions that we fail to see them.” Source: *23 Things They Don't Tell You about Capitalism* (2010), Thing 1, wording checked. Place it after the two opening stories (Lima and the diamond dealers). It also credits Chang for the chapter subtitle, which is his Thing 1 title and is currently uncredited. Runner-up: the chapter's own line, “A market is not what is left when the rules are gone. It is one of the things the rules build.” Polanyi's “Laissez-faire was planned” is ruled out because it needs history the chapter doesn't tell.
 - **Econ 16 prose fix:** the chapter says “Paul Romer calls these ‘the rules of the game.’” The phrase is standardly Douglass North's (*Institutions, Institutional Change and Economic Performance*, 1990). This settles the “North, VERIFY” note in the Unit III table below. The fix belongs to the textbook, not this bank.
