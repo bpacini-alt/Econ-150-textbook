@@ -42,12 +42,17 @@ BOOK = "Econ 150"
 SKIP = {"index.html"}  # already a complete page
 # Reader chapters on the mastery model, with their practice banks. Keep in step with `chapters` in
 # reader/chapter-mastery.js (shared with EDCOR 310).
-MASTERY_BANKS = {0: "econ-150-ch00", 1: "econ-150-ch01"}
+MASTERY_BANKS = {n: f"econ-150-ch{n:02d}" for n in range(27)}
+LAST_READER_CHAPTER = 26
 READER_PILOT = {
     "introduction.html": ("intro", "", "/Chapter0.html"),
     "Chapter0.html": (0, "", "/Chapter1.html"),
-    "Chapter1.html": (1, "/Chapter0.html", "/Chapter2.html"),
+    **{f"Chapter{n}.html": (n, f"/Chapter{n - 1}.html", f"/Chapter{n + 1}.html" if n < LAST_READER_CHAPTER else "")
+       for n in range(1, LAST_READER_CHAPTER + 1)},
 }
+# Reader pages that open on black for the hook. A chapter joins only after Benjamin has reviewed the whole
+# chapter; the others get the same reader with the dark opening left off (same rule as EDCOR 310).
+DARK_OPENING = {"intro", 0, 1}
 
 HEAD_END = "<!-- /ETB PAGE HEADER -->"
 FOOT_START = "<!-- ETB PAGE FOOTER -->"
@@ -181,7 +186,8 @@ def main():
             short_title = html.escape(title.split(": ", 1)[-1], quote=True)
             reader = (f'<script src="/assets/reader.js" defer data-book="econ" '
                       f'data-book-title="The Science of Human Flourishing" data-chapter="{number}" '
-                      f'data-chapter-title="{short_title}" data-previous="{previous}" data-next="{next_page}"></script>')
+                      f'data-chapter-title="{short_title}" data-previous="{previous}" data-next="{next_page}"'
+                      + ('' if number in DARK_OPENING else ' data-dark-opening="off"') + '></script>')
             style = '<link rel="stylesheet" href="/assets/reader.css">\n'
             if number in MASTERY_BANKS:
                 style += '<link rel="stylesheet" href="/assets/chapter-mastery.css">\n'
