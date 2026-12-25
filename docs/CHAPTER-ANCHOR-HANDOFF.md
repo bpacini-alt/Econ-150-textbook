@@ -39,8 +39,7 @@ The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chap
 
 ### Open PRs
 
-- Learning [#387](https://github.com/bpacini-alt/edcor-310-textbook/pull/387): Chapter 9–14 anchor follow-up notes in `PROJECT-PRIORITIES.md` (tracker-only; still open).
-- Econ [#373](https://github.com/bpacini-alt/Econ-150-textbook/pull/373): the matching Econ follow-up notes (tracker-only; still open). Its Econ 9 status corrections are also in this handoff.
+- None for chapter images (December 24, 2026). Learning #387 and Econ #373 were closed that day, and their notes that still mattered are under "Agreed next work" below.
 
 ## Decisions the next chat must preserve
 
