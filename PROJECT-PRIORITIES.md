@@ -243,12 +243,12 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 2. A Legendary pilot on Learning Unit 1. Its review page (`/unit-1-review`) already mixes Chapters 1–8 but isn't connected to the mastery circles. It needs a Legendary run mode, that connection, the unlock, a way to show Tier 4 cases, and the trophy.
 3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
 
-**Late December 24: what Benjamin added after trying the idea.** The pilot is built and not merged (Learning #425, Econ #392, practice-engines #299). Hold all three until these are settled, because they change how a run works. Every chapter in both books is on the mastery model now.
+**Late December 24: what Benjamin added that evening.** The pilot is built and not merged, and he hasn't tried it yet (Learning #425, Econ #392, practice-engines #299). Hold all three until these are settled, because they change how a run works. Every chapter in both books is on the mastery model now.
 
 - **Unlock ladder (Benjamin's proposal; he asked for thoughts):** concept practice opens after reading the concept; chapter practice after reading the chapter; the mastery challenge, at the bottom of the chapter, once every concept is Proficient; Legendary once all eight chapters in the unit are Mastered, then one chapter at a time.
 - **The key to the mastery challenge** is a question to the student: "Do you feel ready to show your mastery?" Claude suggested also asking students to predict their score, then showing both numbers. Not decided.
 - **A boss battle** before Legendary's last question. Benjamin loves the mock-up, including an occasional fake "wrong" that turns out to be a joke. He wants send-off lines that are funny and never sacrilegious.
-- **Dropped:** one 20-question challenge for the whole unit. The Unit 1 Review stays open to everyone for exam prep.
+- **Set aside with that ladder:** one 20-question challenge for the whole unit. The Unit 1 Review stays open to everyone for exam prep.
 - **Two questions for Benjamin:** (1) Are soft reading locks okay, with an "I've already read it" button? Claude recommends them over hard locks. (2) Can students take the eight Legendary challenges in any order? Claude says yes.
 
 **Next action:** Benjamin answers those two, then Claude builds the unlocks and the boss battle together and sends one preview.
