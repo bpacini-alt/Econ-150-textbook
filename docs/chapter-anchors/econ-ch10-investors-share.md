@@ -1,6 +1,20 @@
-# Econ 10: The Investor’s Share (a pair)
+# Econ 10: Kitty Hawk (animated)
 
-**Status, December 24, 2026:** Benjamin chose airlines as the subject and asked for prompts. No image has been made or approved.
+**Status, December 25, 2026:** Benjamin supplied the GIF, approved the fixes below, and chose the caption. Placed as the chapter opening in a pull request for his preview. Not live until he merges it.
+
+- **What it shows:** an investor chases the Wright Flyer, holding out his money. The Flyer leaves, and he stands alone with the bag. Then a modern jet comes back for him, and he runs away with the bag under his arm. One image now tells the whole joke, so the peanuts image is dropped.
+- **Caption (Benjamin asked for the Buffett quote):** “**Kitty Hawk, 1903.** If a farsighted capitalist had been there, Warren Buffett wrote, ‘he would have done his successors a huge favor by shooting Orville down.’”
+- **Quote source:** Warren E. Buffett, 2007 letter to Berkshire Hathaway shareholders, February 2008, page 8, https://www.berkshirehathaway.com/letters/2007ltr.pdf. The words inside the quotation marks are exact. The lead-in is a paraphrase.
+- **Files:** `ch10-kitty-hawk.gif` is the original as supplied (640 × 360, 30 frames, 3 seconds). `ch10-kitty-hawk.webp` is the display copy, rebuilt from it: the two planes no longer overlap, there is a pause between them, three frames where his face smeared are left out, and it runs about 7 seconds and then holds for 4.5. `ch10-kitty-hawk-still.webp` is the last frame, for readers who have reduced motion turned on.
+- **Hook wording changed with it (approved December 25, 2026):**
+  - “across its entire history, the money it has returned to the people who funded it is, roughly, nothing” became “for most of its history, it has been a terrible place to put your money.”
+  - “less than a savings account would” became “less than the same money could have earned elsewhere.”
+  - **Why:** IATA puts the industry’s 2025 return on invested capital at 6.6%, so the savings-account comparison no longer holds. The economic-loss point does: McKinsey finds airline returns below the cost of capital every year since at least 1996, with a $12.8 billion economic loss in 2025.
+  - Sources: [IATA industry statistics](https://www.iata.org/en/iata-repository/pressroom/fact-sheets/industry-statistics/); [McKinsey](https://www.mckinsey.com/industries/travel/our-insights/could-aviation-at-last-be-close-to-earning-its-wings).
+- **Don’t call it “zero profit.”** In this chapter, zero economic profit is normal profit, which is fine. The airlines’ story is an economic loss.
+- **Open:** the hook still paraphrases the same Buffett line a few sentences after the caption quotes it. Benjamin hasn’t decided whether to cut one.
+
+The rest of this note is the plan from December 24, before the image was made.
 
 - **Opening:** Kitty Hawk, 1903. The Flyer lifts off while an investor in a bowler hat runs after it, holding up a bag of money.
   - **Caption (draft):** “**Kitty Hawk, 1903.** It flies! Should he invest?”
