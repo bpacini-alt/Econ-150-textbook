@@ -15,7 +15,7 @@ This file is the same in both textbook repositories. Change it in matching pull 
 
 ## Where it applies
 
-- **Reader chapters:** the pill lives in `reader/reader.js` and `reader/reader.css`, which are identical in both books. On December 24, 2026 that covers Econ's Introduction and Chapters 0-1, and Learning Chapters 1-10. A chapter gets the pill when it moves to the reader, with no extra work beyond its previous and next addresses in `READER_PILOT`.
+- **Reader chapters:** the pill lives in `reader/reader.js` and `reader/reader.css`, which are identical in both books. Since the night of December 24, 2026, that covers every chapter in both books (Econ #396, Learning #438). A chapter gets the pill when it moves to the reader, with no extra work beyond its previous and next addresses in `READER_PILOT`.
 - **Older chapters:** leave their full-width bottom bar alone. It also holds Contents, Rate, and Report, which the pill does not replace. The bar goes away when each chapter is converted.
 
 ## Checking a change
