@@ -230,6 +230,24 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - **Proficient:** leaning toward four in a row on new questions, with at least one Tier 2 and one Tier 3. Built that way December 24, after Benjamin said to go ahead with the plan; he can still change it. The rule is in one place (`recordStreak` in `reader/chapter-mastery.js`). Only first tries on unseen questions count, and a miss starts the streak over.
 - **Case supply.** The pilot has one Legendary case per chapter in Learning Unit 1 (eight), so a student who misses the case sees the same one again. The goal is three per chapter. Claude wrote and checked these eight; nobody has reviewed them independently.
 
+**Unlocks (decided and built December 24, 2026; replaces the older quiz rules where they differ)**
+
+| To open | A student needs |
+|---|---|
+| Concept practice | That concept's section read. A soft lock: "I've already read it" opens it, since the book can't see print reading |
+| Chapter Review | Every concept read (or "I've already read the chapter"). Ten Tier 2 and 3 questions mixed across the chapter that count toward the same four in a row |
+| Mastery Challenge (was the Practice Quiz) | Every concept Proficient. Before that, it can be taken as a pre-quiz for no credit |
+| Legendary runs | Every concept in the unit Mastered. Then one chapter at a time, in any order |
+
+- **"Do you feel ready to show your mastery?"** comes before the Mastery Challenge, with a prediction of how many of the 10 they'll get right. The score is shown beside the prediction, and both are saved (`predictions` in the chapter's saved progress).
+- **Chapters a student had already started stay open.**
+- **Reading now matters for finishing homework,** because it opens the practice. This revises the December 19 decision that reading doesn't count.
+- **Old questions count toward four in a row once a concept has no new ones left at that tier,** so nobody gets stuck.
+- **Key Aphorisms concepts** (Learning 11, 12, and 16–26) have no questions the challenge can ask, so passing it masters them too once they're Proficient.
+- **Eight Econ concepts** (in Chapters 5, 9, 10, 23, and 24) need a Tier 2 calculation, graph, or table question, which only concept practice has. The review can't finish those alone.
+- **Boss intro:** full screen, between the ninth question and the case. About one run in four, the ninth right answer first pretends to be wrong. The send-off lines are in `legendary/etb-legendary.js`.
+- **Considered and dropped:** a 20-question Unit Challenge. The Unit 1 Review stays open to everyone for exam prep.
+
 **How a run works (built December 24 for the pilot)**
 
 - Nine Tier 3 questions, at least one from every chapter in the unit, then one Tier 4 case from the chapter being earned.

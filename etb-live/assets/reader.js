@@ -1067,7 +1067,55 @@
     const share = sections.length ? sections.reduce((sum, section) => sum + readShare(section), 0) / sections.length : 0;
     return {done, total: sections.length, share};
   }
+  /* Reading unlocks practice (December 24, 2026). A concept's practice opens once its section is read, by time
+     or because the student says so. Chapters started before the locks stay open (readingOpen, in
+     chapter-mastery.js), and chapters without the mastery model have no locks. */
+  const mastery = () => window.ETBChapterMastery?.active;
+  let waitingPanel = null; // the locked practice showing in the side sheet
+  const lockable = [];
+  for (const panel of chapter.querySelectorAll('details.pp-panel')) {
+    const owner = conceptSections.filter(({node}) => node.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    if (owner && panel.querySelector('iframe')) lockable.push({panel, owner});
+  }
+  const lockFor = panel => {
+    const entry = lockable.find(entry => entry.panel === panel);
+    return entry && mastery() && !mastery().snapshot().readingOpen && !isRead(entry.owner) ? entry : null;
+  };
+  function lockCard(entry, open) {
+    const card = el('div', {class: 'practice-lock'});
+    const title = el('p', {class: 'practice-lock-title', tabindex: '-1'}, 'Read this section first');
+    const go = el('button', {type: 'button', class: 'dialog-done'}, 'Go to the section');
+    go.addEventListener('click', () => {
+      closePractice();
+      if (location.hash === '#' + entry.owner.id) entry.owner.node.scrollIntoView();
+      else location.hash = entry.owner.id;
+    });
+    const already = el('button', {type: 'button', class: 'dialog-done practice-lock-already'}, 'I’ve already read it');
+    already.addEventListener('click', () => { setRead([entry.owner], true); open(); });
+    const actions = el('div', {class: 'practice-lock-actions'});
+    actions.append(go, already);
+    card.append(title, el('p', {}, 'This practice opens once you’ve read about the idea. If you read it on paper or listened to it, just say so.'), actions);
+    return card;
+  }
+  function refreshLocks() {
+    const active = mastery();
+    if (!active) return;
+    for (const {panel} of lockable) {
+      const lock = lockFor(panel);
+      panel.toggleAttribute('data-locked', Boolean(lock));
+      const show = panel.querySelector('.pp-show');
+      if (show) show.textContent = lock ? 'Read to unlock' : 'Practice ▸';
+      const card = panel.querySelector(':scope > .practice-lock');
+      if (lock && !card) panel.querySelector('summary').after(lockCard(lock, () => {}));
+      else if (!lock) card?.remove();
+    }
+    if (waitingPanel && !lockFor(waitingPanel)) openPractice(waitingPanel);
+    const left = conceptSections.filter(section => !isRead(section));
+    active.setReading({done: !left.length, left: left.length, mark: () => setRead(left, true)});
+  }
+
   function refreshReading() {
+    refreshLocks();
     const {done, total, share} = readingTotals();
     const minutes = Math.floor(reading.active / 60);
     bigReading.set(share, 'reading');
@@ -1168,10 +1216,10 @@
   function writeGuides(mode, need = 5) {
     if (!mode) { guides.replaceChildren(); return; }
     const steps = mode === 'mastery' ? `<ol>
-<li><b>Read the chapter.</b> Each concept’s reading circle fills as you read. If you read a section somewhere else, mark it read.</li>
-<li><b>Practice each concept.</b> Get four new questions right in a row, with at least one from Tier 2 and one from Tier 3, and the concept is Proficient (green). A miss starts the count over.</li>
+<li><b>Read the chapter.</b> Reading a concept unlocks its practice. If you read it somewhere else, say so and the practice opens.</li>
+<li><b>Practice each concept.</b> Get four new questions right in a row, with at least one from Tier 2 and one from Tier 3, and the concept is Proficient (green). A miss starts the count over. The Chapter Review at the end of the chapter mixes every concept and counts the same way.</li>
 <li><b>Homework is complete when every concept is Proficient.</b> Every circle is green.</li>
-<li><b>Take the Practice Quiz.</b> It’s ten Tier 3 questions. Get 9 or 10 right, and every Proficient concept becomes Mastered (blue), except one you missed. Each new try favors questions you haven’t seen.</li>
+<li><b>Take the Mastery Challenge.</b> It opens when every concept is Proficient. It’s ten Tier 3 questions. Get 9 or 10 right, and every concept becomes Mastered (blue), except one you missed. Before that, you can take it as a pre-quiz for no credit.</li>
 <li><b>Write the free-response answer and finish its self-check.</b> The chapter counts as mastered when every concept is Mastered and the self-check is done.</li></ol>
 <h4>What Counts</h4><ul>
 <li><b>First tries on new questions.</b> Trying a question again still helps you learn, but it doesn’t add to your count or break it.</li>
@@ -1209,14 +1257,14 @@
     const statusText = legendary ? 'This chapter is Legendary'
       : snap.mastered ? 'Chapter mastered'
       : allMastered ? 'Every concept Mastered · finish the free-response self-check'
-      : snap.homeworkComplete ? 'Homework complete · pass the Practice Quiz to reach Mastered'
+      : snap.homeworkComplete ? 'Homework complete · the Mastery Challenge is open'
       : `Homework in progress · ${ready} of ${snap.concepts.length} concepts proficient`;
     let next = null;
     const behind = snap.concepts.find(concept => concept.level < 3);
     const quiz = document.getElementById('chapter-practice-quiz');
     const frq = (document.querySelector('#pp-frq-wrap') || document.querySelector('.etb-frq'));
     if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
-    else if (!allMastered && quiz) next = {label: 'Next up: the Practice Quiz →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
+    else if (!allMastered && quiz) next = {label: 'Next up: the Mastery Challenge →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
     else if (snap.frq && !snap.frqDone && frq) next = {label: 'Next up: the free-response self-check →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
     // A chapter whose unit has Legendary runs (see legendary/etb-legendary.js) points there once it's mastered.
     else if (!legendary && script?.dataset.book === 'learning' && Number(chapterNumber) <= 8) next = {label: 'Next up: go for Legendary →', go: () => { location.href = '/unit-1-review#legendary'; }};
@@ -1402,6 +1450,8 @@
     if (!practiceSheet.hidden) document.body.dataset.progress = on ? 'expanded' : 'open';
   }
   function closePractice() {
+    waitingPanel = null;
+    practiceSheet.querySelector('.practice-lock')?.remove();
     if (borrowed) { borrowed.marker.replaceWith(borrowed.frame); borrowed.opener.focus({preventScroll: true}); borrowed = null; }
     setExpanded(false);
     practiceSheet.hidden = true;
@@ -1414,6 +1464,15 @@
     setSheet(false);
     practiceSheet.querySelector('.sheet-kicker').textContent = panel.querySelector('.pp-kicker')?.textContent.trim() || 'Practice';
     practiceSheet.querySelector('h2').textContent = panel.querySelector('.pp-name')?.textContent.trim() || '';
+    const lock = lockFor(panel);
+    if (lock) {
+      waitingPanel = panel;
+      practiceSheet.querySelector('.sheet-frame').append(lockCard(lock, () => {}));
+      practiceSheet.hidden = false;
+      document.body.dataset.progress = 'open';
+      practiceSheet.querySelector('.practice-lock-title').focus({preventScroll: true});
+      return;
+    }
     const marker = document.createComment('practice frame');
     iframe.before(marker);
     iframe.loading = 'eager';

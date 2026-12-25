@@ -1019,3 +1019,21 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 :root[data-theme="night"] .reader table tbody tr > td { background-color: transparent !important; }
 :root[data-theme="night"] .reader table tbody tr:nth-child(even) > td { background-color: rgba(255, 255, 255, .045) !important; }
 :root[data-theme="night"] .reader table :is(td, th) { border-color: var(--line) !important; }
+
+/* ── Unlocks: reading opens practice, Proficient opens the Mastery Challenge ── */
+.pp-panel[data-locked] > :is(iframe, .pp-own) { display: none !important; }
+.practice-lock { padding: 1.2rem; color: var(--ink); font: 1rem/1.55 Arial, sans-serif; }
+.practice-lock p { margin: 0 0 .8rem; }
+.practice-lock .practice-lock-title { margin-bottom: .4rem; font-size: 1.15rem; font-weight: 700; outline: none; }
+.practice-lock-actions, .gate-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.practice-lock .practice-lock-already { background: transparent; }
+:root.reader-enabled .chapter-practice-quiz .practice-gate button.gate-quiet { background: transparent; border-color: var(--line); color: var(--ink); }
+.chapter-practice-quiz .practice-gate { margin: 0 0 1.1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: .6rem; }
+.chapter-practice-quiz .practice-gate > :last-child { margin-bottom: 0; }
+.chapter-practice-quiz .practice-gate h3 { margin: 0 0 .5rem; outline: none; }
+.chapter-practice-quiz .practice-gate p { margin: 0 0 .8rem; }
+.chapter-practice-quiz .practice-gate .gate-lock, .chapter-practice-quiz .practice-gate .gate-question { font-weight: 700; }
+.chapter-practice-quiz .practice-gate .gate-note { margin: .7rem 0 0; font-size: .92rem; color: var(--muted); }
+.chapter-practice-quiz .practice-gate .gate-note:empty { display: none; }
+.chapter-practice-quiz .gate-ready label { display: block; margin-bottom: .5rem; }
+.chapter-practice-quiz .gate-ready select { display: block; min-height: 44px; margin-bottom: 1rem; padding: 0 .7rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
