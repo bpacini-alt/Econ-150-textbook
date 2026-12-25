@@ -1,8 +1,8 @@
 # Chapter Anchor Handoff
 
-**Snapshot:** December 21, 2026.
+**Snapshot:** December 24, 2026.
 
-**Verified Econ main commit for Chapter 9 placement:** `03a232644bece01191ee0ffc94ff2da7fe4defba`. Other chapter states in this handoff require a fresh check.
+**Verified Econ main commit for Chapter 9 placement:** `85f844da68cbae58dd82d3dde8740fa951e90390`. Other chapter states in this handoff require a fresh check.
 
 This is enough context to resume in a new chat. Recheck current branches, chapter text, and PR status when resuming; this snapshot is not a permanent statement of repository state.
 
@@ -25,24 +25,28 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 **Econ Chapter 8:** The seven-frame Iowa car farm GIF is live ([#343](https://github.com/bpacini-alt/Econ-150-textbook/pull/343)). The caption names trade as the machine and the hook explains the reveal.
 
-**Econ Chapter 9:** Benjamin approved the exact seven-frame v3 one-oven animation on December 21, 2026. The opening placement and a short hook bridge are proposed in [Econ PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372), awaiting review and merge. The first six cooks match the chapter table; the seventh is explicitly illustrative. The approved GIF stays in the repository, with a lighter animated WebP display copy. See [source and approval](chapter-anchors/econ-ch09-one-oven-output.md).
+**Econ Chapter 9:** Benjamin approved the exact seven-frame v3 one-oven animation on December 21, 2026. It went live after [Econ PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) merged that day. The first six cooks match the chapter table; the seventh is explicitly illustrative. The approved GIF stays in the repository, with a lighter animated WebP display copy. The live image, caption, and hook were verified on December 21. See [source and approval](chapter-anchors/econ-ch09-one-oven-output.md).
 
 The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
 
-**Learning (published on main):** the study guide and Chapters 1–8, 11–13, and 16–26. Chapters 4, 5, 7, and 8 were placed on December 17, 2026 ([#336](https://github.com/bpacini-alt/edcor-310-textbook/pull/336), [#333](https://github.com/bpacini-alt/edcor-310-textbook/pull/333), [#335](https://github.com/bpacini-alt/edcor-310-textbook/pull/335), [#338](https://github.com/bpacini-alt/edcor-310-textbook/pull/338)), and Chapter 6 on December 16 ([#331](https://github.com/bpacini-alt/edcor-310-textbook/pull/331)). Chapter 16's opening pair is an in-chapter preview whose final approval is still pending. The per-book index is [`docs/chapter-anchors/anchor-index.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/anchor-index.md).
+**Learning (published on main):** the study guide and Chapters 1–8, 10–13, and 16–26. Chapters 4, 5, 7, and 8 were placed on December 17, 2026 ([#336](https://github.com/bpacini-alt/edcor-310-textbook/pull/336), [#333](https://github.com/bpacini-alt/edcor-310-textbook/pull/333), [#335](https://github.com/bpacini-alt/edcor-310-textbook/pull/335), [#338](https://github.com/bpacini-alt/edcor-310-textbook/pull/338)), and Chapter 6 on December 16 ([#331](https://github.com/bpacini-alt/edcor-310-textbook/pull/331)). Chapter 16's opening pair is an in-chapter preview whose final approval is still pending. The per-book index is [`docs/chapter-anchors/anchor-index.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/anchor-index.md).
 
-**Econ (published on main):** the introduction (NASA Korea photo) and Chapters 1–8 and 20–26. Chapter 9 is approved but pending PR merge. Econ 25 now opens with the Capuchin’s Cucumber Wind-Up; the earlier free-trial image is kept as history.
+**Learning Chapter 10:** Benjamin approved the “same water, taller glass” conservation animation on December 24, 2026. [Learning PR #437](https://github.com/bpacini-alt/edcor-310-textbook/pull/437) published it after the title card. The caption asks “Which glass has more water?” without giving the answer, and reduced-motion readers see the last frame.
+
+**Econ (published on main):** the introduction (NASA Korea photo) and Chapters 1–9 and 20–26. Econ 25 now opens with the Capuchin’s Cucumber Wind-Up; the earlier free-trial image is kept as history.
 
 **Ledger:** the Econ 4, Learning 8, and Learning 16 rows were brought up to date on December 17. Econ 4's Kingpin Cycle animation (December 12, commit `06f1bc4`) still has no source note or approval record.
 
 ### Open PRs
 
-- Learning [#340](https://github.com/bpacini-alt/edcor-310-textbook/pull/340) and Econ [#345](https://github.com/bpacini-alt/Econ-150-textbook/pull/345): make both books' `reader/reader.js` identical (Learning gains `data-lead`; Econ gains the reduced-motion `<picture>` fix). No visible change.
-- Learning [#341](https://github.com/bpacini-alt/edcor-310-textbook/pull/341): lighter WebP versions of the Chapter 4–6 opening images, “Chance if fair” on the Chapter 5 board, and Chapter 4's caption explanation moved into the hook.
+- Learning [#387](https://github.com/bpacini-alt/edcor-310-textbook/pull/387): Chapter 9–14 anchor follow-up notes in `PROJECT-PRIORITIES.md` (tracker-only; still open).
+- Econ [#373](https://github.com/bpacini-alt/Econ-150-textbook/pull/373): the matching Econ follow-up notes (tracker-only; still open). Its Econ 9 status corrections are also in this handoff.
 
 ## Decisions the next chat must preserve
 
 - **Baseball belongs in Learning 11, Constructivism.** It already illustrates the prior-knowledge study. Keep it there; Learning 24 uses the curb-cut story. The baseball result is not evidence for a kinesthetic learning style.
+- **Learning 9:** the Jim-twins direction is selected; the Gemini illustration remains a candidate until the visual details are checked and the exact image is approved.
+- **Learning 10:** the exact conservation animation is approved; keep the supplied eight-frame GIF and its opening placement (Learning #437). The caption must not say that the amount stays the same.
 - **Econ 1:** Benjamin selected Bastiat's broken window and forgone suit over the giant-nail parable. The unbought suit is essential to the opportunity-cost mapping.
 - **Econ 2:** the diamond–water storefront scene won over hot-dog and kidney-exchange drafts. Preserve the approved smaller foreground bottle and the illustrative $1 / $5,000 price cards.
 - **Learning study guide:** the almost blank retrieval attempt must remain visible. Highlighting alone can create familiarity; the caption points toward explanation and retrieval, without implying the student cannot learn.
@@ -64,14 +68,14 @@ Recent source/prompt notes are linked from each ledger row.
 ## Agreed next work
 
 - **Learning 16:** Benjamin's final decision on the opening pair (mastery tracker and motivational messages), placed as a preview on November 24.
-- **Learning 9, 10, 14, and 15:** not started.
-- **Econ 17 and 18:** concepts proposed. **Econ 0, 10–16, and 19:** not started. **Econ 9:** exact image approved; [placement PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) pending merge.
+- **Learning 9:** Jim-twins direction selected; factual detail check and exact-image approval remain. **Learning 14 and 15:** no anchor selected yet.
+- **Econ 17 and 18:** concepts proposed. **Econ 0, 10–16, and 19:** not started. **Econ 9:** opening anchor published via [PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) on December 21, 2026.
 - **Econ 4:** write the source note for the Kingpin Cycle animation.
 - Optional: slim the remaining 2.5–3.2 MB opening PNGs in both books the same way as Learning 4–6.
 
 ## Suggested new-chat prompt
 
-> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, this handoff, the cross-book ledger, both repositories’ AGENTS.md files, current main commits, and open PRs. Learning’s study guide and Chapters 1–8, 11–13, and 16–26 have published anchors; Econ’s introduction and Chapters 1–8 and 20–26 do. Next: concepts for Learning 9, 10, 14, and 15 and for Econ 10 onward, plus a decision on Learning 16’s opening pair. Keep Econ’s sparse charcoal style and Learning’s bright painterly realistic-cartoon style, keep exact-image approval separate from publication, and propose specific scenes before generating anything.
+> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, this handoff, the cross-book ledger, both repositories’ AGENTS.md files, current main commits, and open PRs. Learning’s study guide and Chapters 1–8, 10–13, and 16–26 have published anchors; Econ’s introduction and Chapters 1–9 and 20–26 do. Next: finish Learning 9’s detail check and image approval; choose concepts for Learning 14 and 15; continue Econ 10 onward; decide on Learning 16’s opening pair. Keep Econ’s sparse charcoal style and Learning’s bright painterly realistic-cartoon style, keep exact-image approval separate from publication, and propose specific scenes before generating anything.
 
 ## Keep this handoff useful
 
