@@ -115,6 +115,12 @@ Cards are split. The portrait, name, big idea, and "How to remember" sketch alwa
 
 **The big-idea line (Benjamin, December 16, 2026)** says the most important thing about the person: who they are in a few words, then what they are known for believing or showing. Example (Bloom): "One of the best-known names in educational psychology, he believed almost every student can learn what school teaches, given good instruction and enough time." It is not a classroom lesson; the lesson belongs in **Why teachers care**. Keep praise to claims that can be backed ("one of the best-known," "the founder of"), not "the greatest."
 
+## Claude handoff — recovered portrait source batch
+
+The December 16 source batch was recovered into a fresh pull request after its original PR was closed. It updates 14 portrait files and the rights ledger. Claude still needs to convert the new/revised source art, refresh the associated live card assets and credit lines, and update the built/live statuses after completing the work. See `thinker/PORTRAIT-QUEUE.md` for the exact asset list and handoff steps, and `thinker/photo-credits.json` for per-image attribution and rights status. Piaget's existing portrait also needs its newly documented source credit.
+
+The source-rights ledger distinguishes documented permissive references from likenesses supplied by Benjamin without a specific third-party source record. Those entries do not claim that a photographer's rights have been cleared.
+
 ## Portraits
 
 **Have (10):** friedman, sowell, bastiat, akerlof, stiglitz, acemoglu, bloom, kahneman, hattie, seligman
