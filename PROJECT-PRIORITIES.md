@@ -249,7 +249,7 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - **Chapters a student had already started stay open.**
 - **Reading now matters for finishing homework,** because it opens the practice. This revises the December 19 decision that reading doesn't count.
 - **Old questions count toward four in a row once a concept has no new ones left at that tier,** so nobody gets stuck.
-- **Key Aphorisms concepts** (Learning 11, 12, and 16–26) have no questions the challenge can ask, so passing it masters them too once they're Proficient.
+- **Key Aphorisms concepts** (Learning 12 and 16–26) have no questions the challenge can ask, so passing it masters them too once they're Proficient.
 - **Eight Econ concepts** (in Chapters 5, 9, 10, 23, and 24) need a Tier 2 calculation, graph, or table question, which only concept practice has. The review can't finish those alone.
 - **Boss intro:** full screen, between the ninth question and the case. About one run in four, the ninth right answer first pretends to be wrong. The send-off lines are in `legendary/etb-legendary.js`.
 - **Considered and dropped:** a 20-question Unit Challenge. The Unit 1 Review stays open to everyone for exam prep.
