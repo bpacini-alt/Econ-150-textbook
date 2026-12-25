@@ -14,10 +14,10 @@
 | Chapter | Published cards | Current target status | Current status / next step |
 | --- | ---: | ---: | --- |
 | Econ 1 | 1 (live, Econ #356) | Meets target | Sowell, “There are no solutions. There are only trade-offs.” |
-| Econ 2 | 0 | Below target | Deferred by Benjamin to a later search; see the candidate bank. |
+| Econ 2 | 1 (December 25) | Meets target | “Nobody buys all the water. You buy the next glass.” |
 | Econ 8 | 3 (live, Econ #356) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
 
-**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter has at least one live card except **Econ 2, 16, and 17**. Claude's picks for those are in the candidate bank, awaiting Benjamin's decision.
+**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter had at least one live card except **Econ 2, 16, and 17**. **Update, December 25, 2026:** Econ 2 and 16 each get one card in the pull request that adds this note, which leaves **Econ 17** as the only numbered chapter in either book without one. Its candidates are in the candidate bank, awaiting Benjamin's decision.
 
 ## EDCOR 3–15 placement status — December 19, 2026
 
