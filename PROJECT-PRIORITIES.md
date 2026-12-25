@@ -91,6 +91,12 @@ Benjamin's working goals for the current round of chapter work. They apply to bo
 
 **Econ 150 decisions this round:** Externalities now comes before the commons (Chapter 17 is Externalities, Chapter 18 is the Tragedy of the Commons), decided November 7, 2026 so students see the graphs earlier in the week and the commons can be taught as a special case of an externality. The commons chapter opens by revisiting Chapter 16's four-goods grid. Next practice banks to build: Chapters 17 and 18.
 
+**Update December 24, 2026: every chapter is in the reader** with the Mastery Tracker and the bottom navigation pill ([#396](https://github.com/bpacini-alt/Econ-150-textbook/pull/396), [#393](https://github.com/bpacini-alt/Econ-150-textbook/pull/393)). The words didn't change. No Econ chapter past Chapter 1 has the dark opening; a chapter gets it after Benjamin reads the whole chapter. Still open for Econ:
+
+- **Check the practice answer keys.** Nobody has checked the Econ banks independently. Claude suggested having AI solvers answer every question without the key and list the mismatches for a TA. Next action: Benjamin says go.
+- **Canvas quiz links** in the reader for Chapters 2 and up.
+- **Old Retrieval Practice boxes** come off as each chapter is revised.
+
 ## Strategic order of work
 
 ### Priority 0 — Establish the source of truth and working system
@@ -260,6 +266,16 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 1. **Built December 24:** the new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
 2. **Built December 24, waiting for Benjamin to try it:** the Legendary pilot on Learning Unit 1, at the bottom of `/unit-1-review` (`legendary/` in the Learning repository). Add `?try=1` to the address to open every run without the unlock and save nothing.
 3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
+
+**Late December 24: what Benjamin added that evening.** The pilot is built and not merged, and he hasn't tried it yet (Learning #425, Econ #392, practice-engines #299). Hold all three until these are settled, because they change how a run works. Every chapter in both books is on the mastery model now.
+
+- **Unlock ladder (Benjamin's proposal; he asked for thoughts):** concept practice opens after reading the concept; chapter practice after reading the chapter; the mastery challenge, at the bottom of the chapter, once every concept is Proficient; Legendary once all eight chapters in the unit are Mastered, then one chapter at a time.
+- **The key to the mastery challenge** is a question to the student: "Do you feel ready to show your mastery?" Claude suggested also asking students to predict their score, then showing both numbers. Not decided.
+- **A boss battle** before Legendary's last question. Benjamin loves the mock-up, including an occasional fake "wrong" that turns out to be a joke. He wants send-off lines that are funny and never sacrilegious.
+- **Set aside with that ladder:** one 20-question challenge for the whole unit. The Unit 1 Review stays open to everyone for exam prep.
+- **Two questions for Benjamin:** (1) Are soft reading locks okay, with an "I've already read it" button? Claude recommends them over hard locks. (2) Can students take the eight Legendary challenges in any order? Claude says yes.
+
+**Next action:** Benjamin answers those two, then Claude builds the unlocks and the boss battle together and sends one preview.
 
 #### End-of-chapter quizzing and the finish line (decided December 19, 2026)
 

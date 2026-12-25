@@ -4,6 +4,12 @@
 **From:** Benjamin
 **Updated:** December 19, 2026
 
+> **Update, December 24, 2026.** A lot changed this week, so read the live chapter before using any finding in this brief.
+>
+> - **Mackenzie:** Chapter 2 was revised and re-scored on December 22 (83.75, up from 71.25). Chapter 3 was rewritten on December 24 with five concepts, so its score and findings below are out of date. Chapters 1 and 4 are the best places to start. The Week 2 Canvas job is finished, so please don't run that brief.
+> - **Tayleigh:** every Econ chapter moved to the new reader on December 24. The words didn't change, only the layout. The Week 5–7 Canvas work is finished too.
+> - **Practice questions have their own project,** on the [TA board](https://github.com/bpacini-alt/practice-engines/blob/main/docs/ta-projects/README.md) in `practice-engines`. Don't rewrite them as part of this review.
+
 ---
 
 ## What you're doing
