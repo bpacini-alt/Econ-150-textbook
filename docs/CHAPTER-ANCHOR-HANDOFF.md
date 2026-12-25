@@ -68,7 +68,7 @@ Recent source/prompt notes are linked from each ledger row.
 ## Agreed next work
 
 - **Learning 16:** Benjamin's final decision on the opening pair (mastery tracker and motivational messages), placed as a preview on November 24.
-- **Learning 9:** Jim-twins direction selected; factual detail check and exact-image approval remain. **Learning 14:** The Menu is selected; Benjamin decides whether it opens the chapter or sits in Concept 2. **Learning 15:** Forer’s Sketch is proposed. Both depend on new chapter versions that aren’t live yet.
+- **Learning 9:** Jim-twins direction selected; factual detail check and exact-image approval remain. **Learning 14:** Still on the First Date is waiting for Benjamin’s approval, along with whether it opens the chapter. **Learning 15:** Forer’s Sketch is proposed. Both depend on new chapter versions that aren’t live yet.
 - **Econ 18:** The Fish Left for the Next Boat is selected, with [prompts ready](chapter-anchors/econ-ch18-fish-next-boat.md) for Benjamin to run in Gemini. **Econ 17:** concept proposed. **Econ 10:** Two Shops in January proposed. **Econ 0, 11–16, and 19:** not started. Older ideas to weigh: Econ 11, profit as a flare that draws rivals; Econ 12, a bakery whose customers lead it to hire; Econ 13, Jackie Robinson’s 1945 Red Sox tryout (check primary sources first); Econ 14, the raise that leaves a family with less.
 - **How Benjamin wants to work (December 24):** Claude comes up with ideas a few at a time, he approves, then he sends the prompts to Gemini. The best images show something that looks wrong until the chapter explains it.
 - **Econ 9:** opening anchor published via [PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) on December 21, 2026.
