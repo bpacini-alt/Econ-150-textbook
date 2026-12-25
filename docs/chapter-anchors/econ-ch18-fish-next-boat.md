@@ -1,6 +1,6 @@
-# Econ 18: The Fish Left for the Next Boat (idea chosen, image not made yet)
+# Econ 18: The Fish Left for the Next Boat (replaced, never made)
 
-**Status, December 24, 2026:** Benjamin chose this idea to develop. No image has been generated or approved.
+**Status, December 24, 2026:** Benjamin replaced this idea with [Free Grazing](econ-ch18-free-grazing.md), which is live. No image was made. The plan below is kept as history.
 
 - **Scene:** a skipper gently lets a fish go. A few feet away, another boat's net is already in the water. The fish is the only spot of color.
 - **What it teaches:** restraint by one person doesn't save the fish. Neither skipper should look like a villain, because the trap is the structure.
@@ -14,4 +14,4 @@
 2. > One small fish, side view, same charcoal style, muted ochre, on plain white.
 3. > Edit image 1: change only the skippers, so both look down at the empty water, puzzled.
 
-**Next action:** Benjamin runs the three prompts and sends the images to Claude.
+**Next action:** none.
