@@ -219,4 +219,53 @@
       draw();
     }
   });
+
+  // The existing sort UI gives feedback on each plan. A case earns one score.
+  PP.register("casegrade", {
+    render(host, activity, ctx) {
+      const st = ctx.state;
+      const bins = ["A", "A−", "F"];
+      const items = activity.items;
+      function next() {
+        const item = items[PP.deal(st, "items", items.length, 1)[0]];
+        st.unit = item.id; st.version = item._v; st.board = {};
+        ctx.save();
+        return item;
+      }
+      let unit = items.find(item => item.id === st.unit) || next();
+      if (st.version !== unit._v) {
+        st.version = unit._v; st.board = {};
+        ctx.save();
+      }
+
+      function draw(focus) {
+        host.innerHTML = '<div class="pp-card"><div class="pp-prompt" tabindex="-1">' + esc(unit.prompt) +
+          '</div></div><p><b>A</b> meets the criteria. <b>A−</b> takes a sound approach and leaves out an essential step. ' +
+          '<b>F</b> bases its decision on a misconception. Grades can repeat.</p><div class="pp-case-board"></div>';
+        const grades = [], cards = unit.cards.map((card, i) => ({ ...card, text: 'Plan ' + (i + 1) + '. ' + card.text }));
+        const label = scores => scores.map((grade, i) => 'Plan ' + (i + 1) + ': ' + bins[grade]).join(', ');
+        const key = cards.map(card => card.bin);
+        PP.renderers.sort.render(host.querySelector(".pp-case-board"), { bins, cards, round_size: cards.length }, {
+          state: st.board, save: ctx.save, resized: ctx.resized,
+          shown: () => ctx.shown(unit.id),
+          record: (card, fields) => { grades[cards.indexOf(card)] = fields.resp.bin; },
+          count: () => {
+            ctx.record(unit, {
+              correct: key.every((grade, i) => grades[i] === grade), resp: { grades: grades.slice() },
+              review: { q: unit.prompt, y: label(grades), r: label(key),
+                w: 'Review the case criteria and why each plan earns its grade.' }
+            });
+            ctx.count();
+          },
+          roundDone: () => {
+            unit = next();
+            if (!ctx.roundDone()) draw(true);
+            return true;
+          }
+        });
+        if (focus) host.querySelector(".pp-prompt").focus();
+      }
+      draw(false);
+    }
+  });
 })(window.PP);

@@ -11,6 +11,7 @@
       const st = ctx.state;
       const items = activity.items;
       let advanceTimer = null;
+      let revealTimer = null;
 
       function optionOrder(it) {
         // Graph panels are a visual reference system: Panel A is always first,
@@ -24,14 +25,26 @@
       function newItem() {
         if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
         st.cur = PP.deal(st, "items", items.length, 1)[0];
+        st.unitId = items[st.cur].id; st.unitVersion = items[st.cur]._v || null;
         st.ord = optionOrder(items[st.cur]);
         st.picked = null;
         st.checked = false;
+        st.revealed = false;
         ctx.save();
       }
 
+      if (st.unitId) {
+        const found = items.findIndex(it => it.id === st.unitId);
+        st.cur = found < 0 ? null : found;
+      }
       if (st.cur == null || st.cur >= items.length) newItem();
       else {
+        const it = items[st.cur];
+        if (st.unitId && st.unitVersion !== (it._v || null)) {
+          st.ord = optionOrder(it); st.picked = null; st.checked = false; st.revealed = false;
+        }
+        st.unitId = it.id; st.unitVersion = it._v || null;
+        ctx.save();
         const n = items[st.cur].options.length;
         const fixed = items[st.cur].shuffle_options === false || (items[st.cur].figure && items[st.cur].figure.kind === "panels");
         if (!Array.isArray(st.ord) || st.ord.length !== n || new Set(st.ord).size !== n ||
@@ -45,7 +58,20 @@
       function draw() {
         const it = items[st.cur];
         if (markedFor !== st.cur && !st.checked) { ctx.shown(it.id); markedFor = st.cur; }
-        let h = '<div class="pp-card"><div class="pp-prompt">' + esc(it.prompt) + "</div></div>" + PP.figure(it.figure);
+        let h = it.guide ? '<aside class="pp-guide" aria-label="Learn the distinction"><p><b>Common misconception:</b> ' + esc(it.guide.misconception) + '</p><p><b>Notice this:</b> ' + esc(it.guide.notice) + '</p></aside>' : '';
+        h += '<div class="pp-card"><div class="pp-prompt">' + esc(it.prompt) + "</div></div>" + PP.figure(it.figure);
+        if (activity.think_first && !st.revealed && !st.checked && st.picked == null) {
+          host.innerHTML = h + '<p>Try to say your answer before you see the choices.</p>' +
+            '<button type="button" id="pp-reveal" class="pp-primary" disabled>Show choices</button>';
+          const reveal = host.querySelector("#pp-reveal");
+          revealTimer = setTimeout(() => { reveal.disabled = false; }, 3000);
+          reveal.onclick = () => {
+            st.revealed = true; ctx.save(); draw();
+            host.querySelector("[data-opt]").focus();
+          };
+          ctx.resized();
+          return;
+        }
         h += '<div class="pp-choices" role="group" aria-label="Answer choices">' + st.ord.map((i) => {
           let cls = "pp-choice";
           if (st.checked && i === it.answer) cls += " pp-is-right";
@@ -59,7 +85,7 @@
             (specific ? "<p>" + esc(specific) + "</p>" : "") + "<p>" + esc(it.why) + "</p></div>";
         }
         h += '<div class="pp-actions"><button type="button" class="pp-primary" id="pp-go"' + (!st.checked && st.picked == null ? " disabled" : "") + ">" +
-          (st.checked ? "Next question" : "Check answer") + "</button></div>";
+          (st.checked ? (activity.next_label || "Next question") : "Check answer") + "</button></div>";
         host.innerHTML = h;
         host.querySelectorAll("[data-opt]").forEach((b) => (b.onclick = () => {
           if (st.checked) return;
@@ -92,7 +118,8 @@
         ctx.resized();
       }
       draw();
-      return () => { if (advanceTimer) clearTimeout(advanceTimer); };
+      return () => { clearTimeout(advanceTimer); clearTimeout(revealTimer); };
     }
   });
 })(window.PP);
+

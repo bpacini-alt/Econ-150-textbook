@@ -67,7 +67,7 @@
         if (st.checked) h += '<div class="pp-feedback' + (exact ? '' : ' pp-bad') + '" role="status"><b>' +
           (exact ? 'Correct.' : 'Review your choices.') + '</b><p>' + esc(it.why) + '</p></div>';
         h += '<div class="pp-actions"><button type="button" class="pp-primary" id="pp-go"' +
-          (!st.checked && !picked.size ? ' disabled' : '') + '>' + (st.checked ? 'Next question' : 'Check selections') + '</button></div>';
+          (!st.checked && !picked.size ? ' disabled' : '') + '>' + (st.checked ? (activity.next_label || 'Next question') : 'Check selections') + '</button></div>';
         host.innerHTML = h;
         host.querySelectorAll('[data-opt]').forEach(button => {
           button.onclick = () => {
