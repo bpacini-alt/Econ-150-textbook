@@ -445,7 +445,7 @@ A targeted current-chapter scan checked whether any of these lines already appea
 - The November 9 approval is limited to the exact lines listed in the [decision update](APHORISM-CANDIDATE-BANK.md#decision-update--november-9-2026); it does not approve nearby alternatives.
 - Every borrowed or adapted line must identify its source and distinguish direct quotation from paraphrase or author-written synthesis. The Galbraith sentence is a short direct excerpt; the luggage sentence is a separate refrain with uncertain origin, not Galbraith's wording.
 - All remaining unselected candidates from this harvest are **To Review**, not No. Preserve earlier batch decisions as historical records.
-- Aim for one or two strong, well-fitting aphorisms per chapter, with three as the maximum. Count existing cards during the chapter pass; do not force additions to meet a quota.
+- Make sure each chapter's main points have a strong, well-fitting aphorism (Benjamin, December 25, 2026). There is no target number, and three is the maximum. Compare the existing cards with the chapter's main ideas during the chapter pass; do not force additions to meet a quota.
 - Placement changes are submitted in separate reviewable pull requests. Benjamin merges.
 
 **Maintaining one working bank:** This documentation is deliberately housed in the Econ 150 repository beside the cross-book Precise Practice design. The EDCOR chapter references link to the EDCOR repository; its chapter bank records the current EDCOR wording and review pile.
