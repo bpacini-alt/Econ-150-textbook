@@ -899,6 +899,36 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
   :root.reader-enabled[data-header-tucked] .topbar { translate: 0 -100%; }
 }
 
+/* ── Chapter pill and the end card's next-chapter link ────────────── */
+.chapter-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(.9rem + env(safe-area-inset-bottom, 0px) + var(--pill-lift, 0px));
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 0 4px 18px -4px rgba(20, 40, 60, .35);
+  color: var(--muted);
+  font: 600 .8rem/1 Arial, sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  translate: -50% 12px;
+  transition: opacity .18s ease, translate .18s ease, visibility 0s .18s;
+}
+.chapter-pill.is-shown { opacity: 1; visibility: visible; translate: -50% 0; transition: opacity .18s ease, translate .18s ease; }
+.chapter-pill > * { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; }
+.chapter-pill span:not(:first-child):not(:last-child) { padding-inline: .35rem; }
+.chapter-pill a { border-radius: 999px; color: var(--accent); font-weight: 700; text-decoration: none; }
+.chapter-pill a:hover { background: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .chapter-pill, .chapter-pill.is-shown { transition: none; } }
+@media print { .chapter-pill { display: none; } }
+:root.reader-enabled .reader .read-end-next { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-weight: 700; text-decoration: none; }
+:root.reader-enabled .reader .read-end-next:hover { background: var(--tint); }
+
 /* ── Practice sheet ───────────────────────────────────────────────── */
 .practice-sheet { display: flex; flex-direction: column; padding-bottom: 0; }
 .practice-sheet[hidden] { display: none; }

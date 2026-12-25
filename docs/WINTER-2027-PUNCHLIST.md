@@ -43,6 +43,12 @@ The design is decided, and was revised December 24: see "The ladder and Legendar
 - [ ] **Paninis:** switch from per-tier rewards for correct answers to rewards for attempting.
 - [ ] **Rewrite How the Homework Works** in `reader/reader.js` to match, and check that My Data's export still reads the new levels.
 
+## Put the improved practice in Learning Chapters 1–5 (EDCOR 310; recorded December 24, 2026)
+
+From the close-out of the chat that checked Mayleigh's practice work. The new questions are merged in `practice-engines`, and students still see the old ones.
+
+- [ ] **Before Week 1:** once the sharpening project (TA Project 7 in `practice-engines`) is done for Chapters 1–5, rebuild the Unit 1 review, embed all five chapters, and open one textbook pull request for Benjamin. If sharpening isn't finished a few days before Week 1, embed what's merged anyway, because it's already much better than what's live.
+
 ## Quick wins
 
 - [ ] **Update the privacy policy** (benjaminpacini.com/privacy/, in the `benjaminpacini-site` repository) for My Data: students keep their own progress in their browser, export it as a file, and turn it in through Canvas; Benjamin and the TAs check uploaded files at benjaminpacini.com/check/, in the browser, without storing them. Keep or trim the sign-in sections depending on whether sign-in stays parked.
