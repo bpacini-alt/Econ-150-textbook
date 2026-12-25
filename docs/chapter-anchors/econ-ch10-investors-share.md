@@ -1,6 +1,6 @@
 # Econ 10: Kitty Hawk (animated)
 
-**Status, December 25, 2026:** Benjamin supplied the GIF, approved the fixes below, and chose the caption. Placed as the chapter opening in a pull request for his preview. Not live until he merges it.
+**Status:** approved and live, December 25, 2026 ([PR #403](https://github.com/bpacini-alt/Econ-150-textbook/pull/403)). Benjamin supplied the GIF and approved the fixes, the caption and the hook wording.
 
 - **What it shows:** an investor chases the Wright Flyer, holding out his money. The Flyer leaves, and he stands alone with the bag. Then a modern jet comes back for him, and he runs away with the bag under his arm. One image now tells the whole joke, so the peanuts image is dropped.
 - **Caption (Benjamin’s choice, December 25, 2026):** “**Kitty Hawk, 1903.**” followed by Buffett’s full paragraph, word for word, from “Now let’s move to the gruesome” to “shooting Orville down,” and a linked citation.
@@ -9,7 +9,7 @@
 - **Hook wording changed with it:**
   - “across its entire history, the money it has returned to the people who funded it is, roughly, nothing” became “for most of its history, it has been a terrible place to put your money.” (approved)
   - The sentence paraphrasing Buffett is cut, since the caption now quotes him. (Benjamin’s call)
-  - New sentences explain the joke: airlines need money to grow, rarely find an edge rivals can’t copy, and have little to show investors. (new wording, for his review)
+  - New sentences explain the joke: airlines need money to grow, rarely find an edge rivals can’t copy, and have little to show investors. (approved)
   - “less than a savings account would” became “less than the same money could have earned elsewhere.”
   - **Why:** IATA puts the industry’s 2025 return on invested capital at 6.6%, so the savings-account comparison no longer holds. The economic-loss point does: McKinsey finds airline returns below the cost of capital every year since at least 1996, with a $12.8 billion economic loss in 2025.
   - Sources: [IATA industry statistics](https://www.iata.org/en/iata-repository/pressroom/fact-sheets/industry-statistics/); [McKinsey](https://www.mckinsey.com/industries/travel/our-insights/could-aviation-at-last-be-close-to-earning-its-wings).
