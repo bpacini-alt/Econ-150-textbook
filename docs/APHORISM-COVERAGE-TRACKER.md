@@ -10,11 +10,12 @@
 
 ## To add as time allows: main points without a card — December 25, 2026
 
-Claude compared the main ideas of all 16 one-card chapters with the card each one has. In five of them, the card is about something other than the main point. Benjamin asked to add these as time allows. The lines are Claude's suggestions, so Benjamin still approves the exact wording when each card is placed.
+Claude compared the main ideas of all 16 one-card chapters with the card each one has. In five of them, the card is about something other than the main point. (Econ 17 was added to the list later the same day.) Benjamin asked to add these as time allows. The lines are Claude's suggestions, so Benjamin still approves the exact wording when each card is placed.
 
 | Done | Chapter | Current card covers | Main point without a card | Suggested line |
 | --- | --- | --- | --- | --- |
 | ☐ | Econ 13 (do first) | Employers' bargaining power | Prejudice costs the employer. This is the hook, subtitle, and thesis. | “Turn away good workers and you hand them to your rivals.” Say under it that this works only where competition is real and the law allows it. |
+| ☐ | Econ 17 | Positive externalities (trees and shade) | A deal can harm someone who had no part in it. | “A deal can be good for both sides and still leave someone else the bill.” Benjamin turned down “The neighbor never got a vote” as not very intuitive. |
 | ☐ | Econ 3 | What a price tells you | Greed can't explain why a price moved. | “Greed is roughly a constant, and a constant cannot explain a change.” Already in the prose, so move it into the card instead of repeating it. |
 | ☐ | Econ 15 | Escape | A market can work as designed and still hurt people. | “A market can work perfectly and still hurt the person who can't walk away.” |
 | ☐ | Econ 10 | Whether to open | The goal is profit, not size. | “If you lose money on every melon, a second truck won't help.” From the chapter's watermelon story. |
@@ -39,7 +40,7 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 | Econ 2 | 1 (December 25) | Meets target | “Nobody buys all the water. You buy the next glass.” |
 | Econ 8 | 3 (live, Econ #356) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
 
-**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter had at least one live card except **Econ 2, 16, and 17**. **Update, December 25, 2026:** Econ 2 and 16 each get one card in the pull request that adds this note, which leaves **Econ 17** as the only numbered chapter in either book without one. Its candidates are in the candidate bank, awaiting Benjamin's decision.
+**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter had at least one live card except **Econ 2, 16, and 17**. **Update, December 25, 2026:** Econ 2 gets one card, Econ 16 gets two, and Econ 17 gets one in the pull request that adds this note. Every numbered chapter in both books then has at least one card.
 
 ## EDCOR 3–15 placement status — December 19, 2026
 
