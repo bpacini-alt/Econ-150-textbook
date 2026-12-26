@@ -14,11 +14,20 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 
 | Done | Chapter | Current card covers | Main point without a card | Suggested line |
 | --- | --- | --- | --- | --- |
-| ☐ | Econ 13 (do first) | Employers' bargaining power | Prejudice costs the employer. This is the hook, subtitle, and thesis. | “Turn away good workers and you hand them to your rivals.” Say under it that this works only where competition is real and the law allows it. |
+| ☐ | Econ 13 | Employers' bargaining power | Prejudice costs the employer. This is the hook, subtitle, and thesis. | **Approved by Benjamin, December 26, 2026:** “Prejudice is an expensive taste.” Our own wording of Gary Becker's idea. Not placed yet. Say under it that “taste” is Becker's word for something an employer pays for, and that the cost bites only where competition is real and the law allows it. |
 | ☐ | Econ 3 | What a price tells you | Greed can't explain why a price moved. | “Greed is roughly a constant, and a constant cannot explain a change.” Already in the prose, so move it into the card instead of repeating it. |
 | ☐ | Econ 15 | Escape | A market can work as designed and still hurt people. | “A market can work perfectly and still hurt the person who can't walk away.” |
-| ☐ | Econ 10 | Whether to open | The goal is profit, not size. | “If you lose money on every melon, a second truck won't help.” From the chapter's watermelon story. |
+| ☐ | Econ 10 | Whether to open | The goal is profit, not size; and economic profit counts what you gave up. | Undecided (December 26). Benjamin likes the second-truck joke and is playing with the wording: “Don't buy the second truck.” He is still thinking about “Nobody sends you a bill for what you gave up.” |
 | ☐ | Learning 15 | Weak personality tests | Real traits can still change. | “Use a trait to choose the support, never to set the expectation.” Use this instead of “Feeling seen is not the same as being measured,” which repeats the current card's point. |
+
+**Econ 17, harm to someone outside the deal (December 26, 2026).** Benjamin likes the smoking-section joke and asked for its source. No card is approved yet. What the search found:
+
+- **Wording:** “Having a smoking section in a restaurant is like having a peeing section in a swimming pool.”
+- **It is an old joke with no known author.** Quote sites credit George Carlin, but none of the ones checked names a book, album, or special. Don't credit him.
+- **Best Idaho source:** a [Lewiston Tribune editorial](https://www.lmtribune.com/opinion/feeble-leaders-reopen-valleys-smoking-section-026506a5) quotes this wording from Idaho state Rep. Eulalie Langford, a Republican from Montpelier who sponsored smoking bills in 2003. The date works out to about April 3, 2003.
+- **Earliest dated use found:** Stanton Glantz, a UC San Francisco professor, at Washington State University, about late September 1998 ([Lewiston Tribune](https://www.lmtribune.com/northwest/cigarettes-likened-to-flaming-toxic-dumps-d0a28889)): a no-smoking section is “a lot like saying just pee in the other end of the swimming pool.”
+- **Not confirmed:** both articles were seen only as search excerpts, and the dates were worked out from the search tool's page ages. Open both before citing them.
+- **For the note under the card:** explain that restaurants used to have smoking sections, and say the joke is about harm that spreads, not about the right amount being zero.
 
 **Optional, not needed for coverage:**
 
