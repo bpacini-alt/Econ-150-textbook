@@ -19,10 +19,11 @@ My Data is live in both books (December 19, 2026): students export a sealed prog
 - [ ] Export on an iPhone and on an Android phone; upload the file to Canvas from the phone.
 - [ ] Combine a phone's file into a laptop, and the other way around.
 - [ ] Note anything confusing for the student directions.
+- [ ] **Read one newly converted chapter in each book on a phone** (for example Econ 5 and Learning 20). They all moved to the reader on December 24 and were checked only in an automated browser.
 
 ## Build the finish line in the readers (both books; recorded December 20, 2026)
 
-The design is decided, and was revised December 24: see "The ladder and Legendary: revised" and "End-of-chapter quizzing and the finish line" in either book's `PROJECT-PRIORITIES.md`. Partly built December 24 (checked items below). Finish it before Week 1 in every chapter on the new reader (Learning 1–8 and Econ 0–1 as of December 19, 2026).
+The design is decided, and was revised December 24: see "The ladder and Legendary: revised" and "End-of-chapter quizzing and the finish line" in either book's `PROJECT-PRIORITIES.md`. Partly built December 24 (checked items below). Finish it before Week 1 in every chapter. (Since December 24, 2026, every chapter in both books is on the new reader.)
 
 **Set these rules first:**
 
@@ -47,7 +48,22 @@ The design is decided, and was revised December 24: see "The ladder and Legendar
 
 From the close-out of the chat that checked Mayleigh's practice work. The new questions are merged in `practice-engines`, and students still see the old ones.
 
-- [ ] **Before Week 1:** once the sharpening project (TA Project 7 in `practice-engines`) is done for Chapters 1–5, rebuild the Unit 1 review, embed all five chapters, and open one textbook pull request for Benjamin. If sharpening isn't finished a few days before Week 1, embed what's merged anyway, because it's already much better than what's live.
+- [ ] **Before Week 1:** once the sharpening project (TA Project 7 in `practice-engines`; Chapters 1–3 are finished and waiting for Benjamin, 4–5 are open) is done for Chapters 1–5, rebuild the Unit 1 review, embed all five chapters, and open one textbook pull request for Benjamin. If sharpening isn't finished a few days before Week 1, embed what's merged anyway, because it's already much better than what's live.
+
+## Match the Learning practice to the revised chapters (EDCOR 310; recorded December 24, 2026)
+
+The rewritten questions are done and waiting for Benjamin. Merge practice-engines first each time.
+
+- [ ] **Chapter 10, before Week 5:** practice-engines [#301](https://github.com/bpacini-alt/practice-engines/pull/301), then Learning [#428](https://github.com/bpacini-alt/edcor-310-textbook/pull/428). About 30 questions on the live page contradict the chapter until this is in.
+- [ ] **Chapter 9, before Week 5:** practice-engines [#308](https://github.com/bpacini-alt/practice-engines/pull/308), then Learning [#435](https://github.com/bpacini-alt/edcor-310-textbook/pull/435). The live questions already match the chapter; these are better ones.
+- [ ] **Chapter 13, before Week 7:** settle the chapter's second pass (Learning [#424](https://github.com/bpacini-alt/edcor-310-textbook/pull/424)), then practice-engines [#298](https://github.com/bpacini-alt/practice-engines/pull/298) and [#309](https://github.com/bpacini-alt/practice-engines/pull/309), then Learning [#436](https://github.com/bpacini-alt/edcor-310-textbook/pull/436).
+
+## Decide before Week 1 (recorded December 24, 2026)
+
+- [ ] **EDCOR 310 weekly quizzes:** keep them as they are, or add a one-shot quiz in Proctorio with the current quizzes as practice? The trade-offs are in practice-engines, `docs/PRIORITIES.md`, under "Where December 24, 2026 left things."
+- [ ] **Course changes from the fall evaluations:** Benjamin's notes are in his private priorities list (`stewardship-system`, `projects/active.md`).
+- [ ] **EDCOR 310 Canvas banks:** Weeks 1–7 are done. Look over the finished banks, then decide who does Weeks 8–13.
+- [ ] **Slides, Top Hat quizzes and workbook pages** for Learning 9–13, checked against the revised chapters. The per-chapter lists are in the Learning book's `PROJECT-PRIORITIES.md`.
 
 ## Quick wins
 
@@ -55,5 +71,5 @@ From the close-out of the chat that checked Mayleigh's practice work. The new qu
 
 ## Known limits to keep in mind
 
-- Only chapters on the new reader record answers in the practice log (Learning 1–8 and Econ 0–1 as of December 19, 2026). Other chapters' progress still exports, but without the log, so week-to-week checks see less of it. Each chapter joins as it's converted.
+- Every chapter in both books now records answers in the practice log (December 24, 2026). Practice a student did in a chapter before it moved to the reader isn't in the log.
 - Student sign-in on benjaminpacini.com is built but unused: BYU-Idaho IT declined it over FERPA. The Google project is kept in case IT approves later.
