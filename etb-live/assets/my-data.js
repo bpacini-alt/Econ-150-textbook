@@ -264,6 +264,10 @@
         if (theirs?.earned && !(mine?.earned <= theirs.earned)) to[key] = value;
       } else if (key === `etb:legendary-units:${book}` && theirs?.open) {
         to[key] = JSON.stringify({v: 1, open: {...theirs.open, ...mine?.open}});
+      } else if (key === `etb:purple:${book}` && theirs) {
+        // Purple panini stay found, too.
+        const both = name => ({...theirs[name], ...mine?.[name]});
+        to[key] = JSON.stringify({...theirs, ...mine, found: both('found'), extra: both('extra'), memo: both('memo')});
       }
     }
     return to;

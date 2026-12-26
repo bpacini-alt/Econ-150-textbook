@@ -182,7 +182,7 @@ def main():
     # Legendary runs and Pacini's Deli; edit them in legendary/ and panini/ (shared with EDCOR 310).
     for name in ("etb-legendary.js", "etb-legendary.css"):
         shutil.copyfile(ROOT / "legendary" / name, ASSETS / name)
-    for name in ("etb-panini.js", "etb-panini.css"):
+    for name in ("etb-panini.js", "etb-panini.css", "etb-purple.js"):  # etb-purple.js is built by practice-engines/tools/build_purple.py
         shutil.copyfile(ROOT / "panini" / name, ASSETS / name)
     # My Data (export, combine, delete); mydata/ is the one place to edit it (shared with EDCOR 310).
     for name in ("my-data.js", "my-data.css"):
@@ -225,7 +225,8 @@ def main():
                           '<script src="/assets/chapter-mastery.js" defer></script>\n' + reader)
             # Pacini's Deli
             style += '<link rel="stylesheet" href="/assets/etb-panini.css">\n'
-            reader += '\n<script src="/assets/etb-panini.js" defer></script>'
+            reader += ('\n<script src="/assets/etb-panini.js" defer></script>'
+                       '\n<script src="/assets/etb-purple.js" defer></script>')
             rendered = rendered.replace("</head>", style + reader + "\n</head>", 1)
         match = re.search(r'<section id="legendary" data-book="([a-z]+)" data-unit="(\d+)"', body)
         if match:

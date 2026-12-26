@@ -35,7 +35,9 @@
       }
       total.gold += legendary + (legendary === last - first + 1 ? bonus : 0);
     }
-    total.purple = Object.keys(read(`etb:purple:${book}`)?.found || {}).length;
+    const purple = read(`etb:purple:${book}`);
+    total.purple = Object.keys(purple?.found || {}).length;
+    total.gold += Object.keys(purple?.extra || {}).length;
     return total;
   }
 
