@@ -1208,8 +1208,8 @@
 <li><b>Read the chapter.</b> Reading a concept unlocks its practice. If you read it somewhere else, say so and the practice opens.</li>
 <li><b>Practice each concept.</b> Get four new questions right in a row, with at least one from Tier 2 and one from Tier 3, and the concept is Proficient (green). A miss starts the count over. The Chapter Review at the end of the chapter mixes every concept and counts the same way.</li>
 <li><b>Homework is complete when every concept is Proficient.</b> Every circle is green.</li>
-<li><b>Take the Mastery Challenge.</b> It opens when every concept is Proficient. It’s ten Tier 3 questions. Get 9 or 10 right, and every concept becomes Mastered (blue), except one you missed. Before that, you can take it as a pre-quiz for no credit.</li>
-<li><b>Write the free-response answer and finish its self-check.</b> The chapter counts as mastered when every concept is Mastered and the self-check is done.</li></ol>
+<li><b>Take the Mastery Challenge.</b> It opens when every concept is Proficient. It’s ten Tier 3 questions. Get 9 or 10 right, and every concept becomes Mastered (blue), except one you missed. There’s also a pre-quiz before the first concept. It’s for no credit, so try it if you want to see what’s coming.</li></ol>
+<p>Some chapters also have a written question at the end. It’s optional, and it’s good practice at explaining an idea in your own words.</p>
 <h4>What Counts</h4><ul>
 <li><b>First tries on new questions.</b> Trying a question again still helps you learn, but it doesn’t add to your count or break it.</li>
 <li><b>Harder questions.</b> Tier 1 alone can’t make a concept Proficient. Move up to Tiers 2 and 3 when Tier 1 feels easy.</li>
@@ -1414,6 +1414,7 @@
   addEventListener('storage', event => {
     if (event.key === chapterReadKey) { refreshReading(); return; }
     if (!practiceInfo || event.key !== practiceInfo.key) return;
+    if (peeking && borrowed) { peeking = false; setRecall(); }
     requestAnimationFrame(render);
   });
 
@@ -1435,10 +1436,48 @@
     scrim.hidden = !on;
     if (!practiceSheet.hidden) document.body.dataset.progress = on ? 'expanded' : 'open';
   }
+  /* Remember first (Benjamin, December 26, 2026). While practice is open beside the chapter, the chapter fades, so
+     students try to remember before they look. It comes back when they miss one, because that's when rereading
+     helps, or when they ask for it. If they asked, it fades again after their next answer. On a phone, practice
+     fills the screen, so there's nothing to fade. */
+  const recall = el('button', {type: 'button', class: 'recall-peek', hidden: ''});
+  recall.innerHTML = 'Try to remember first. <b>Show the chapter</b>';
+  document.body.append(recall);
+  let peeking = false;
+  let watching = null;
+  function setRecall() {
+    let missed = false;
+    try { missed = Boolean(borrowed?.frame.contentDocument?.querySelector('#pp-activity :is(.pp-bad, .pp-no)')); } catch { /* frame not ready */ }
+    const on = Boolean(borrowed) && !peeking && !missed;
+    document.body.toggleAttribute('data-recall', on);
+    recall.hidden = !on;
+    if (!on) return;
+    const {left, width} = chapter.getBoundingClientRect(); // centered on the part of the chapter still showing
+    recall.style.left = `${(left + Math.min(left + width, practiceSheet.getBoundingClientRect().left)) / 2}px`;
+  }
+  function watchPractice() {
+    watching?.disconnect();
+    const page = borrowed?.frame.contentDocument;
+    if (!page?.body) return;
+    watching = new MutationObserver(setRecall);
+    watching.observe(page.body, {childList: true, subtree: true});
+    setRecall();
+  }
+  function lookBack(event) {
+    if (!document.body.hasAttribute('data-recall')) return;
+    event.preventDefault();
+    event.stopPropagation();
+    peeking = true;
+    setRecall();
+  }
+  recall.addEventListener('click', lookBack);
+  chapter.addEventListener('click', lookBack, {capture: true}); // the faded text is one big button
   function closePractice() {
     waitingPanel = null;
     practiceSheet.querySelector('.practice-lock')?.remove();
     if (borrowed) { borrowed.marker.replaceWith(borrowed.frame); borrowed.opener.focus({preventScroll: true}); borrowed = null; }
+    watching?.disconnect();
+    setRecall();
     setExpanded(false);
     practiceSheet.hidden = true;
     if (sheet.hidden) document.body.dataset.progress = 'closed';
@@ -1464,6 +1503,9 @@
     iframe.loading = 'eager';
     practiceSheet.querySelector('.sheet-frame').append(iframe);
     borrowed = {frame: iframe, marker, opener: panel.querySelector('summary')};
+    peeking = false;
+    iframe.addEventListener('load', watchPractice, {once: true});
+    setRecall();
     practiceSheet.hidden = false;
     document.body.dataset.progress = 'open';
     practiceSheet.querySelector('.sheet-close').focus({preventScroll: true});

@@ -202,11 +202,24 @@
   const button = (text, fn, quiet) => el('button', {type: 'button', class: quiet ? 'lg-quiet' : 'lg-go', text, on: {click: fn}});
   const heading = text => el('h3', {class: 'lg-h', tabindex: '-1', text});
   function show(...nodes) {
+    if (full.open) full.close();
     root.replaceChildren(...(trying ? [el('p', {class: 'lg-try', text: 'Trying it out: every run is open, and nothing is saved.'})] : []), ...nodes);
+  }
+  /* A run fills the screen (Benjamin, December 26, 2026). It stays in one dialog from the first question to the end. */
+  const full = el('dialog', {class: 'lg-full'});
+  const inside = el('div', {class: 'lg-full-in'});
+  full.append(inside);
+  full.addEventListener('cancel', event => { event.preventDefault(); board(true); });
+  function showRun(...nodes) {
+    inside.replaceChildren(...nodes);
+    full.scrollTop = 0;
+    if (full.open) return;
+    root.replaceChildren(full);
+    full.showModal();
   }
   function focusOn(node) {
     node.focus({preventScroll: true});
-    root.scrollIntoView({block: 'start'});
+    if (!full.open) root.scrollIntoView({block: 'start'});
   }
 
   /* ---------- the board ---------- */
@@ -230,7 +243,9 @@
       const body = [medal(chapter), el('span', {class: 'lg-name'}, el('b', {text: `Chapter ${chapter.n}`}), el('span', {text: chapter.title}), el('i', {text: detail}))];
       list.append(el('li', {}, el('button', {type: 'button', class: 'lg-chapter', on: {click: () => intro(chapter)}}, ...body)));
     }
+    const left = savedRun();
     show(title, el('p', {class: 'lg-lead', text: 'The hardest medal in the book. It doesn’t count toward your homework, and most runs won’t make it.'}),
+      left ? el('p', {class: 'lg-actions lg-waiting'}, button(`Go back to your Chapter ${left.chapter} run`, () => { run = left; loadBanks().then(question); })) : null,
       el('p', {class: 'lg-status', text: status}), list,
       el('details', {class: 'lg-rules'}, el('summary', {text: 'How a Run Works'}), el('ul', {},
         el('li', {text: `Answer nine Tier 3 questions from across the unit. One miss ends the run.`}),
@@ -330,7 +345,7 @@
         el('div', {class: 'lg-actions'}, button('Try another run', () => intro(chapterOf(n))), button('Back to the medals', () => board(true), true)));
       title.focus();
     });
-    show(progress(run.at), h, form);
+    showRun(progress(run.at), h, form);
     focusOn(h);
   }
   // Keep the last case ID so the next run in the same chapter can use a different one.
@@ -370,7 +385,7 @@
       theCase();
     });
     root.append(dialog);
-    dialog.showModal();
+    dialog.showModal(); // on top of the run
     title.focus();
   }
 
@@ -495,6 +510,7 @@
       const total = 2 * shares.reduce((sum, share) => sum + share, 0);
       const passed = total >= casePass - 1e-9;
       logAnswer(chapter.n, 0, 4, item.id, passed, true);
+      const golds = window.ETBPanini?.counts(book).gold || 0;
       if (passed) award(chapter.n);
       saveRunEnd();
       notice.remove();
@@ -506,9 +522,11 @@
         el('div', {class: 'lg-actions'}, passed ? null : button('Try another run', () => intro(chapter)), button('Back to the medals', () => board(true), !passed)));
       actions.remove();
       root.querySelector('.lg-dots').replaceWith(result);
+      full.scrollTop = 0;
       focusOn(title);
+      if (passed) window.ETBPanini?.win('gold', trying ? 1 : window.ETBPanini.counts(book).gold - golds, golds);
     });
-    show(progress(runLength), h, el('p', {class: 'lg-tests', text: caseTests(item)}), scene, form);
+    showRun(progress(runLength), h, el('p', {class: 'lg-tests', text: caseTests(item)}), scene, form);
     focusOn(h);
   }
 

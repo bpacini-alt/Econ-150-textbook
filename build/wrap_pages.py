@@ -244,8 +244,10 @@ def main():
             rendered = rendered.replace("</head>", panini_tags("econ", "howto") + "</head>", 1)
         match = re.search(r'<section id="legendary" data-book="([a-z]+)" data-unit="(\d+)"', body)
         if match:
-            runs = ('<link rel="stylesheet" href="/assets/etb-legendary.css">\n'
+            runs = ('<link rel="stylesheet" href="/assets/etb-panini.css">\n'
+                    '<link rel="stylesheet" href="/assets/etb-legendary.css">\n'
                     f'<script src="/practice/banks/{legendary_bank(*match.groups())}.js" defer></script>\n'
+                    '<script src="/assets/etb-panini.js" defer></script>\n'
                     '<script src="/assets/etb-legendary.js" defer></script>\n')
             rendered = rendered.replace("</head>", runs + "</head>", 1)
         if page.name in titles and body.strip():

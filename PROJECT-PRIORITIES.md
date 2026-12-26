@@ -264,12 +264,19 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Before the pilot (Benjamin and Claude, December 26; Claude's list, for Benjamin to confirm).**
 
-1. **A tour in both books (Benjamin's request):** how reading, practice, boxes, misconceptions, and panini work. Both books already have a How to Get the Most Out of This Book page with a tour section, but the tour is out of date: it describes the old retrieval boxes and none of the levels, the path, or the deli. Claude's recommendation is to rebuild that page with the tour first, not add another page. Agree on the outline before drafting. The tour must not explain Legendary, the golden count, or anything purple.
+1. **Built December 26, waiting for Benjamin to read it: the tour,** at the top of each book's How to Get the Most Out of This Book page. It covers how a chapter works, a question to try, the levels, the boxes, the deli, and saving progress. The how-to-study section follows it, trimmed. The old tour (retrieval boxes, feature stills, "choose your format") is gone. What the tour leaves out on purpose is in the private plan.
 2. **A person reviews the 17 Unit 1 Legendary cases.**
 3. **Someone who hasn't seen it does one whole chapter on a phone and one on a laptop,** starting from nothing.
 4. **Benjamin confirms** the pre-quiz's new place and the optional written task.
 
-**Practice layout (Benjamin asked December 26; not decided).** Practice already opens beside the text on wide screens and in a sheet covering most of a phone. Claude's recommendation: keep the side panel on desktop, make it the full screen on phones, open wide activities (big graphs and tables) expanded, and always give the Mastery Challenge and Legendary the whole screen. Fade the chapter text while a question is waiting for an answer, so students try to remember before they look.
+**Practice layout (agreed and built December 26).**
+
+- **Computer:** practice stays in the side panel. The chapter fades while it's open, so students try to remember before they look. It comes back when they miss a question or ask for it.
+- **Phone:** practice fills the screen.
+- **Chapter Review, Mastery Challenge, pre-quiz, and Legendary runs** fill the screen everywhere. Leaving keeps the round, and the page offers to go back to it.
+- **Tried and dropped:** opening big graphs and tables expanded. They fit the side panel.
+
+**Before Week 1: Learning Chapters 1–5 get the sharpened questions** (see the Winter 2027 punchlist), so questions don't change partway through the pilot. **Learning still needs its own foreword,** written by Benjamin, like Econ's introduction.
 
 **Decided December 26:** nothing here goes live until the ladder, Legendary, the panini, and the end of the chapter all work together.
 

@@ -538,6 +538,50 @@
       week.hidden = true;
     }
     quiz.append(quizHeading, quizProgress, week, quizBody, followUp);
+    /* A round fills the screen, so the chapter isn't beside it (Benjamin, December 26, 2026). Leaving keeps the
+       round, and the end of the chapter offers it again. */
+    const full = element('dialog', '', {class: 'round-full'});
+    const fullName = element('b');
+    const fullLeave = element('button', 'Leave', {type: 'button'});
+    const fullBar = element('div', '', {class: 'round-bar'});
+    const fullIn = element('div', '', {class: 'round-in'});
+    fullBar.append(fullName, fullLeave);
+    full.append(fullBar, fullIn);
+    function fillScreen() {
+      fullName.textContent = `${roundNames[round.mode]} · Chapter ${number}`;
+      full.setAttribute('aria-label', fullName.textContent);
+      document.documentElement.toggleAttribute('data-round', !round.finished); // panini wait for the score
+      if (full.open) return;
+      fullIn.append(quizBody, followUp);
+      quiz.append(full);
+      full.showModal();
+    }
+    function emptyScreen() {
+      document.documentElement.removeAttribute('data-round');
+      if (!full.isConnected) return;
+      week.after(quizBody, followUp);
+      full.close();
+      full.remove();
+      document.dispatchEvent(new Event('etb:panini'));
+    }
+    function leaveRound() {
+      if (!round) return;
+      if (round.mode === 'pre') { endPreQuiz(); return; }
+      if (round.finished) { showQuizStart('[data-step="now"] h3, h3'); return; }
+      const form = quizStage.querySelector('form');
+      if (form && !round.results[round.index]) round.answers[round.index] = new FormData(form);
+      emptyScreen();
+      quizActive = false;
+      markers.hidden = true;
+      showCards();
+      const back = element('div', '', {class: 'finish-resume'});
+      back.append(element('p', `Your ${roundNames[round.mode]} is on question ${round.index + 1} of ${round.questions.length}.`),
+        action('Keep going', () => { markers.hidden = false; round.index = round.index < 0 ? 0 : round.index; quizStage.replaceChildren(); showQuestion(round.index); }));
+      quizStage.prepend(back);
+      back.querySelector('button').focus();
+    }
+    fullLeave.addEventListener('click', leaveRound);
+    full.addEventListener('cancel', event => { event.preventDefault(); leaveRound(); });
     const synthesis = chapter.querySelector('.etb-synthesis');
     if (synthesis) synthesis.after(quiz);
     else chapter.append(quiz);
@@ -554,6 +598,7 @@
     // The two cards at the end of the chapter, before a round starts.
     function showQuizStart(focus) {
       currentState();
+      emptyScreen();
       round = null;
       quizActive = false;
       showFrq();
@@ -609,6 +654,7 @@
       return list;
     }
     function openConcept(concept) {
+      if (full.open) showQuizStart();
       addEventListener('hashchange', () => practiceButtons.get(concept.number).button.click(), {once: true});
       location.hash = 'practice';
     }
@@ -719,6 +765,7 @@
       }
       round.index = index;
       quizActive = true;
+      fillScreen();
       showFrq();
       followUp.hidden = true;
       const question = round.questions[index];
@@ -778,7 +825,8 @@
         showChecked(round.results[index]).focus();
       });
       quizStage.replaceChildren(position, form);
-      position.focus();
+      full.scrollTop = 0;
+      position.focus({preventScroll: true});
     }
 
     function renderPart(part, order) {
@@ -883,6 +931,8 @@
       const {mode, questions, results, right, predicted, before} = round;
       renderProgress();
       quizActive = false;
+      fillScreen();
+      document.dispatchEvent(new Event('etb:panini'));
       showFrq();
       showMarkers();
       const heading = element('h3', `${right} of ${questions.length} correct`, {tabindex: '-1'});

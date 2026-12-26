@@ -111,9 +111,12 @@
     hero.innerHTML = art(true) + art(false);
     const show = el('div', {class: 'pq-show', 'aria-hidden': 'true', 'data-still': String(still)},
       ...Array.from({length: 14}, (_, i) => el('i', {style: `--turn:${i * 360 / 14}deg;--far:${i % 2 ? 150 : 110}px`})), hero, el('p', {text: 'A purple panino!'}));
+    show.setAttribute('popover', 'manual'); // above any open window
     document.body.append(show);
+    show.showPopover?.();
     const end = () => {
       show.remove();
+      document.dispatchEvent(new Event('etb:panini')); // a secret gold may have come with it
       const toggle = document.getElementById('panini-toggle');
       if (toggle?.offsetParent) wiggle(toggle);
     };
