@@ -4,9 +4,31 @@
 **Scope:** The 52 numbered chapters: Econ 150 Chapters 1–26 and EDCOR 310 Chapters 1–26.  
 **Decision record:** The [cross-book candidate bank](APHORISM-CANDIDATE-BANK.md) keeps wording, source, and chapter-placement decisions. This file tracks per-chapter coverage and review status.
 
-**Current target authority:** As of December 2, 2026, the working range is one or two approved, well-fitting aphorisms per numbered chapter. A chapter may have one when a second line would be weak or redundant; add a second when it contributes distinct value. A third is occasional and the maximum is three. This supersedes the two-card minimum below; the dated two-card notes remain historical records.
+**Current standard (Benjamin, December 25, 2026): cover the main points.** There is no target number, and two is not the standard. For each chapter, ask whether its main points each have a memorable line. One card is enough when it carries the main point, or when the chapter's image or a nearby chapter carries the rest. Add a card when a main point has none, and skip one that would be weak or repeat a line. A third card is still occasional, and three is still the maximum. This replaces the December 2 range of one or two per chapter and the older two-card minimum. Dated notes below that say “Target met” or “Meets target” are counts, not a check against this standard.
 
-**Chapter-status location:** Use the [shared textbook chapter quality tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md) for current completion status across both books. This file remains the detailed record of exact wording, counts, placement, and history. The master summarizes counts as dated snapshots and applies the current 1–2 target, with a distinct occasional third allowed and three as the ceiling.
+**Chapter-status location:** Use the [shared textbook chapter quality tracker](https://github.com/bpacini-alt/Econ-150-textbook/blob/main/docs/TEXTBOOK-CHAPTER-QUALITY-TRACKER.md) for current completion status across both books. This file remains the detailed record of exact wording, counts, placement, and history. The master summarizes counts as dated snapshots and applies the same main-points standard.
+
+## To add as time allows: main points without a card — December 25, 2026
+
+Claude compared the main ideas of all 16 one-card chapters with the card each one has. In five of them, the card is about something other than the main point. Benjamin asked to add these as time allows. The lines are Claude's suggestions, so Benjamin still approves the exact wording when each card is placed.
+
+| Done | Chapter | Current card covers | Main point without a card | Suggested line |
+| --- | --- | --- | --- | --- |
+| ☐ | Econ 13 (do first) | Employers' bargaining power | Prejudice costs the employer. This is the hook, subtitle, and thesis. | “Turn away good workers and you hand them to your rivals.” Say under it that this works only where competition is real and the law allows it. |
+| ☐ | Econ 3 | What a price tells you | Greed can't explain why a price moved. | “Greed is roughly a constant, and a constant cannot explain a change.” Already in the prose, so move it into the card instead of repeating it. |
+| ☐ | Econ 15 | Escape | A market can work as designed and still hurt people. | “A market can work perfectly and still hurt the person who can't walk away.” |
+| ☐ | Econ 10 | Whether to open | The goal is profit, not size. | “If you lose money on every melon, a second truck won't help.” From the chapter's watermelon story. |
+| ☐ | Learning 15 | Weak personality tests | Real traits can still change. | “Use a trait to choose the support, never to set the expectation.” Use this instead of “Feeling seen is not the same as being measured,” which repeats the current card's point. |
+
+**Optional, not needed for coverage:**
+
+- **Econ 6:** “Deadweight loss is a win-win that never happened.” (unrated in the bank; the sweater image carries some of this)
+- **Econ 1:** opportunity cost, perhaps “Look for the suit nobody bought,” to match the broken-window image.
+- **Econ 19:** prices versus bans, from the chapter's own hook.
+
+**Fine with one card:** Econ 4, 5, 7, 9, 11, 12, and 18, and Learning 14 (its other main idea, being needed, has a card in Learning 18).
+
+**Not checked yet:** chapters with two or three cards were not part of this review.
 
 
 ## Econ 1, 2, and 8 — December 19, 2026
@@ -37,7 +59,7 @@
 | EDCOR 12 | 3 (two added December 24, Learning #407) | At occasional maximum of 3 | “Students learn more than what we teach; they learn what we model.”; Baldwin, “Children have never been very good at listening to their elders, but they have never failed to imitate them.”; Vygotsky, “What the child can do in cooperation today he can do alone tomorrow.” |
 | EDCOR 13 | 2 (December 24, Learning #407 and #415) | Target met | “Morality is caught more than taught.” (Lickona underneath); Aristotle, “We become just by doing just acts.” |
 | EDCOR 14 | 1 | Meets target | “Commitment brings structure and joy, but you’re still allowed a second date before you get engaged.” |
-| EDCOR 15 | 1 | Meets target | “In some personality tests, everyone gets the same result. You’re unique, like everyone else.” The ledger’s “Feeling seen is not the same as being measured” is **not** on the page. |
+| EDCOR 15 | 1 | Main point still open (see “To add as time allows” above) | “In some personality tests, everyone gets the same result. You’re unique, like everyone else.” The ledger’s “Feeling seen is not the same as being measured” is **not** on the page. |
 
 **Updated December 24, 2026:** seven cards went live in Chapters 9, 10, 12 and 13 ([Learning #407](https://github.com/bpacini-alt/edcor-310-textbook/pull/407), three revised in [#415](https://github.com/bpacini-alt/edcor-310-textbook/pull/415)). **No chapter in this range is open.** Every Learning chapter now has one to three live cards, 59 in all (counted from `etb-live/` after #415).
 
