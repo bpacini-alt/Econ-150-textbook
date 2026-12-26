@@ -256,7 +256,7 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Panini:** the plan is in the private practice-engines repository (`docs/PANINI-PLAN.md`). This repository is public, so keep the details out of it.
 
-**Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Not started. What Tier 5 does in the books is still open.
+**Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Econ Unit 1's Legendary runs are drafted: nine cases (Chapters 0–8), on a new `/unit-1-review` page. The tracker already works in both books. What Tier 5 does in the books is still open.
 
 **How a run works (built December 24 for the pilot)**
 
@@ -268,7 +268,7 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 **Build order**
 
 1. **Built December 24:** the new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
-2. **Built December 24, waiting for Benjamin to try it:** the Legendary pilot on Learning Unit 1, at the bottom of `/unit-1-review` (`legendary/` in the Learning repository). Add `?try=1` to the address to open every run without the unlock and save nothing.
+2. **Built December 24–25, waiting for Benjamin to try it:** Legendary runs for Unit 1 of both books, at the bottom of each book's `/unit-1-review` (`legendary/`, identical in both repositories), and Pacini's Deli, which counts the panini a student has earned (`panini/`, also identical in both). The cases still need an independent review. Add `?try=1` to the address to open every run without the unlock and save nothing.
 3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
 
 **Late December 24: what Benjamin added that evening.** The pilot is built and not merged, and he hasn't tried it yet (Learning #425, Econ #392, practice-engines #299). Hold all three until these are settled, because they change how a run works. Every chapter in both books is on the mastery model now.
