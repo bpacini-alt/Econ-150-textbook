@@ -95,7 +95,7 @@ Benjamin's working goals for the current round of chapter work. They apply to bo
 
 - **Check the practice answer keys.** Nobody has checked the Econ banks independently. Claude suggested having AI solvers answer every question without the key and list the mismatches for a TA. Next action: Benjamin says go.
 - **Canvas quiz links** in the reader for Chapters 2 and up.
-- **Old Retrieval Practice and misconception boxes:** moving them into practice is built for Chapters 1–20 and 22–26, but paused and unfinished ([#398](https://github.com/bpacini-alt/Econ-150-textbook/pull/398), with practice-engines [#313](https://github.com/bpacini-alt/practice-engines/pull/313)). Don't merge it yet. The status note in #313 lists what's left and Benjamin's questions, including the Econ 1 leaky bucket box that stops mid-sentence.
+- **Old Retrieval Practice and misconception boxes:** moved into practice for Chapters 1–20 and 22–26 on December 25, 2026 ([#398](https://github.com/bpacini-alt/Econ-150-textbook/pull/398)). Benjamin’s open questions are in practice-engines `docs/folded-boxes/README.md`.
 
 ## Strategic order of work
 
