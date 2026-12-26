@@ -145,3 +145,6 @@
   #legendary .lg-graph > svg { font-size: 18px; }
   #legendary .lg-scene { padding-inline: .7rem; }
 }
+
+#legendary .lg-mystery { margin: 1rem 0 0; text-align: center; font-size: 5rem; line-height: 1; opacity: .55; }
+#legendary .lg-mystery + .lg-lead { text-align: center; }

@@ -1043,7 +1043,8 @@
   endMark.addEventListener('click', () => markChapter(!chapterMarked()));
   const endBefore = document.getElementById('chapter-practice-quiz')
     || [...chapter.children].find(node => node.matches('.etb-references, .etb-sources, .etb-page-rating, [data-page-rating]'));
-  if (endBefore) endBefore.before(endCard); else chapter.append(endCard);
+  // Chapters with the mastery model end with one path instead (chapter-mastery.js).
+  if (!window.ETBChapterMastery?.active) { if (endBefore) endBefore.before(endCard); else chapter.append(endCard); }
   if (endCard.previousElementSibling?.classList.contains('after-hook')) endCard.classList.add('after-hook');
   const quizAnchor = document.getElementById('chapter-practice-quiz');
   if (quizAnchor) endCard.querySelector('.read-end-go').href = '#chapter-practice-quiz';
@@ -1098,7 +1099,8 @@
     }
     if (waitingPanel && !lockFor(waitingPanel)) openPractice(waitingPanel);
     const left = conceptSections.filter(section => !isRead(section));
-    active.setReading({done: !left.length, left: left.length, mark: () => setRead(left, true)});
+    active.setReading({done: !left.length, left: left.length, mark: () => setRead(left, true),
+      resume: left.length ? () => { if (location.hash === '#' + left[0].id) left[0].node.scrollIntoView(); else location.hash = left[0].id; } : null});
   }
 
   function refreshReading() {
@@ -1243,20 +1245,14 @@
     const legendary = Boolean(read(`etb:legendary:${script?.dataset.book}:${chapterNumber}`, null)?.earned);
     const statusText = legendary ? 'This chapter is Legendary'
       : snap.mastered ? 'Chapter mastered'
-      : allMastered ? 'Every concept Mastered · finish the free-response self-check'
       : snap.homeworkComplete ? 'Homework complete · the Mastery Challenge is open'
       : `Homework in progress · ${ready} of ${snap.concepts.length} concepts proficient`;
     let next = null;
-    // Both books have Legendary runs for Unit 1 (through Chapter 8). Add each unit here when its runs are published.
-    const legendaryPage = Number(chapterNumber) <= 8 && ['learning', 'econ'].includes(script?.dataset.book) ? '/unit-1-review' : null;
     const behind = snap.concepts.find(concept => concept.level < 3);
     const quiz = document.getElementById('chapter-practice-quiz');
     const frq = (document.querySelector('#pp-frq-wrap') || document.querySelector('.etb-frq'));
     if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
     else if (!allMastered && quiz) next = {label: 'Next up: the Mastery Challenge →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
-    else if (snap.frq && !snap.frqDone && frq) next = {label: 'Next up: the free-response self-check →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
-    // A chapter whose unit has Legendary runs (see legendary/etb-legendary.js) points there once it's mastered.
-    else if (!legendary && legendaryPage) next = {label: 'Next up: go for Legendary →', go: () => { location.href = `${legendaryPage}#legendary`; }};
     return {
       mode: 'mastery', share: legendary ? 1 : total / count, tone: legendary ? 'legendary' : levelTones[top], status: statusText,
       done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
@@ -1393,7 +1389,7 @@
     if (guideMode !== practice.mode) {
       guideMode = practice.mode;
       key.innerHTML = practice.mode === 'mastery'
-        ? ['none|Not Practiced', 'started|Practiced', 'proficient|Proficient', 'mastered|Mastered', 'legendary|Legendary chapter'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
+        ? ['none|Not Practiced', 'started|Practiced', 'proficient|Proficient', 'mastered|Mastered', ...(read(`etb:legendary:${script?.dataset.book}:${chapterNumber}`, null)?.earned ? ['legendary|Legendary'] : [])].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
         : ['none|Not started', 'started|In progress', 'proficient|Suggested practice done'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('');
       writeGuides(practice.mode === 'mastery' ? 'mastery' : practice.mode === 'readiness' ? 'readiness' : null, practice.need);
     }

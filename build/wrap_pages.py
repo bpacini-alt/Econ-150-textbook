@@ -164,6 +164,18 @@ def tags(text, name):
     return len(re.findall(r"<" + name + r"[\s>]", text, flags=re.I))
 
 
+def panini_tags(book, page):
+    return ('<link rel="stylesheet" href="/assets/etb-panini.css">\n'
+            f'<script src="/assets/etb-purple.js" defer data-book="{book}" data-page="{page}"></script>\n')
+
+
+def add_panini(path, book, page):
+    """Load the purple panini (panini/) on a page that isn't a chapter. EDCOR 310's build/build_site.py has the same."""
+    html = path.read_text(encoding="utf-8")
+    if "etb-purple.js" not in html:
+        path.write_text(html.replace("</head>", panini_tags(book, page) + "</head>", 1), encoding="utf-8")
+
+
 def main():
     ASSETS.mkdir(exist_ok=True)
     for name in ("etb-audio.js", "etb-audio.css"):
@@ -228,6 +240,8 @@ def main():
             reader += ('\n<script src="/assets/etb-panini.js" defer></script>'
                        '\n<script src="/assets/etb-purple.js" defer></script>')
             rendered = rendered.replace("</head>", style + reader + "\n</head>", 1)
+        if page.name == "how-to-get-the-most-out-of-this-book.html":
+            rendered = rendered.replace("</head>", panini_tags("econ", "howto") + "</head>", 1)
         match = re.search(r'<section id="legendary" data-book="([a-z]+)" data-unit="(\d+)"', body)
         if match:
             runs = ('<link rel="stylesheet" href="/assets/etb-legendary.css">\n'
@@ -264,6 +278,7 @@ def main():
          str(ROOT / "menus" / "joy-of-econ.json"), str(SITE / "joy-of-econ.html")],
         check=True,
     )
+    add_panini(SITE / "joy-of-econ.html", "econ", "joy")
     # Warnings only: aphorism labels, recaps that don't match their cards, and leftover per-chapter aphorism styles.
     subprocess.run([sys.executable, str(ROOT / "aphorism" / "check_aphorisms.py"), str(SITE)], check=False)
 

@@ -416,8 +416,8 @@
     progressDetails.append(progressSummary, quizStanding, table, tierNote, guide);
     panel.append(progressToggle, masteryLabel, chapterMeter.wrapper, progressDetails);
     const placeProgress = () => {
-      const locationForPanel = location.hash === '#practice' ? practiceProgress : quizProgress;
-      if (panel.parentElement !== locationForPanel) locationForPanel.prepend(panel);
+      // The details live in the Practice view. The end of the chapter shows the path instead.
+      if (panel.parentElement !== practiceProgress) practiceProgress.prepend(panel);
     };
     addEventListener('hashchange', placeProgress);
     placeProgress();
@@ -460,7 +460,7 @@
       const ready = scores.filter(score => score >= 3).length;
       const mastered = scores.filter(score => score === 4).length;
       const homeworkComplete = ready === concepts.length;
-      const status = mastered === concepts.length && state.paninis.includes(frqReward) ? 'Chapter mastered. Homework complete.'
+      const status = mastered === concepts.length ? 'Chapter mastered. Homework complete.'
         : homeworkComplete ? 'Homework complete.' : 'Homework in progress.';
       progressSummary.textContent = `${status} ${ready} of ${concepts.length} concepts proficient or mastered.`;
       progressCount.textContent = homeworkComplete ? 'Homework Complete' : `${ready} of ${concepts.length} concepts ready`;
@@ -511,7 +511,7 @@
     }
 
     const quiz = element('section', '', {id: 'chapter-practice-quiz', class: 'panel-block chapter-practice-quiz read-anchor'});
-    const quizHeading = element('h2', `Chapter ${number} Review and Mastery Challenge`);
+    const quizHeading = element('h2', `Finish Chapter ${number}`);
     const quizBody = element('div', '', {class: 'chapter-quiz-flow'});
     const markers = element('ol', '', {class: 'chapter-quiz-markers', 'aria-label': 'Questions'});
     const quizStage = element('div');
@@ -519,6 +519,7 @@
     const followUp = element('div');
     const frqShortcut = frq ? list.querySelector(`a[href="#${frq.id}"]`)?.closest('li') : null;
     let quizActive = false;
+    const explain = element('details', '', {class: 'finish-explain'}); // the written task, folded up
     // A box to prepare for the Canvas quiz, for chapters that have one (config.prep).
     const week = element('section', '', {class: 'etb-note week-one-prep', 'aria-labelledby': 'week-one-prep-title'});
     if (config.prep) {
@@ -561,37 +562,82 @@
       showCards();
       if (focus) quizStage.querySelector(focus)?.focus();
     }
+    /* The end of the chapter is one path (Benjamin, December 26, 2026): read, get every concept to Proficient,
+       take the Mastery Challenge. Only the step the student is on is open. The last step is a question mark until
+       the whole unit is Mastered, and nothing on the page explains it. */
     function showCards() {
-      quizStage.replaceChildren(reviewCard(), challengeCard());
+      showFrq();
+      const read = reviewOpen();
+      const mastered = concepts.every(concept => levelOf(concept.number) === 4);
+      const now = !read ? 0 : !ready() ? 1 : !mastered ? 2 : 3;
+      const path = element('ol', '', {class: 'finish-path'});
+      const step = (index, title, ...body) => {
+        const status = index < now ? 'done' : index === now ? 'now' : 'later';
+        const node = element('li', '', {class: 'finish-step', 'data-step': status});
+        node.append(element('span', status === 'done' ? '✓' : String(index + 1), {class: 'finish-dot', 'aria-hidden': 'true'}));
+        const words = element('div');
+        const heading = element('h3', title, {tabindex: '-1'});
+        if (status === 'done') heading.append(element('span', ' (done)', {class: 'finish-sr'}));
+        words.append(heading, ...body.filter(Boolean));
+        node.append(words);
+        path.append(node);
+      };
+      const row = (...kids) => { const node = element('div', '', {class: 'gate-actions'}); node.append(...kids.filter(Boolean)); return node; };
+      step(0, 'Read the chapter', ...(now === 0 ? [
+        element('p', `${count(reading.left, 'concept', 'concepts')} left.`),
+        row(reading.resume && action('Pick up where I left off', reading.resume),
+          action('I’ve already read it', () => { reading.mark?.(); showQuizStart('[data-step="now"] h3'); }, Boolean(reading.resume)))] : []));
+      step(1, now > 1 ? 'Every concept is Proficient' : 'Get every concept to Proficient',
+        element('p', now > 1 ? 'Your homework is finished.' : 'This finishes your homework.'), now === 1 && conceptChips(), now === 1 && practiceRow());
+      step(2, mastered ? 'Chapter Mastered' : 'Take the Mastery Challenge',
+        now < 2 && element('p', `Ten questions, mixed across the chapter. Get ${quizPass} or 10 right to master it.`),
+        now === 2 && challengeForm(),
+        mastered && row(action('Take it again for practice', event => event.currentTarget.parentElement.replaceWith(challengeForm()), true)));
+      const door = secret();
+      if (door) step(3, door.earned ? 'Legendary' : '?', now === 3 && door.open && !door.earned && row(action('Something’s open', () => { location.href = door.href; })));
+      quizStage.replaceChildren(path);
     }
-    function card(title, open, ...body) {
-      const node = element('section', '', {class: 'practice-gate', 'data-open': String(open)});
-      node.append(element('h3', title, {tabindex: '-1'}), ...body);
-      return node;
+    function conceptChips() {
+      const list = element('ul', '', {class: 'finish-chips'});
+      for (const concept of concepts) {
+        const level = levelOf(concept.number);
+        const chip = element('li', '', {'data-ready': String(level >= 3)});
+        const streak = level < 3 ? streakText(stateFor(state, concept.number), concept.number) : '';
+        chip.append(element('span', level >= 3 ? '✓' : '○', {'aria-hidden': 'true'}), concept.name, element('small', level >= 3 ? 'Proficient' : streak || levels[level]));
+        list.append(chip);
+      }
+      return list;
+    }
+    function openConcept(concept) {
+      addEventListener('hashchange', () => practiceButtons.get(concept.number).button.click(), {once: true});
+      location.hash = 'practice';
+    }
+    function practiceRow() {
+      const next = concepts.find(concept => levelOf(concept.number) < 3);
+      const row = element('div', '', {class: 'gate-actions'});
+      row.append(action(`Practice ${next.name}`, () => openConcept(next)), action('Mix it up: Chapter Review', () => startRound('review'), true));
+      return row;
+    }
+    // The unit's last secret: {href, open, earned}, or null when the unit doesn't have one yet.
+    function secret() {
+      const [first, last, href] = {learning: [1, 8, '/unit-1-review#legendary'], econ: [0, 8, '/unit-1-review#legendary']}[book] || [];
+      if (!href || Number(number) < first || Number(number) > last) return null;
+      let open = Boolean(read(`etb:legendary-units:${book}`)?.open?.[1]);
+      if (!open) {
+        open = true;
+        for (let n = first; n <= last; n++) {
+          const names = n === Number(number) ? concepts.map(concept => ({level: levels[levelOf(concept.number)]})) : read(`etb:summary:${book}:${n}`)?.practice?.concepts;
+          open &&= Boolean(names?.length) && names.every(concept => concept.level === 'Mastered');
+        }
+      }
+      return {href, open, earned: Boolean(read(`etb:legendary:${book}:${number}`)?.earned)};
     }
     function action(text, run, quiet) {
       const button = element('button', text, {type: 'button', class: quiet ? 'dialog-done gate-quiet' : 'dialog-done'});
       button.addEventListener('click', run);
       return button;
     }
-    function reviewCard() {
-      const about = element('p', 'Ten questions mixed across the chapter. New ones count toward each concept’s four in a row, just like concept practice.');
-      if (reviewOpen()) return card('Chapter Review', true, about, action('Start the Chapter Review', () => startRound('review')));
-      const node = card('Chapter Review', false, about,
-        element('p', `Read the chapter to unlock it. ${count(reading.left, 'concept', 'concepts')} left to read.`, {class: 'gate-lock'}),
-        action('I’ve already read the chapter', () => { reading.mark?.(); showQuizStart('h3'); }));
-      return node;
-    }
-    function challengeCard() {
-      const about = element('p', `Ten Tier 3 questions. Get ${quizPass} or 10 right, and every concept becomes Mastered, except one you missed.`);
-      if (!ready()) {
-        const left = concepts.filter(concept => levelOf(concept.number) < 3).length;
-        return card('Mastery Challenge', false, about,
-          element('p', `Get every concept to Proficient to unlock it. ${count(left, 'concept', 'concepts')} to go.`, {class: 'gate-lock'}),
-          action('Take it as a pre-quiz, for no credit', () => startRound('pre'), true),
-          element('p', 'A pre-quiz shows you what to look for as you read. It’s fine to miss a lot.', {class: 'gate-note'}));
-      }
-      const done = concepts.every(concept => levelOf(concept.number) === 4);
+    function challengeForm() {
       const form = element('form', '', {class: 'gate-ready'});
       const id = `chapter${number}-prediction`;
       const select = element('select', '', {id, 'aria-describedby': `${id}-note`});
@@ -599,11 +645,9 @@
       for (let n = quizLength; n >= 0; n--) select.append(element('option', String(n), {value: n}));
       const note = element('p', '', {id: `${id}-note`, class: 'gate-note', role: 'status'});
       const buttons = element('div', '', {class: 'gate-actions'});
-      buttons.append(element('button', 'I’m ready', {type: 'submit', class: 'dialog-done'}), action('Not yet', () => {
-        note.textContent = 'Good call. Try the Chapter Review, and come back when you feel ready.';
-        quizStage.querySelector('.practice-gate button')?.focus();
-      }, true));
+      buttons.append(element('button', 'I’m ready', {type: 'submit', class: 'dialog-done'}), action('Not yet, give me a review', () => startRound('review'), true));
       form.append(element('p', 'Do you feel ready to show your mastery?', {class: 'gate-question'}),
+        element('p', `Ten questions, mixed across the chapter. Get ${quizPass} or 10 right, and every concept becomes Mastered, except one you missed.`),
         element('label', 'Without looking back, how many of the 10 do you think you’ll get right?', {for: id}), select, buttons, note);
       select.addEventListener('change', () => { note.textContent = ''; });
       form.addEventListener('submit', event => {
@@ -615,7 +659,24 @@
         }
         startRound('challenge', Number(select.value));
       });
-      return card('Mastery Challenge', true, about, ...(done ? [element('p', 'Every concept here is already Mastered. You can take it again for practice.')] : []), form);
+      return form;
+    }
+
+    /* The pre-quiz sits before the first concept, where it can still help. The quiz moves up there for the
+       round and back to the end of the chapter afterward. */
+    const quizHome = document.createComment('the end of the chapter');
+    const preQuiz = element('aside', '', {class: 'pre-quiz', 'data-narrate': 'skip', 'aria-label': 'Pre-quiz'});
+    function showPreQuiz() {
+      preQuiz.replaceChildren(element('p', 'Want to see what’s coming? Try ten questions before you read. It’s fine to miss a lot, and nothing counts.'),
+        action('Take the pre-quiz', () => { quiz.before(quizHome); preQuiz.replaceChildren(quiz); startRound('pre'); }, true));
+      preQuiz.hidden = concepts.some(concept => levelOf(concept.number) >= 3);
+    }
+    function endPreQuiz() {
+      quizHome.replaceWith(quiz);
+      showQuizStart();
+      showPreQuiz();
+      preQuiz.scrollIntoView({block: 'center'});
+      preQuiz.querySelector('button')?.focus({preventScroll: true});
     }
 
     function startRound(mode, predicted) {
@@ -812,8 +873,8 @@
     }
 
     function showFrq() {
-      const show = !quizActive && (state.quizFinished || state.paninis.includes(frqReward));
-      if (frq) frq.hidden = !show;
+      const show = !quizActive && (ready() || state.paninis.includes(frqReward));
+      explain.hidden = !show;
       if (frqShortcut) frqShortcut.hidden = !show;
     }
 
@@ -845,7 +906,7 @@
         if (round.mastered.length) say(`Now Mastered: ${round.mastered.join('; ')}.`);
         say(progressSummary.textContent);
       }
-      if (frq && !frq.hidden) say('You can also try the draft free-response question below.');
+      
       if (mode !== 'pre' && results.some(result => result.parts.some(part => !part.fresh))) say('Some of these were questions you’ve seen before.');
       const next = element('ul', '', {class: 'practice-list'});
       for (const concept of concepts) {
@@ -853,10 +914,7 @@
         const button = element('button', `Practice ${concept.name}`, {type: 'button'});
         const streak = streakText(stateFor(state, concept.number), concept.number);
         if (streak) button.append(element('span', streak));
-        button.addEventListener('click', () => {
-          addEventListener('hashchange', () => practiceButtons.get(concept.number).button.click(), {once: true});
-          location.hash = 'practice';
-        });
+        button.addEventListener('click', () => openConcept(concept));
         const row = element('li');
         row.append(button);
         next.append(row);
@@ -864,7 +922,7 @@
       followUp.replaceChildren();
       followUp.hidden = false;
       if (next.childElementCount && mode !== 'pre') followUp.append(element('p', 'Keep practicing these concepts:'), next);
-      followUp.append(action('Back to the Chapter Review and Mastery Challenge', () => showQuizStart('h3')));
+      followUp.append(mode === 'pre' ? action('Start reading', endPreQuiz) : action('Back to your progress', () => showQuizStart('[data-step="now"] h3, h3')));
       if (config.canvas) {
         const canvasLink = element('p');
         canvasLink.append(element('a', config.canvas.label, {href: config.canvas.href}));
@@ -874,7 +932,7 @@
     }
 
     const invitation = element('p', '', {class: 'panel-block'});
-    invitation.append(element('a', 'Go to the Chapter Review and Mastery Challenge', {href: '#chapter-practice-quiz'}));
+    invitation.append(element('a', 'Go to the end of the chapter', {href: '#chapter-practice-quiz'}));
     practiceList.before(invitation);
     chapter.querySelector('.pp-ready')?.remove();
     list.querySelector('button[data-practice-concept="ready"]')?.closest('li').remove();
@@ -890,8 +948,8 @@
         || boxes.find(box => box.querySelector('li'));
       const criteria = [...(rubric?.querySelectorAll('li') || [])];
       frq.classList.add('chapter-quiz-frq');
-      quiz.insertBefore(frq, followUp);
-      task.prepend(element('p', 'Draft free-response question', {class: 'chapter-quiz-step'}));
+      explain.append(element('summary', 'Optional: explain it in your own words'), frq);
+      quiz.insertBefore(explain, followUp);
       document.addEventListener('DOMContentLoaded', () => {
         frq.classList.remove('pp-frq-locked');
         frq.querySelector('.pp-frq-lock')?.remove();
@@ -900,6 +958,8 @@
       if (criteria.length) addReasoningSelfCheck(task, rubric, criteria);
     }
     showFrq();
+    const firstConcept = document.getElementById('concept-1');
+    if (firstConcept) { firstConcept.before(preQuiz); showPreQuiz(); }
 
     function addReasoningSelfCheck(task, rubric, criteria) {
       const form = element('form', '', {class: 'chapter-practice-quiz chapter-frq-check'});
@@ -957,7 +1017,7 @@
       return {
         mode: 'mastery', levels, fills, concepts: list, frq: Boolean(frq), frqDone,
         homeworkComplete: list.every(concept => concept.level >= 3),
-        mastered: list.every(concept => concept.level === 4) && (!frq || frqDone),
+        mastered: list.every(concept => concept.level === 4),
         energy: state.energy || 0, readingOpen: Boolean(state.readingOpen)
       };
     }

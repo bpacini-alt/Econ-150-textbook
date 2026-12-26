@@ -213,21 +213,22 @@
 
   function board(focus) {
     const open = isOpen();
+    // It's a mystery until it opens (Benjamin, December 26, 2026). The page says nothing about what's inside.
+    if (!open) {
+      show(el('h2', {class: 'lg-title lg-mystery', id: 'legendary-title', tabindex: '-1', 'aria-label': 'Something is locked'}, el('span', {'aria-hidden': 'true', text: '?'})),
+        el('p', {class: 'lg-lead', text: 'Not yet.'}));
+      return;
+    }
     const count = data.chapters.filter(chapter => hasMedal(chapter.n)).length;
-    const left = data.chapters.filter(chapter => masteredIn(chapter) < chapter.concepts.length).length;
     const title = el('h2', {class: 'lg-title', id: 'legendary-title', tabindex: '-1', text: 'Legendary'});
-    const status = !open ? `Locked. Master every concept in all ${data.chapters.length} chapters to open it. ${left} ${left === 1 ? 'chapter' : 'chapters'} to go.`
-      : count === data.chapters.length ? 'Every chapter in this unit is Legendary.'
+    const status = count === data.chapters.length ? 'Every chapter in this unit is Legendary.'
       : `${count} of ${data.chapters.length} chapters are Legendary. Pick a chapter to start a run.`;
     const list = el('ul', {class: 'lg-board'});
     for (const chapter of data.chapters) {
       const earned = hasMedal(chapter.n);
-      const done = masteredIn(chapter);
-      const detail = earned ? 'Legendary' : open ? 'Start a run' : done === chapter.concepts.length ? 'Mastered' : `${done} of ${chapter.concepts.length} Mastered`;
+      const detail = earned ? 'Legendary' : 'Start a run';
       const body = [medal(chapter), el('span', {class: 'lg-name'}, el('b', {text: `Chapter ${chapter.n}`}), el('span', {text: chapter.title}), el('i', {text: detail}))];
-      list.append(el('li', {}, open
-        ? el('button', {type: 'button', class: 'lg-chapter', on: {click: () => intro(chapter)}}, ...body)
-        : el('a', {class: 'lg-chapter', href: `${chapterPage(chapter.n)}#${proficientIn(chapter) ? 'chapter-practice-quiz' : 'practice'}`}, ...body)));
+      list.append(el('li', {}, el('button', {type: 'button', class: 'lg-chapter', on: {click: () => intro(chapter)}}, ...body)));
     }
     show(title, el('p', {class: 'lg-lead', text: 'The hardest medal in the book. It doesn’t count toward your homework, and most runs won’t make it.'}),
       el('p', {class: 'lg-status', text: status}), list,

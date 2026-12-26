@@ -258,6 +258,10 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Deferred December 26, but important: check the Tier 3 labels.** In a quick sample, about 4 in 10 Tier 3 questions looked like Tier 2 or lower, and the Mastery Challenge is supposed to be all Tier 3. Come back to it as soon as this work is live. Details are in practice-engines, `docs/PRIORITIES.md`.
 
+**Built December 26, waiting for Benjamin to try it: the end of the chapter is one path.** Read the chapter, get every concept to Proficient (homework finished), take the Mastery Challenge. Only the current step is open. It replaces the "Your Chapter Progress" card and the separate Chapter Review and Mastery Challenge cards. The detailed progress table is in the Practice view. Two choices are Claude's, so Benjamin should confirm them: the no-credit pre-quiz moved to just before Concept 1, and the written task is folded up, optional, and no longer needed for a chapter to count as mastered.
+
+**Decided December 26: Legendary is a mystery.** Students see only a question mark until every chapter in the unit is Mastered. Nothing on the site explains it before then, so don't add an explanation to the guide, the unit review page, or the syllabus.
+
 **Decided December 26:** nothing here goes live until the ladder, Legendary, the panini, and the end of the chapter all work together.
 
 **Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Econ Unit 1's Legendary runs are drafted: nine cases (Chapters 0–8), on a new `/unit-1-review` page. The tracker already works in both books. What Tier 5 does in the books is still open.

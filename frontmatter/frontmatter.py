@@ -285,6 +285,7 @@ def _tracker(book):
     <link rel="stylesheet" href="/assets/etb-panini.css">
     <div data-panini-case="{esc(book['key'])}"></div>
     <script src="/assets/etb-panini.js" defer></script>
+    <script src="/assets/etb-purple.js" defer data-book="{esc(book['key'])}" data-page="tracker"></script>
   </section>
 
 {chr(10).join(units)}
