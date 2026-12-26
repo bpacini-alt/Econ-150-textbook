@@ -18,7 +18,8 @@
    Merging: for each chapter, whichever side (this device or the file) has the more recent activity
    wins that chapter whole. Activity is the latest practice-log entry for the chapter or the time the
    chapter's summary was saved. The practice logs are combined. Nothing changes until the student
-   reviews the list and selects Apply. */
+   reviews the list and selects Apply. Legendary medals and unlocks are the exception: they're permanent,
+   so any side that has one keeps it. */
 (() => {
   'use strict';
   const script = document.currentScript;
@@ -171,6 +172,7 @@
         lastActivity: last ? new Date(last).toISOString() : null
       };
       if (Array.isArray(p?.concepts)) chapter.concepts = p.concepts.map(c => ({number: c.n, name: c.name, level: c.level}));
+      if (parse(data[`etb:legendary:${book}:${n}`])?.earned) chapter.legendary = true;
       if (p?.paninis) chapter.miniPaninis = p.paninis;
       return chapter;
     });
@@ -253,6 +255,24 @@
     return out;
   }
 
+  /* Legendary medals (etb:legendary:<book>:<chapter>) and unit unlocks (etb:legendary-units:<book>) are never
+     taken back, so whatever `from` has is added to `to`, and the earliest date stays. */
+  function keepLegendary(to, from) {
+    for (const [key, value] of Object.entries(from)) {
+      const theirs = parse(value), mine = parse(to[key] ?? 'null');
+      if (key.startsWith(`etb:legendary:${book}:`)) {
+        if (theirs?.earned && !(mine?.earned <= theirs.earned)) to[key] = value;
+      } else if (key === `etb:legendary-units:${book}` && theirs?.open) {
+        to[key] = JSON.stringify({v: 1, open: {...theirs.open, ...mine?.open}});
+      } else if (key === `etb:purple:${book}` && theirs) {
+        // Purple panini stay found, too.
+        const both = name => ({...theirs[name], ...mine?.[name]});
+        to[key] = JSON.stringify({...theirs, ...mine, found: both('found'), extra: both('extra'), memo: both('memo')});
+      }
+    }
+    return to;
+  }
+
   function mergeLogs(a, b) {
     const seen = new Set();
     const merged = [];
@@ -290,6 +310,7 @@
       }
       Object.assign(data, best);
     }
+    for (const source of sources) keepLegendary(data, source.data);
     const log = sources.reduce((all, source) => mergeLogs(all, source.log), []);
     return {data, log, sources: sources.map(({name, exportedAt, device, devices}) => ({name, exportedAt, device, devices}))};
   }
@@ -318,15 +339,17 @@
     });
     const mergedLog = mergeLogs(localLog, fileLog);
     const newLogEntries = mergedLog.filter(entry => entry[7] !== 'i').length - localLog.filter(entry => entry[7] !== 'i').length;
-    return {rows, mergedLog, newLogEntries, sources: combined.sources, many};
+    return {rows, mergedLog, newLogEntries, sources: combined.sources, many, fileData, local};
   }
 
   function applyImport(plan, edited) {
+    const legendary = keepLegendary(keepLegendary({}, plan.local), plan.fileData);
     for (const row of plan.rows) {
       if (row.action !== 'add' && row.action !== 'update') continue;
       for (const key of Object.keys(row.mine || {})) if (!(key in row.theirs)) localStorage.removeItem(key);
       for (const [key, value] of Object.entries(row.theirs)) localStorage.setItem(key, value);
     }
+    for (const [key, value] of Object.entries(legendary)) localStorage.setItem(key, value);
     /* A line in the log for each file combined (kind "i", chapter -1), so the instructor check page can
        tell older-dated answers that arrived from another device from backdated ones. */
     const now = Date.now();
@@ -501,7 +524,7 @@
     });
     const box = h('div', {class: 'md-box md-box-danger', role: 'region', 'aria-label': 'Delete progress'},
       h('h3', {text: 'Delete your progress in this book?'}),
-      h('p', {text: `This removes your reading, practice, Mini Paninis, and practice log for every chapter of ${bookTitle} from this browser. It can’t be undone. If you might need it later, export a copy first.`}),
+      h('p', {text: `This removes your reading, practice, panini, and practice log for every chapter of ${bookTitle} from this browser. It can’t be undone. If you might need it later, export a copy first.`}),
       h('p', {class: 'md-help', text: 'Your reader settings (text size, font, theme) stay.'}),
       h('div', {class: 'md-row'}, exportFirst, confirm, cancel));
     work.append(box);

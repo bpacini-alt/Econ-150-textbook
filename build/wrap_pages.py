@@ -54,6 +54,31 @@ READER_PILOT = {
 # chapter; the others get the same reader with the dark opening left off (same rule as EDCOR 310).
 DARK_OPENING = {"intro", 0, 1}
 
+# Unit review pages: mixed practice across a unit, with its Legendary runs at the bottom. The practice frame is
+# placed by practice-engines/tools/embed_review_page.py. They aren't in manifest.json, so they stay out of the
+# Previous / Next sequence. build/build_front.py lists them on the contents page.
+# name: (title, unit number, line under the title on the contents page)
+REVIEW_PAGES = {
+    "unit-1-review.html": ("Unit 1 Review", 1, "Mixed practice across Chapters 0–8"),
+}
+LEGENDARY_BANKS = {("econ", "1"): "econ-150-unit1-legendary"}
+
+
+def legendary_bank(book, unit):
+    """The unit's Legendary bank. Runs open when every concept it lists is Mastered, so stop the build if its
+    chapters don't match the practice banks the book publishes. EDCOR 310's build/build_site.py does the same."""
+    def bank(name):
+        text = (SITE / "practice" / "banks" / f"{name}.js").read_text(encoding="utf-8")
+        return json.JSONDecoder().raw_decode(text, text.index("]=") + 2)[0]
+    name = LEGENDARY_BANKS[book, unit]
+    for chapter in bank(name)["chapters"]:
+        concepts = [int(c["number"]) for c in bank(chapter["bank"])["concepts"]]
+        if concepts != chapter["concepts"]:
+            sys.exit(f"Chapter {chapter['n']}'s practice has concepts {concepts}, but {name}.js lists "
+                     f"{chapter['concepts']}. Run practice-engines/tools/build_legendary.py, then build again.")
+    return name
+
+
 HEAD_END = "<!-- /ETB PAGE HEADER -->"
 FOOT_START = "<!-- ETB PAGE FOOTER -->"
 
@@ -139,6 +164,18 @@ def tags(text, name):
     return len(re.findall(r"<" + name + r"[\s>]", text, flags=re.I))
 
 
+def panini_tags(book, page):
+    return ('<link rel="stylesheet" href="/assets/etb-panini.css">\n'
+            f'<script src="/assets/etb-purple.js" defer data-book="{book}" data-page="{page}"></script>\n')
+
+
+def add_panini(path, book, page):
+    """Load the purple panini (panini/) on a page that isn't a chapter. EDCOR 310's build/build_site.py has the same."""
+    html = path.read_text(encoding="utf-8")
+    if "etb-purple.js" not in html:
+        path.write_text(html.replace("</head>", panini_tags(book, page) + "</head>", 1), encoding="utf-8")
+
+
 def main():
     ASSETS.mkdir(exist_ok=True)
     for name in ("etb-audio.js", "etb-audio.css"):
@@ -154,6 +191,11 @@ def main():
 
     for name in ("reader.js", "reader.css", "chapter-statement.css", "chapter-mastery.js", "chapter-mastery.css"):
         shutil.copyfile(ROOT / "reader" / name, ASSETS / name)
+    # Legendary runs and Pacini's Deli; edit them in legendary/ and panini/ (shared with EDCOR 310).
+    for name in ("etb-legendary.js", "etb-legendary.css"):
+        shutil.copyfile(ROOT / "legendary" / name, ASSETS / name)
+    for name in ("etb-panini.js", "etb-panini.css", "etb-purple.js"):  # etb-purple.js is built by practice-engines/tools/build_purple.py
+        shutil.copyfile(ROOT / "panini" / name, ASSETS / name)
     # My Data (export, combine, delete); mydata/ is the one place to edit it (shared with EDCOR 310).
     for name in ("my-data.js", "my-data.css"):
         shutil.copyfile(ROOT / "mydata" / name, ASSETS / name)
@@ -175,7 +217,7 @@ def main():
         if body.lstrip()[:15].lower().startswith("<!doctype"):
             skipped.append(page.name + " (already a full page)")
             continue
-        title = titles.get(page.name, page.stem)
+        title = REVIEW_PAGES[page.name][0] if page.name in REVIEW_PAGES else titles.get(page.name, page.stem)
         rating = ""
         if title.startswith("Chapter "):
             page_id = page.stem.lower()
@@ -193,7 +235,19 @@ def main():
                 style += '<link rel="stylesheet" href="/assets/chapter-mastery.css">\n'
                 reader = (f'<script src="/practice/banks/{MASTERY_BANKS[number]}.js" defer></script>\n'
                           '<script src="/assets/chapter-mastery.js" defer></script>\n' + reader)
+            # Pacini's Deli
+            style += '<link rel="stylesheet" href="/assets/etb-panini.css">\n'
+            reader += ('\n<script src="/assets/etb-panini.js" defer></script>'
+                       '\n<script src="/assets/etb-purple.js" defer></script>')
             rendered = rendered.replace("</head>", style + reader + "\n</head>", 1)
+        if page.name == "how-to-get-the-most-out-of-this-book.html":
+            rendered = rendered.replace("</head>", panini_tags("econ", "howto") + "</head>", 1)
+        match = re.search(r'<section id="legendary" data-book="([a-z]+)" data-unit="(\d+)"', body)
+        if match:
+            runs = ('<link rel="stylesheet" href="/assets/etb-legendary.css">\n'
+                    f'<script src="/practice/banks/{legendary_bank(*match.groups())}.js" defer></script>\n'
+                    '<script src="/assets/etb-legendary.js" defer></script>\n')
+            rendered = rendered.replace("</head>", runs + "</head>", 1)
         if page.name in titles and body.strip():
             edit_path = urllib.parse.quote("etb-live/" + page.name, safe="/")
             edit_link = f'<a class="etb-author-edit" href="/editor/?book=econ-150&amp;path={edit_path}">Edit</a>'
@@ -224,6 +278,7 @@ def main():
          str(ROOT / "menus" / "joy-of-econ.json"), str(SITE / "joy-of-econ.html")],
         check=True,
     )
+    add_panini(SITE / "joy-of-econ.html", "econ", "joy")
     # Warnings only: aphorism labels, recaps that don't match their cards, and leftover per-chapter aphorism styles.
     subprocess.run([sys.executable, str(ROOT / "aphorism" / "check_aphorisms.py"), str(SITE)], check=False)
 

@@ -213,7 +213,7 @@ Benjamin worked through a clickable mockup of the progress design with Claude on
 
 #### The ladder and Legendary: revised (decided December 24, 2026)
 
-Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. **Step 1 of the build order (the level rules) was built December 24 in matching pull requests;** the Legendary pilot is next.
+Benjamin's design, worked out with Claude. **This replaces the ladder table and items 1–3 under "Reaching each level" in "End-of-chapter quizzing and the finish line" below** wherever they differ. The Canvas test-out, reading, and Paninis are unchanged. **Step 1 of the build order (the level rules) was built December 24 in matching pull requests;** the Legendary pilot (step 2) followed the same day.
 
 | Level | How a student earns it |
 |---|---|
@@ -234,13 +234,49 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 **Still open**
 
 - **Proficient:** leaning toward four in a row on new questions, with at least one Tier 2 and one Tier 3. Built that way December 24, after Benjamin said to go ahead with the plan; he can still change it. The rule is in one place (`recordStreak` in `reader/chapter-mastery.js`). Only first tries on unseen questions count, and a miss starts the streak over.
-- **What a perfect run means with a Tier 4 case in it.** Claude's suggestion: nine Tier 3 questions plus one Tier 4 case from the chapter being earned. The first three cases have 14 to 22 separate judgments each, so decide whether the case needs full marks or, say, 9 of its 10 points.
-- **Case supply.** The Tier 4 plan starts with three cases per chapter (24 for a Unit 1 of eight chapters), and a case can't share a scenario with chapter practice. Legendary runs need their own cases, separate from any used in Canvas.
+- **Case supply.** The pilot has one Legendary case per chapter in Learning Unit 1 (eight), so a student who misses the case sees the same one again. The goal is three per chapter. Claude wrote and checked these eight; nobody has reviewed them independently.
+
+**Unlocks (decided and built December 24, 2026; replaces the older quiz rules where they differ)**
+
+| To open | A student needs |
+|---|---|
+| Concept practice | That concept's section read. A soft lock: "I've already read it" opens it, since the book can't see print reading |
+| Chapter Review | Every concept read (or "I've already read the chapter"). Ten Tier 2 and 3 questions mixed across the chapter that count toward the same four in a row |
+| Mastery Challenge (was the Practice Quiz) | Every concept Proficient. Before that, it can be taken as a pre-quiz for no credit |
+| Legendary runs | Every concept in the unit Mastered. Then one chapter at a time, in any order |
+
+- **"Do you feel ready to show your mastery?"** comes before the Mastery Challenge, with a prediction of how many of the 10 they'll get right. The score is shown beside the prediction, and both are saved (`predictions` in the chapter's saved progress).
+- **Chapters a student had already started stay open.**
+- **Reading now matters for finishing homework,** because it opens the practice. This revises the December 19 decision that reading doesn't count.
+- **Old questions count toward four in a row once a concept has no new ones left at that tier,** so nobody gets stuck.
+- **Key Aphorisms concepts** (Learning 12 and 16–26) have no questions the challenge can ask, so passing it masters them too once they're Proficient.
+- **Eight Econ concepts** (in Chapters 5, 9, 10, 23, and 24) need a Tier 2 calculation, graph, or table question, which only concept practice has. The review can't finish those alone.
+- **Boss intro:** full screen, between the ninth question and the case. About one run in four, the ninth right answer first pretends to be wrong. The send-off lines are in `legendary/etb-legendary.js`.
+- **Considered and dropped:** a 20-question Unit Challenge. The Unit 1 Review stays open to everyone for exam prep.
+
+**Panini:** the plan is in the private practice-engines repository (`docs/PANINI-PLAN.md`). This repository is public, so keep the details out of it.
+
+**Deferred December 26, but important: check the Tier 3 labels.** In a quick sample, about 4 in 10 Tier 3 questions looked like Tier 2 or lower, and the Mastery Challenge is supposed to be all Tier 3. Come back to it as soon as this work is live. Details are in practice-engines, `docs/PRIORITIES.md`.
+
+**Built December 26, waiting for Benjamin to try it: the end of the chapter is one path.** Read the chapter, get every concept to Proficient (homework finished), take the Mastery Challenge. Only the current step is open. It replaces the "Your Chapter Progress" card and the separate Chapter Review and Mastery Challenge cards. The detailed progress table is in the Practice view. Two choices are Claude's, so Benjamin should confirm them: the no-credit pre-quiz moved to just before Concept 1, and the written task is folded up, optional, and no longer needed for a chapter to count as mastered.
+
+**Decided December 26: Legendary is a mystery.** Students see only a question mark until every chapter in the unit is Mastered. Nothing on the site explains it before then, so don't add an explanation to the guide, the unit review page, or the syllabus.
+
+**Decided December 26:** nothing here goes live until the ladder, Legendary, the panini, and the end of the chapter all work together.
+
+**Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Econ Unit 1's Legendary runs are drafted: nine cases (Chapters 0–8), on a new `/unit-1-review` page. The tracker already works in both books. What Tier 5 does in the books is still open.
+
+**How a run works (built December 24 for the pilot)**
+
+- Nine Tier 3 questions, at least one from every chapter in the unit, then one Tier 4 case from the chapter being earned.
+- The nine must be perfect. The run ends at the first miss and explains the answer.
+- The case needs 9 of its 10 points.
+- Legendary cases are the book's own (`items/edcor-310/legendary/` in practice-engines, IDs starting `LG-`). **The book is public, so never use them in Canvas, and never put a Canvas case in the book.**
 
 **Build order**
 
 1. **Built December 24:** the new level rules in `reader/chapter-mastery.js` (shared by both books) and the How the Homework Works guide, before Week 1 of Winter 2027.
-2. A Legendary pilot on Learning Unit 1. Its review page (`/unit-1-review`) already mixes Chapters 1–8 but isn't connected to the mastery circles. It needs a Legendary run mode, that connection, the unlock, a way to show Tier 4 cases, and the trophy.
+2. **Built December 24–25, waiting for Benjamin to try it:** Legendary runs for Unit 1 of both books, at the bottom of each book's `/unit-1-review` (`legendary/`, identical in both repositories), and Pacini's Deli, which counts the panini a student has earned (`panini/`, also identical in both). The cases still need an independent review. Add `?try=1` to the address to open every run without the unlock and save nothing.
 3. Other units as their chapters join the mastery model (Learning 1–8 and Econ 0–1 so far).
 
 **Late December 24: what Benjamin added that evening.** The pilot is built and not merged, and he hasn't tried it yet (Learning #425, Econ #392, practice-engines #299). Hold all three until these are settled, because they change how a run works. Every chapter in both books is on the mastery model now.
@@ -310,7 +346,7 @@ These don't block the Winter 2027 build (on the Winter 2027 punchlist), but they
 
 - **Spiral review:** settled December 24. It lives in the unit reviews.
 - **FRQs and essays:** their role, how they're scored, and whether the book's FRQ is practice for the graded essays.
-- **Legendary:** mostly settled December 24 (see "The ladder and Legendary: revised"). Still open: how a Tier 4 case is scored in a perfect run.
+- **Legendary:** mostly settled December 24 (see "The ladder and Legendary: revised"). Still open: more cases, and whether written work joins in.
 - **Names:** one name per job, once each piece has one ("readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz today).
 
 #### Idea worth developing soon — Rich assessments: an oral exam and a teachable agent (recorded December 19, 2026; considering for Winter 2027)

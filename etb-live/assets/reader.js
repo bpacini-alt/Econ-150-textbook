@@ -23,7 +23,7 @@
 <button type="button" class="feedback-action" aria-label="Report a problem" title="Report a problem" data-reader-report=""><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2M9 3l1 1m5-1-1 1M4 8l3.5 2.5M4 13h3.5M4 18l3.5-2m9-5.5L20 8m-3.5 5H20m-3.5 3 3.5 2M12 11v8"></path></svg><span class="feedback-label" aria-hidden="true">Report</span></button>
 <button type="button" class="feedback-action" aria-label="Rate this page" title="Rate this page" data-reader-rate=""><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span class="feedback-label" aria-hidden="true">Rate</span></button>
 <button type="button" class="feedback-action" id="search-toggle" aria-label="Search the book" title="Search the book"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
-<button type="button" id="panini-toggle" data-open-dialog="paninis" aria-haspopup="dialog" aria-controls="paninis" aria-label="Pacini’s Mini Paninis" title="Pacini’s Mini Paninis"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 6.6 7a4 4 0 0 1 2.8-1.1h7.2a4 4 0 0 1 3.8 2.8l.6 1.8H3ZM8 9l1.5-1.5M11.5 9 13 7.5M15 9l1.5-1.5M3 13.3l3 1.1 3-1.1 3 1.1 3-1.1 3 1.1 3-1.1M3.5 16.8h17v.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-.4Z"></path></svg></button>
+<button type="button" id="panini-toggle" data-open-dialog="paninis" aria-haspopup="dialog" aria-controls="paninis" aria-label="Pacini’s Deli" title="Pacini’s Deli"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 6.6 7a4 4 0 0 1 2.8-1.1h7.2a4 4 0 0 1 3.8 2.8l.6 1.8H3ZM8 9l1.5-1.5M11.5 9 13 7.5M15 9l1.5-1.5M3 13.3l3 1.1 3-1.1 3 1.1 3-1.1 3 1.1 3-1.1M3.5 16.8h17v.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-.4Z"></path></svg></button>
 <button type="button" id="settings-toggle" data-open-dialog="settings" aria-label="Reader settings" title="Reader settings">Aa</button>
 </div>
 <div class="read-progress" aria-hidden="true"><span></span></div>
@@ -56,14 +56,9 @@
 <div class="search-groups"></div>
 </dialog>
 <dialog id="paninis" aria-labelledby="paninis-title">
-<div class="dialog-head"><h2 id="paninis-title">Pacini’s Mini Paninis</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close Mini Paninis">×</button></div>
-<p class="panini-balance"><span>Balance</span><output data-panini-balance aria-label="Mini Panini balance">0</output></p>
-<p class="progress-summary">Mini Paninis are for effort. Earn 1, 3, or 5 for each correct concept-practice answer in Tiers 1, 2, or 3, repeats included. Wrong answers don’t cost any, and Paninis don’t change your progress.</p>
-<table class="paninis-counts"><thead><tr><th scope="col">Tier</th><th scope="col">Correct</th><th scope="col">Incorrect</th></tr></thead><tbody>
-<tr><th scope="row">Tier 1</th><td data-tier-right="1">0</td><td data-tier-wrong="1">0</td></tr>
-<tr><th scope="row">Tier 2</th><td data-tier-right="2">0</td><td data-tier-wrong="2">0</td></tr>
-<tr><th scope="row">Tier 3</th><td data-tier-right="3">0</td><td data-tier-wrong="3">0</td></tr>
-</tbody></table>
+<div class="dialog-head"><h2 id="paninis-title">Pacini’s Deli</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close the deli">×</button></div>
+<div data-panini-case></div>
+<p class="progress-summary">Everything you’ve earned in the whole book. Panini are for fun. They don’t change your progress or your grade.</p>
 </dialog>  `;
   const setup = controls.content;
   const header = setup.querySelector('.topbar');
@@ -71,6 +66,7 @@
   const settings = setup.querySelector('#settings');
   const search = setup.querySelector('#search');
   const wallet = setup.querySelector('#paninis');
+  wallet.querySelector('[data-panini-case]').dataset.paniniCase = config.book; // panini/etb-panini.js fills it
   const views = header.querySelectorAll('[data-view-link]');
   const chapterLabel = card.querySelector('.etb-title-main, h1, h2');
   const formerUnit = card.querySelector('.etb-title-unit');
@@ -318,10 +314,10 @@
   const walletButton = document.createElement('button');
   walletButton.className = 'dialog-done';
   walletButton.type = 'button';
-  walletButton.textContent = 'Pacini’s Mini Paninis';
+  walletButton.textContent = 'Pacini’s Deli';
   walletButton.addEventListener('click', () => wallet.showModal());
   stats.append(progressSummary, walletButton);
-  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, wallet, frq, book: config.book, number: chapterNumber});
+  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, frq, book: config.book, number: chapterNumber});
   const statsKey = `textbook-reader-progress:${config.book}:${chapterNumber}`;
   const scores = [1, 2, 3].map(() => ({right:0, wrong:0}));
   try {
@@ -331,16 +327,7 @@
     }
   } catch {}
   function showScores() {
-    // Mini Paninis are effort points (December 10, 2026): 1, 3, or 5 per correct answer by tier, no penalty.
-    let points = 0;
-    let total = 0;
-    for (const [i, score] of scores.entries()) {
-      points += [1, 3, 5][i] * score.right;
-      total += score.right + score.wrong;
-      wallet.querySelector(`[data-tier-right="${i + 1}"]`).textContent = score.right;
-      wallet.querySelector(`[data-tier-wrong="${i + 1}"]`).textContent = score.wrong;
-    }
-    wallet.querySelector('[data-panini-balance]').textContent = points;
+    const total = scores.reduce((sum, score) => sum + score.right + score.wrong, 0);
     progressSummary.textContent = total === 1 ? '1 scored answer on this device.' : `${total} scored answers on this device.`;
   }
   const observed = new WeakSet();
@@ -805,7 +792,7 @@
   function placeTools() {
     if (phone.matches) {
       for (const node of moveable) menu.append(node);
-      for (const node of moveable) if (node.id === 'panini-toggle') node.dataset.moreLabel = 'Mini Paninis';
+      for (const node of moveable) if (node.id === 'panini-toggle') node.dataset.moreLabel = 'Pacini’s Deli';
       for (const node of moveable) if (node.id === 'settings-toggle') node.dataset.moreLabel = ' Reader settings';
       tools.append(progressWrap, more, menu);
     } else {
@@ -1056,7 +1043,8 @@
   endMark.addEventListener('click', () => markChapter(!chapterMarked()));
   const endBefore = document.getElementById('chapter-practice-quiz')
     || [...chapter.children].find(node => node.matches('.etb-references, .etb-sources, .etb-page-rating, [data-page-rating]'));
-  if (endBefore) endBefore.before(endCard); else chapter.append(endCard);
+  // Chapters with the mastery model end with one path instead (chapter-mastery.js).
+  if (!window.ETBChapterMastery?.active) { if (endBefore) endBefore.before(endCard); else chapter.append(endCard); }
   if (endCard.previousElementSibling?.classList.contains('after-hook')) endCard.classList.add('after-hook');
   const quizAnchor = document.getElementById('chapter-practice-quiz');
   if (quizAnchor) endCard.querySelector('.read-end-go').href = '#chapter-practice-quiz';
@@ -1067,7 +1055,56 @@
     const share = sections.length ? sections.reduce((sum, section) => sum + readShare(section), 0) / sections.length : 0;
     return {done, total: sections.length, share};
   }
+  /* Reading unlocks practice (December 24, 2026). A concept's practice opens once its section is read, by time
+     or because the student says so. Chapters started before the locks stay open (readingOpen, in
+     chapter-mastery.js), and chapters without the mastery model have no locks. */
+  const mastery = () => window.ETBChapterMastery?.active;
+  let waitingPanel = null; // the locked practice showing in the side sheet
+  const lockable = [];
+  for (const panel of chapter.querySelectorAll('details.pp-panel')) {
+    const owner = conceptSections.filter(({node}) => node.compareDocumentPosition(panel) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
+    if (owner && panel.querySelector('iframe')) lockable.push({panel, owner});
+  }
+  const lockFor = panel => {
+    const entry = lockable.find(entry => entry.panel === panel);
+    return entry && mastery() && !mastery().snapshot().readingOpen && !isRead(entry.owner) ? entry : null;
+  };
+  function lockCard(entry, open) {
+    const card = el('div', {class: 'practice-lock'});
+    const title = el('p', {class: 'practice-lock-title', tabindex: '-1'}, 'Read this section first');
+    const go = el('button', {type: 'button', class: 'dialog-done'}, 'Go to the section');
+    go.addEventListener('click', () => {
+      closePractice();
+      if (location.hash === '#' + entry.owner.id) entry.owner.node.scrollIntoView();
+      else location.hash = entry.owner.id;
+    });
+    const already = el('button', {type: 'button', class: 'dialog-done practice-lock-already'}, 'I’ve already read it');
+    already.addEventListener('click', () => { setRead([entry.owner], true); open(); });
+    const actions = el('div', {class: 'practice-lock-actions'});
+    actions.append(go, already);
+    card.append(title, el('p', {}, 'This practice opens once you’ve read about the idea. If you read it on paper or listened to it, just say so.'), actions);
+    return card;
+  }
+  function refreshLocks() {
+    const active = mastery();
+    if (!active) return;
+    for (const {panel} of lockable) {
+      const lock = lockFor(panel);
+      panel.toggleAttribute('data-locked', Boolean(lock));
+      const show = panel.querySelector('.pp-show');
+      if (show) show.textContent = lock ? 'Read to unlock' : 'Practice ▸';
+      const card = panel.querySelector(':scope > .practice-lock');
+      if (lock && !card) panel.querySelector('summary').after(lockCard(lock, () => {}));
+      else if (!lock) card?.remove();
+    }
+    if (waitingPanel && !lockFor(waitingPanel)) openPractice(waitingPanel);
+    const left = conceptSections.filter(section => !isRead(section));
+    active.setReading({done: !left.length, left: left.length, mark: () => setRead(left, true),
+      resume: left.length ? () => { if (location.hash === '#' + left[0].id) left[0].node.scrollIntoView(); else location.hash = left[0].id; } : null});
+  }
+
   function refreshReading() {
+    refreshLocks();
     const {done, total, share} = readingTotals();
     const minutes = Math.floor(reading.active / 60);
     bigReading.set(share, 'reading');
@@ -1164,14 +1201,14 @@
 <li><b>Come back another day.</b> Do a few questions tomorrow. What you can still do a day later is what you’ll be able to do on the quiz.</li></ul>`;
   const why = `<h4>Why It Works This Way</h4><p>This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas. Your progress here is saved on this browser, and it runs on your honor.</p>
 <p>Your quizzes in Canvas ask you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>
-<p><b>Mini Paninis</b> are for effort: 1 for each correct Tier 1 answer, 3 for Tier 2, and 5 for Tier 3. They never change your circles.</p>`;
+<p><b>Panini</b> are for fun, and they never change your circles. You earn minis for reading and practicing, bronze for Proficient, and silver for Mastered. They’re all in Pacini’s Deli, the sandwich at the top of the page.</p>`;
   function writeGuides(mode, need = 5) {
     if (!mode) { guides.replaceChildren(); return; }
     const steps = mode === 'mastery' ? `<ol>
-<li><b>Read the chapter.</b> Each concept’s reading circle fills as you read. If you read a section somewhere else, mark it read.</li>
-<li><b>Practice each concept.</b> Get four new questions right in a row, with at least one from Tier 2 and one from Tier 3, and the concept is Proficient (green). A miss starts the count over.</li>
+<li><b>Read the chapter.</b> Reading a concept unlocks its practice. If you read it somewhere else, say so and the practice opens.</li>
+<li><b>Practice each concept.</b> Get four new questions right in a row, with at least one from Tier 2 and one from Tier 3, and the concept is Proficient (green). A miss starts the count over. The Chapter Review at the end of the chapter mixes every concept and counts the same way.</li>
 <li><b>Homework is complete when every concept is Proficient.</b> Every circle is green.</li>
-<li><b>Take the Practice Quiz.</b> It’s ten Tier 3 questions. Get 9 or 10 right, and every Proficient concept becomes Mastered (blue), except one you missed. Each new try favors questions you haven’t seen.</li>
+<li><b>Take the Mastery Challenge.</b> It opens when every concept is Proficient. It’s ten Tier 3 questions. Get 9 or 10 right, and every concept becomes Mastered (blue), except one you missed. Before that, you can take it as a pre-quiz for no credit.</li>
 <li><b>Write the free-response answer and finish its self-check.</b> The chapter counts as mastered when every concept is Mastered and the self-check is done.</li></ol>
 <h4>What Counts</h4><ul>
 <li><b>First tries on new questions.</b> Trying a question again still helps you learn, but it doesn’t add to your count or break it.</li>
@@ -1205,19 +1242,19 @@
     const ready = snap.concepts.filter(concept => concept.level >= 3).length;
     const allMastered = snap.concepts.every(concept => concept.level === 4);
     const top = allMastered ? 4 : Math.min(3, Math.max(0, ...snap.concepts.map(concept => concept.level)));
-    const statusText = snap.mastered ? 'Chapter mastered'
-      : allMastered ? 'Every concept Mastered · finish the free-response self-check'
-      : snap.homeworkComplete ? 'Homework complete · pass the Practice Quiz to reach Mastered'
+    const legendary = Boolean(read(`etb:legendary:${script?.dataset.book}:${chapterNumber}`, null)?.earned);
+    const statusText = legendary ? 'This chapter is Legendary'
+      : snap.mastered ? 'Chapter mastered'
+      : snap.homeworkComplete ? 'Homework complete · the Mastery Challenge is open'
       : `Homework in progress · ${ready} of ${snap.concepts.length} concepts proficient`;
     let next = null;
     const behind = snap.concepts.find(concept => concept.level < 3);
     const quiz = document.getElementById('chapter-practice-quiz');
     const frq = (document.querySelector('#pp-frq-wrap') || document.querySelector('.etb-frq'));
     if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
-    else if (!allMastered && quiz) next = {label: 'Next up: the Practice Quiz →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
-    else if (snap.frq && !snap.frqDone && frq) next = {label: 'Next up: the free-response self-check →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = frq.id || 'free-response'; }};
+    else if (!allMastered && quiz) next = {label: 'Next up: the Mastery Challenge →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
     return {
-      mode: 'mastery', share: total / count, tone: levelTones[top], status: statusText,
+      mode: 'mastery', share: legendary ? 1 : total / count, tone: legendary ? 'legendary' : levelTones[top], status: statusText,
       done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
       label: `${ready} of ${snap.concepts.length} concepts proficient`, key: true,
       // For the Mastery Tracker summary, so a My Data export can list each concept's level.
@@ -1352,7 +1389,7 @@
     if (guideMode !== practice.mode) {
       guideMode = practice.mode;
       key.innerHTML = practice.mode === 'mastery'
-        ? ['none|Not Practiced', 'started|Practiced', 'proficient|Proficient', 'mastered|Mastered'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
+        ? ['none|Not Practiced', 'started|Practiced', 'proficient|Proficient', 'mastered|Mastered', ...(read(`etb:legendary:${script?.dataset.book}:${chapterNumber}`, null)?.earned ? ['legendary|Legendary'] : [])].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('')
         : ['none|Not started', 'started|In progress', 'proficient|Suggested practice done'].map(item => `<span data-tone="${item.split('|')[0]}">${item.split('|')[1]}</span>`).join('');
       writeGuides(practice.mode === 'mastery' ? 'mastery' : practice.mode === 'readiness' ? 'readiness' : null, practice.need);
     }
@@ -1367,7 +1404,8 @@
       v: 1, title: chapterTitle, updated: new Date().toISOString(), active: reading.active,
       reading: {done, total, share: Number(share.toFixed(3))},
       practice: {mode: latest.mode, share: Number(latest.share.toFixed(3)), tone: latest.tone, label: latest.label, done: latest.done, mastered: latest.mastered,
-        ...(latest.list ? {concepts: latest.list, paninis: latest.paninis} : {})}
+        // Minis: what practice earned, plus three for each section read.
+        ...(latest.list ? {concepts: latest.list, paninis: latest.paninis + 3 * done} : {})}
     });
   }
 
@@ -1398,6 +1436,8 @@
     if (!practiceSheet.hidden) document.body.dataset.progress = on ? 'expanded' : 'open';
   }
   function closePractice() {
+    waitingPanel = null;
+    practiceSheet.querySelector('.practice-lock')?.remove();
     if (borrowed) { borrowed.marker.replaceWith(borrowed.frame); borrowed.opener.focus({preventScroll: true}); borrowed = null; }
     setExpanded(false);
     practiceSheet.hidden = true;
@@ -1410,6 +1450,15 @@
     setSheet(false);
     practiceSheet.querySelector('.sheet-kicker').textContent = panel.querySelector('.pp-kicker')?.textContent.trim() || 'Practice';
     practiceSheet.querySelector('h2').textContent = panel.querySelector('.pp-name')?.textContent.trim() || '';
+    const lock = lockFor(panel);
+    if (lock) {
+      waitingPanel = panel;
+      practiceSheet.querySelector('.sheet-frame').append(lockCard(lock, () => {}));
+      practiceSheet.hidden = false;
+      document.body.dataset.progress = 'open';
+      practiceSheet.querySelector('.practice-lock-title').focus({preventScroll: true});
+      return;
+    }
     const marker = document.createComment('practice frame');
     iframe.before(marker);
     iframe.loading = 'eager';

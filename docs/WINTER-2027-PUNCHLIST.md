@@ -40,7 +40,8 @@ The design is decided, and was revised December 24: see "The ladder and Legendar
 - [ ] **Canvas test-out, with the TAs:** decide how a first-attempt 10 of 10 on the weekly quiz is recorded (for example, the TA marks that week's progress-file assignment complete or excused), check that the quiz opens before the homework is due, and say it in the student directions and the syllabus.
 - [ ] **Last quiz question:** a version of "Do you actually get this?" It earns credit either way, and "Not yet" sends the student back to practice.
 - [x] **Nothing drops:** finished, Mastered, and Legendary stay once earned.
-- [ ] **Legendary pilot (Learning Unit 1):** before students reach the Chapter 8 review. Unlocks when the whole unit is Mastered; earned by chapter with a perfect run that includes a Tier 4 case. Needs a run mode on the review page, a way to show Tier 4 cases, its own cases, and the trophy.
+- [x] **Unlocks:** reading opens practice, Proficient opens the Mastery Challenge, a fully Mastered unit opens Legendary. Built December 24 in both books.
+- [ ] **Legendary pilot (Learning Unit 1):** before students reach the Chapter 8 review. Unlocks when the whole unit is Mastered; earned by chapter with a perfect run that includes a Tier 4 case. Built December 24 with one case per chapter. Left: Benjamin tries it, someone reviews the eight cases, and two more cases per chapter.
 - [ ] **Paninis:** switch from per-tier rewards for correct answers to rewards for attempting.
 - [ ] **Rewrite How the Homework Works** in `reader/reader.js` to match, and check that My Data's export still reads the new levels.
 

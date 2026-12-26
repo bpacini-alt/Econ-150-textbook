@@ -2,7 +2,8 @@
   'use strict';
 
   // The reader chapters on the mastery model, by book and chapter (the reader's data-book and data-chapter).
-  // Each needs its Precise Practice bank loaded on the page; the Practice Quiz is drawn from it (drawQuiz).
+  // Each needs its Precise Practice bank loaded on the page; the Chapter Review and the
+  // Mastery Challenge are drawn from it (drawReview, drawChallenge).
   // This file is shared by both textbook repositories.
   const chapters = {
     'learning:1': {
@@ -100,7 +101,8 @@
   const masteryTones = ['unstarted', 'unstarted', 'started', 'practiced', 'mastered'];
   const fills = [0, 0, 1 / 2, 1, 1];
   const masteryCap = 100;
-  // Mini Paninis are effort points: they never move a circle.
+  // Mini panini are effort points: they never move a circle. A right answer pays by tier, repeats included. A miss
+  // pays one the first time a question is tried. panini/etb-panini.js adds them up with the other kinds.
   const paniniForTier = {1: 1, 2: 3, 3: 5};
   const frqPaninis = 20;
   const perfectQuizPaninis = 25;
@@ -130,7 +132,7 @@
   }
 
   // What practice alone can earn. Practiced: at least two tries and one right answer. Proficient: a streak in
-  // concept practice (see recordStreak). Practice never reaches Mastered: only passing the Practice Quiz does.
+  // concept practice (see recordStreak). Practice never reaches Mastered: only passing the Mastery Challenge does.
   function practiceLevel(evidence) {
     if (evidence.proficient) return 3;
     return evidence.tries >= 2 && evidence.correct?.length ? 2 : 0;
@@ -170,7 +172,8 @@
     saved.seen ||= [];
     saved.paninis ||= [];
     saved.levels ||= {};
-    if (saved.v === 3) return saved;
+    if (saved.v === 4) return saved;
+    if (saved.v === 3) return openStarted(saved);
     if (saved.v !== 2) {
       for (const [number, evidence] of Object.entries(saved.concepts)) {
         saved.levels[number] = Math.max(saved.levels[number] || 0, legacyLevel({independent: [], advanced: [], ...evidence}));
@@ -185,7 +188,14 @@
       evidence.correct ||= [...evidence.independent];
       evidence.tries = evidence.correct.length ? 2 : evidence.attempted ? 1 : 0;
     }
-    saved.v = 3;
+    return openStarted(saved);
+  }
+
+  // Version 4 (December 24, 2026) adds the reading locks. A chapter the student had already started stays open.
+  function openStarted(saved) {
+    saved.readingOpen = Object.values(saved.concepts).some(evidence => evidence.tries > 0)
+      || Object.values(saved.levels).some(level => level >= 2);
+    saved.v = 4;
     return saved;
   }
 
@@ -199,7 +209,8 @@
      explains. My Data exports it with the progress, so a progress file shows when and how the work was
      done, and import can tell which device practiced a chapter most recently. Each entry is
        [time (ms), chapter, concept, tier, question id, right (1/0), first try (1/0), kind]
-     where kind is "p" chapter practice, "q" Practice Quiz, or "f" the written self-check. ("s", spiral
+     where kind is "p" concept practice, "r" Chapter Review, "q" Mastery Challenge, "b" the
+     Mastery Challenge taken as a no-credit pre-quiz, "l" a Legendary run, or "f" the written self-check. ("s", spiral
      review inside the Practice Quiz, was used until December 24, 2026.) The oldest entries drop off past LOG_LIMIT. */
   const LOG_FIELDS = ['time', 'chapter', 'concept', 'tier', 'question', 'right', 'firstTry', 'kind'];
   const LOG_LIMIT = 6000;
@@ -217,7 +228,7 @@
   }
   const frqRewardFor = (book, number) => chapters[`${book}:${number}`]?.frqReward || `${book}-chapter${number}-reasoning-self-check`;
 
-  // Tier 2 and Tier 3 multiple-choice items for a concept: what the Practice Quiz uses.
+  // Tier 2 and Tier 3 multiple-choice items for a concept: what the Chapter Review and Mastery Challenge use.
   function choiceItems(concept, tier) {
     return concept.activities
       .filter(activity => activity.tier === tier && (activity.type || activity.kind) === 'choice')
@@ -225,25 +236,52 @@
       .filter(item => Array.isArray(item.options) && Number.isInteger(item.answer));
   }
 
-  // The Practice Quiz, drawn from the chapter's bank: all Tier 3, spread evenly so every concept has a
-  // question, then mixed together. The concept isn't named until the answer is checked, since naming it is a hint. (A concept with no Tier 3 choice items uses Tier 2.) Questions the student
-  // hasn't tried come first.
-  function drawQuiz(bank, tried) {
+  function picker(tried) {
     const used = new Set();
-    const questions = [];
-    function take(concept, tier) {
+    // A question of this tier the student hasn't tried, or null. With `repeat`, an old one if there's no new one.
+    return (concept, tier, repeat) => {
       const pool = choiceItems(concept, tier).filter(item => !used.has(item.id));
       const fresh = pool.filter(item => !tried(item.id));
-      const item = shuffle(fresh.length ? fresh : pool)[0];
-      if (!item) return false;
+      const item = shuffle(fresh.length || !repeat ? fresh : pool)[0];
+      if (!item) return null;
       used.add(item.id);
-      questions.push({tier, parts: [{...item, concept: Number(concept.number), tier, kind: 'choice'}]});
-      return true;
-    }
+      return {tier, parts: [{...item, concept: Number(concept.number), tier, kind: 'choice'}]};
+    };
+  }
+
+  // The Mastery Challenge: all Tier 3, spread evenly so every concept has a question, then mixed together.
+  // (A concept with no Tier 3 choice items uses Tier 2.) Questions the student hasn't tried come first.
+  // The concept isn't named until the answer is checked, since naming it is a hint.
+  function drawChallenge(bank, tried) {
+    const pick = picker(tried);
+    const questions = [];
     for (let pass = 0; questions.length < quizLength && pass < quizLength; pass++) {
       for (const concept of shuffle(bank.concepts)) {
         if (questions.length >= quizLength) break;
-        take(concept, 3) || take(concept, 2);
+        const question = pick(concept, 3, true) || pick(concept, 2, true);
+        if (question) questions.push(question);
+      }
+    }
+    return shuffle(questions);
+  }
+
+  // The Chapter Review: Tier 2 and Tier 3 questions mixed across the chapter. Concepts that aren't Proficient
+  // yet get up to four each, and the rest fill in, so it stays mixed even when one concept is left.
+  function drawReview(bank, tried, levelOf) {
+    const pick = picker(tried);
+    const questions = [];
+    const rounds = [
+      ...Array.from({length: streakNeeded}, () => shuffle(bank.concepts.filter(concept => levelOf(concept.number) < 3))),
+      ...Array.from({length: quizLength}, () => shuffle(bank.concepts.filter(concept => levelOf(concept.number) >= 3))),
+      ...Array.from({length: quizLength}, () => shuffle(bank.concepts))
+    ];
+    for (const [pass, concepts] of rounds.entries()) {
+      for (const concept of concepts) {
+        if (questions.length >= quizLength) return shuffle(questions);
+        const tiers = pass % 2 ? [3, 2] : [2, 3];
+        // Alternate tiers even when only old questions are left at one of them: a streak needs both.
+        const question = pick(concept, tiers[0], true) || pick(concept, tiers[1], true) || pick(concept, 1, true);
+        if (question) questions.push(question);
       }
     }
     return shuffle(questions);
@@ -265,7 +303,7 @@
     percent.textContent = label;
   }
 
-  function mount({chapter, practiceList, list, progressSummary, wallet, frq, book, number}) {
+  function mount({chapter, practiceList, list, progressSummary, frq, book, number}) {
     const config = chapters[`${book}:${number}`];
     if (!config) return null;
     const bankId = config.bank;
@@ -277,6 +315,9 @@
 
     let state = upgrade(read(storageKey) || {});
     let round = null;
+    const roundNames = {review: 'Chapter Review', challenge: 'Mastery Challenge', pre: 'Pre-quiz'};
+    // What the reader knows about reading (reader.js calls setReading).
+    let reading = {done: true, left: 0, mark: null};
     const currentState = () => { state = upgrade(read(storageKey) || state); };
     const levelOf = concept => levelIn(state, concept);
     const engineKey = `pp:${bankId}:${bank.storage_version || 1}`;
@@ -290,6 +331,16 @@
     }
     const tiersNeeded = new Map(concepts.map(concept =>
       [Number(concept.number), [2, 3].filter(tier => concept.activities.some(activity => activity.tier === tier))]));
+    // Only new questions count toward the four in a row, until a concept has none left at that tier. Then old
+    // ones count too, so nobody gets stuck. An immediate retry of the same question never counts.
+    function counts(concept, tier, unit, fresh, ids) {
+      if (fresh) return true;
+      const tried = alreadyTried();
+      return stateFor(state, concept).last !== unit && ids.length > 0 && ids.every(tried);
+    }
+    const unitsAt = (concept, tier) => concepts.find(entry => Number(entry.number) === Number(concept)).activities
+      .filter(activity => activity.tier === tier)
+      .flatMap(activity => [...(activity.items || []), ...(activity.cards || []), ...(activity.rounds || [])].map(unit => unit.id));
     const practiceButtons = new Map();
     for (const concept of concepts) {
       const button = list.querySelector(`button[data-practice-concept="${concept.number}"]`);
@@ -308,14 +359,12 @@
     guide.append(element('summary', 'How progress works'),
       element('p', 'Homework is complete when every concept is Proficient or Mastered.'),
       element('p', 'A concept is Practiced after at least two tries and one right answer.'),
-      element('p', 'It’s Proficient when you get four new questions right in a row, with at least one from Tier 2 and one from Tier 3. A miss starts the count over. Questions you’ve already seen don’t count either way.'),
-      element('p', 'To reach Mastered, get 9 or 10 out of 10 on the Practice Quiz. Every Proficient concept moves up, except one you missed.'),
+      element('p', 'It’s Proficient when you get four new questions right in a row, with at least one from Tier 2 and one from Tier 3. A miss starts the count over. Questions you’ve already seen don’t count either way, unless you’ve used up the new ones.'),
+      element('p', 'The Chapter Review at the end of the chapter counts toward the same four in a row.'),
+      element('p', 'When every concept is Proficient, the Mastery Challenge opens. Get 9 or 10 out of 10, and every concept becomes Mastered, except one you missed.'),
       element('p', 'You never lose a level you’ve earned.'),
       element('p', 'Progress is saved in this browser from practice done in the chapter.'));
     progressSummary.setAttribute('role', 'status');
-    const oldWalletCopy = wallet.querySelector('.progress-summary');
-    oldWalletCopy.textContent = `Mini Paninis are for effort. Earn ${paniniForTier[1]} for each correct Tier 1 answer, ${paniniForTier[2]} for Tier 2, and ${paniniForTier[3]} for Tier 3, repeats included; ${frqPaninis} for the free-response self-check; and ${perfectQuizPaninis} for a perfect Practice Quiz. Wrong answers don’t cost any, and Paninis don’t change your progress.`;
-    wallet.querySelector('.paninis-counts').remove();
 
     const practiceProgress = progressSummary.parentElement;
     practiceProgress.querySelector('h2')?.remove();
@@ -363,12 +412,12 @@
       progressRows.set(concept.number, {meter, cells});
     }
     table.append(element('caption', 'Distinct correct responses by tier'), tableHead, tableBody);
-    const tierNote = element('p', 'Four new questions right in a row, with at least one from Tier 2 and one from Tier 3, make a concept Proficient. Passing the Practice Quiz makes it Mastered.');
+    const tierNote = element('p', 'Four new questions right in a row, with at least one from Tier 2 and one from Tier 3, make a concept Proficient. Passing the Mastery Challenge makes it Mastered.');
     progressDetails.append(progressSummary, quizStanding, table, tierNote, guide);
     panel.append(progressToggle, masteryLabel, chapterMeter.wrapper, progressDetails);
     const placeProgress = () => {
-      const locationForPanel = location.hash === '#practice' ? practiceProgress : quizProgress;
-      if (panel.parentElement !== locationForPanel) locationForPanel.prepend(panel);
+      // The details live in the Practice view. The end of the chapter shows the path instead.
+      if (panel.parentElement !== practiceProgress) practiceProgress.prepend(panel);
     };
     addEventListener('hashchange', placeProgress);
     placeProgress();
@@ -411,7 +460,7 @@
       const ready = scores.filter(score => score >= 3).length;
       const mastered = scores.filter(score => score === 4).length;
       const homeworkComplete = ready === concepts.length;
-      const status = mastered === concepts.length && state.paninis.includes(frqReward) ? 'Chapter mastered. Homework complete.'
+      const status = mastered === concepts.length ? 'Chapter mastered. Homework complete.'
         : homeworkComplete ? 'Homework complete.' : 'Homework in progress.';
       progressSummary.textContent = `${status} ${ready} of ${concepts.length} concepts proficient or mastered.`;
       progressCount.textContent = homeworkComplete ? 'Homework Complete' : `${ready} of ${concepts.length} concepts ready`;
@@ -420,12 +469,12 @@
       if (round && !round.finished) {
         const checked = round.results.filter(Boolean);
         const correct = checked.filter(result => result.correct).length;
-        quizStanding.textContent = `Current quiz: ${checked.length} of ${round.questions.length} checked, ${correct} correct.`;
+        quizStanding.textContent = `${roundNames[round.mode]}: ${checked.length} of ${round.questions.length} checked, ${correct} correct.`;
       } else {
-        quizStanding.textContent = state.latestQuiz ? `Latest quiz: ${state.latestQuiz.correct} of ${state.latestQuiz.total} correct.` : '';
+        quizStanding.textContent = state.latestQuiz ? `Latest Mastery Challenge: ${state.latestQuiz.correct} of ${state.latestQuiz.total} correct.` : '';
       }
       quizStanding.hidden = !quizStanding.textContent;
-      wallet.querySelector('[data-panini-balance]').textContent = state.energy || 0;
+      if (!round && quizStage.childElementCount && !document.activeElement?.closest('.gate-ready')) showCards();
       document.dispatchEvent(new CustomEvent('etb:progress'));
     }
 
@@ -440,15 +489,17 @@
       currentState();
       const evidence = stateFor(state, concept);
       const fresh = attempt === 1 && !state.seen.includes(unit);
+      const counted = counts(concept, tier, unit, fresh, unitsAt(concept, tier));
       logAnswer(book, number, concept, tier, unit, correct, fresh, 'p');
       recordResult(evidence, tier, unit, correct, fresh);
-      if (fresh) recordStreak(evidence, tier, correct, tiersNeeded.get(Number(concept)));
+      if (counted) recordStreak(evidence, tier, correct, tiersNeeded.get(Number(concept)));
       save();
     }
 
     function recordResult(evidence, tier, unit, correct, fresh) {
       evidence.tries = (evidence.tries || 0) + 1;
       evidence.correct ||= [...evidence.independent];
+      if (!correct && fresh) state.energy = (state.energy || 0) + 1;
       if (correct) {
         state.energy = (state.energy || 0) + (paniniForTier[tier] || 0);
         if (!evidence.correct.includes(unit)) evidence.correct.push(unit);
@@ -456,17 +507,19 @@
         if (fresh && tier === 3) evidence.advanced.push(unit);
       }
       if (!state.seen.includes(unit)) state.seen.push(unit);
+      evidence.last = unit;
     }
 
     const quiz = element('section', '', {id: 'chapter-practice-quiz', class: 'panel-block chapter-practice-quiz read-anchor'});
-    const quizHeading = element('h2', `Chapter ${number} Practice Quiz`);
+    const quizHeading = element('h2', `Finish Chapter ${number}`);
     const quizBody = element('div', '', {class: 'chapter-quiz-flow'});
-    const markers = element('ol', '', {class: 'chapter-quiz-markers', 'aria-label': 'Quiz questions'});
+    const markers = element('ol', '', {class: 'chapter-quiz-markers', 'aria-label': 'Questions'});
     const quizStage = element('div');
     quizBody.append(markers, quizStage);
     const followUp = element('div');
     const frqShortcut = frq ? list.querySelector(`a[href="#${frq.id}"]`)?.closest('li') : null;
     let quizActive = false;
+    const explain = element('details', '', {class: 'finish-explain'}); // the written task, folded up
     // A box to prepare for the Canvas quiz, for chapters that have one (config.prep).
     const week = element('section', '', {class: 'etb-note week-one-prep', 'aria-labelledby': 'week-one-prep-title'});
     if (config.prep) {
@@ -494,26 +547,149 @@
       return id => state.seen.includes(id) || prior[id] > 0;
     }
 
-    function showQuizStart() {
-      const start = element('button', 'Start the Practice Quiz', {type: 'button', class: 'dialog-done'});
-      start.addEventListener('click', startQuiz);
-      showMarkers();
-      quizStage.replaceChildren(
-        element('p', 'Check each answer for feedback. You can start anywhere and come back to any question using the numbered markers.'),
-        element('p', 'Ten Tier 3 questions, mixed across the chapter. Get 9 or 10 right, and every Proficient concept becomes Mastered, except one you missed.'),
-        element('p', 'If you don’t pass, you keep everything you’ve earned. Each new try favors questions you haven’t seen.'),
-        start
-      );
+    const ready = () => concepts.every(concept => levelOf(concept.number) >= 3);
+    const reviewOpen = () => reading.done || state.readingOpen;
+    const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+
+    // The two cards at the end of the chapter, before a round starts.
+    function showQuizStart(focus) {
+      currentState();
+      round = null;
+      quizActive = false;
+      showFrq();
+      markers.hidden = true;
+      followUp.hidden = true;
+      showCards();
+      if (focus) quizStage.querySelector(focus)?.focus();
+    }
+    /* The end of the chapter is one path (Benjamin, December 26, 2026): read, get every concept to Proficient,
+       take the Mastery Challenge. Only the step the student is on is open. The last step is a question mark until
+       the whole unit is Mastered, and nothing on the page explains it. */
+    function showCards() {
+      showFrq();
+      const read = reviewOpen();
+      const mastered = concepts.every(concept => levelOf(concept.number) === 4);
+      const now = !read ? 0 : !ready() ? 1 : !mastered ? 2 : 3;
+      const path = element('ol', '', {class: 'finish-path'});
+      const step = (index, title, ...body) => {
+        const status = index < now ? 'done' : index === now ? 'now' : 'later';
+        const node = element('li', '', {class: 'finish-step', 'data-step': status});
+        node.append(element('span', status === 'done' ? '✓' : String(index + 1), {class: 'finish-dot', 'aria-hidden': 'true'}));
+        const words = element('div');
+        const heading = element('h3', title, {tabindex: '-1'});
+        if (status === 'done') heading.append(element('span', ' (done)', {class: 'finish-sr'}));
+        words.append(heading, ...body.filter(Boolean));
+        node.append(words);
+        path.append(node);
+      };
+      const row = (...kids) => { const node = element('div', '', {class: 'gate-actions'}); node.append(...kids.filter(Boolean)); return node; };
+      step(0, 'Read the chapter', ...(now === 0 ? [
+        element('p', `${count(reading.left, 'concept', 'concepts')} left.`),
+        row(reading.resume && action('Pick up where I left off', reading.resume),
+          action('I’ve already read it', () => { reading.mark?.(); showQuizStart('[data-step="now"] h3'); }, Boolean(reading.resume)))] : []));
+      step(1, now > 1 ? 'Every concept is Proficient' : 'Get every concept to Proficient',
+        element('p', now > 1 ? 'Your homework is finished.' : 'This finishes your homework.'), now === 1 && conceptChips(), now === 1 && practiceRow());
+      step(2, mastered ? 'Chapter Mastered' : 'Take the Mastery Challenge',
+        now < 2 && element('p', `Ten questions, mixed across the chapter. Get ${quizPass} or 10 right to master it.`),
+        now === 2 && challengeForm(),
+        mastered && row(action('Take it again for practice', event => event.currentTarget.parentElement.replaceWith(challengeForm()), true)));
+      const door = secret();
+      if (door) step(3, door.earned ? 'Legendary' : '?', now === 3 && door.open && !door.earned && row(action('Something’s open', () => { location.href = door.href; })));
+      quizStage.replaceChildren(path);
+    }
+    function conceptChips() {
+      const list = element('ul', '', {class: 'finish-chips'});
+      for (const concept of concepts) {
+        const level = levelOf(concept.number);
+        const chip = element('li', '', {'data-ready': String(level >= 3)});
+        const streak = level < 3 ? streakText(stateFor(state, concept.number), concept.number) : '';
+        chip.append(element('span', level >= 3 ? '✓' : '○', {'aria-hidden': 'true'}), concept.name, element('small', level >= 3 ? 'Proficient' : streak || levels[level]));
+        list.append(chip);
+      }
+      return list;
+    }
+    function openConcept(concept) {
+      addEventListener('hashchange', () => practiceButtons.get(concept.number).button.click(), {once: true});
+      location.hash = 'practice';
+    }
+    function practiceRow() {
+      const next = concepts.find(concept => levelOf(concept.number) < 3);
+      const row = element('div', '', {class: 'gate-actions'});
+      row.append(action(`Practice ${next.name}`, () => openConcept(next)), action('Mix it up: Chapter Review', () => startRound('review'), true));
+      return row;
+    }
+    // The unit's last secret: {href, open, earned}, or null when the unit doesn't have one yet.
+    function secret() {
+      const [first, last, href] = {learning: [1, 8, '/unit-1-review#legendary'], econ: [0, 8, '/unit-1-review#legendary']}[book] || [];
+      if (!href || Number(number) < first || Number(number) > last) return null;
+      let open = Boolean(read(`etb:legendary-units:${book}`)?.open?.[1]);
+      if (!open) {
+        open = true;
+        for (let n = first; n <= last; n++) {
+          const names = n === Number(number) ? concepts.map(concept => ({level: levels[levelOf(concept.number)]})) : read(`etb:summary:${book}:${n}`)?.practice?.concepts;
+          open &&= Boolean(names?.length) && names.every(concept => concept.level === 'Mastered');
+        }
+      }
+      return {href, open, earned: Boolean(read(`etb:legendary:${book}:${number}`)?.earned)};
+    }
+    function action(text, run, quiet) {
+      const button = element('button', text, {type: 'button', class: quiet ? 'dialog-done gate-quiet' : 'dialog-done'});
+      button.addEventListener('click', run);
+      return button;
+    }
+    function challengeForm() {
+      const form = element('form', '', {class: 'gate-ready'});
+      const id = `chapter${number}-prediction`;
+      const select = element('select', '', {id, 'aria-describedby': `${id}-note`});
+      select.append(element('option', 'Pick a number', {value: ''}));
+      for (let n = quizLength; n >= 0; n--) select.append(element('option', String(n), {value: n}));
+      const note = element('p', '', {id: `${id}-note`, class: 'gate-note', role: 'status'});
+      const buttons = element('div', '', {class: 'gate-actions'});
+      buttons.append(element('button', 'I’m ready', {type: 'submit', class: 'dialog-done'}), action('Not yet, give me a review', () => startRound('review'), true));
+      form.append(element('p', 'Do you feel ready to show your mastery?', {class: 'gate-question'}),
+        element('p', `Ten questions, mixed across the chapter. Get ${quizPass} or 10 right, and every concept becomes Mastered, except one you missed.`),
+        element('label', 'Without looking back, how many of the 10 do you think you’ll get right?', {for: id}), select, buttons, note);
+      select.addEventListener('change', () => { note.textContent = ''; });
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        if (select.value === '') {
+          note.textContent = 'Pick a number first.';
+          select.focus();
+          return;
+        }
+        startRound('challenge', Number(select.value));
+      });
+      return form;
     }
 
-    function startQuiz() {
+    /* The pre-quiz sits before the first concept, where it can still help. The quiz moves up there for the
+       round and back to the end of the chapter afterward. */
+    const quizHome = document.createComment('the end of the chapter');
+    const preQuiz = element('aside', '', {class: 'pre-quiz', 'data-narrate': 'skip', 'aria-label': 'Pre-quiz'});
+    function showPreQuiz() {
+      preQuiz.replaceChildren(element('p', 'Want to see what’s coming? Try ten questions before you read. It’s fine to miss a lot, and nothing counts.'),
+        action('Take the pre-quiz', () => { quiz.before(quizHome); preQuiz.replaceChildren(quiz); startRound('pre'); }, true));
+      preQuiz.hidden = concepts.some(concept => levelOf(concept.number) >= 3);
+    }
+    function endPreQuiz() {
+      quizHome.replaceWith(quiz);
+      showQuizStart();
+      showPreQuiz();
+      preQuiz.scrollIntoView({block: 'center'});
+      preQuiz.querySelector('button')?.focus({preventScroll: true});
+    }
+
+    function startRound(mode, predicted) {
       currentState();
-      const questions = drawQuiz(bank, alreadyTried());
+      if (mode === 'challenge' && !ready()) { showQuizStart(); return; }
+      const questions = mode === 'review' ? drawReview(bank, alreadyTried(), levelOf) : drawChallenge(bank, alreadyTried());
       const choices = new Map(questions.flatMap(question => question.parts)
         .filter(part => part.kind === 'choice')
         .map(part => [part.id, shuffle(part.options.map((_, index) => index))]));
-      round = {questions, choices, results: [], answers: [], index: -1, finished: false};
+      round = {mode, predicted, before: new Map(concepts.map(concept => [concept.number, levelOf(concept.number)])),
+        questions, choices, results: [], answers: [], index: -1, finished: false};
       week.hidden = true;
+      markers.hidden = false;
       renderProgress();
       showQuestion(0);
     }
@@ -547,7 +723,7 @@
       followUp.hidden = true;
       const question = round.questions[index];
       showMarkers(index);
-      const position = element('p', `Question ${index + 1} of ${round.questions.length}`, {class: 'chapter-quiz-step', tabindex: '-1'});
+      const position = element('p', `${roundNames[round.mode]} · Question ${index + 1} of ${round.questions.length}`, {class: 'chapter-quiz-step', tabindex: '-1'});
       const form = element('form');
       const fieldset = element('fieldset', '', {class: 'chapter-quiz-question', 'data-tier': question.tier});
       for (const part of question.parts) {
@@ -566,7 +742,7 @@
         fieldset.disabled = true;
         const after = round.questions.findIndex((_, i) => i > index && !round.results[i]);
         const nextIndex = after < 0 ? round.questions.findIndex((_, i) => !round.results[i]) : after;
-        const label = nextIndex < 0 ? 'See score and FRQ' : 'Next unanswered question';
+        const label = nextIndex < 0 ? 'See your score' : 'Next unanswered question';
         const next = element('button', label, {type: 'button', class: 'dialog-done'});
         next.addEventListener('click', () => nextIndex < 0 ? finishQuiz() : showQuestion(nextIndex));
         const feedback = questionFeedback(result);
@@ -591,13 +767,9 @@
         round.results[index] = checkQuestion(question, answers);
         if (round.questions.every((_, i) => round.results[i])) {
           round.finished = true;
-          state.quizFinished = true;
-          state.latestQuiz = {correct: round.results.filter(result => result.correct).length, total: round.questions.length};
-          if (state.latestQuiz.correct === state.latestQuiz.total) {
-            state.energy = (state.energy || 0) + perfectQuizPaninis;
-            state.perfectQuizzes = (state.perfectQuizzes || 0) + 1;
-          }
-          applyQuiz();
+          round.right = round.results.filter(result => result.correct).length;
+          if (round.mode !== 'pre') state.quizFinished = true;
+          if (round.mode === 'challenge') finishChallenge();
         }
         save();
         showMarkers(index);
@@ -642,17 +814,30 @@
         return {...part, option, correct: option === part.answer, fresh: !seen(part.id)};
       });
       for (const {concept, tier, id, correct, fresh} of parts) {
-        logAnswer(book, number, concept, tier, id, correct, fresh, 'q');
-        recordResult(stateFor(state, concept), tier, id, correct, fresh);
+        logAnswer(book, number, concept, tier, id, correct, fresh, {review: 'r', challenge: 'q', pre: 'b'}[round.mode]);
+        if (round.mode === 'pre') { // no credit: only remember that the question has been seen
+          if (!state.seen.includes(id)) state.seen.push(id);
+          continue;
+        }
+        const evidence = stateFor(state, concept);
+        const counted = round.mode === 'review' && counts(concept, tier, id, fresh,
+          choiceItems(concepts.find(entry => Number(entry.number) === concept), tier).map(item => item.id));
+        recordResult(evidence, tier, id, correct, fresh);
+        if (counted) recordStreak(evidence, tier, correct, tiersNeeded.get(concept));
       }
       return {parts, correct: parts.every(part => part.correct)};
     }
 
-    // Passing the quiz (9 or 10 of 10) moves every Proficient concept to Mastered, except one the student
-    // missed. Nothing in the quiz lowers a level.
-    function applyQuiz() {
-      const {results} = round;
-      const right = results.filter(result => result.correct).length;
+    // Passing the Mastery Challenge (9 or 10 of 10) moves every Proficient concept to Mastered, except one the
+    // student missed. Nothing in it lowers a level. The student's prediction is saved beside the score.
+    function finishChallenge() {
+      const {results, right, predicted, questions} = round;
+      state.latestQuiz = {correct: right, total: questions.length};
+      state.predictions = [...(state.predictions || []), {at: new Date().toISOString(), predicted, right, total: questions.length}].slice(-50);
+      if (right === questions.length) {
+        state.energy = (state.energy || 0) + perfectQuizPaninis;
+        state.perfectQuizzes = (state.perfectQuizzes || 0) + 1;
+      }
       const missed = new Set(results.filter(result => !result.correct).flatMap(result => result.parts.map(part => part.concept)));
       const asked = new Set(results.flatMap(result => result.parts.map(part => part.concept)));
       round.passed = right >= quizPass;
@@ -661,7 +846,9 @@
       state.quizzesPassed = (state.quizzesPassed || 0) + 1;
       for (const concept of concepts) {
         const id = Number(concept.number);
-        if (!asked.has(id) || missed.has(id) || levelOf(id) !== 3) continue;
+        // Some concepts (Key Aphorisms) have no questions the challenge can ask, so a pass covers them.
+        const askable = [2, 3].some(tier => choiceItems(concept, tier).length);
+        if ((askable && !asked.has(id)) || missed.has(id) || levelOf(id) !== 3) continue;
         state.levels[id] = 4;
         round.mastered.push(concept.name);
       }
@@ -686,48 +873,56 @@
     }
 
     function showFrq() {
-      const show = !quizActive && (state.quizFinished || state.paninis.includes(frqReward));
-      if (frq) frq.hidden = !show;
+      const show = !quizActive && (ready() || state.paninis.includes(frqReward));
+      explain.hidden = !show;
       if (frqShortcut) frqShortcut.hidden = !show;
     }
 
     function finishQuiz() {
       currentState();
-      const {questions, results} = round;
-      const correctCount = results.filter(result => result.correct).length;
+      const {mode, questions, results, right, predicted, before} = round;
       renderProgress();
       quizActive = false;
       showFrq();
       showMarkers();
-      const heading = element('h3', `${correctCount} of ${questions.length} correct`, {tabindex: '-1'});
-      const outcome = round.passed ? 'You passed.' : `You need ${quizPass} of ${questions.length} to pass. You keep everything you’ve earned, so try again when you’re ready.`;
-      quizStage.replaceChildren(heading, element('p', outcome));
-      if (round.mastered.length) quizStage.append(element('p', `Now Mastered: ${round.mastered.join('; ')}.`));
-      const notYet = concepts.filter(concept => levelOf(concept.number) < 3);
-      if (round.passed && notYet.length) quizStage.append(element('p', 'Concepts that aren’t Proficient yet don’t move up. Finish their practice, then take the quiz again.'));
-      quizStage.append(element('p', progressSummary.textContent));
-      if (frq) quizStage.append(element('p', 'Next, try the draft free-response question below.'));
-      if (results.some(result => result.parts.some(part => !part.fresh))) {
-        quizStage.append(element('p', 'Some of these were questions you’ve seen before.'));
+      const heading = element('h3', `${right} of ${questions.length} correct`, {tabindex: '-1'});
+      quizStage.replaceChildren(heading);
+      const say = text => quizStage.append(element('p', text));
+      const missedNames = concepts.filter(concept => results.some(result => !result.correct && result.parts.some(part => part.concept === Number(concept.number)))).map(concept => concept.name);
+      if (mode === 'pre') {
+        say('That was a pre-quiz, so it didn’t change your progress.');
+        if (missedNames.length) say(`Watch for these as you read and practice: ${missedNames.join('; ')}.`);
+      } else if (mode === 'review') {
+        const up = concepts.filter(concept => before.get(concept.number) < 3 && levelOf(concept.number) >= 3).map(concept => concept.name);
+        if (up.length) say(`Now Proficient: ${up.join('; ')}.`);
+        if (ready() && up.length) say('Every concept is Proficient, so the Mastery Challenge is open.');
+        say(progressSummary.textContent);
+      } else {
+        say(round.passed ? 'You passed.' : `You need ${quizPass} of ${questions.length} to pass. You keep everything you’ve earned, so try again when you’re ready.`);
+        const gap = right - predicted;
+        say(`You predicted ${predicted}. You got ${right}. ${gap === 0 ? 'You know what you know.'
+          : gap > 0 ? 'You know more than you thought.'
+          : gap === -1 ? 'That’s close.' : 'Feeling ready and being ready can be different. Look at the ones you missed before you try again.'}`);
+        if (round.mastered.length) say(`Now Mastered: ${round.mastered.join('; ')}.`);
+        say(progressSummary.textContent);
       }
+      
+      if (mode !== 'pre' && results.some(result => result.parts.some(part => !part.fresh))) say('Some of these were questions you’ve seen before.');
       const next = element('ul', '', {class: 'practice-list'});
       for (const concept of concepts) {
         if (levelOf(concept.number) >= 3) continue;
         const button = element('button', `Practice ${concept.name}`, {type: 'button'});
-        button.addEventListener('click', () => {
-          addEventListener('hashchange', () => practiceButtons.get(concept.number).button.click(), {once: true});
-          location.hash = 'practice';
-        });
+        const streak = streakText(stateFor(state, concept.number), concept.number);
+        if (streak) button.append(element('span', streak));
+        button.addEventListener('click', () => openConcept(concept));
         const row = element('li');
         row.append(button);
         next.append(row);
       }
-      const restart = element('button', 'Try another Practice Quiz', {type: 'button', class: 'dialog-done'});
-      restart.addEventListener('click', startQuiz);
       followUp.replaceChildren();
       followUp.hidden = false;
-      if (next.childElementCount) followUp.append(element('p', 'Keep practicing these concepts:'), next);
-      followUp.append(restart);
+      if (next.childElementCount && mode !== 'pre') followUp.append(element('p', 'Keep practicing these concepts:'), next);
+      followUp.append(mode === 'pre' ? action('Start reading', endPreQuiz) : action('Back to your progress', () => showQuizStart('[data-step="now"] h3, h3')));
       if (config.canvas) {
         const canvasLink = element('p');
         canvasLink.append(element('a', config.canvas.label, {href: config.canvas.href}));
@@ -737,7 +932,7 @@
     }
 
     const invitation = element('p', '', {class: 'panel-block'});
-    invitation.append(element('a', 'Take the chapter-end Practice Quiz', {href: '#chapter-practice-quiz'}));
+    invitation.append(element('a', 'Go to the end of the chapter', {href: '#chapter-practice-quiz'}));
     practiceList.before(invitation);
     chapter.querySelector('.pp-ready')?.remove();
     list.querySelector('button[data-practice-concept="ready"]')?.closest('li').remove();
@@ -753,8 +948,8 @@
         || boxes.find(box => box.querySelector('li'));
       const criteria = [...(rubric?.querySelectorAll('li') || [])];
       frq.classList.add('chapter-quiz-frq');
-      quiz.insertBefore(frq, followUp);
-      task.prepend(element('p', 'Draft free-response question', {class: 'chapter-quiz-step'}));
+      explain.append(element('summary', 'Optional: explain it in your own words'), frq);
+      quiz.insertBefore(explain, followUp);
       document.addEventListener('DOMContentLoaded', () => {
         frq.classList.remove('pp-frq-locked');
         frq.querySelector('.pp-frq-lock')?.remove();
@@ -763,12 +958,14 @@
       if (criteria.length) addReasoningSelfCheck(task, rubric, criteria);
     }
     showFrq();
+    const firstConcept = document.getElementById('concept-1');
+    if (firstConcept) { firstConcept.before(preQuiz); showPreQuiz(); }
 
     function addReasoningSelfCheck(task, rubric, criteria) {
       const form = element('form', '', {class: 'chapter-practice-quiz chapter-frq-check'});
       const response = element('textarea', '', {id: `chapter${number}-reasoning-response`, rows: '6', required: ''});
       form.append(element('label', 'Draft your recommendation', {for: response.id}), response,
-        element('p', 'Copy your response before leaving the page. The browser saves your Panini, and the self-check is for practice.'));
+        element('p', 'Copy your response before leaving the page. The browser saves your panini, and the self-check is for practice.'));
       const fieldset = element('fieldset');
       fieldset.append(element('legend', 'Check each criterion you can point to in your response'));
       for (const criterion of criteria) {
@@ -781,7 +978,7 @@
       function showEarned() {
         if (!state.paninis.includes(frqReward)) return;
         submit.disabled = true;
-        message.textContent = `Self-check done. You earned ${frqPaninis} Mini Paninis.`;
+        message.textContent = `Self-check done. You earned ${frqPaninis} mini panini.`;
       }
       form.addEventListener('submit', event => {
         event.preventDefault();
@@ -820,12 +1017,18 @@
       return {
         mode: 'mastery', levels, fills, concepts: list, frq: Boolean(frq), frqDone,
         homeworkComplete: list.every(concept => concept.level >= 3),
-        mastered: list.every(concept => concept.level === 4) && (!frq || frqDone),
-        energy: state.energy || 0
+        mastered: list.every(concept => concept.level === 4),
+        energy: state.energy || 0, readingOpen: Boolean(state.readingOpen)
       };
     }
+    // reader.js reports reading here: {done, left (concepts not read yet), mark (marks them all read)}.
+    function setReading(next) {
+      const changed = next.done !== reading.done || next.left !== reading.left;
+      reading = next;
+      if (changed && !round && !document.activeElement?.closest('.gate-ready')) showCards();
+    }
     renderProgress();
-    const api = {record, snapshot};
+    const api = {record, snapshot, setReading};
     window.ETBChapterMastery.active = api;
     return api;
   }
