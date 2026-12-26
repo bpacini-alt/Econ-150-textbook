@@ -254,17 +254,7 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - **Boss intro:** full screen, between the ninth question and the case. About one run in four, the ninth right answer first pretends to be wrong. The send-off lines are in `legendary/etb-legendary.js`.
 - **Considered and dropped:** a 20-question Unit Challenge. The Unit 1 Review stays open to everyone for exam prep.
 
-**Panini brainstorm (Benjamin's ideas, December 25, 2026; nothing decided or built)**
-
-Not the most important thing, but he'd love to have it for Winter 2027.
-
-- **Mini:** energy points for attempting anything, including reading a section or finishing a problem.
-- **Purple:** Easter eggs, such as one hidden behind a video or in the sources. Students collect them all semester.
-- **Bronze:** one for reading a concept, one for getting it Proficient, and five more when the chapter is Proficient.
-- **Silver:** one for each concept Mastered, and five more when the chapter is Mastered.
-- **Gold:** one for each Legendary chapter, and five more when the whole unit is Legendary.
-
-Claude's suggestions, not decided: pay Minis for reading and keep bronze for Proficient, since "I've already read it" is one click; keep purple out of the main prose and the graded work; work out bronze, silver, and gold from saved levels so they can't drift.
+**Panini:** the plan is in the private practice-engines repository (`docs/PANINI-PLAN.md`). This repository is public, so keep the details out of it.
 
 **Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Not started. What Tier 5 does in the books is still open.
 
