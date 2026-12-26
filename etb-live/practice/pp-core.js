@@ -255,6 +255,8 @@
     calc: "Work each problem, then check. Turn on the formula, hints, or a worked example whenever you want them.",
     choice: "Choose the best answer, then check your reasoning.",
     multiselect: "Select every correct option, then check. You need every correct option and no others. Read the feedback before continuing.",
+    blunder: "Each sentence holds one blunder and one fact. Tap the part the label asks for.",
+    leaderscall: "You’re in charge of this decision. Work through the three steps, then compare your thinking with how a leader might handle it. Open the worked example whenever you want one.",
     tiles: "Build the statement from the tiles. Use only the tiles that belong; order doesn't matter unless the prompt says so."
   };
   const TIER_LABELS = { 1: "Foundations", 2: "Apply", 3: "AP-style", 4: "Review" };
@@ -272,6 +274,10 @@
     const cs = S.concepts[concept.id] = S.concepts[concept.id] || { tier: null, style: {}, counts: {}, mixTurn: {}, act: {} };
     const tiers = [1, 2, 3, 4].filter((t) => concept.activities.some((a) => a.tier === t && PP.renderers[a.type]));
     if (!tiers.includes(cs.tier)) cs.tier = tiers[0];
+    /* ?activity=<id> opens that activity (a textbook callout's "Practice this" link uses it). */
+    const wantId = new URLSearchParams(location.search).get("activity");
+    const wanted = wantId && concept.activities.find((a) => a.id === wantId && PP.renderers[a.type]);
+    if (wanted) { cs.tier = wanted.tier; cs.style[wanted.tier] = wanted.id; }
     let cleanup = null;
     const marks = {};
 
@@ -447,6 +453,9 @@
       if (which === "ready") {
         if (!PP.mountReadiness) throw new Error("Readiness module missing");
         await PP.mountReadiness(rootEl, bank, store);
+      } else if (which === "review") {
+        if (!PP.mountReview) throw new Error("Review module missing");
+        PP.mountReview(rootEl, bank, store);
       } else {
         mountCheckpoint(rootEl, bank, Number(which) - 1, store);
       }

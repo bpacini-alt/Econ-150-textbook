@@ -101,7 +101,8 @@
   const masteryTones = ['unstarted', 'unstarted', 'started', 'practiced', 'mastered'];
   const fills = [0, 0, 1 / 2, 1, 1];
   const masteryCap = 100;
-  // Mini Paninis are effort points: they never move a circle.
+  // Mini panini are effort points: they never move a circle. A right answer pays by tier, repeats included. A miss
+  // pays one the first time a question is tried. panini/etb-panini.js adds them up with the other kinds.
   const paniniForTier = {1: 1, 2: 3, 3: 5};
   const frqPaninis = 20;
   const perfectQuizPaninis = 25;
@@ -302,7 +303,7 @@
     percent.textContent = label;
   }
 
-  function mount({chapter, practiceList, list, progressSummary, wallet, frq, book, number}) {
+  function mount({chapter, practiceList, list, progressSummary, frq, book, number}) {
     const config = chapters[`${book}:${number}`];
     if (!config) return null;
     const bankId = config.bank;
@@ -364,9 +365,6 @@
       element('p', 'You never lose a level you’ve earned.'),
       element('p', 'Progress is saved in this browser from practice done in the chapter.'));
     progressSummary.setAttribute('role', 'status');
-    const oldWalletCopy = wallet.querySelector('.progress-summary');
-    oldWalletCopy.textContent = `Mini Paninis are for effort. Earn ${paniniForTier[1]} for each correct Tier 1 answer, ${paniniForTier[2]} for Tier 2, and ${paniniForTier[3]} for Tier 3, repeats included; ${frqPaninis} for the free-response self-check; and ${perfectQuizPaninis} for a perfect Mastery Challenge. Wrong answers don’t cost any, and Paninis don’t change your progress.`;
-    wallet.querySelector('.paninis-counts').remove();
 
     const practiceProgress = progressSummary.parentElement;
     practiceProgress.querySelector('h2')?.remove();
@@ -476,7 +474,6 @@
         quizStanding.textContent = state.latestQuiz ? `Latest Mastery Challenge: ${state.latestQuiz.correct} of ${state.latestQuiz.total} correct.` : '';
       }
       quizStanding.hidden = !quizStanding.textContent;
-      wallet.querySelector('[data-panini-balance]').textContent = state.energy || 0;
       if (!round && quizStage.childElementCount && !document.activeElement?.closest('.gate-ready')) showCards();
       document.dispatchEvent(new CustomEvent('etb:progress'));
     }
@@ -502,6 +499,7 @@
     function recordResult(evidence, tier, unit, correct, fresh) {
       evidence.tries = (evidence.tries || 0) + 1;
       evidence.correct ||= [...evidence.independent];
+      if (!correct && fresh) state.energy = (state.energy || 0) + 1;
       if (correct) {
         state.energy = (state.energy || 0) + (paniniForTier[tier] || 0);
         if (!evidence.correct.includes(unit)) evidence.correct.push(unit);
@@ -907,7 +905,7 @@
       const form = element('form', '', {class: 'chapter-practice-quiz chapter-frq-check'});
       const response = element('textarea', '', {id: `chapter${number}-reasoning-response`, rows: '6', required: ''});
       form.append(element('label', 'Draft your recommendation', {for: response.id}), response,
-        element('p', 'Copy your response before leaving the page. The browser saves your Panini, and the self-check is for practice.'));
+        element('p', 'Copy your response before leaving the page. The browser saves your panini, and the self-check is for practice.'));
       const fieldset = element('fieldset');
       fieldset.append(element('legend', 'Check each criterion you can point to in your response'));
       for (const criterion of criteria) {
@@ -920,7 +918,7 @@
       function showEarned() {
         if (!state.paninis.includes(frqReward)) return;
         submit.disabled = true;
-        message.textContent = `Self-check done. You earned ${frqPaninis} Mini Paninis.`;
+        message.textContent = `Self-check done. You earned ${frqPaninis} mini panini.`;
       }
       form.addEventListener('submit', event => {
         event.preventDefault();

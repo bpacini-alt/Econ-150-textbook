@@ -1,0 +1,31 @@
+/* Pacini's Deli (panini/etb-panini.js). It looks the same in every reader theme: a lit case with dark shelves. */
+.pd-case { padding: 10px; border-radius: 12px; background: #20262c; box-shadow: inset 0 0 0 1px #ffffff1a, inset 0 14px 30px -18px #ffe9b8; }
+.pd-case ul { margin: 0; padding: 0; list-style: none; }
+.pd-case li { --pd-light: #e9d3a8; --pd-dark: #b98a4c; display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; align-items: center; gap: 14px; margin: 0; padding: 9px 12px 8px; border-bottom: 3px solid #3a434b; color: #f3efe6; font: 15px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.pd-case li:last-child { border-bottom: 0; }
+.pd-tray { display: flex; }
+.pd-tray svg { flex: none; width: 48px; height: 34px; }
+.pd-tray svg + svg { margin-left: -30px; }
+.pd-bread { fill: var(--pd-light); stroke: var(--pd-dark); stroke-width: 1.6; }
+.pd-grill { fill: none; stroke: var(--pd-dark); stroke-width: 2.2; stroke-linecap: round; }
+.pd-green { fill: #7fae5b; }
+.pd-fill { fill: #c8553d; }
+.pd-case li[data-kind="gold"] { --pd-light: #f7cf5a; --pd-dark: #a87706; }
+.pd-case li[data-kind="purple"] { --pd-light: #b79bea; --pd-dark: #5e3fa3; }
+.pd-case li[data-kind="silver"] { --pd-light: #dfe5ea; --pd-dark: #84909a; }
+.pd-case li[data-kind="bronze"] { --pd-light: #dc9f6a; --pd-dark: #8a5126; }
+.pd-case li[data-kind="mini"] svg { width: 30px; height: 21px; }
+.pd-case li[data-kind="mini"] svg + svg { margin-left: -14px; }
+.pd-case li[data-empty="true"] svg { filter: grayscale(1) brightness(.35); }
+.pd-name { display: grid; min-width: 0; }
+.pd-name b { font-weight: 650; }
+.pd-name i { color: #b9c2c9; font-style: normal; font-size: 13px; }
+.pd-count { font: 700 22px/1 Georgia, "Times New Roman", serif; font-variant-numeric: tabular-nums; }
+.pd-case li[data-kind="gold"] .pd-count { color: #f7cf5a; font-size: 28px; }
+.pd-case li[data-kind="purple"] .pd-count { color: #cdb8f5; }
+.pd-lead { margin: 0 0 12px; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+@media (max-width: 480px) {
+  .pd-case li { grid-template-columns: 78px minmax(0, 1fr) auto; gap: 10px; padding-inline: 8px; }
+  .pd-tray svg { width: 40px; height: 28px; }
+  .pd-tray svg + svg { margin-left: -28px; }
+}

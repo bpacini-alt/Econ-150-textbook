@@ -520,7 +520,7 @@
     });
     const box = h('div', {class: 'md-box md-box-danger', role: 'region', 'aria-label': 'Delete progress'},
       h('h3', {text: 'Delete your progress in this book?'}),
-      h('p', {text: `This removes your reading, practice, Mini Paninis, and practice log for every chapter of ${bookTitle} from this browser. It can’t be undone. If you might need it later, export a copy first.`}),
+      h('p', {text: `This removes your reading, practice, panini, and practice log for every chapter of ${bookTitle} from this browser. It can’t be undone. If you might need it later, export a copy first.`}),
       h('p', {class: 'md-help', text: 'Your reader settings (text size, font, theme) stay.'}),
       h('div', {class: 'md-row'}, exportFirst, confirm, cancel));
     work.append(box);

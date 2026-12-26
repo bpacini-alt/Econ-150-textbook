@@ -1,6 +1,10 @@
 /* Chapter-end readiness (ported from precise-readiness-pilot.js, PR #112).
  * bank.readiness: {streak:5, items:[{id, prompt, options, answer, why}],
- *                  spiral:[{chapter, unit, title, bank?:"<bank-id>", items?:[...]}]}
+ *                  spiral:[{chapter, unit, title, bank?:"<bank-id>", items?:[...]}],
+ *                  final_task?: false}
+ * final_task: false is for a chapter with no final reasoning task on its page
+ * (Learning Chapters 24-25, December 2026): the text says the streak finishes the
+ * chapter's practice, and the success screen offers only another round.
  *
  * Five correct answers in a row, each followed by "I could explain it,"
  * interleaving this chapter with earlier ones. A wrong or uncertain answer
@@ -14,6 +18,7 @@
   PP.mountReadiness = async (el, bank, store) => {
     const cfg = bank.readiness || {};
     const need = cfg.streak || 5;
+    const hasTask = cfg.final_task !== false;
     const current = { chapter: bank.chapter, title: bank.title, items: cfg.items || [] };
     if (!current.items.length) { el.innerHTML = '<div class="pp-panel">No readiness questions yet.</div>'; return; }
 
@@ -49,7 +54,7 @@
       let h = '<div class="pp-panel"><div class="pp-eyebrow">Chapter ' + esc(bank.chapter) + " readiness check</div>";
       h += '<div class="pp-title">' + need + " in a row, and you can explain each one</div>";
       if (!R.started) {
-        h += '<p>Practice here is always optional. Answer ' + need + " questions correctly in a row, and confirm you could explain each answer, to open the chapter’s final reasoning task." +
+        h += '<p>Practice here is always optional. Answer ' + need + " questions correctly in a row, and confirm you could explain each answer," + (hasTask ? " to open the chapter’s final reasoning task." : " to finish this chapter’s practice.") +
           (prior.length ? " Questions mix this chapter with earlier chapters." : "") + "</p>";
         if (prior.length) {
           h += '<fieldset class="pp-check-list"><legend>Earlier chapters to include</legend>' + prior.map((p) =>
@@ -57,8 +62,8 @@
         }
         h += '<div class="pp-actions"><button type="button" class="pp-primary" id="pp-start">Start the readiness check</button></div>';
       } else if (R.unlocked) {
-        h += '<div class="pp-feedback" role="status"><b>Ready for the final reasoning task.</b><p>' + need + " correct answers in a row that you said you could explain. That’s encouraging evidence, not proof of mastery.</p></div>";
-        h += '<div class="pp-actions"><button type="button" class="pp-primary" id="pp-frq">Go to the final reasoning task</button><button type="button" id="pp-again">Practice another round</button></div>';
+        h += '<div class="pp-feedback" role="status"><b>' + (hasTask ? "Ready for the final reasoning task." : "You finished this chapter’s readiness check.") + '</b><p>' + need + " correct answers in a row that you said you could explain. That’s encouraging evidence, not proof of mastery.</p></div>";
+        h += '<div class="pp-actions">' + (hasTask ? '<button type="button" class="pp-primary" id="pp-frq">Go to the final reasoning task</button>' : '') + '<button type="button" id="pp-again">Practice another round</button></div>';
       } else {
         if (!R.pending) { R.pending = nextItem(); save(); }
         const p = R.pending, it = itemOf(p);

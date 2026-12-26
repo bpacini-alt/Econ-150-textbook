@@ -154,13 +154,6 @@ body[data-view="focus"] .reader .etb-synth-arrow{display:none}
 .progress-stat strong{font-size:.82rem;color:var(--muted);margin-bottom:.3rem}
 .progress-stat output{font-size:1rem;font-weight:800}
 .progress-summary{margin:.45rem 0;color:var(--muted);font-size:.87rem;line-height:1.45}
-.paninis{display:flex;justify-content:space-between;gap:.65rem;width:100%;border-inline-start:3px solid #a16b46;text-align:left;font-weight:700;cursor:pointer}
-.paninis:hover{background:var(--tint);color:var(--accent)}
-[data-panini-balance]{font-variant-numeric:tabular-nums}
-.panini-balance{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 .8rem;padding:.7rem .85rem;border-radius:.4rem;background:var(--canvas);font-weight:700}
-.panini-balance output{font-size:1.3rem}
-.paninis-counts{width:100%;border-collapse:collapse;text-align:left;margin:1rem 0;color:var(--text);font-size:.87rem}
-.paninis-counts th,.paninis-counts td{border-bottom:1px solid var(--line);padding:.55rem .35rem}
 #frq-response{width:100%;min-height:135px;padding:.65rem;border:1px solid var(--line);border-radius:.45rem;background:var(--paper);color:var(--ink);font:inherit;margin:.45rem 0 .8rem;resize:vertical}
 .frq-entry{margin-top:1rem;font:normal .95rem/1.5 Arial,sans-serif}
 .frq-entry label{font-weight:700}

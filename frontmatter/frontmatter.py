@@ -279,6 +279,14 @@ def _tracker(book):
     <div class="tk-tile" data-tile="time"><div><p class="tk-k">Active reading time</p><p class="tk-v tk-time">0 min</p><p class="tk-s">Across all chapters</p></div></div>
   </section>
 
+  <section class="fm-panel" aria-labelledby="deli-h">
+    <h2 class="fm-panel-title" id="deli-h">Pacini’s Deli</h2>
+    <p class="fm-hook">Everything you’ve earned in the whole book. Panini are for fun. They don’t change your progress or your grade.</p>
+    <link rel="stylesheet" href="/assets/etb-panini.css">
+    <div data-panini-case="{esc(book['key'])}"></div>
+    <script src="/assets/etb-panini.js" defer></script>
+  </section>
+
 {chr(10).join(units)}
 
   <p class="tk-note">Chapters in the new reader fill in on their own as you read and practice. You can mark any chapter read yourself; a dashed check means you marked it. Everything here stays on this browser and runs on your honor. The book doesn’t send any of it to Canvas. To keep a copy, move your progress to another device, or turn it in, use My Data below.</p>
