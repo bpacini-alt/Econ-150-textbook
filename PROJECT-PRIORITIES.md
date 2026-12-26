@@ -262,6 +262,15 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Decided December 26: Legendary is a mystery.** Students see only a question mark until every chapter in the unit is Mastered. Nothing on the site explains it before then, so don't add an explanation to the guide, the unit review page, or the syllabus.
 
+**Before the pilot (Benjamin and Claude, December 26; Claude's list, for Benjamin to confirm).**
+
+1. **A tour in both books (Benjamin's request):** how reading, practice, boxes, misconceptions, and panini work. Both books already have a How to Get the Most Out of This Book page with a tour section, but the tour is out of date: it describes the old retrieval boxes and none of the levels, the path, or the deli. Claude's recommendation is to rebuild that page with the tour first, not add another page. Agree on the outline before drafting. The tour must not explain Legendary, the golden count, or anything purple.
+2. **A person reviews the 17 Unit 1 Legendary cases.**
+3. **Someone who hasn't seen it does one whole chapter on a phone and one on a laptop,** starting from nothing.
+4. **Benjamin confirms** the pre-quiz's new place and the optional written task.
+
+**Practice layout (Benjamin asked December 26; not decided).** Practice already opens beside the text on wide screens and in a sheet covering most of a phone. Claude's recommendation: keep the side panel on desktop, make it the full screen on phones, open wide activities (big graphs and tables) expanded, and always give the Mastery Challenge and Legendary the whole screen. Fade the chapter text while a question is waiting for an answer, so students try to remember before they look.
+
 **Decided December 26:** nothing here goes live until the ladder, Legendary, the panini, and the end of the chapter all work together.
 
 **Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Econ Unit 1's Legendary runs are drafted: nine cases (Chapters 0–8), on a new `/unit-1-review` page. The tracker already works in both books. What Tier 5 does in the books is still open.
