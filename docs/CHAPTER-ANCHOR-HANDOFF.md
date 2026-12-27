@@ -1,6 +1,6 @@
 # Chapter Anchor Handoff
 
-**Snapshot:** December 27, 2026. **What’s left:** eight Econ opening images (Chapters 11, 12, 13, 14, 15, 16, 17, and 19) and Learning 16’s opening pair, which is live but waiting on Benjamin’s full read of that chapter.
+**Snapshot:** December 27, 2026. **What’s left:** eight Econ opening images still await publication (Chapters 11, 12, 13, 14, 15, 16, 17, and 19); this review PR stages the Chapter 11 opening image and a Chapter 12 derived-demand section figure, while Chapter 12’s opening anchor remains unresolved. Learning 16’s opening pair is live but waiting on Benjamin’s full read of that chapter.
 
 **Verified Econ main commit for Chapter 9 placement:** `85f844da68cbae58dd82d3dde8740fa951e90390`. Other chapter states in this handoff require a fresh check.
 
@@ -39,7 +39,7 @@ The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chap
 
 ### Open PRs
 
-- None for chapter images (December 25, 2026). Learning #387 and Econ #373 were closed that day, and their notes that still mattered are under "Agreed next work" below.
+- The current review PR stages Econ Chapter 11’s channel-and-chain opening image and the Chapter 12 Gold Rush figure inside “Factor Markets and Derived Demand.” Chapter 12’s opening anchor remains unresolved. Learning #387 and Econ #373 were closed on December 25; notes that still matter are under “Agreed next work” below.
 
 ## Decisions the next chat must preserve
 
@@ -69,7 +69,7 @@ Recent source/prompt notes are linked from each ledger row.
 - **Learning 16:** Benjamin's final decision on the opening pair (mastery tracker and motivational messages), placed as a preview on November 24.
 - **Learning 15:** the chalkboard version is live ([Learning #448](https://github.com/bpacini-alt/edcor-310-textbook/pull/448)). When Learning #416 replaces the chapter, carry the figure and its style block into the new page, and change the caption back to “How could one page describe everyone in the room?” The new hook tells the Forer story, so the current caption would give away its ending.
 - **Learning 14:** the image is live. When Learning #423 replaces the chapter, carry the figure and its style block into the new page, then settle the hook and where Nora’s story goes.
-- **Econ 10:** Kitty Hawk is live ([#403](https://github.com/bpacini-alt/Econ-150-textbook/pull/403)). **Econ 17:** concept proposed (The Deal’s Third Neighbor), but rethink it first: on December 25 Benjamin said the matching line, “The neighbor never got a vote,” wasn’t very intuitive. The chapter’s two aphorism cards now use a restaurant smoking section and planting trees for others’ shade. **Econ 11–16 and 19:** not started. Econ 0 stays without an image. Older ideas to weigh: Econ 11, profit as a flare that draws rivals; Econ 12, a bakery whose customers lead it to hire; Econ 13, Jackie Robinson’s 1945 Red Sox tryout (check primary sources first); Econ 14, the raise that leaves a family with less.
+- **Econ 10:** Kitty Hawk is live ([#403](https://github.com/bpacini-alt/Econ-150-textbook/pull/403)). **Econ 11:** the channel-and-chain image and opening placement are approved and staged in this review PR. **Econ 12:** the Gold Rush visual is approved and staged inside “Factor Markets and Derived Demand”; its chapter-opening anchor remains unresolved. **Econ 13–16 and 19:** still need concepts and images. Econ 14’s current proposal is an over-the-shoulder view of a working mother comparing a modest rise in earned income with a larger drop in total resources; use clearly illustrative figures. **Econ 17:** rethink The Deal’s Third Neighbor: on December 25 Benjamin said “The neighbor never got a vote” wasn’t intuitive. Its aphorism cards now use a restaurant smoking section and planting trees for others’ shade. Econ 0 stays without an image.
 - **Econ 18:** the image is live. The hook still tells the lake story. Claude suggested moving the hook to the pasture and keeping the lake as the second example; Benjamin hasn’t decided.
 - **How Benjamin wants to work (December 24):** Claude comes up with ideas a few at a time, he approves, then he sends the prompts to Gemini. The best images show something that looks wrong until the chapter explains it.
 - **Econ 9:** opening anchor published via [PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) on December 21, 2026.
