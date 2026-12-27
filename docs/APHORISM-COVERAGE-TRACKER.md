@@ -35,7 +35,25 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 
 **Fine with one card:** Econ 4, 5, 7, 11, 12, and 18, and Learning 14 (its other main idea, being needed, has a card in Learning 18).
 
-**Not checked yet:** chapters with two or three cards were not part of this review.
+**Learn more notes, Econ (December 26, 2026):** the last 19 Econ cards without a Learn more now have one, so every Econ card has a source and at least one example, reason, or limit. The Econ 6 pro-pie card also gained a short explanation.
+
+## Main points without a card: chapters with two or three cards (December 26, 2026)
+
+Claude compared the main ideas of the other 33 chapters with their cards (Econ 8, 14, and 20–26; Learning 1–13 and 16–26). For Learning 16–26, the check used the open rewrite drafts. Nine chapters have a gap. **Benjamin has not approved any of these lines.** Three is still the maximum, so three chapters would need a swap.
+
+| Done | Chapter | Main point without a card | Suggested line | Source | Swap |
+| --- | --- | --- | --- | --- | --- |
+| ☐ | Econ 8 | Who a tariff hurts | “What protection teaches us, is to do to ourselves in time of peace what enemies seek to do to us in time of war.” | Henry George, *Protection or Free Trade* (1886), Chapter 6. Public domain. [Econlib](https://www.econlib.org/library/YPDBooks/George/grgPFT.html) | Replaces “Trade turns somebody else’s advantage into yours” |
+| ☐ | Econ 14 | Help shouldn't punish work | “Working should never be the losing choice.” | Ours; study guide line, and close to a sentence already in Concept 5 | None |
+| ☐ | Econ 20 | One side knows more than the other | “Don’t ask the barber whether you need a haircut.” | Daniel S. Greenberg, *Saturday Review*, November 1972, per [Wiktionary](https://en.wiktionary.org/wiki/never_ask_the_barber_if_you_need_a_haircut); Warren Buffett made it famous. Check the 1972 article before crediting Greenberg | None |
+| ☐ | Econ 23 | What the markup buys | “Variety is the spice of life, and spice costs extra.” | Ours, a twist on a line adapted from William Cowper, *The Task* (1785) | None |
+| ☐ | Econ 25 | The planner has biases too | “Who nudges the nudgers?” | A twist on “Who watches the watchmen?” Others have probably used it, and one search found no origin | None |
+| ☐ | Learning 9 | Genes matter too; both cards are about nurture | “All parents are environmentalists until they have their second child.” | Marvin Zuckerman, title of a 1987 commentary in *Behavioral and Brain Sciences*, 10(1), 42–44. [Cambridge](https://doi.org/10.1017/S0140525X00056259). Explain that “environmentalist” here means someone who credits nurture | None |
+| ☐ | Learning 11 | Some things have to be taught | “Nobody picks up algebra on the playground.” | Ours, from David Geary's distinction | Replaces “We build our understanding” |
+| ☐ | Learning 22 | Practice that feels hard lasts longer | “Learning that’s easy is like writing in sand, here today and gone tomorrow.” | Brown, Roediger, and McDaniel, *Make It Stick* (2014), p. 3. Confirm against the book | Replaces the Willingham line |
+| ☐ | Learning 23 | What a school should do with a score | “A score can tell you where to start. It can’t tell you where to stop.” | Ours, from “Treat a score as a starting point, not a ceiling” | None |
+
+**Looked at and left alone:** Learning 17. Its main point is that culture is hard to see, but the chapter opens with the fish joke, so a fish card would repeat it. The other 23 chapters are covered.
 
 
 ## Econ 1, 2, and 8 — December 19, 2026
