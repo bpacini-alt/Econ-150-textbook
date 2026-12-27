@@ -20,6 +20,23 @@ Benjamin approved seven lines, published in [Learning #407](https://github.com/b
 | Learning 13 | “Morality is caught more than taught.” | Common saying, with Thomas Lickona, *Educating for Character* (1991), p. 51, underneath. Concept 5. |
 | Learning 13 | “We become just by doing just acts.” | Aristotle, *Nicomachean Ethics*, Book II, ch. 1 (Ross). Concept 5. |
 
+## Final batch: Econ 2, 10, 16, and 17 — December 26, 2026
+
+Merged together at Benjamin's request, replacing [Econ #407](https://github.com/bpacini-alt/Econ-150-textbook/pull/407).
+
+| Chapter | Wording | Source and placement |
+| --- | --- | --- |
+| Econ 2 | “Your kidneys are not for sale. One of them might be, for the right price.” | Benjamin's line, tightened (his: “But a single kidney might be, for the right price”). Marginal Thinking, after the kidney example. The card says selling a kidney is a federal crime. |
+| Econ 16 | “Good rules are a technology. You can copy them.” | Adapted from Paul Romer, “Technologies, Rules, and Progress” (2010): “Like technologies, rules can be shared and copied.” After the charter cities box. |
+| Econ 16 | “You can't just add institutions and stir.” | Adapted from Deirdre McCloskey's “add institutions and stir” (*Bourgeois Equality*, 2016). In the new section “Good Rules Aren't Enough,” which also covers *The Bourgeois Virtues*, *Bourgeois Dignity*, and Fisman and Miguel's (2007) parking-ticket study. |
+| Econ 17 | “A society grows great when old men plant trees in whose shade they know they shall never sit.” | Origin unknown; see Quote Investigator. Positive Externalities. Pairs with the smoking section: harm in one, benefit in the other. |
+
+**Not chosen for Econ 2:** “Nobody buys all the water. You buy the next glass.”; “Your first kidney keeps you alive. Your second one is a spare.”; “The first slice is dinner. The eighth is a dare.”; “In the desert, you'd trade your diamond for a glass of water. You're not in the desert.”
+
+**Not chosen for Econ 16:** “A market is not what is left when the rules are gone. It is one of the things the rules build.” (stays as the first line of Concept 1); “A handshake is only as good as the rules behind it.”; “Every free market has a rulebook. Ask who wrote it.”; “Your right to swing your fist ends where my nose begins” (Benjamin likes it, but it fits Property Rights and not the whole chapter). Two of the chapter's own lines are worth keeping in mind: “A right you cannot enforce is only a wish with your name on it” and “Institutions always work. The question is who they work for.”
+
+**Prose changes in the same batch:** Chapter 16 now credits Douglass North, not Romer, for “the rules of the game.” Chapter 10 gets Benjamin's “The best way to reduce cost is to close up shop,” a corrected airline paragraph, and a corrected answer to exam question D.
+
 ## Econ 1 and 8 approvals; Econ 2 deferred — December 19, 2026
 
 Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356); Benjamin checked the preview and approved it, and it merged December 19.
