@@ -1,0 +1,15 @@
+# Econ Chapter 13 · Fenway, 1945
+
+**Status:** The exact image is approved for now (December 27, 2026) and staged in [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423).
+
+- **Chapter source:** [Chapter 13](../../etb-live/Chapter13.html), read on Econ main commit `cea8a0e6f8e2ccdad827bf4e4a1117575fb6901d` on December 27, 2026.
+- **Core idea:** Discrimination can make a firm reject competent workers and bear the cost in lost opportunity. Competitive pressure may punish that choice, but markets do not by themselves settle the moral question.
+- **Historical support:** The [Red Sox Fenway Park timeline](https://www.mlb.com/redsox/ballpark/museum/timeline/1940-1949) identifies Robinson, Sam Jethroe, and Marvin Williams at the April 16, 1945 tryout and says Boston did not pursue the opportunity. The [Baseball Hall of Fame account of Wendell Smith](https://baseballhall.org/discover-more/stories/wendell-smith/355) adds context about the tryout and lack of follow-up.
+- **Exact approved asset:** `1798409904619.webp`, supplied by Benjamin after Gemini generation and preserved byte-for-byte as `etb-live/images/chapter-anchors/ch13-fenway-tryout.webp` (1536 × 864). Library source: `libfile_3f85bb947dc08191926761f2ac9d8bcc`. SHA-256: `b35aae95d689819e6a367d841565fed1c43576e664ef295e6ef4117a26a69a1a`. No separate original or recompressed derivative is added.
+- **Placement:** Immediately after the title card and before the existing hook.
+- **Alt text:** “At Fenway Park, three Black ballplayers work through a tryout on the field while Red Sox coaches watch near the dugout.”
+- **Caption in this PR:** “**Fenway, 1945.** Three Black ballplayers took the field. The Red Sox never followed up.”
+- **Reader crop:** The source is 16:9. The page-specific reader rule uses `object-fit: contain` so the right-edge observers remain visible in the phone crop.
+- **Gemini prompt used:** “Create a wide 16:9 original illustration in restrained charcoal and graphite on warm cream paper, matching a sparse economics textbook style. Show a quiet pre-season tryout at Fenway Park on April 16, 1945. Three Black professional ballplayers—Jackie Robinson, Sam Jethroe, and Marvin Williams—are on the field during ordinary drills. Keep them focused, skilled, confident, and dignified; their ability and agency should be the center of the image. Two Red Sox coaches watch from near the dugout. Let the composition suggest a missed opportunity: the players are fully engaged in the open field, while the observers remain at its edge with a little space between them. Keep the moment restrained and believable, without inventing a dramatic confrontation or victory scene. Use period-appropriate ballpark details and simple 1940s practice uniforms. No team logos, readable text, statistics, stereotypes, caricatures, hostile crowd, or specific-photo reference. Keep faces natural and the image clear at textbook display size.”
+
+[Cross-book tracker](../CHAPTER-MENTAL-ANCHOR-TRACKER.md) · [handoff](../CHAPTER-ANCHOR-HANDOFF.md)
