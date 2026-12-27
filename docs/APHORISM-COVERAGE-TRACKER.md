@@ -31,13 +31,9 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 
 **Econ 2, 16, and 17 (December 26, 2026):** each now has its cards: Econ 2 one, Econ 16 two, Econ 17 two. Every numbered chapter in both books has at least one. Wording and sources are in the [candidate bank](APHORISM-CANDIDATE-BANK.md).
 
-**Optional, not needed for coverage:**
+**Econ 1, 6, 9, and 19 (December 26, 2026):** a second card added to each. Wording and sources are in the [candidate bank](APHORISM-CANDIDATE-BANK.md).
 
-- **Econ 6:** “Deadweight loss is a win-win that never happened.” (unrated in the bank; the sweater image carries some of this)
-- **Econ 1:** opportunity cost, perhaps “Look for the suit nobody bought,” to match the broken-window image.
-- **Econ 19:** prices versus bans, from the chapter's own hook.
-
-**Fine with one card:** Econ 4, 5, 7, 9, 11, 12, and 18, and Learning 14 (its other main idea, being needed, has a card in Learning 18).
+**Fine with one card:** Econ 4, 5, 7, 11, 12, and 18, and Learning 14 (its other main idea, being needed, has a card in Learning 18).
 
 **Not checked yet:** chapters with two or three cards were not part of this review.
 

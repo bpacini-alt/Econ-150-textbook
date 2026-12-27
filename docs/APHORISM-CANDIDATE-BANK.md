@@ -20,6 +20,21 @@ Benjamin approved seven lines, published in [Learning #407](https://github.com/b
 | Learning 13 | “Morality is caught more than taught.” | Common saying, with Thomas Lickona, *Educating for Character* (1991), p. 51, underneath. Concept 5. |
 | Learning 13 | “We become just by doing just acts.” | Aristotle, *Nicomachean Ethics*, Book II, ch. 1 (Ross). Concept 5. |
 
+## Econ 1, 6, 9, and 19 — December 26, 2026
+
+Approved by Benjamin December 26, 2026, and placed together in the pull request that adds this note.
+
+| Chapter | Wording | Source and placement |
+| --- | --- | --- |
+| Econ 1 | “There's no such thing as a free lunch.” | Origin unknown; a version closes a 1938 newspaper fable, and Friedman used it as a 1975 book title ([Quote Investigator](https://quoteinvestigator.com/2016/08/27/free-lunch/)). Opportunity Cost, after the broken window. Also stays as an epigraph in the habits-of-mind list. |
+| Econ 6 | “Deadweight loss is a win-win that never happened.” | Written for this book. Deadweight Loss, after the definition. |
+| Econ 9 | “Costs are reality talking.” | The chapter's own line, moved from the Concept 1 eyebrow into the card. |
+| Econ 19 | “A ban is a tax you pay in jail time.” | Benjamin's idea. See Miron and Zwiebel, *Journal of Economic Perspectives* 9(4), 1995. Incentives vs. Bans, followed by three new paragraphs on why a ban is not as good as a well-sized tax. |
+
+**Not chosen, Econ 9:** “Nobody sends you a bill for what you gave up.”; “The problem isn't too many cooks. It's one oven.”; “You can't make a string quartet more efficient by firing the cellist.” **Econ 19:** “Don't ban it. Bill it.”; “A fine is a price.” **Econ 1:** “Nobody cuts a ribbon on what never got built.”; Thoreau's “The cost of a thing is the amount of what I will call life….”
+
+**Prose fix:** Chapter 9 no longer says shutting down reduces “all costs to zero.” A closed firm still owes its fixed costs in the short run.
+
 ## Final batch: Econ 2, 10, 16, and 17 — December 26, 2026
 
 Merged together at Benjamin's request, replacing [Econ #407](https://github.com/bpacini-alt/Econ-150-textbook/pull/407).
