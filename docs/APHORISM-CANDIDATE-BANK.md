@@ -20,6 +20,16 @@ Benjamin approved seven lines, published in [Learning #407](https://github.com/b
 | Learning 13 | “Morality is caught more than taught.” | Common saying, with Thomas Lickona, *Educating for Character* (1991), p. 51, underneath. Concept 5. |
 | Learning 13 | “We become just by doing just acts.” | Aristotle, *Nicomachean Ethics*, Book II, ch. 1 (Ross). Concept 5. |
 
+## Econ 1, 6, 9, and 19 — December 26, 2026
+
+This branch holds the batch until all of them are ready.
+
+- **Econ 6, approved:** “Deadweight loss is a win-win that never happened.” Written for this book. Deadweight Loss, after the definition.
+- **Econ 9, not chosen:** “Nobody sends you a bill for what you gave up.”
+- **Econ 9, offered:** “Too many cooks don't spoil the broth. They wait in line for the oven.” / “Costs are reality talking.” (the chapter's own subtitle) / “You can't make a string quartet more efficient by firing the cellist.”
+- **Econ 19, offered:** “A ban is a tax you pay in jail time.” (Benjamin's idea; see Miron and Zwiebel, “The Economic Case Against Drug Prohibition,” *Journal of Economic Perspectives* 9(4), 1995) / “Don't ban it. Bill it.” / “A fine is a price.” (Gneezy and Rustichini, *Journal of Legal Studies* 29(1), 2000)
+- **Econ 1, offered:** “Nobody cuts a ribbon on what never got built.” / “There's no such thing as a free lunch.” (already in the chapter's prose) / “The cost of a thing is the amount of what I will call life which is required to be exchanged for it” (Thoreau, *Walden*, 1854)
+
 ## Final batch: Econ 2, 10, 16, and 17 — December 26, 2026
 
 Merged together at Benjamin's request, replacing [Econ #407](https://github.com/bpacini-alt/Econ-150-textbook/pull/407).
