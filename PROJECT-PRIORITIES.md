@@ -276,6 +276,16 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - **Chapter Review, Mastery Challenge, pre-quiz, and Legendary runs** fill the screen everywhere. Leaving keeps the round, and the page offers to go back to it.
 - **Tried and dropped:** opening big graphs and tables expanded. They fit the side panel.
 
+**Parked December 27, so the practice, mastery, and panini work can wrap up first (Benjamin):**
+
+- Merge the sharpened questions for Learning Chapters 1–5 (`practice-engines` pull requests #306, #307, #310, #316, #317), then rebuild them into the book. Needs Benjamin's yes.
+- Benjamin reads the tour for voice, and writes Learning's foreword.
+- Someone reviews the 17 Unit 1 Legendary cases.
+- The tier check on Tier 2 and Tier 3 questions.
+- Side quests and Legendary cases for Units 2–4.
+
+**Still open in the practice, mastery, and panini work:** Benjamin confirms the pre-quiz's place and the optional written question, and whether Minis get a small moment of their own. Then the two whole-chapter tests (one phone, one laptop), and it's ready to go live.
+
 **Before Week 1: Learning Chapters 1–5 get the sharpened questions** (see the Winter 2027 punchlist), so questions don't change partway through the pilot. **Learning still needs its own foreword,** written by Benjamin, like Econ's introduction.
 
 **Decided December 26:** nothing here goes live until the ladder, Legendary, the panini, and the end of the chapter all work together.
@@ -710,6 +720,12 @@ These are broken now, so they count as Priority 0. Fix them in the GitHub copies
    **Moved December 22, 2026** to the `benjaminpacini-site` README ("Open tasks"), where the archive lives. Still not done: the archive has the pages and Drive files but no images.
 
 ### Waiting on Benjamin's review (recorded October 29, 2026)
+
+**Added December 27, 2026 (Claude, aphorisms and opening images close-out chat):**
+
+- **Eight opening images are left: Econ 11, 12, 13, 14, 15, 16, 17, and 19.** Next action: Claude proposes a few scenes at a time, Benjamin picks, then he sends the prompts to Gemini. Ideas so far and the working method are in the [image handoff](docs/CHAPTER-ANCHOR-HANDOFF.md) under "Agreed next work."
+- **Econ 16, "Good Rules Aren't Enough":** this new section went live December 26 ([#416](https://github.com/bpacini-alt/Econ-150-textbook/pull/416)), and that pull request says Benjamin hadn't read the text yet. Next action: Benjamin reads it on the live page.
+- **Aphorisms are finished in both books** (54 cards here, 62 in EDCOR 310). See the [coverage tracker](docs/APHORISM-COVERAGE-TRACKER.md).
 
 These items are paused on purpose. Each needs a careful read or a decision, not a quick merge. Leave the pull requests open. Don't close, rewrite, or work around them.
 
