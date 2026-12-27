@@ -71,6 +71,7 @@
 
   /* ---------- winning one ----------
      Each color has its own animation, the same every time, so students learn to know it (Benjamin, December 26, 2026):
+       mini     little ones float up to the deli button
        bronze   an order ticket prints in the corner, gets stamped, and slides into the deli. Small and quick,
                 because students see it several times a chapter.
        silver   a silver dome lifts off a tray. One dome holds everything earned at once.
@@ -144,20 +145,46 @@
   }
   function win(kind, n = 1, before = 0) { if (n > 0) { line.push([kind, n, before]); play(); } }
 
+  // Minis float up to the deli button, one for each earned. More than five show as one with a number.
+  // They come with nearly every answer, so they're quick, silent for screen readers, and never wait in line.
+  async function minis(n) {
+    const node = document.createElement('div');
+    node.className = 'pw pw-mini';
+    node.setAttribute('aria-hidden', 'true');
+    node.setAttribute('popover', 'manual');
+    node.innerHTML = n > 5 ? `<span>${sandwich}<b>+${n.toLocaleString()}</b></span>` : `<span>${sandwich}</span>`.repeat(n);
+    const deli = document.getElementById('panini-toggle');
+    const at = deli?.offsetParent && deli.getBoundingClientRect(); // hidden on small screens, so use the corner
+    document.body.append(node);
+    node.showPopover?.();
+    const middle = at ? at.left + at.width / 2 : innerWidth - 70;
+    node.style.left = `${Math.max(8, Math.min(innerWidth - node.offsetWidth - 8, middle - node.offsetWidth / 2))}px`;
+    node.style.top = `${at ? at.bottom + 34 : 90}px`;
+    if (still()) await wait(900);
+    else await Promise.all([...node.children].map((one, i) => one.animate(
+      [{transform: 'translateY(16px) scale(.6)', opacity: 0}, {transform: 'none', opacity: 1, offset: .25}, {transform: 'none', opacity: 1, offset: .5}, {transform: 'translateY(-48px) scale(.5)', opacity: 0}],
+      {duration: 750, delay: i * 45, easing: 'ease-in-out', fill: 'both'}).finished.catch(() => {})));
+    node.remove();
+  }
+
   // On a chapter page, notice new panini by comparing the counts with the last time we looked.
   const page = document.querySelector('script[data-book][data-chapter]')?.dataset;
   let last = null;
+  let owed = 0; // minis earned during a quiz round, shown when it ends
   function look() {
     if (!last) return;
     const now = counts(page.book);
     if (document.visibilityState === 'visible') for (const kind of ['bronze', 'silver', 'gold']) win(kind, now[kind] - last[kind], last[kind]);
+    owed = document.visibilityState === 'visible' ? owed + Math.max(0, now.mini - last.mini) : 0;
     last = now;
+    if (owed && !document.documentElement.hasAttribute('data-round')) { minis(owed); owed = 0; }
     play();
   }
   if (page && document.getElementById('paninis')) {
     setTimeout(() => {
       last = counts(page.book);
-      const try_ = new URLSearchParams(location.search).get('deli'); // ?deli=bronze, silver, or gold plays one and saves nothing
+      const try_ = new URLSearchParams(location.search).get('deli'); // ?deli=mini, bronze, silver, or gold plays one and saves nothing
+      if (/^mini\d*$/.test(try_ || '')) minis(Number(try_.slice(4)) || 3); // ?deli=mini, or mini20 for a number
       if (Object.hasOwn(shows, try_)) win(try_, try_ === 'silver' ? 11 : 1, last[try_]);
     }, 1200);
     for (const type of ['etb:progress', 'etb:panini']) document.addEventListener(type, () => setTimeout(look, 150));

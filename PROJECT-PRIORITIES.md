@@ -284,7 +284,7 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - The tier check on Tier 2 and Tier 3 questions.
 - Side quests and Legendary cases for Units 2–4.
 
-**Still open in the practice, mastery, and panini work:** Benjamin confirms the pre-quiz's place and the optional written question, and whether Minis get a small moment of their own. Then the two whole-chapter tests (one phone, one laptop), and it's ready to go live.
+**Still open in the practice, mastery, and panini work:** Benjamin confirms the pre-quiz's place and the optional written question. Then the two whole-chapter tests (one phone, one laptop), and it's ready to go live.
 
 **Before Week 1: Learning Chapters 1–5 get the sharpened questions** (see the Winter 2027 punchlist), so questions don't change partway through the pilot. **Learning still needs its own foreword,** written by Benjamin, like Econ's introduction.
 

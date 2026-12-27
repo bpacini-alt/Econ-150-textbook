@@ -1397,6 +1397,7 @@
   }
 
   // The chapter's summary for the Mastery Tracker page.
+  let readBefore = null;
   function saveSummary() {
     if (!latest) return;
     const {done, total, share} = readingTotals();
@@ -1407,6 +1408,7 @@
         // Minis: what practice earned, plus three for each section read.
         ...(latest.list ? {concepts: latest.list, paninis: latest.paninis + 3 * done} : {})}
     });
+    if (done !== readBefore) { readBefore = done; document.dispatchEvent(new Event('etb:panini')); } // reading earns minis
   }
 
   document.addEventListener('etb:progress', () => requestAnimationFrame(render));

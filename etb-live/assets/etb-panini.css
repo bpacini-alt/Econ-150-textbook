@@ -143,3 +143,7 @@
 .pw[data-still="true"] :is(.pw-dome, .pw-steam, .pw-lid) { display: none; }
 @media (max-width: 680px) { .pw-bronze.pw { top: auto; bottom: 76px; } }
 @media print { .pw { display: none; } }
+.pw-mini.pw { --pd-light: #e9d3a8; --pd-dark: #b98a4c; display: flex; gap: 3px; filter: drop-shadow(0 2px 4px #0005); }
+.pw-mini span { display: flex; align-items: center; gap: 6px; }
+.pw-mini svg { width: 30px; height: 21px; }
+.pw-mini b { padding: 1px 8px; border-radius: 999px; background: #20262c; color: #f3efe6; font: 700 15px/1.5 system-ui, sans-serif; }
