@@ -39,7 +39,7 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 
 ## Main points without a card: chapters with two or three cards (December 26, 2026)
 
-Claude compared the main ideas of the other 33 chapters with their cards (Econ 8, 14, and 20–26; Learning 1–13 and 16–26). For Learning 16–26, the check used the open rewrite drafts. Nine chapters have a gap. **Benjamin approved eight of the nine on December 26, 2026.** They are placed in the pull request that adds this note and in the matching Learning pull request. Learning 23 still needs a line. Three is still the maximum, so three chapters swapped a card.
+Claude compared the main ideas of the other 33 chapters with their cards (Econ 8, 14, and 20–26; Learning 1–13 and 16–26). For Learning 16–26, the check used the open rewrite drafts. Nine chapters have a gap. **Benjamin approved eight of the nine on December 26, 2026.** They are placed in the pull request that adds this note and in the matching Learning pull request. Learning 23 was settled the same day with a swap, not a third card. Three is still the maximum, so three chapters swapped a card.
 
 | Done | Chapter | Main point without a card | Suggested line | Source | Swap |
 | --- | --- | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Claude compared the main ideas of the other 33 chapters with their cards (Econ 8
 | ☑ | Learning 9 | Genes matter too; both cards are about nurture | “All parents are environmentalists until they have their second child.” | Marvin Zuckerman, title of a 1987 commentary in *Behavioral and Brain Sciences*, 10(1), 42–44. [Cambridge](https://doi.org/10.1017/S0140525X00056259). Explain that “environmentalist” here means someone who credits nurture | None |
 | ☑ | Learning 11 | Some things have to be taught | “Nobody picks up algebra on the playground.” | Ours, from David Geary's distinction | Replaces “We build our understanding” |
 | ☑ | Learning 22 | Practice that feels hard lasts longer | “Learning that’s easy is like writing in sand, here today and gone tomorrow.” | Brown, Roediger, and McDaniel, *Make It Stick* (2014), p. 3. Confirm against the book | Replaces the Willingham line |
-| ☐ | Learning 23 | What a school should do with a score | “A score can tell you where to start. It can’t tell you where to stop.” | Ours. **Benjamin wants a different line** | None |
+| ☑ | Learning 23 | IQ measures something real | “If IQ isn’t real, nothing in psychology is.” | Paraphrased from Jordan Peterson; pairs with the Hawking card | Replaces “Intelligence is whatever intelligence tests are testing,” now in the prose |
 
 **Looked at and left alone:** Learning 17. Its main point is that culture is hard to see, but the chapter opens with the fish joke, so a fish card would repeat it. The other 23 chapters are covered.
 
