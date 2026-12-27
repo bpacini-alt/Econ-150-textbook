@@ -20,6 +20,18 @@ Benjamin approved seven lines, published in [Learning #407](https://github.com/b
 | Learning 13 | “Morality is caught more than taught.” | Common saying, with Thomas Lickona, *Educating for Character* (1991), p. 51, underneath. Concept 5. |
 | Learning 13 | “We become just by doing just acts.” | Aristotle, *Nicomachean Ethics*, Book II, ch. 1 (Ross). Concept 5. |
 
+## Final batch: Econ 2, 10, 16, and 17 — December 26, 2026
+
+Benjamin wants all of these ready before anything merges, then one merge. This branch holds the batch and will replace [Econ #407](https://github.com/bpacini-alt/Econ-150-textbook/pull/407).
+
+- **Econ 2, not chosen:** “Nobody buys all the water. You buy the next glass.” (“iffy… we should find something even better”).
+- **Econ 2, offered:** “Your first kidney keeps you alive. Your second one is a spare.” / “The first slice is dinner. The eighth is a dare.” / “In the desert, you'd trade your diamond for a glass of water. You're not in the desert.”
+- **Econ 16, not chosen:** “A market is not what is left when the rules are gone. It is one of the things the rules build.” and “A handshake is only as good as the rules behind it.”
+- **Econ 16, offered:** “Every free market has a rulebook. Ask who wrote it.” / “A right you can't enforce is only a wish with your name on it.” (the chapter's own sentence) / “Institutions always work. The question is who they work for.” (the chapter's own sentences)
+- **Econ 16, “Your right to swing your fist ends where my nose begins”:** Benjamin likes it and asked whether it fits the main idea. It fits Property Rights, not the whole chapter, so it needs a main-idea card beside it.
+- **Econ 17, trees and shade:** Benjamin asked whether it fits the main idea. It covers the positive half; the smoking section covers the negative half.
+- **Econ 10 prose:** Benjamin's line, “The best way to reduce cost is to close up shop,” replaces “zero cost, zero business,” with a clear explanation that it isn't advice.
+
 ## Econ 1 and 8 approvals; Econ 2 deferred — December 19, 2026
 
 Benjamin picked these from a short slate on December 19. Placed in [Econ #356](https://github.com/bpacini-alt/Econ-150-textbook/pull/356); Benjamin checked the preview and approved it, and it merged December 19.
