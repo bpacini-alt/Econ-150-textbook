@@ -29,6 +29,8 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 - **Not confirmed:** both articles were seen only as search excerpts, and the dates were worked out from the search tool's page ages. Open both before citing them.
 - **For the note under the card:** explain that restaurants used to have smoking sections, and say the joke is about harm that spreads, not about the right amount being zero.
 
+**Econ 2, 16, and 17 (December 26, 2026):** each now has its cards: Econ 2 one, Econ 16 two, Econ 17 two. Every numbered chapter in both books has at least one. Wording and sources are in the [candidate bank](APHORISM-CANDIDATE-BANK.md).
+
 **Optional, not needed for coverage:**
 
 - **Econ 6:** “Deadweight loss is a win-win that never happened.” (unrated in the bank; the sweater image carries some of this)
@@ -45,7 +47,7 @@ Claude compared the main ideas of all 16 one-card chapters with the card each on
 | Chapter | Published cards | Current target status | Current status / next step |
 | --- | ---: | ---: | --- |
 | Econ 1 | 1 (live, Econ #356) | Meets target | Sowell, “There are no solutions. There are only trade-offs.” |
-| Econ 2 | 0 | Below target | Deferred by Benjamin to a later search; see the candidate bank. |
+| Econ 2 | 1 | Meets target | “Your kidneys are not for sale. One of them might be, for the right price.” Placed December 26, 2026. |
 | Econ 8 | 3 (live, Econ #356) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
 
 **Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter has at least one live card except **Econ 2, 16, and 17**. Claude's picks for those are in the candidate bank, awaiting Benjamin's decision.
