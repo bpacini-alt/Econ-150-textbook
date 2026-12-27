@@ -163,6 +163,7 @@ def main():
 
     titles = {c["file"]: c["title"] for c in json.loads((SITE / "manifest.json").read_text(encoding="utf-8"))["chapters"]}
     wrapped, skipped = 0, []
+    thinker_portraits = set()
     for page in sorted(SITE.glob("*.html")):
         if page.name in SKIP:
             continue
@@ -181,6 +182,10 @@ def main():
             page_id = page.stem.lower()
             rating = f'<!-- PAGE RATING START -->\n<div class="etb-page-rating-config" data-page-rating data-book="econ-150" data-page="{page_id}" hidden></div>\n<!-- /PAGE RATING -->'
         rendered = HEADER.format(title=html.escape(f"{title} · {BOOK}")) + body + rating + FOOTER
+        if 'class="etb-thinker' in body:
+            thinker_portraits.update(re.findall(r'<img\b[^>]*\bsrc="/assets/thinkers/([^"]+)"', body))
+            rendered = rendered.replace("</head>", '<link rel="stylesheet" href="assets/etb-thinker.css">\n</head>', 1)
+            rendered = rendered.replace("</body>", '<script src="assets/etb-thinker.js" defer></script>\n</body>', 1)
         if page.name in READER_PILOT:
             number, previous, next_page = READER_PILOT[page.name]
             short_title = html.escape(title.split(": ", 1)[-1], quote=True)
@@ -209,6 +214,17 @@ def main():
             f.write(rendered)
         wrapped += 1
 
+    # Key Thinker cards; thinker/ is the source for the shared card files and portraits.
+    if thinker_portraits:
+        for name in ("etb-thinker.css", "etb-thinker.js"):
+            shutil.copyfile(ROOT / "thinker" / name, ASSETS / name)
+        portrait_dir = ASSETS / "thinkers"
+        portrait_dir.mkdir(exist_ok=True)
+        for name in sorted(thinker_portraits):
+            source = ROOT / "thinker" / "portraits" / name
+            if not source.is_file():
+                sys.exit(f"Key Thinker portrait is missing: {source.relative_to(ROOT)}")
+            shutil.copyfile(source, portrait_dir / name)
     # Private prose editor; Access protects /editor/* and the Worker checks its JWT.
     (SITE / "editor").mkdir(exist_ok=True)
     shutil.copyfile(ROOT / "editor" / "index.html", SITE / "editor" / "index.html")
