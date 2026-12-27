@@ -1,6 +1,6 @@
 # Econ Chapter 12 · Gold Rush Derived Demand
 
-**Status:** Benjamin approved the exact uploaded image on December 27, 2026. The section placement is staged for review in the current PR. This is a supporting figure; Chapter 12 still needs a separate opening anchor.
+**Status:** Benjamin approved the exact uploaded image on December 27, 2026. The section placement is staged for review in [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423). This is a supporting figure; Chapter 12 still needs a separate opening anchor.
 
 - **Chapter source:** [Chapter 12](../../etb-live/Chapter12.html), read on Econ main commit `b4ad01259d64b950bee7d6dfef370b2799a622ca` on December 27, 2026.
 - **Core idea:** Miners wanted shovels, picks, and pans because they hoped to find gold. Demand for those tools came from demand for the output. A merchant could complete the sale even when a particular miner found no gold.
