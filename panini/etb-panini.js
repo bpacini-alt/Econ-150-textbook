@@ -71,7 +71,7 @@
 
   /* ---------- winning one ----------
      Each color has its own animation, the same every time, so students learn to know it (Benjamin, December 26, 2026):
-       mini     little ones float up to the deli button
+       mini     little ones pop up where they were earned, and the deli button wiggles
        bronze   an order ticket prints in the corner, gets stamped, and slides into the deli. Small and quick,
                 because students see it several times a chapter.
        silver   a silver dome lifts off a tray. One dome holds everything earned at once.
@@ -91,13 +91,17 @@
     return node;
   }
   const wait = ms => new Promise(done => setTimeout(done, ms));
+  function wiggle() {
+    const deli = document.getElementById('panini-toggle');
+    if (deli?.offsetParent) deli.animate([{rotate: '0deg'}, {rotate: '-14deg', scale: 1.2}, {rotate: '14deg', scale: 1.2}, {rotate: '0deg'}], {duration: 260, iterations: 2});
+  }
   // Slide a node into the deli button, if it's on screen, and give the button a nudge.
   async function toDeli(node) {
     const deli = document.getElementById('panini-toggle');
     const to = deli?.offsetParent && deli.getBoundingClientRect(), from = node.getBoundingClientRect();
     await node.animate([{}, to ? {transform: `translate(${to.left + to.width / 2 - from.left - from.width / 2}px, ${to.top + to.height / 2 - from.top - from.height / 2}px) scale(.12)`, opacity: .4}
       : {transform: 'translateY(30px)', opacity: 0}], {duration: 520, easing: 'cubic-bezier(.5,-.1,.7,1)', fill: 'forwards'}).finished.catch(() => {});
-    if (to) deli.animate([{rotate: '0deg'}, {rotate: '-10deg'}, {rotate: '10deg'}, {rotate: '0deg'}], {duration: 240, iterations: 2});
+    wiggle();
   }
   const shows = {
     async bronze(n) {
@@ -145,25 +149,53 @@
   }
   function win(kind, n = 1, before = 0) { if (n > 0) { line.push([kind, n, before]); play(); } }
 
-  // Minis float up to the deli button, one for each earned. More than five show as one with a number.
-  // They come with nearly every answer, so they're quick, silent for screen readers, and never wait in line.
+  /* Minis pop up where they were earned, scattered, one for each; more than five show as one with a number. As they
+     fade, the deli button wiggles to say they've landed (Benjamin, December 27, 2026). They come with nearly every
+     answer, so they're quick, silent for screen readers, and never wait in line. */
+  let touch = null; // where the student last clicked or pressed a key, here or in a practice frame
+  function track(page, frame) {
+    const mark = (x, y) => {
+      const box = frame?.getBoundingClientRect() || {left: 0, top: 0};
+      touch = {x: box.left + x, y: box.top + y, at: performance.now()};
+    };
+    page.addEventListener('pointerup', event => mark(event.clientX, event.clientY), true);
+    page.addEventListener('keydown', event => {
+      const box = event.target.getBoundingClientRect?.();
+      if (box) mark(box.left + Math.min(box.width / 2, 160), box.top + box.height / 2);
+    }, true);
+  }
+  const trackFrame = frame => { try { if (frame.contentDocument) track(frame.contentDocument, frame); } catch { /* another site's frame */ } };
+  // Nothing clicked just now means the minis came from reading, so they show at the edge of the text.
+  function earnedAt() {
+    if (touch && performance.now() - touch.at < 1500) return touch;
+    const text = document.querySelector('.reader')?.getBoundingClientRect();
+    return {x: text ? text.right - 60 : innerWidth / 2, y: innerHeight * .55};
+  }
+  const scatter = {1: [[0, 0]], 2: [[-26, 6], [24, -14]], 3: [[-42, 6], [2, -28], [44, 0]], 4: [[-58, -4], [-18, -34], [22, 8], [60, -24]], 5: [[-74, 0], [-38, -38], [2, 6], [38, -44], [76, -8]]};
+  const jitter = size => (Math.random() - .5) * 2 * size;
   async function minis(n) {
+    const spots = scatter[n > 5 ? 1 : n];
     const node = document.createElement('div');
     node.className = 'pw pw-mini';
     node.setAttribute('aria-hidden', 'true');
     node.setAttribute('popover', 'manual');
-    node.innerHTML = n > 5 ? `<span>${sandwich}<b>+${n.toLocaleString()}</b></span>` : `<span>${sandwich}</span>`.repeat(n);
-    const deli = document.getElementById('panini-toggle');
-    const at = deli?.offsetParent && deli.getBoundingClientRect(); // hidden on small screens, so use the corner
+    node.innerHTML = spots.map(() => `<span>${sandwich}${n > 5 ? `<b>+${n.toLocaleString()}</b>` : ''}</span>`).join('');
+    const at = earnedAt(), side = n > 5 ? 75 : 110;
+    node.style.left = `${Math.max(side, Math.min(innerWidth - side, at.x))}px`;
+    node.style.top = `${Math.max(100, Math.min(innerHeight - 40, at.y - 52))}px`; // above the finger
     document.body.append(node);
     node.showPopover?.();
-    const middle = at ? at.left + at.width / 2 : innerWidth - 70;
-    node.style.left = `${Math.max(8, Math.min(innerWidth - node.offsetWidth - 8, middle - node.offsetWidth / 2))}px`;
-    node.style.top = `${at ? at.bottom + 34 : 90}px`;
-    if (still()) await wait(900);
-    else await Promise.all([...node.children].map((one, i) => one.animate(
-      [{transform: 'translateY(16px) scale(.6)', opacity: 0}, {transform: 'none', opacity: 1, offset: .25}, {transform: 'none', opacity: 1, offset: .5}, {transform: 'translateY(-48px) scale(.5)', opacity: 0}],
-      {duration: 750, delay: i * 45, easing: 'ease-in-out', fill: 'both'}).finished.catch(() => {})));
+    const quiet = still();
+    const done = [...node.children].map((one, i) => {
+      const x = spots[i][0] + jitter(7), y = spots[i][1] + jitter(7), turn = n > 5 ? 0 : jitter(20);
+      const place = (up, size) => `translate(-50%, -50%) translate(${x}px, ${y + up}px) rotate(${turn}deg) scale(${size})`;
+      one.style.transform = place(0, 1);
+      return quiet ? wait(1000) : one.animate(
+        [{transform: place(14, .2), opacity: 0}, {transform: place(0, 1.25), opacity: 1, offset: .16}, {transform: place(0, 1), opacity: 1, offset: .28}, {transform: place(-6, 1), opacity: 1, offset: .65}, {transform: place(-34, .8), opacity: 0}],
+        {duration: 1150, delay: Math.random() * 40 + i * 50, easing: 'ease-out', fill: 'both'}).finished.catch(() => {});
+    });
+    if (!quiet) setTimeout(wiggle, 900);
+    await Promise.all(done);
     node.remove();
   }
 
@@ -181,6 +213,9 @@
     play();
   }
   if (page && document.getElementById('paninis')) {
+    track(document);
+    document.querySelectorAll('iframe').forEach(trackFrame);
+    document.addEventListener('load', event => { if (event.target.tagName === 'IFRAME') trackFrame(event.target); }, true);
     setTimeout(() => {
       last = counts(page.book);
       const try_ = new URLSearchParams(location.search).get('deli'); // ?deli=mini, bronze, silver, or gold plays one and saves nothing
