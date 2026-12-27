@@ -659,6 +659,12 @@ These are broken now, so they count as Priority 0. Fix them in the GitHub copies
 
 ### Waiting on Benjamin's review (recorded October 29, 2026)
 
+**Added December 27, 2026 (Claude, aphorisms and opening images close-out chat):**
+
+- **Eight opening images are left: Econ 11, 12, 13, 14, 15, 16, 17, and 19.** Next action: Claude proposes a few scenes at a time, Benjamin picks, then he sends the prompts to Gemini. Ideas so far and the working method are in the [image handoff](docs/CHAPTER-ANCHOR-HANDOFF.md) under "Agreed next work."
+- **Econ 16, "Good Rules Aren't Enough":** this new section went live December 26 ([#416](https://github.com/bpacini-alt/Econ-150-textbook/pull/416)), and that pull request says Benjamin hadn't read the text yet. Next action: Benjamin reads it on the live page.
+- **Aphorisms are finished in both books** (54 cards here, 62 in EDCOR 310). See the [coverage tracker](docs/APHORISM-COVERAGE-TRACKER.md).
+
 These items are paused on purpose. Each needs a careful read or a decision, not a quick merge. Leave the pull requests open. Don't close, rewrite, or work around them.
 
 1. **Econ 150 Chapters 13–14 editorial pass (pull request #40).** Softens the welfare-cliff example, adds "illustration, not a forecast" caveats to the growth figures, and updates the EITC, stablecoin, Saver's Match, and child-account details. It changes a lot of content, so Benjamin wants time to read it in the preview. It is up to date with `main` and merges cleanly.
