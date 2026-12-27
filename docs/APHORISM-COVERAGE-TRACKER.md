@@ -1,6 +1,7 @@
 # Aphorism Coverage Tracker — Econ 150 and EDCOR 310
 
-**Last full-book count:** November 18, 2026; **Chapters 20–26 refreshed:** November 27, 2026; **EDCOR 3–15 refreshed:** December 24, 2026  
+**Status: complete for both books, December 27, 2026.** Every numbered chapter has one to three live cards: **54 in Econ 150 and 62 in EDCOR 310.** Counted from both live sites and matched to `main`. Every card has a Learn more note, and every main-point gap found in the December 25–26 review is closed. Add or change a card only when a chapter is revised or Benjamin asks. The dated tables below are history.  
+**One small check left:** confirm the page number for the *Make It Stick* line on the Learning 22 card (p. 3) against the book.  
 **Scope:** The 52 numbered chapters: Econ 150 Chapters 1–26 and EDCOR 310 Chapters 1–26.  
 **Decision record:** The [cross-book candidate bank](APHORISM-CANDIDATE-BANK.md) keeps wording, source, and chapter-placement decisions. This file tracks per-chapter coverage and review status.
 
@@ -64,7 +65,7 @@ Claude compared the main ideas of the other 33 chapters with their cards (Econ 8
 | Econ 2 | 1 | Meets target | “Your kidneys are not for sale. One of them might be, for the right price.” Placed December 26, 2026. |
 | Econ 8 | 3 (live, Econ #356) | At occasional maximum of 3 | Their advantage becomes yours; bigger pie, uneven slices; trade as a technology. |
 
-**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter has at least one live card except **Econ 2, 16, and 17**. Claude's picks for those are in the candidate bank, awaiting Benjamin's decision.
+**Econ 1–26 recount (December 19–20, 2026, from `etb-live/`):** every chapter has at least one live card except **Econ 2, 16, and 17**. Claude's picks for those are in the candidate bank, awaiting Benjamin's decision. *(Settled December 26, 2026; see the top of this file.)*
 
 ## EDCOR 3–15 placement status — December 19, 2026
 
