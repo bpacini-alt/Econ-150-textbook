@@ -405,7 +405,9 @@
       made.button.click();
     }, 900);
   }
-  scatter(nook);
+  // Whole ones that only say hello live on the how-to page and nowhere else. A purple one in a chapter always means
+  // there's something to win (Benjamin, December 28, 2026).
+  if (number === 'howto') scatter(nook);
 
   /* Two that aren't tied to a page */
   const glass = document.querySelector('[data-panini-case]');

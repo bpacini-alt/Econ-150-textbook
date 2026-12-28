@@ -525,6 +525,7 @@
       full.scrollTop = 0;
       focusOn(title);
       if (passed) window.ETBPanini?.win('gold', trying ? 1 : window.ETBPanini.counts(book).gold - golds, golds);
+      if (passed && !trying) window.ETBPanini?.crown(book);
     });
     showRun(progress(runLength), h, el('p', {class: 'lg-tests', text: caseTests(item)}), scene, form);
     focusOn(h);
