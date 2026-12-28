@@ -293,11 +293,9 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - **Coming later:** a "give your answer to AI" grader built into the book, which would replace the copying and pasting (`addWritten` in `reader/chapter-mastery.js`). The design notes in Econ's `docs/PRECISE-PRACTICE-DESIGN.md` say to check it against instructor-scored answers first.
 - **Gap:** Learning Chapters 17–26 have no written question, so those ten chapters count as mastered without one. A Chapter 19 draft is in pull request #383.
 
-**Still open in the practice, mastery, and panini work:** Benjamin's okay to go live.
+**Live in both books December 28, 2026, with Benjamin's okay.** He expects the panini to take some iteration, so treat them as a working version. Not done yet: a human review of the 17 Unit 1 Legendary cases, and a try on a real phone.
 
 **Before Week 1: Learning Chapters 1–5 get the sharpened questions** (see the Winter 2027 punchlist), so questions don't change partway through the pilot. **Learning still needs its own foreword,** written by Benjamin, like Econ's introduction.
-
-**Decided December 26:** nothing here goes live until the ladder, Legendary, the panini, and the end of the chapter all work together.
 
 **Also decided December 25:** Econ gets Legendary runs, the trackers, and Tier 4 and Tier 5 items too. Econ Unit 1's Legendary runs are drafted: nine cases (Chapters 0–8), on a new `/unit-1-review` page. The tracker already works in both books. What Tier 5 does in the books is still open.
 
