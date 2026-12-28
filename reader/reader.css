@@ -1075,3 +1075,28 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 .round-in { max-width: 760px; margin: 0 auto; padding: 1.6rem clamp(1rem, 4vw, 2rem) 4rem; }
 .finish-resume { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1rem; }
 .finish-resume p { margin: 0; font-weight: 700; }
+
+/* ── The written question at the end of the chapter ── */
+.finish-crown { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: .6rem; background: #e6eef6; color: #1a3a5c; font: 700 1.15rem/1.4 Georgia, "Times New Roman", serif; }
+.written { margin: 1.4rem 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.written label { display: block; margin: 0 0 .4rem; font-weight: 700; }
+.written textarea { display: block; box-sizing: border-box; width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); font: inherit; resize: vertical; }
+.written textarea:focus-visible, .written summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.written p { margin: .5rem 0; font: inherit; }
+.written .written-count { color: var(--muted, #55636f); font-size: .9rem; }
+.written .written-note:not(:empty) { font-weight: 700; }
+.written h4 { margin: 1.4rem 0 .5rem; font: 700 1.1rem/1.35 system-ui, sans-serif; }
+.written fieldset { margin: 0 0 .7rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.written legend { float: left; width: 100%; margin: 0 0 .5rem; padding: 0; font-weight: 400; }
+.written legend .pt { margin-right: .5em; font-weight: 700; }
+.written fieldset label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0 1.4rem 0 0; font-weight: 600; cursor: pointer; clear: left; }
+.written fieldset label ~ label { clear: none; }
+.written input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.written form { margin-top: 1rem; }
+.written form > label { margin-top: 1rem; }
+.written form > button[type="submit"] { margin-top: .9rem; }
+.written details { margin: .8rem 0; }
+.written summary { padding: .5rem 0; font-weight: 700; cursor: pointer; }
+.written-links a { font-weight: 700; }
+.written-done { padding: .8rem 1rem; border-radius: .5rem; background: #e8f3ec; color: #173f2a; }
+.written [hidden], .chapter-quiz-frq details[hidden] { display: none; }

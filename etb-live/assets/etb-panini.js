@@ -33,11 +33,12 @@
         const levels = (practice?.concepts || []).map(concept => concept.level);
         for (const [kind, enough] of [['bronze', ['Proficient', 'Mastered']], ['silver', ['Mastered']]]) {
           const earned = levels.filter(level => enough.includes(level)).length;
-          total[kind] += earned + (earned && earned === levels.length ? bonus : 0);
+          const whole = earned && earned === levels.length && (kind === 'bronze' || practice.mastered); // a Mastered chapter needs its written question too
+          total[kind] += earned + (whole ? bonus : 0);
         }
         if (read(`etb:legendary:${book}:${n}`)?.earned) legendary++;
         else every = false;
-        every &&= levels.length > 0 && levels.every(level => level === 'Mastered');
+        every &&= Boolean(practice?.mastered);
       }
       total.gold += legendary + (legendary === last - first + 1 ? bonus : 0);
     }

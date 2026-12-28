@@ -460,7 +460,7 @@
       const ready = scores.filter(score => score >= 3).length;
       const mastered = scores.filter(score => score === 4).length;
       const homeworkComplete = ready === concepts.length;
-      const status = mastered === concepts.length ? 'Chapter mastered. Homework complete.'
+      const status = mastered === concepts.length ? (!frq || state.paninis.includes(frqReward) ? 'Chapter mastered. Homework complete.' : 'Every concept is Mastered. The written question is the last step.')
         : homeworkComplete ? 'Homework complete.' : 'Homework in progress.';
       progressSummary.textContent = `${status} ${ready} of ${concepts.length} concepts proficient or mastered.`;
       progressCount.textContent = homeworkComplete ? 'Homework Complete' : `${ready} of ${concepts.length} concepts ready`;
@@ -607,17 +607,22 @@
       showCards();
       if (focus) quizStage.querySelector(focus)?.focus();
     }
-    /* The end of the chapter is one path (Benjamin, December 26, 2026): read, get every concept to Proficient,
-       take the Mastery Challenge. Only the step the student is on is open. The last step is a question mark until
-       the whole unit is Mastered, and nothing on the page explains it. */
+    const allMastered = () => concepts.every(concept => levelOf(concept.number) === 4);
+    const written = () => !frq || state.paninis.includes(frqReward);
+    /* The end of the chapter is one path (Benjamin, December 26, 2026): read, get every concept to Proficient, take
+       the Mastery Challenge, answer the written question (required again December 28, in chapters that have one).
+       Only the step the student is on is open. The last step is a question mark until the whole unit is Mastered,
+       and nothing on the page explains it. */
     function showCards() {
       showFrq();
-      const read = reviewOpen();
-      const mastered = concepts.every(concept => levelOf(concept.number) === 4);
-      const now = !read ? 0 : !ready() ? 1 : !mastered ? 2 : 3;
+      const passed = allMastered();
+      const done = [reviewOpen(), ready(), passed, ...(frq ? [written()] : [])];
+      done[1] &&= done[0];
+      const first = done.indexOf(false);
+      const now = first < 0 ? done.length : first;
       const path = element('ol', '', {class: 'finish-path'});
       const step = (index, title, ...body) => {
-        const status = index < now ? 'done' : index === now ? 'now' : 'later';
+        const status = done[index] ? 'done' : index === now ? 'now' : 'later';
         const node = element('li', '', {class: 'finish-step', 'data-step': status});
         node.append(element('span', status === 'done' ? '✓' : String(index + 1), {class: 'finish-dot', 'aria-hidden': 'true'}));
         const words = element('div');
@@ -634,13 +639,17 @@
           action('I’ve already read it', () => { reading.mark?.(); showQuizStart('[data-step="now"] h3'); }, Boolean(reading.resume)))] : []));
       step(1, now > 1 ? 'Every concept is Proficient' : 'Get every concept to Proficient',
         element('p', now > 1 ? 'Your homework is finished.' : 'This finishes your homework.'), now === 1 && conceptChips(), now === 1 && practiceRow());
-      step(2, mastered ? 'Chapter Mastered' : 'Take the Mastery Challenge',
+      step(2, passed ? 'Every concept is Mastered' : 'Take the Mastery Challenge',
         now < 2 && element('p', `Ten questions, mixed across the chapter. Get ${quizPass} or 10 right to master it.`),
         now === 2 && challengeForm(),
-        mastered && row(action('Take it again for practice', event => event.currentTarget.parentElement.replaceWith(challengeForm()), true)));
+        passed && row(action('Take it again for practice', event => event.currentTarget.parentElement.replaceWith(challengeForm()), true)));
+      if (frq) step(3, 'Answer the written question',
+        !written() && element('p', 'Work through one bigger problem in your own words. Then grade yourself, or have an AI grade it.'),
+        ready() && row(action(written() ? 'See my answer' : 'Go to the question', () => { explain.open = true; explain.scrollIntoView({block: 'start'}); explain.querySelector('summary').focus({preventScroll: true}); }, now !== 3)));
+      const over = first < 0;
       const door = secret();
-      if (door) step(3, door.earned ? 'Legendary' : '?', now === 3 && door.open && !door.earned && row(action('Something’s open', () => { location.href = door.href; })));
-      quizStage.replaceChildren(path);
+      if (door) step(done.length, door.earned ? 'Legendary' : '?', over && door.open && !door.earned && row(action('Something’s open', () => { location.href = door.href; })));
+      quizStage.replaceChildren(...(over ? [element('p', 'Chapter Mastered', {class: 'finish-crown'})] : []), path);
     }
     function conceptChips() {
       const list = element('ul', '', {class: 'finish-chips'});
@@ -672,8 +681,7 @@
       if (!open) {
         open = true;
         for (let n = first; n <= last; n++) {
-          const names = n === Number(number) ? concepts.map(concept => ({level: levels[levelOf(concept.number)]})) : read(`etb:summary:${book}:${n}`)?.practice?.concepts;
-          open &&= Boolean(names?.length) && names.every(concept => concept.level === 'Mastered');
+          open &&= n === Number(number) ? allMastered() && written() : Boolean(read(`etb:summary:${book}:${n}`)?.practice?.mastered);
         }
       }
       return {href, open, earned: Boolean(read(`etb:legendary:${book}:${number}`)?.earned)};
@@ -999,59 +1007,170 @@
         || boxes.find(box => box.querySelector('li'));
       const criteria = [...(rubric?.querySelectorAll('li') || [])];
       frq.classList.add('chapter-quiz-frq');
-      explain.append(element('summary', 'Optional: explain it in your own words'), frq);
+      explain.append(element('summary', 'The Written Question'), frq);
       quiz.insertBefore(explain, followUp);
       document.addEventListener('DOMContentLoaded', () => {
         frq.classList.remove('pp-frq-locked');
         frq.querySelector('.pp-frq-lock')?.remove();
       }, {once: true});
       if (task.lastElementChild?.textContent.startsWith("Your homework isn't done")) task.lastElementChild.remove();
-      if (criteria.length) addReasoningSelfCheck(task, rubric, criteria);
+      addWritten(task, boxes, rubric, criteria);
     }
     showFrq();
     const firstConcept = document.getElementById('concept-1');
     if (firstConcept) { firstConcept.before(preQuiz); showPreQuiz(); }
 
-    function addReasoningSelfCheck(task, rubric, criteria) {
-      const form = element('form', '', {class: 'chapter-practice-quiz chapter-frq-check'});
-      const response = element('textarea', '', {id: `chapter${number}-reasoning-response`, rows: '6', required: ''});
-      form.append(element('label', 'Draft your recommendation', {for: response.id}), response,
-        element('p', 'Copy your response before leaving the page. The browser saves your panini, and the self-check is for practice.'));
-      const fieldset = element('fieldset');
-      fieldset.append(element('legend', 'Check each criterion you can point to in your response'));
-      for (const criterion of criteria) {
-        const label = element('label');
-        label.append(element('input', '', {type: 'checkbox', required: ''}), document.createTextNode(criterion.textContent));
-        fieldset.append(label);
-      }
-      const submit = element('button', 'Finish the rubric self-check', {type: 'submit', class: 'dialog-done'});
-      const message = element('p', '', {role: 'status'});
-      function showEarned() {
-        if (!state.paninis.includes(frqReward)) return;
-        submit.disabled = true;
-        message.textContent = `Self-check done. You earned ${frqPaninis} mini panini.`;
-      }
-      form.addEventListener('submit', event => {
-        event.preventDefault();
-        if (!response.value.trim()) {
-          message.textContent = 'Write your recommendation before finishing the self-check.';
-          response.focus();
-          return;
-        }
+    /* The written question (Benjamin, December 28, 2026). A chapter isn't mastered until the student has worked at
+       this level: write first, then get it graded, by themselves with the rubric or by an AI they already use. The
+       sample answer and rubric stay put away until there's an answer to compare. No score is required, so an honest
+       grade costs nothing. An AI grader built into the book is planned; it would replace the copy-and-paste step. */
+    function addWritten(task, boxes, rubric, criteria) {
+      const key = `etb:written:${book}:${number}`;
+      const enough = 30; // words
+      const words = text => text.trim().split(/\s+/).filter(Boolean).length;
+      let mine = read(key) || {};
+      const keep = change => { mine = {...mine, v: 1, ...change}; try { localStorage.setItem(key, JSON.stringify(mine)); } catch { /* it stays on this page */ } };
+      const question = plain(task, boxes);
+      const rubricText = rubric ? plain(rubric.querySelector('.etb-reveal-body') || rubric, []) : '';
+      const others = boxes.filter(box => box !== rubric);
+      const box = element('div', '', {class: 'written'});
+      const response = element('textarea', '', {id: `chapter${number}-written`, rows: '8'});
+      response.value = mine.text || '';
+      const tally = element('p', '', {class: 'written-count'});
+      const note = element('p', '', {class: 'written-note', role: 'status'});
+      const next = element('button', 'I’m done writing', {type: 'button', class: 'dialog-done'});
+      const grade = element('div', '', {class: 'written-grade'});
+      box.append(element('label', 'Your answer', {for: response.id}), response, tally, next, note, grade);
+      if (/\b(graph|diagram|draw)\b/i.test(question.replace(/no graph/gi, ''))) tally.before(element('p', 'If the question asks for a graph, draw it on paper and describe it here: what’s on each axis, what shifts, and where things end up.'));
+      if (rubric) rubric.replaceWith(box); else task.append(box);
+      [...others].reverse().forEach(other => box.after(other));
+
+      const countWords = () => { tally.textContent = `${words(response.value)} words. Saved in this browser as you type, and included if you download your progress.`; };
+      response.addEventListener('input', () => { keep({text: response.value}); countWords(); note.textContent = ''; });
+      next.addEventListener('click', () => {
+        const have = words(response.value);
+        if (have < enough) { note.textContent = `Write a little more first. You have ${have} words, and you need at least ${enough}.`; response.focus(); return; }
+        keep({text: response.value, ready: true});
+        show();
+        grade.querySelector('h4')?.focus();
+      });
+
+      function finish(how, extra) {
         currentState();
+        keep({how, ...extra, done: new Date().toISOString()});
         if (!state.paninis.includes(frqReward)) {
           logAnswer(book, number, 0, 3, frqReward, true, true, 'f');
           state.paninis.push(frqReward);
           state.energy = (state.energy || 0) + frqPaninis;
         }
         save();
-        showEarned();
-      });
-      rubric.querySelector('ol, ul').replaceWith(fieldset);
-      rubric.before(form);
-      rubric.append(submit, message);
-      form.append(rubric);
-      showEarned();
+        show();
+        if (!round) showCards();
+        grade.querySelector('.written-done')?.focus();
+      }
+      function self() {
+        const form = element('form', '', {class: 'written-self'});
+        form.append(element('p', 'Read each line of the rubric, then look for it in your answer. Be honest. You don’t need a perfect score to finish.'));
+        criteria.forEach((criterion, index) => {
+          const row = element('fieldset');
+          const legend = element('legend');
+          legend.append(...[...criterion.cloneNode(true).childNodes]);
+          row.append(legend);
+          for (const [value, text] of [['yes', 'It’s in my answer'], ['no', 'Not yet']]) {
+            const label = element('label');
+            label.append(element('input', '', {type: 'radio', name: `written-${index}`, value, required: ''}), text);
+            row.append(label);
+          }
+          form.append(row);
+        });
+        form.append(element('button', 'Finish grading', {type: 'submit', class: 'dialog-done'}));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          const marks = [...new FormData(form).values()];
+          finish('self', {got: marks.filter(mark => mark === 'yes').length, of: marks.length});
+        });
+        return form;
+      }
+      function ai() {
+        const form = element('form', '', {class: 'written-ai'});
+        const prompt = element('textarea', '', {rows: '6', readonly: '', 'aria-label': 'What to paste'});
+        prompt.value = `I'm a college student. Please grade my answer to the question below, using the rubric.\n\nFor each line of the rubric, tell me whether my answer has it, partly has it, or is missing it, and quote the part of my answer you're judging. Then tell me the one thing that would improve my answer most. Be honest and specific, and don't rewrite the answer for me.\n\nQUESTION\n${question}\n\nRUBRIC\n${rubricText || 'There is no rubric. Judge whether the reasoning is correct, complete, and clear.'}\n\nMY ANSWER\n${response.value.trim()}`;
+        const copied = element('p', '', {class: 'written-note', role: 'status'});
+        const copy = element('button', 'Copy the question, rubric, and my answer', {type: 'button', class: 'dialog-done'});
+        copy.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(prompt.value); copied.textContent = 'Copied. Open an AI below and paste it in.'; }
+          catch { prompt.focus(); prompt.select(); copied.textContent = 'Your browser wouldn’t copy it. The text is selected, so copy it yourself.'; }
+        });
+        const links = element('p', '', {class: 'written-links'});
+        links.append('Then open ');
+        [['ChatGPT', 'https://chatgpt.com/'], ['Claude', 'https://claude.ai/new'], ['Gemini', 'https://gemini.google.com/app']].forEach(([name, href], index) => {
+          links.append(index === 0 ? '' : index === 2 ? ', or ' : ', ', element('a', name, {href, target: '_blank', rel: 'noopener'}));
+        });
+        links.append(' and paste it in.');
+        const look = element('details');
+        look.append(element('summary', 'See what gets copied'), prompt);
+        const id = `chapter${number}-written-fix`;
+        const fix = element('textarea', '', {id, rows: '2', required: ''});
+        fix.value = mine.fix || '';
+        form.append(copy, copied, links,
+          element('p', 'Leave your name out. An AI can get this wrong, so if it disagrees with the rubric, go with the rubric. If the question asks for a graph, describe yours in words or give the AI a photo of it.'), look,
+          element('label', 'What’s one thing it told you to improve?', {for: id}), fix,
+          element('button', 'Finish', {type: 'submit', class: 'dialog-done'}));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (words(fix.value) < 4) { fix.setCustomValidity('Say it in a short sentence.'); fix.reportValidity(); return; }
+          finish('ai', {fix: fix.value.trim()});
+        });
+        fix.addEventListener('input', () => fix.setCustomValidity(''));
+        return form;
+      }
+      function choose() {
+        const heading = element('h4', written() ? 'Grade It Again' : 'Now Get It Graded', {tabindex: '-1'});
+        const pick = element('div', '', {class: 'gate-actions'});
+        const spot = element('div');
+        const open = build => { spot.replaceChildren(build()); spot.querySelector('button, input, textarea')?.focus(); };
+        if (criteria.length) pick.append(action('Grade it myself', () => open(self)));
+        pick.append(action('Have an AI grade it', () => open(ai), Boolean(criteria.length)));
+        return [heading, pick, spot];
+      }
+      function show() {
+        const started = Boolean(mine.ready) || written();
+        others.forEach(other => { other.hidden = !started; });
+        next.hidden = started;
+        const kids = [];
+        if (written()) {
+          const done = element('div', '', {class: 'written-done', tabindex: '-1'});
+          done.append(element('p', `Done. You earned ${frqPaninis} mini panini.`));
+          if (mine.how === 'self') done.append(element('p', mine.got === mine.of ? `You found all ${mine.of} parts of the rubric in your answer.` : `You found ${mine.got} of ${mine.of} parts of the rubric in your answer. Add what’s missing while it’s fresh.`));
+          if (mine.how === 'ai') done.append(element('p', `To improve: ${mine.fix}`));
+          kids.push(done);
+        }
+        if (started) kids.push(...choose());
+        grade.replaceChildren(...kids);
+        countWords();
+      }
+      show();
+    }
+    // A question as plain text, to paste somewhere else.
+    function plain(node, skip) {
+      const lines = [];
+      let line = '';
+      const flush = () => { if (line.trim()) lines.push(line.replace(/\s+/g, ' ').trim()); line = ''; };
+      const walk = item => {
+        if (item.nodeType === 3) { line += item.data; return; }
+        if (item.nodeType !== 1 || skip.includes(item) || item.matches('style, script, form, button, summary, .pp-frq-lock, .etb-frq-badge')) return;
+        if (item.matches('img, svg')) { const said = item.getAttribute('alt') || item.getAttribute('aria-label') || item.querySelector('title')?.textContent; if (said) line += ` [Picture: ${said}] `; return; }
+        const block = /^(P|DIV|LI|UL|OL|H[1-6]|TR|TABLE|SECTION|FIGURE|FIGCAPTION|BLOCKQUOTE)$/.test(item.tagName);
+        if (block) flush();
+        if (item.tagName === 'LI') line = item.parentElement.tagName === 'OL' ? `${[...item.parentElement.children].indexOf(item) + 1}. ` : '- ';
+        if (item.tagName === 'TD' || item.tagName === 'TH') line += ' | ';
+        item.childNodes.forEach(walk);
+        if (item.matches('.pt, .tag')) line += ' ';
+        if (block) flush();
+      };
+      node.childNodes.forEach(walk);
+      flush();
+      return lines.join('\n');
     }
 
     addEventListener('storage', event => {
@@ -1068,7 +1187,7 @@
       return {
         mode: 'mastery', levels, fills, concepts: list, frq: Boolean(frq), frqDone,
         homeworkComplete: list.every(concept => concept.level >= 3),
-        mastered: list.every(concept => concept.level === 4),
+        mastered: list.every(concept => concept.level === 4) && (!frq || frqDone),
         energy: state.energy || 0, readingOpen: Boolean(state.readingOpen)
       };
     }

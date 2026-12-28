@@ -97,7 +97,8 @@
     if (trying) return true;
     const saved = read(unitsKey);
     if (saved?.open?.[unit]) return true;
-    if (!data.chapters.every(chapter => masteredIn(chapter) === chapter.concepts.length)) return false;
+    // A chapter counts once its concepts are Mastered and its written question is answered, if it has one.
+    if (!data.chapters.every(chapter => masteredIn(chapter) === chapter.concepts.length && read(`etb:summary:${book}:${chapter.n}`)?.practice?.mastered)) return false;
     write(unitsKey, {v: 1, open: {...saved?.open, [unit]: new Date().toISOString()}});
     return true;
   }

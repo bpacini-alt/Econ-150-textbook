@@ -1209,7 +1209,7 @@
 <li><b>Practice each concept.</b> Get four new questions right in a row, with at least one from Tier 2 and one from Tier 3, and the concept is Proficient (green). A miss starts the count over. The Chapter Review at the end of the chapter mixes every concept and counts the same way.</li>
 <li><b>Homework is complete when every concept is Proficient.</b> Every circle is green.</li>
 <li><b>Take the Mastery Challenge.</b> It opens when every concept is Proficient. It’s ten Tier 3 questions. Get 9 or 10 right, and every concept becomes Mastered (blue), except one you missed. There’s also a pre-quiz before the first concept. It’s for no credit, so try it if you want to see what’s coming.</li></ol>
-<p>Some chapters also have a written question at the end. It’s optional, and it’s good practice at explaining an idea in your own words.</p>
+<p>Many chapters also have a written question at the end. Answer it in your own words, then grade yourself or have an AI grade it. If a chapter has one, you need it to finish mastering the chapter. You don’t need it for homework.</p>
 <h4>What Counts</h4><ul>
 <li><b>First tries on new questions.</b> Trying a question again still helps you learn, but it doesn’t add to your count or break it.</li>
 <li><b>Harder questions.</b> Tier 1 alone can’t make a concept Proficient. Move up to Tiers 2 and 3 when Tier 1 feels easy.</li>

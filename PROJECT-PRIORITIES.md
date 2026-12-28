@@ -258,7 +258,7 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Deferred December 26, but important: check the Tier 3 labels.** In a quick sample, about 4 in 10 Tier 3 questions looked like Tier 2 or lower, and the Mastery Challenge is supposed to be all Tier 3. Come back to it as soon as this work is live. Details are in practice-engines, `docs/PRIORITIES.md`.
 
-**Built December 26, waiting for Benjamin to try it: the end of the chapter is one path.** Read the chapter, get every concept to Proficient (homework finished), take the Mastery Challenge. Only the current step is open. It replaces the "Your Chapter Progress" card and the separate Chapter Review and Mastery Challenge cards. The detailed progress table is in the Practice view. Two choices are Claude's, so Benjamin should confirm them: the no-credit pre-quiz moved to just before Concept 1, and the written task is folded up, optional, and no longer needed for a chapter to count as mastered.
+**Built December 26, waiting for Benjamin to try it: the end of the chapter is one path.** Read the chapter, get every concept to Proficient (homework finished), take the Mastery Challenge. Only the current step is open. It replaces the "Your Chapter Progress" card and the separate Chapter Review and Mastery Challenge cards. The detailed progress table is in the Practice view. Two choices are Claude's, so Benjamin should confirm them: the no-credit pre-quiz moved to just before Concept 1, and the written task is folded up at the end (first made optional, then required again on December 28; see below).
 
 **Decided December 26: Legendary is a mystery.** Students see only a question mark until every chapter in the unit is Mastered. Nothing on the site explains it before then, so don't add an explanation to the guide, the unit review page, or the syllabus.
 
@@ -288,7 +288,12 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 
 **Whole-chapter tests run December 28 (Claude):** Learning Chapter 4 and Econ Chapter 1, from nothing to Mastered, on a laptop size in Chrome and an iPhone size in Safari's engine. Everything finished without errors. Two problems were found and fixed: the pre-quiz score screen linked to the Canvas quiz, and the bronze ticket covered the next question on phones. Nobody has tried it on a real phone yet.
 
-**Still open in the practice, mastery, and panini work:** Benjamin decides what to do with the written question. Then it's ready to go live when he says so.
+**The written question is required again (Benjamin, December 28).** Before a chapter counts as mastered, he wants students to work with the ideas at that level. In chapters that have one, it's the last step after the Mastery Challenge: write at least 30 words, then either grade it with the rubric or copy the question, rubric, and answer into an AI (ChatGPT, Claude, or Gemini) and say one thing it told them to improve. No score is required. The sample answer and rubric stay hidden until there's an answer. It isn't needed for homework. The answer saves in the browser and goes along in a progress download.
+
+- **Coming later:** a "give your answer to AI" grader built into the book, which would replace the copying and pasting (`addWritten` in `reader/chapter-mastery.js`). The design notes in Econ's `docs/PRECISE-PRACTICE-DESIGN.md` say to check it against instructor-scored answers first.
+- **Gap:** Learning Chapters 17–26 have no written question, so those ten chapters count as mastered without one. A Chapter 19 draft is in pull request #383.
+
+**Still open in the practice, mastery, and panini work:** Benjamin's okay to go live.
 
 **Before Week 1: Learning Chapters 1–5 get the sharpened questions** (see the Winter 2027 punchlist), so questions don't change partway through the pilot. **Learning still needs its own foreword,** written by Benjamin, like Econ's introduction.
 
