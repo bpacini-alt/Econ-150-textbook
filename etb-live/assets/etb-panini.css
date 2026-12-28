@@ -67,20 +67,23 @@
 .pq-found-search { padding: 0 12px; }
 /* Winning one: always the same, so students know it when they see it. */
 .pq-show { position: fixed; inset: 0; width: 100vw; height: 100dvh; margin: 0; padding: 0; border: 0; overflow: visible; background: none; z-index: 2147483000; display: grid; place-content: center; justify-items: center; pointer-events: none; }
-.pq-show::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #f6f1fff2 0, #f6f1ffcc 160px, #f6f1ff00 360px); animation: pq-in .25s both; }
+.pq-show::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #f6f1ff 0, #f6f1fff7 210px, #f6f1ff00 420px); animation: pq-in .25s both; }
 .pq-hero { position: relative; width: 210px; height: 149px; animation: pq-pop .7s cubic-bezier(.3,1.6,.5,1) both; }
 .pq-hero svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pq-hero svg + svg { animation: pq-in .2s .85s both; }
-.pq-show p { position: relative; margin: 14px 0 0; color: #3c2570; font: 700 26px/1.2 Georgia, serif; animation: pq-in .3s .9s both; }
-.pq-show i { position: absolute; top: calc(50% - 26px); left: calc(50% - 6px); width: 12px; height: 12px; border-radius: 4px; background: #8f6fd0; opacity: 0; animation: pq-crumb .8s .85s ease-out; }
+.pq-hero svg:first-child { animation: pq-bitten .01s 1s both; }
+.pq-hero svg + svg { animation: pq-in .01s 1s both, pq-chomp .35s 1s; }
+.pq-show p { position: relative; margin: 14px 0 0; color: #3c2570; font: 700 26px/1.2 Georgia, serif; animation: pq-in .3s 1.15s both; }
+.pq-show i { position: absolute; top: calc(50% - 72px); left: calc(50% + 72px); width: 12px; height: 12px; border-radius: 4px; background: #8f6fd0; opacity: 0; animation: pq-crumb .8s 1s ease-out; }
 .pq-show i:nth-child(3n) { background: #7fae5b; }
 .pq-show i:nth-child(3n+1) { background: #e0b24a; }
 .pq-show[data-leaving]::before, .pq-show[data-leaving] p { opacity: 0; transition: opacity .3s; animation: none; }
 .pq-show[data-still="true"] :is(i, svg:first-child) { display: none; }
 .pq-show[data-still="true"], .pq-show[data-still="true"]::before, .pq-show[data-still="true"] * { animation: none; }
 @keyframes pq-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pq-bitten { from { opacity: 1; } to { opacity: 0; } }
+@keyframes pq-chomp { 0% { transform: translate(-10px, 5px) scale(.94, 1.05); } 45% { transform: translate(5px, -2px) scale(1.04, .97); } 100% { transform: none; } }
 @keyframes pq-pop { from { transform: scale(0) rotate(-25deg); } to { transform: none; } }
-@keyframes pq-crumb { 0% { opacity: 1; transform: rotate(var(--turn)) translateY(-50px); } 100% { opacity: 0; transform: rotate(var(--turn)) translateY(calc(-1 * var(--far))) scale(.4); } }
+@keyframes pq-crumb { 0% { opacity: 1; transform: rotate(var(--turn)) translateY(-14px); } 100% { opacity: 0; transform: rotate(var(--turn)) translateY(calc(-1 * var(--far))) scale(.4); } }
 .pq-icon[hidden], .pq-panel[hidden] { display: none; }
 
 /* Winning bronze, silver, and gold (see "winning one" in etb-panini.js) */
