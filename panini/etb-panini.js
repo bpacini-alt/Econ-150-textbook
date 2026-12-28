@@ -273,6 +273,7 @@
   // The two one-of-a-kinds: divine for every golden one, then the poopnino for everything. Each plays once in each
   // browser, on whatever page finishes the set.
   function crown(book) {
+    if (document.visibilityState !== 'visible') return; // don't play it in a tab nobody's looking at
     const now = counts(book);
     for (const [kind, earned] of [['divine', now.gold >= goldGoal], ['poopnino', now.every]]) {
       const key = `etb:${kind}:${book}`;
@@ -344,7 +345,7 @@
     owed = document.visibilityState === 'visible' ? owed + Math.max(0, now.mini - last.mini) : 0;
     last = now;
     if (owed && !document.documentElement.hasAttribute('data-round')) { minis(owed); owed = 0; }
-    if (document.visibilityState === 'visible') crown(page.book);
+    crown(page.book);
     play();
   }
   if (page && document.getElementById('paninis')) {
@@ -371,5 +372,8 @@
   addEventListener('pageshow', drawAll);
   window.ETBPanini = {counts, draw: drawAll, win, crown};
   const home = page?.book || document.querySelector('[data-panini-case]')?.dataset.paniniCase;
-  if (home) setTimeout(() => crown(home), 1500);
+  if (home) {
+    setTimeout(() => crown(home), 1500);
+    document.addEventListener('visibilitychange', () => setTimeout(() => crown(home), 600));
+  }
 })();
