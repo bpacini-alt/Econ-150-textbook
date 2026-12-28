@@ -284,7 +284,11 @@ Benjamin's design, worked out with Claude. **This replaces the ladder table and 
 - The tier check on Tier 2 and Tier 3 questions.
 - Side quests and Legendary cases for Units 2–4.
 
-**Still open in the practice, mastery, and panini work:** Benjamin confirms the pre-quiz's place and the optional written question. Then the two whole-chapter tests (one phone, one laptop), and it's ready to go live.
+**Pre-quiz approved December 28 (Benjamin):** it stays just before Concept 1. The score still doesn't count, but it pays mini panini, once for each question.
+
+**Whole-chapter tests run December 28 (Claude):** Learning Chapter 4 and Econ Chapter 1, from nothing to Mastered, on a laptop size in Chrome and an iPhone size in Safari's engine. Everything finished without errors. Two problems were found and fixed: the pre-quiz score screen linked to the Canvas quiz, and the bronze ticket covered the next question on phones. Nobody has tried it on a real phone yet.
+
+**Still open in the practice, mastery, and panini work:** Benjamin decides what to do with the written question. Then it's ready to go live when he says so.
 
 **Before Week 1: Learning Chapters 1–5 get the sharpened questions** (see the Winter 2027 punchlist), so questions don't change partway through the pilot. **Learning still needs its own foreword,** written by Benjamin, like Econ's introduction.
 

@@ -144,7 +144,7 @@
 @keyframes pw-tick { from { transform: translateY(-34px); opacity: 0; } }
 .pw[data-still="true"], .pw[data-still="true"]::before, .pw[data-still="true"] * { animation: none !important; }
 .pw[data-still="true"] :is(.pw-dome, .pw-steam, .pw-lid) { display: none; }
-@media (max-width: 680px) { .pw-bronze.pw { top: auto; bottom: 76px; } }
+@media (max-width: 680px) { .pw-bronze.pw { top: 8px; left: 8px; } } /* over the heading, not the next question's answers */
 @media print { .pw { display: none; } }
 .pw-mini.pw { --pd-light: #e9d3a8; --pd-dark: #b98a4c; width: 0; height: 0; }
 .pw-mini span { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 8px; filter: drop-shadow(0 3px 5px #0006); }

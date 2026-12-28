@@ -713,7 +713,7 @@
     const quizHome = document.createComment('the end of the chapter');
     const preQuiz = element('aside', '', {class: 'pre-quiz', 'data-narrate': 'skip', 'aria-label': 'Pre-quiz'});
     function showPreQuiz() {
-      preQuiz.replaceChildren(element('p', 'Want to see what’s coming? Try ten questions before you read. It’s fine to miss a lot, and nothing counts.'),
+      preQuiz.replaceChildren(element('p', 'Want to see what’s coming? Try ten questions before you read. It’s fine to miss a lot. Your score doesn’t count, but you’ll still earn mini panini.'),
         action('Take the pre-quiz', () => { quiz.before(quizHome); preQuiz.replaceChildren(quiz); startRound('pre'); }, true));
       preQuiz.hidden = concepts.some(concept => levelOf(concept.number) >= 3);
     }
@@ -863,7 +863,8 @@
       });
       for (const {concept, tier, id, correct, fresh} of parts) {
         logAnswer(book, number, concept, tier, id, correct, fresh, {review: 'r', challenge: 'q', pre: 'b'}[round.mode]);
-        if (round.mode === 'pre') { // no credit: only remember that the question has been seen
+        if (round.mode === 'pre') { // no credit toward a level, but it pays minis, once for each question (Benjamin, December 28, 2026)
+          if (fresh) state.energy = (state.energy || 0) + (correct ? paniniForTier[tier] || 0 : 1);
           if (!state.seen.includes(id)) state.seen.push(id);
           continue;
         }
@@ -973,7 +974,7 @@
       followUp.hidden = false;
       if (next.childElementCount && mode !== 'pre') followUp.append(element('p', 'Keep practicing these concepts:'), next);
       followUp.append(mode === 'pre' ? action('Start reading', endPreQuiz) : action('Back to your progress', () => showQuizStart('[data-step="now"] h3, h3')));
-      if (config.canvas) {
+      if (config.canvas && mode !== 'pre') {
         const canvasLink = element('p');
         canvasLink.append(element('a', config.canvas.label, {href: config.canvas.href}));
         followUp.append(canvasLink);
