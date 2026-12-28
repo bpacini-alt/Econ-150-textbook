@@ -154,13 +154,6 @@ body[data-view="focus"] .reader .etb-synth-arrow{display:none}
 .progress-stat strong{font-size:.82rem;color:var(--muted);margin-bottom:.3rem}
 .progress-stat output{font-size:1rem;font-weight:800}
 .progress-summary{margin:.45rem 0;color:var(--muted);font-size:.87rem;line-height:1.45}
-.paninis{display:flex;justify-content:space-between;gap:.65rem;width:100%;border-inline-start:3px solid #a16b46;text-align:left;font-weight:700;cursor:pointer}
-.paninis:hover{background:var(--tint);color:var(--accent)}
-[data-panini-balance]{font-variant-numeric:tabular-nums}
-.panini-balance{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 .8rem;padding:.7rem .85rem;border-radius:.4rem;background:var(--canvas);font-weight:700}
-.panini-balance output{font-size:1.3rem}
-.paninis-counts{width:100%;border-collapse:collapse;text-align:left;margin:1rem 0;color:var(--text);font-size:.87rem}
-.paninis-counts th,.paninis-counts td{border-bottom:1px solid var(--line);padding:.55rem .35rem}
 #frq-response{width:100%;min-height:135px;padding:.65rem;border:1px solid var(--line);border-radius:.45rem;background:var(--paper);color:var(--ink);font:inherit;margin:.45rem 0 .8rem;resize:vertical}
 .frq-entry{margin-top:1rem;font:normal .95rem/1.5 Arial,sans-serif}
 .frq-entry label{font-weight:700}
@@ -594,13 +587,14 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 :root.reader-enabled .outline li a { transition: background .2s, color .2s; }
 
 /* ── Progress circles, hover card, and drawer (December 10, 2026) ─────
-   Level colors: Practiced sand, Familiar medium green, Proficient deep green, Mastered blue.
+   Level colors: Practiced sand, Proficient deep green, Mastered blue, Legendary chapter gold.
    Reading circles are dark slate, so blue only ever means Mastered. */
 :root.reader-enabled {
   --tone-started: #c09a55;
   --tone-familiar: #5fa97c;
   --tone-proficient: #2a7a4f;
   --tone-mastered: #2c6188;
+  --tone-legendary: #b8860b;
   --tone-reading: #3d4f60;
 }
 :root.reader-enabled[data-theme="night"] {
@@ -608,6 +602,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
   --tone-familiar: #9fd8b3;
   --tone-proficient: #6cc792;
   --tone-mastered: #8ec9ef;
+  --tone-legendary: #f0c04f;
   --tone-reading: #c9d6e2;
 }
 .pring { display: block; flex: none; overflow: visible; }
@@ -623,6 +618,7 @@ body[data-view="focus"] .reader :is(.etb-retrieval,.etb-video) { display: none; 
 .pring[data-tone="familiar"] { --tone: var(--tone-familiar); }
 .pring[data-tone="proficient"] { --tone: var(--tone-proficient); }
 .pring[data-tone="mastered"] { --tone: var(--tone-mastered); }
+.pring[data-tone="legendary"] { --tone: var(--tone-legendary); }
 .pring[data-tone="reading"] { --tone: var(--tone-reading); }
 
 #progress-toggle { gap: .4rem; }
@@ -776,6 +772,7 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 .reader-sheet .ring-key [data-tone="familiar"] { --dot: var(--tone-familiar); }
 .reader-sheet .ring-key [data-tone="proficient"] { --dot: var(--tone-proficient); }
 .reader-sheet .ring-key [data-tone="mastered"] { --dot: var(--tone-mastered); }
+.reader-sheet .ring-key [data-tone="legendary"] { --dot: var(--tone-legendary); }
 .reader-sheet .mark-chapter {
   display: block;
   width: 100%;
@@ -959,7 +956,8 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 .sheet-scrim { position: fixed; inset: 0; z-index: 29; background: rgba(12, 18, 24, .45); }
 .sheet-scrim[hidden] { display: none; }
 @media (max-width: 680px) {
-  .practice-sheet { height: 88dvh; max-height: none; }
+  .reader-sheet.practice-sheet { inset: 0; width: 100%; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+  .practice-sheet .sheet-expand { display: none; }
   .practice-sheet.expanded { inset: 0; translate: none; width: 100%; height: 100dvh; border-radius: 0; }
 }
 
@@ -1015,3 +1013,90 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 :root[data-theme="night"] .reader table tbody tr > td { background-color: transparent !important; }
 :root[data-theme="night"] .reader table tbody tr:nth-child(even) > td { background-color: rgba(255, 255, 255, .045) !important; }
 :root[data-theme="night"] .reader table :is(td, th) { border-color: var(--line) !important; }
+
+/* ── Unlocks: reading opens practice, Proficient opens the Mastery Challenge ── */
+.pp-panel[data-locked] > :is(iframe, .pp-own) { display: none !important; }
+.practice-lock { padding: 1.2rem; color: var(--ink); font: 1rem/1.55 Arial, sans-serif; }
+.practice-lock p { margin: 0 0 .8rem; }
+.practice-lock .practice-lock-title { margin-bottom: .4rem; font-size: 1.15rem; font-weight: 700; outline: none; }
+.practice-lock-actions, .gate-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.practice-lock .practice-lock-already { background: transparent; }
+:root.reader-enabled .chapter-practice-quiz .finish-step button.gate-quiet { background: transparent; border-color: var(--line); color: var(--ink); }
+.chapter-practice-quiz .practice-gate { margin: 0 0 1.1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: .6rem; }
+.chapter-practice-quiz .practice-gate > :last-child { margin-bottom: 0; }
+.chapter-practice-quiz .practice-gate h3 { margin: 0 0 .5rem; outline: none; }
+.chapter-practice-quiz .practice-gate p { margin: 0 0 .8rem; }
+.chapter-practice-quiz .practice-gate .gate-lock, .chapter-practice-quiz .practice-gate .gate-question { font-weight: 700; }
+.chapter-practice-quiz .practice-gate .gate-note { margin: .7rem 0 0; font-size: .92rem; color: var(--muted); }
+.chapter-practice-quiz .practice-gate .gate-note:empty { display: none; }
+.chapter-practice-quiz .gate-ready label { display: block; margin-bottom: .5rem; }
+.chapter-practice-quiz .gate-ready select { display: block; min-height: 44px; margin-bottom: 1rem; padding: 0 .7rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
+
+/* The end of the chapter: one path (chapter-mastery.js, showCards) */
+.finish-path { margin: 0 !important; padding: 0 !important; list-style: none; }
+.finish-step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 1rem; margin: 0; padding: .9rem 0; }
+.finish-step + .finish-step { border-top: 1px solid var(--line); }
+.finish-dot { display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--line); border-radius: 50%; color: var(--muted); font: 700 .9rem/1 Arial, sans-serif; }
+.finish-step[data-step="done"] .finish-dot { border-color: var(--tone-proficient); background: var(--tone-proficient); color: #fff; }
+.finish-step[data-step="now"] .finish-dot { border-color: var(--tone-mastered); color: var(--ink); }
+.chapter-practice-quiz .finish-step h3 { margin: .25rem 0 .3rem; font-size: 1.08rem; outline: none; }
+.chapter-practice-quiz .finish-step[data-step="later"] h3 { color: var(--muted); }
+.chapter-practice-quiz .finish-step p { margin: 0 0 .7rem; }
+.chapter-practice-quiz .finish-step:not([data-step="now"]) p { margin: 0; color: var(--muted); font-size: .95rem; }
+.finish-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.finish-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .4rem 1rem; margin: 0 0 1rem !important; padding: 0 !important; list-style: none; }
+.finish-chips li { display: grid; grid-template-columns: 1.2em minmax(0, 1fr); column-gap: .35rem; margin: 0; font-size: .95rem; line-height: 1.4; }
+.finish-chips small { grid-column: 2; color: var(--muted); font-size: .82rem; }
+.finish-chips [data-ready="true"] > span { color: var(--tone-proficient); font-weight: 700; }
+.pre-quiz { margin: 2rem 0; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: .6rem; font: 1rem/1.5 Arial, sans-serif; }
+.pre-quiz > p { margin: 0 0 .7rem !important; font: inherit !important; }
+.pre-quiz > button { min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; color: var(--ink); font: 600 .95rem Arial, sans-serif; cursor: pointer; }
+.pre-quiz > button:hover { background: var(--tint); }
+.finish-explain { margin-top: 1rem; border-top: 1px solid var(--line); }
+.finish-explain > summary { padding: 1rem 0; font-weight: 700; cursor: pointer; }
+.chapter-practice-quiz .finish-step .gate-question { font-weight: 700; }
+
+/* ── Remember first: the chapter fades while practice is open beside it ── */
+:root.reader-enabled .reader { transition: opacity .25s; }
+.recall-peek { position: fixed; top: 42dvh; translate: -50% 0; z-index: 9; min-height: 48px; padding: .6rem 1.2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; box-shadow: 0 6px 24px -10px rgba(0, 0, 0, .4); cursor: pointer; }
+.recall-peek b { color: var(--accent); }
+.recall-peek:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.recall-peek[hidden] { display: none; }
+@media (min-width: 681px) { :root.reader-enabled body[data-recall] .reader { opacity: .07; cursor: pointer; user-select: none; } }
+@media (max-width: 960px) { .recall-peek { display: none; } }
+@media (prefers-reduced-motion: reduce) { :root.reader-enabled .reader { transition: none; } }
+
+/* ── Chapter Review, Mastery Challenge, and the pre-quiz fill the screen ── */
+.round-full { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--canvas); color: var(--ink); }
+.round-full::backdrop { background: var(--canvas); }
+.round-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem clamp(1rem, 4vw, 2rem); border-bottom: 1px solid var(--line); background: var(--paper); }
+.round-bar b { font: 700 1.05rem/1.3 Georgia, "Times New Roman", serif; }
+.chapter-practice-quiz .round-bar button { min-height: 44px; margin: 0; padding: 0 1rem; border: 1px solid var(--line); border-radius: .5rem; background: transparent; color: var(--ink); font: 700 .9rem system-ui, sans-serif; cursor: pointer; }
+.round-in { max-width: 760px; margin: 0 auto; padding: 1.6rem clamp(1rem, 4vw, 2rem) 4rem; }
+.finish-resume { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 0 1rem; }
+.finish-resume p { margin: 0; font-weight: 700; }
+
+/* ── The written question at the end of the chapter ── */
+.finish-crown { margin: 0 0 1rem; padding: .7rem 1rem; border-radius: .6rem; background: #e6eef6; color: #1a3a5c; font: 700 1.15rem/1.4 Georgia, "Times New Roman", serif; }
+.written { margin: 1.4rem 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.written label { display: block; margin: 0 0 .4rem; font-weight: 700; }
+.written textarea { display: block; box-sizing: border-box; width: 100%; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--paper); color: var(--ink); font: inherit; resize: vertical; }
+.written textarea:focus-visible, .written summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.written p { margin: .5rem 0; font: inherit; }
+.written .written-count { color: var(--muted, #55636f); font-size: .9rem; }
+.written .written-note:not(:empty) { font-weight: 700; }
+.written h4 { margin: 1.4rem 0 .5rem; font: 700 1.1rem/1.35 system-ui, sans-serif; }
+.written fieldset { margin: 0 0 .7rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.written legend { float: left; width: 100%; margin: 0 0 .5rem; padding: 0; font-weight: 400; }
+.written legend .pt { margin-right: .5em; font-weight: 700; }
+.written fieldset label { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; margin: 0 1.4rem 0 0; font-weight: 600; cursor: pointer; clear: left; }
+.written fieldset label ~ label { clear: none; }
+.written input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+.written form { margin-top: 1rem; }
+.written form > label { margin-top: 1rem; }
+.written form > button[type="submit"] { margin-top: .9rem; }
+.written details { margin: .8rem 0; }
+.written summary { padding: .5rem 0; font-weight: 700; cursor: pointer; }
+.written-links a { font-weight: 700; }
+.written-done { padding: .8rem 1rem; border-radius: .5rem; background: #e8f3ec; color: #173f2a; }
+.written [hidden], .chapter-quiz-frq details[hidden] { display: none; }

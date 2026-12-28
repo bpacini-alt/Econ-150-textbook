@@ -30,6 +30,7 @@ import frontmatter  # noqa: E402  (shared with EDCOR 310)
 sys.path.insert(0, str(ROOT / "build"))
 import reading_time  # noqa: E402  (shared with EDCOR 310; sets every "~ N min read")
 import search_index  # noqa: E402  (shared with EDCOR 310; the full-book search file)
+import wrap_pages  # noqa: E402  (the unit review pages it lists)
 
 BOOK = {
     "title": "Principles of Microeconomics",
@@ -217,6 +218,12 @@ def main():
         "about": None,
     })
     pages = frontmatter.render(book)
+    # The contents page also lists each unit's review page, after the unit's chapters. The tracker doesn't.
+    listed = [{**u, "chapters": u["chapters"] + [
+        {"n": "R", "t": title, "s": sub, "m": "", "href": "/" + name.removesuffix(".html")}
+        for name, (title, unit, sub) in wrap_pages.REVIEW_PAGES.items() if unit == i and (SITE / name).exists()]}
+        for i, u in enumerate(units, 1)]
+    pages["contents/index.html"] = frontmatter.render({**book, "units": listed})["contents/index.html"]
     if SEMESTER:
         # Econ 150 only, so it's added here rather than in the shared front-matter design.
         card_end = pages["contents/index.html"].index("</section>") + len("</section>")
