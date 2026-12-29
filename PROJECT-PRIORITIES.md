@@ -532,6 +532,13 @@ The immediate goal is not to standardize every chapter. It is to learn from a fe
 2. **Rebuild the misconception boxes as slim callouts** (revised December 10, 2026): the prose names and refutes the mistake; a three-line, always-open callout follows with **Misconception** (red), **Fact** (blue, heavier type), and a **Rule of thumb**, about 30–40 words, at most one per concept, with a "Practice this" link; the practice takes the mistake through Tier 1 (tap the mistake, built as **Blunder or Fact?**, practice-engines #177), Tier 2 (fix it in a case), and Tier 3 (catch it unlabeled in a realistic case). Mistake first, because the old idea needs to be active when the correction arrives; tested head to head, correction order mattered little, and the one difference found favored myth-first.
 3. **Roll out chapter by chapter, as chapters are revised.** Learning Chapters 1–2 converted December 14, 2026 (Learning #303, #304). Econ Chapters 1–2 are in progress (started December 22, 2026). Per-chapter status is in the master chapter tracker.
 
+#### Cover what's worth remembering in every chapter (both books, Benjamin, December 28, 2026)
+
+Every chapter's practice should bring back its core ideas, Key Aphorisms, hook, thinkers, main stories, and teaching or analytic move. Each aphorism needs a Tier 1 question that recalls it and a Tier 2 question that uses it in a new situation. The list, the rules and the status by chapter are in the [practice-engines priorities](https://github.com/bpacini-alt/practice-engines/blob/main/docs/PRIORITIES.md#cover-whats-worth-remembering-in-every-chapter-benjamin-december-28-2026).
+
+- **Status:** not started in this book. On December 27, 41 of its 54 aphorism lines never appeared in the practice. Learning Chapters 5–8 are the model.
+- **People need to try it in Winter 2027.** The Learning book goes first, with Chapters 5–8. Econ chapters should get the same human check once this pass reaches them. Benjamin decides who tests (TAs, students or both), when, and how.
+
 ### Priority 2 companion — Key Thinker cards (both books, December 12, 2026)
 
 - A new callout that teaches a name the first time a chapter leans on it: a pencil-sketch portrait, the big idea in one sentence, any Nobel and what it was for, a few facts, the terms, and a "How to remember" mental anchor. Econ cards add a small pro-market to market-critical map.
