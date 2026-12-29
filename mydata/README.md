@@ -16,7 +16,7 @@ Nothing is sent anywhere. The progress drawer in each chapter links here too.
 
 Saved items whose names start with `etb:`, `textbook-reader-progress:`, `pp:` (except `pp:session`), or `joy-of-`. Reader settings, audio positions, and open or closed panels stay on each device. Each item belongs to a chapter by its name (`etb:…:<book>:<chapter>`, `textbook-reader-progress:<book>:<chapter>`, or a practice bank named `…ch<chapter>`); anything else is book-wide.
 
-The practice log (`etb:log:<book>:v1`, written by `reader/chapter-mastery.js`) records each answer: time, chapter, concept, tier, question, right, first try, and kind (`p` practice, `q` Practice Quiz, `s` spiral review, `f` written self-check). Combining adds one line per file (kind `i`, chapter `-1`, question `combined file exported <time> from device <id>`), so the instructor check page can tell older-dated answers that came from another device apart from backdated ones. Those lines don't count as answers or activity.
+The practice log (`etb:log:<book>:v1`, written by `reader/chapter-mastery.js`) records each answer: time, chapter, concept, tier, question, right, first try, and kind (`p` practice, `r` Chapter Review, `q` Mastery Challenge, `b` the no-credit pre-quiz, `l` a Legendary run, `f` written self-check; `s`, spiral review, was used until December 24, 2026). Combining adds one line per file (kind `i`, chapter `-1`, question `combined file exported <time> from device <id>`), so the instructor check page can tell older-dated answers that came from another device apart from backdated ones. Those lines don't count as answers or activity.
 
 ## Weekly submissions
 

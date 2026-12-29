@@ -1,6 +1,6 @@
 # Chapter Anchor Handoff
 
-**Snapshot:** December 27, 2026. **What’s left:** eight Econ opening images (Chapters 11, 12, 13, 14, 15, 16, 17, and 19) and Learning 16’s opening pair, which is live but waiting on Benjamin’s full read of that chapter.
+**Snapshot:** December 28, 2026. **What’s left:** six Econ opening images (Chapters 12, 14, 15, 16, 17, and 19). [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423) published the Chapter 11 opener, a Chapter 12 derived-demand section figure, and the Chapter 13 Fenway tryout opener (approved for now). Chapter 12’s opening anchor remains unresolved. Learning 16’s opening pair is live but waiting on Benjamin’s full read of that chapter.
 
 **Verified Econ main commit for Chapter 9 placement:** `85f844da68cbae58dd82d3dde8740fa951e90390`. Other chapter states in this handoff require a fresh check.
 
@@ -33,13 +33,13 @@ The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chap
 
 **Learning Chapter 10:** Benjamin approved the “same water, taller glass” conservation animation on December 24, 2026. [Learning PR #437](https://github.com/bpacini-alt/edcor-310-textbook/pull/437) published it after the title card. The caption asks “Which glass has more water?” without giving the answer, and reduced-motion readers see the last frame.
 
-**Econ (published on main):** the introduction (NASA Korea photo) and Chapters 1–10, 18, and 20–26. Econ 25 now opens with the Capuchin’s Cucumber Wind-Up; the earlier free-trial image is kept as history.
+**Econ (published on main):** the introduction (NASA Korea photo) and Chapters 1–11, 13, 18, and 20–26. Econ 25 now opens with the Capuchin’s Cucumber Wind-Up; the earlier free-trial image is kept as history.
 
 **Ledger:** the Econ 4, Learning 8, and Learning 16 rows were brought up to date on December 17. Econ 4's Kingpin Cycle animation (December 12, commit `06f1bc4`) still has no source note or approval record.
 
 ### Open PRs
 
-- None for chapter images (December 25, 2026). Learning #387 and Econ #373 were closed that day, and their notes that still mattered are under "Agreed next work" below.
+- None for chapter opening images (December 28, 2026). [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423) and [Learning PR #478](https://github.com/bpacini-alt/edcor-310-textbook/pull/478) (paper cut openers for Learning 17–19) merged that day. Learning #387 and Econ #373 were closed on December 25; notes that still matter are under “Agreed next work” below.
 
 ## Decisions the next chat must preserve
 
@@ -69,7 +69,7 @@ Recent source/prompt notes are linked from each ledger row.
 - **Learning 16:** Benjamin's final decision on the opening pair (mastery tracker and motivational messages), placed as a preview on November 24.
 - **Learning 15:** the chalkboard version is live ([Learning #448](https://github.com/bpacini-alt/edcor-310-textbook/pull/448)). When Learning #416 replaces the chapter, carry the figure and its style block into the new page, and change the caption back to “How could one page describe everyone in the room?” The new hook tells the Forer story, so the current caption would give away its ending.
 - **Learning 14:** the image is live. When Learning #423 replaces the chapter, carry the figure and its style block into the new page, then settle the hook and where Nora’s story goes.
-- **Econ 10:** Kitty Hawk is live ([#403](https://github.com/bpacini-alt/Econ-150-textbook/pull/403)). **Econ 17:** concept proposed (The Deal’s Third Neighbor), but rethink it first: on December 25 Benjamin said the matching line, “The neighbor never got a vote,” wasn’t very intuitive. The chapter’s two aphorism cards now use a restaurant smoking section and planting trees for others’ shade. **Econ 11–16 and 19:** not started. Econ 0 stays without an image. Older ideas to weigh: Econ 11, profit as a flare that draws rivals; Econ 12, a bakery whose customers lead it to hire; Econ 13, Jackie Robinson’s 1945 Red Sox tryout (check primary sources first); Econ 14, the raise that leaves a family with less.
+- **Econ 10:** Kitty Hawk is live ([#403](https://github.com/bpacini-alt/Econ-150-textbook/pull/403)). **Econ 11:** the channel-and-chain opener is live ([Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423)). **Econ 12:** the Gold Rush figure is live inside “Factor Markets and Derived Demand”; the chapter-opening anchor remains unresolved. The figure is stored in `etb-live/images/figures/` because the reader turns the first `chapter-anchors/` image on a page into the chapter opener. **Econ 13:** the Fenway tryout opener is live, approved for now ([Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423)). **Econ 14–16 and 19:** still need concepts and images. Econ 14’s current proposal is an over-the-shoulder view of a working mother comparing a modest rise in earned income with a larger drop in total resources; use clearly illustrative figures. **Econ 17:** rethink The Deal’s Third Neighbor: on December 25 Benjamin said “The neighbor never got a vote” wasn’t intuitive. Its aphorism cards now use a restaurant smoking section and planting trees for others’ shade. Econ 0 stays without an image.
 - **Econ 18:** the image is live. The hook still tells the lake story. Claude suggested moving the hook to the pasture and keeping the lake as the second example; Benjamin hasn’t decided.
 - **How Benjamin wants to work (December 24):** Claude comes up with ideas a few at a time, he approves, then he sends the prompts to Gemini. The best images show something that looks wrong until the chapter explains it.
 - **Econ 9:** opening anchor published via [PR #372](https://github.com/bpacini-alt/Econ-150-textbook/pull/372) on December 21, 2026.
@@ -78,7 +78,7 @@ Recent source/prompt notes are linked from each ledger row.
 
 ## Suggested new-chat prompt
 
-> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, this handoff, the cross-book ledger, both repositories’ AGENTS.md files, current main commits, and open PRs. Learning’s study guide and Chapters 1–26 have published anchors; Econ’s introduction and Chapters 1–10, 18, and 20–26 do. Next: choose concepts for Econ 11–17 and 19; decide on Learning 16’s opening pair. Keep Econ’s sparse charcoal style and Learning’s bright painterly realistic-cartoon style, keep exact-image approval separate from publication, and propose specific scenes before generating anything.
+> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, this handoff, the cross-book ledger, both repositories’ AGENTS.md files, current main commits, and open PRs. Learning’s study guide and Chapters 1–26 have published anchors; Econ’s introduction and Chapters 1–11, 13, 18, and 20–26 do. Next: choose a Chapter 12 opening anchor; develop images for Econ 14–17 and 19; decide on Learning 16’s opening pair. Keep Econ’s sparse charcoal style and Learning’s bright painterly realistic-cartoon style, keep exact-image approval separate from publication, and propose specific scenes before generating anything.
 
 ## Keep this handoff useful
 
