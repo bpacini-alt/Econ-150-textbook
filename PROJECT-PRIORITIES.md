@@ -3,7 +3,7 @@
 **Status:** Initial strategic roadmap  
 **Purpose:** Keep textbook development focused on the changes most likely to improve student learning and use right now.
 
-**Time-bound work for the start of Winter 2027** (for both courses) is on the [Winter 2027 punchlist](docs/WINTER-2027-PUNCHLIST.md), not here.
+**Time-bound work for the start of Winter 2027** (for both courses) is on the [Winter 2027 launch list](https://github.com/bpacini-alt/course-team/blob/main/projects/winter-2027-launch.md) in the private `course-team` repository, not here.
 
 ## The governing question
 
@@ -369,7 +369,7 @@ Benjamin and Claude worked through how the book's practice, the end-of-chapter q
 
 - **Spiral review.** Settled December 24: it lives in the unit reviews (see the section above).
 - **FRQs and essays.** Their role and how they're scored. They don't count toward finished until there's a real way to score them.
-- **Building it** is on the Winter 2027 punchlist (Econ 150 repository, `docs/WINTER-2027-PUNCHLIST.md`). The other open items below are a high priority (next section).
+- **Building it** is on the Winter 2027 launch list (`course-team` repository). The other open items below are a high priority (next section).
 - **Getting finished into Canvas.** Per chapter or per week (Canvas works in weeks). For Winter: students upload their sealed My Data progress file to a weekly Canvas assignment, and Benjamin or a TA checks a class's files at benjaminpacini.com/check/.
 - **Names.** Settle once each piece has one job (today: "readiness check," "Practice Quiz," Canvas practice quizzes, the Canvas weekly quiz, and the Top Hat quiz).
 
