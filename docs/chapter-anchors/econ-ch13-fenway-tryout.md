@@ -1,6 +1,6 @@
 # Econ Chapter 13 · Fenway, 1945
 
-**Status:** The exact image is approved for now (December 27, 2026) and staged in [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423).
+**Status:** The exact image is approved for now (December 27, 2026). Published December 28, 2026 in [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423).
 
 - **Chapter source:** [Chapter 13](../../etb-live/Chapter13.html), read on Econ main commit `cea8a0e6f8e2ccdad827bf4e4a1117575fb6901d` on December 27, 2026.
 - **Core idea:** Discrimination can make a firm reject competent workers and bear the cost in lost opportunity. Competitive pressure may punish that choice, but markets do not by themselves settle the moral question.

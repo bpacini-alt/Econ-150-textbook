@@ -1,6 +1,6 @@
 # Econ Chapter 11 · The Channel and the Chain
 
-**Status:** Benjamin approved the exact uploaded image on December 27, 2026. The opening placement is staged for review in [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423).
+**Status:** Benjamin approved the exact uploaded image on December 27, 2026. Published December 28, 2026 in [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423).
 
 - **Chapter source:** [Chapter 11](../../etb-live/Chapter11.html), read on Econ main commit `b4ad01259d64b950bee7d6dfef370b2799a622ca` on December 27, 2026.
 - **Core idea:** In the long run, durable advantage depends on repeatedly creating value. A firm can also protect profit by restricting entry, but blocking the route does not make passage better.
