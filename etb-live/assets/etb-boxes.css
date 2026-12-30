@@ -4,7 +4,7 @@
    Chapters should not carry their own copies of these rules.
    Kinds: --research (purple, one study: the finding is the title, the citation is the deck, the limit is the foot),
    --lens (navy, gospel lens), --note (navy, background worth setting apart), --classroom and --case (green),
-   --example (teal, worked example), --framework (gold, a key framework and the three questions to ask of it). Prefer prose; use a box only when it earns its place. */
+   --example (teal, worked example), --framework (berry, a key framework and the three questions to ask of it). Prefer prose; use a box only when it earns its place. */
 .etb .etb-box{--b:#1a3a5c;--l:#c9d6e3;--f:#f5f8fc;--i:#22313f;background:var(--f);border:1px solid var(--l);border-top:4px solid var(--b);border-radius:8px;color:var(--i);font:0.9375rem/1.7 system-ui,sans-serif;margin:1.75rem 0;padding:1.25rem 1.4rem 1.3rem}
 .etb .etb-box--research{--b:#6a4c93;--l:#d8cde6;--f:#faf8fd;--i:#2e2838}
 .etb :is(.etb-box--lens,.etb-box--note){--b:#1a3a5c;--l:#c9d6e3;--f:#f6f9fc;--i:#22313f}
@@ -26,9 +26,9 @@
 .etb .etb-box .etb-box__steps li::marker{color:var(--b);font-weight:700}
 .etb .etb-box .etb-box__answer{border-top:1px solid var(--l);font-weight:650;margin-top:.9rem;padding-top:.75rem}
 /* Key framework: a way of seeing proposed by experts. Same three questions in every box, in the same order. */
-.etb .etb-box--framework{--b:#7d6200;--l:#e2d6a8;--f:#fdfaee;--i:#33301f}
+.etb .etb-box--framework{--b:#96305f;--l:#e8c6d6;--f:#fdf6f9;--i:#36222c}
 .etb .etb-box .etb-box__asks{margin:0;padding:0}
-.etb .etb-box .etb-box__asks>div{border-top:1px solid var(--l);display:grid;gap:.15rem 1.1rem;grid-template-columns:10.25rem 1fr;padding:.7rem 0}
+.etb .etb-box .etb-box__asks>div{border-top:1px solid var(--l);display:grid;gap:.15rem 1.1rem;grid-template-columns:11.25rem 1fr;padding:.7rem 0}
 .etb .etb-box .etb-box__asks>div:last-child{padding-bottom:0}
 .etb .etb-box .etb-box__asks dt{color:var(--b);font:700 .875rem/1.5 system-ui,sans-serif;margin:0;padding-top:.1rem}
 .etb .etb-box .etb-box__asks dd{color:inherit;font:inherit;margin:0}
