@@ -26,6 +26,8 @@
         if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
         st.last = null; st.pos++;
         if (st.pos >= st.round.length) st.done = true;
+        // In the mix, one question and then another type.
+        if (ctx.mix) { if (st.done) newRound(); else ctx.save(); if (ctx.roundDone()) return; }
         ctx.save(); draw();
       }
 
@@ -33,7 +35,7 @@
         if (st.done) return summary();
         const it = activity.items[st.round[st.pos]];
         if (st.last == null) ctx.shown(it.id);
-        let h = '<div class="pp-row" style="justify-content:space-between"><span class="pp-tiny pp-muted">' +
+        let h = ctx.mix ? "" : '<div class="pp-row" style="justify-content:space-between"><span class="pp-tiny pp-muted">' +
           (st.pos + 1) + ' of ' + st.round.length + '</span><span class="pp-tiny pp-muted">' + st.right + ' correct</span></div>';
         h += '<div class="pp-quick-stage"><div class="pp-prompt">' + esc(it.prompt) + "</div></div>";
         h += '<div class="pp-compare-options" role="group" aria-label="Compare option A and option B">' +

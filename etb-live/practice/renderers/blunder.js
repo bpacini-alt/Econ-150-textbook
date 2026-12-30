@@ -65,7 +65,8 @@
           ended = true;
         }
         unit = next();
-        if (ended && ctx.roundDone()) return;
+        // In the mix, one sentence and then another type.
+        if ((ended || ctx.mix) && ctx.roundDone()) return;
         draw(true);
       }
 
@@ -78,7 +79,7 @@
       function draw(focus) {
         const phase = PHASES[st.phase];
         if (st.first == null && !st.done) ctx.shown(unit.id);
-        let h = '<p class="pp-bf-round"><b>' + esc(phase.label) + "</b> " + esc(phase.tip) + "</p>";
+        let h = '<p class="pp-bf-round">' + (ctx.mix ? "" : "<b>" + esc(phase.label) + "</b> ") + esc(phase.tip) + "</p>";
         h += '<div class="pp-bf-cue pp-bf-' + st.cue + '" aria-live="polite">Find the <span>' + esc(CUE_WORD[st.cue].toLowerCase()) + "</span></div>";
         h += '<div class="pp-card pp-bf-card">';
         if (unit.lead) h += '<p class="pp-bf-lead">' + esc(unit.lead) + "</p>";
