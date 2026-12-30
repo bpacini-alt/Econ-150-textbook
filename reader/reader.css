@@ -881,7 +881,7 @@ body[data-progress="open"] .progress-peek, body[data-progress="expanded"] .progr
 }
 
 /* ── The end card's next-chapter link ─────────────────────────────── */
-:root.reader-enabled .reader .read-end-line { margin: 1.4rem 0; text-align: right; }
+:root.reader-enabled .reader .read-end-line { margin: 1.4rem 0; text-align: right; font: 1rem/1.4 Arial, sans-serif; }
 :root.reader-enabled .reader .read-end-next { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--accent); border-radius: 10px; color: var(--accent); font-weight: 700; text-decoration: none; }
 :root.reader-enabled .reader .read-end-next:hover { background: var(--tint); }
 
