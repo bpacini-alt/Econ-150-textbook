@@ -121,7 +121,8 @@
         if (next) next.onclick = () => {
           const last = st.stage === prog.length - 1;
           newStage(last ? st.stage : st.stage + 1);
-          if (!(last && ctx.roundDone())) draw();
+          // In the mix, one stage and then another type; the deck picks up at the next stage.
+          if (!((last || ctx.mix) && ctx.roundDone())) draw();
         };
         ctx.resized();
       }

@@ -14,14 +14,9 @@
 <button type="button" class="action" id="outline-toggle" aria-label="Reader navigation" aria-controls="outline" aria-expanded="true" title="Reader navigation"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"></path></svg></button>
 <span class="brand"></span>
 </div>
-<nav class="tabs" aria-label="Reader views">
-<a href="#textbook" data-view-link="textbook" aria-current="page">Textbook</a>
-<a href="#practice" data-view-link="practice">Practice</a>
-<a href="#resources" data-view-link="resources">Resources</a>
-</nav>
+<nav class="chapter-nav" aria-label="Chapters"></nav>
 <div class="tools">
-<button type="button" class="feedback-action" aria-label="Report a problem" title="Report a problem" data-reader-report=""><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2M9 3l1 1m5-1-1 1M4 8l3.5 2.5M4 13h3.5M4 18l3.5-2m9-5.5L20 8m-3.5 5H20m-3.5 3 3.5 2M12 11v8"></path></svg><span class="feedback-label" aria-hidden="true">Report</span></button>
-<button type="button" class="feedback-action" aria-label="Rate this page" title="Rate this page" data-reader-rate=""><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span class="feedback-label" aria-hidden="true">Rate</span></button>
+<button type="button" class="feedback-action" id="feedback-toggle" data-open-dialog="feedback" aria-haspopup="dialog" aria-controls="feedback" title="Report a problem or rate this page"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 3.8V16H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5Zm3.5 4h7m-7 3h4.5"></path></svg><span class="feedback-label">Feedback</span></button>
 <button type="button" class="feedback-action" id="search-toggle" aria-label="Search the book" title="Search the book"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5"></circle><path d="m14.5 14.5 4 4"></path></svg><span class="search-label" aria-hidden="true">Search</span></button>
 <button type="button" id="panini-toggle" data-open-dialog="paninis" aria-haspopup="dialog" aria-controls="paninis" aria-label="Pacini’s Deli" title="Pacini’s Deli"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 6.6 7a4 4 0 0 1 2.8-1.1h7.2a4 4 0 0 1 3.8 2.8l.6 1.8H3ZM8 9l1.5-1.5M11.5 9 13 7.5M15 9l1.5-1.5M3 13.3l3 1.1 3-1.1 3 1.1 3-1.1 3 1.1 3-1.1M3.5 16.8h17v.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2v-.4Z"></path></svg></button>
 <button type="button" id="settings-toggle" data-open-dialog="settings" aria-label="Reader settings" title="Reader settings">Aa</button>
@@ -55,6 +50,13 @@
 <p class="search-status" aria-live="polite" hidden></p>
 <div class="search-groups"></div>
 </dialog>
+<dialog id="feedback" aria-labelledby="feedback-title">
+<div class="dialog-head"><h2 id="feedback-title">Feedback</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close feedback">×</button></div>
+<div class="feedback-choices">
+<button type="button" data-reader-report><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="8" width="9" height="12" rx="4.5"></rect><path d="M9 8V6a3 3 0 0 1 6 0v2M9 3l1 1m5-1-1 1M4 8l3.5 2.5M4 13h3.5M4 18l3.5-2m9-5.5L20 8m-3.5 5H20m-3.5 3 3.5 2M12 11v8"></path></svg><span><b>Report a problem</b><small>Something is wrong, broken, or confusing.</small></span></button>
+<button type="button" data-reader-rate><svg viewbox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9z"></path></svg><span><b>Rate this page</b><small>Tell us how well it worked for you.</small></span></button>
+</div>
+</dialog>
 <dialog id="paninis" aria-labelledby="paninis-title">
 <div class="dialog-head"><h2 id="paninis-title">Pacini’s Deli</h2><button type="button" class="icon-close" data-close-dialog aria-label="Close the deli">×</button></div>
 <div data-panini-case></div>
@@ -67,7 +69,12 @@
   const search = setup.querySelector('#search');
   const wallet = setup.querySelector('#paninis');
   wallet.querySelector('[data-panini-case]').dataset.paniniCase = config.book; // panini/etb-panini.js fills it
-  const views = header.querySelectorAll('[data-view-link]');
+  const feedback = setup.querySelector('#feedback');
+  // feedback/report.js and page-rating.js open their own forms from these two buttons. Close this first, so
+  // focus goes back to the Feedback button when a form closes.
+  feedback.querySelector('.feedback-choices').addEventListener('click', event => {
+    if (event.target.closest('button')) feedback.close();
+  }, {capture: true});
   const chapterLabel = card.querySelector('.etb-title-main, h1, h2');
   const formerUnit = card.querySelector('.etb-title-unit');
   const metadata = card.querySelector('.etb-title-meta');
@@ -78,6 +85,19 @@
   const originalEdit = document.querySelector('.etb-author-edit, .etb-site-nav a[href^="/editor/"]');
 
   header.querySelector('.brand').textContent = config.bookTitle;
+  /* Previous chapter, this chapter, next chapter (December 29, 2026; it replaced the Textbook, Practice, and
+     Resources tabs and the bottom pill). See docs/CHAPTER-NAVIGATION-STANDARD.md. */
+  const chapterNav = header.querySelector('.chapter-nav');
+  const arrow = (url, label, d) => {
+    const node = document.createElement(url ? 'a' : 'span');
+    node.className = 'chapter-arrow';
+    if (url) { node.href = url; node.title = label; node.setAttribute('aria-label', label); } // an empty space at either end of the book
+    if (url) node.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"></path></svg>`;
+    return node;
+  };
+  const here = document.createElement('span');
+  here.textContent = /^\d+$/.test(chapterNumber) ? `Chapter ${chapterNumber}` : 'Introduction';
+  chapterNav.append(arrow(config.previous, 'Previous chapter', 'M14.5 6l-6 6 6 6'), here, arrow(config.next, 'Next chapter', 'M9.5 6l6 6-6 6'));
   drawer.querySelector('.book-thumbnail').src = '/assets/cover.jpg';
   drawer.querySelector('.book-back').href = '/contents/';
   drawer.querySelector('.side-unit').textContent = formerUnit?.textContent.trim() || '';
@@ -157,7 +177,7 @@
   layout.append(drawer, stack);
   stack.append(chapter);
   layout.before(header);
-  layout.after(settings, search, wallet);
+  layout.after(settings, search, feedback, wallet);
   root.classList.add('reader-enabled');
   root.dataset.book = config.book;
 
@@ -185,154 +205,16 @@
     return [{node, title}];
   });
 
-  function pane(id, label) {
-    const section = document.createElement('section');
-    section.id = id;
-    section.className = 'panel';
-    section.hidden = true;
-    const h = document.createElement('h1');
-    h.textContent = label;
-    section.append(h);
-    stack.append(section);
-    return section;
-  }
-
-  function panel(parent, heading) {
-    const section = document.createElement('section');
-    section.className = 'panel-block';
-    const h = document.createElement('h2');
-    h.textContent = heading;
-    section.append(h);
-    parent.append(section);
-    return section;
-  }
-
-  const practice = pane('practice', `Chapter ${chapterNumber} Practice`);
-  const resources = pane('resources', `Chapter ${chapterNumber} Resources`);
-  const resourceColumns = document.createElement('div');
-  resourceColumns.className = 'cards';
-  resources.append(resourceColumns);
-  const videos = [...chapter.querySelectorAll('.etb-learnmore :is(.etb-video,.etb-yt)')].flatMap(video => {
-    const title = video.querySelector('.etb-yt-title')?.textContent.trim();
-    const youtubeId = video.querySelector('[data-youtube-id]')?.dataset.youtubeId;
-    const href = video.querySelector('a[href]')?.href || (youtubeId && 'https://www.youtube.com/watch?v=' + encodeURIComponent(youtubeId));
-    return title && href ? [link(title, href)] : [];
-  });
-  const examples = [...chapter.querySelectorAll('.etb-worked')].flatMap((example, index) => {
-    const title = example.querySelector('.etb-worked-title')?.textContent.trim();
-    if (!title) return [];
-    example.id ||= `worked-example-${index + 1}`;
-    example.classList.add('read-anchor');
-    return [link(title, '#' + example.id)];
-  });
-  for (const [name, items] of [['Videos', videos], ['Worked Examples', examples]]) {
-    if (!items.length) continue;
-    const ul = document.createElement('ul');
-    ul.className = 'resource-list';
-    for (const item of items) {
-      const li = document.createElement('li');
-      li.append(item);
-      ul.append(li);
-    }
-    panel(resourceColumns, name).append(ul);
-  }
-  if (!videos.length && !examples.length) {
-    const notes = chapter.querySelector('.etb-references');
-    if (notes) {
-      notes.id ||= 'references';
-      panel(resourceColumns, 'Sources').append(link('Sources and References', '#' + notes.id));
-    } else {
-      const empty = document.createElement('p');
-      empty.textContent = 'This chapter’s figures and examples are in the textbook.';
-      resources.append(empty);
-    }
-  }
-
-  const practiceList = panel(practice, 'Concept Checks');
-  const list = document.createElement('ul');
-  list.className = 'practice-list';
-  practiceList.append(list);
-  const selection = document.createElement('div');
-  selection.className = 'etb reader-practice-selection read-anchor';
-  practice.append(selection);
-  const panels = [...chapter.querySelectorAll('details.pp-panel, .pp-ready')].filter(node => node.querySelector('iframe'));
-  let activePanel = null;
-  function restorePractice() {
-    if (!activePanel) return;
-    activePanel.marker.replaceWith(activePanel.node);
-    activePanel = null;
-  }
-
-  for (const [index, node] of panels.entries()) {
-    const title = node.querySelector('.pp-name')?.textContent.trim() || 'Readiness Check';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = title;
-    if (window.ETBChapterMastery) {
-      button.dataset.practiceConcept = new URL(node.querySelector('iframe').src).searchParams.get('concept');
-    }
-    const li = document.createElement('li');
-    li.append(button);
-    list.append(li);
-    button.addEventListener('click', () => {
-      if (activePanel?.node !== node) {
-        restorePractice();
-        const marker = document.createComment('original practice position ' + index);
-        node.before(marker);
-        selection.append(node);
-        activePanel = {node, marker};
-      }
-      if (node.matches('details')) node.open = true;
-      selection.scrollIntoView({block:'start'});
-    });
-  }
-  if (!panels.length) {
-    const empty = document.createElement('p');
-    empty.textContent = 'Use the self-checks in the chapter.';
-    practiceList.append(empty);
-  }
+  /* The mastery model (reader/chapter-mastery.js) hears every scored answer from the practice frames. */
   const frq = (chapter.querySelector('#pp-frq-wrap') || chapter.querySelector('.etb-frq'));
   if (frq) {
     frq.id ||= 'free-response';
     frq.classList.add('read-anchor');
-    const li = document.createElement('li');
-    li.append(link('Free-Response Practice', '#' + frq.id));
-    list.append(li);
   }
-
-  addEventListener('message', event => {
-    if (!frq || !activePanel || event.origin !== location.origin ||
-        event.source !== activePanel.node.querySelector('iframe')?.contentWindow ||
-        event.data?.kind !== 'etb-precise-go-frq') return;
-    openTarget(frq.id);
-  });
-
-  const stats = panel(practice, 'Practice Progress');
-  practice.insertBefore(stats, practiceList);
-  const progressSummary = document.createElement('p');
-  progressSummary.className = 'progress-summary';
-  const walletButton = document.createElement('button');
-  walletButton.className = 'dialog-done';
-  walletButton.type = 'button';
-  walletButton.textContent = 'Pacini’s Deli';
-  walletButton.addEventListener('click', () => wallet.showModal());
-  stats.append(progressSummary, walletButton);
-  const mastery = window.ETBChapterMastery?.mount({chapter, practiceList, list, progressSummary, frq, book: config.book, number: chapterNumber});
-  const statsKey = `textbook-reader-progress:${config.book}:${chapterNumber}`;
-  const scores = [1, 2, 3].map(() => ({right:0, wrong:0}));
-  try {
-    const saved = JSON.parse(localStorage.getItem(statsKey));
-    for (const [i, score] of scores.entries()) {
-      if (saved?.[i]) Object.assign(score, saved[i]);
-    }
-  } catch {}
-  function showScores() {
-    const total = scores.reduce((sum, score) => sum + score.right + score.wrong, 0);
-    progressSummary.textContent = total === 1 ? '1 scored answer on this device.' : `${total} scored answers on this device.`;
-  }
+  const mastery = window.ETBChapterMastery?.mount({chapter, frq, book: config.book, number: chapterNumber});
   const observed = new WeakSet();
   function watchAttempts(frame) {
-    if (new URL(frame.src, location.href).origin !== location.origin) return;
+    if (!mastery || new URL(frame.src, location.href).origin !== location.origin) return;
     let engine;
     try { engine = frame.contentWindow.PP; } catch { return; }
     if (!engine?.recordEvent || observed.has(engine)) return;
@@ -340,26 +222,14 @@
     const record = engine.recordEvent;
     engine.recordEvent = function (...args) {
       const event = record.apply(this, args);
-      if (mastery) {
-        mastery.record(event);
-        return event;
-      }
-      const score = scores[Number(event?.tier) - 1];
-      if (score && typeof event.correct === 'boolean' && Number(event.concept) > 0) {
-        score[event.correct ? 'right' : 'wrong']++;
-        try { localStorage.setItem(statsKey, JSON.stringify(scores)); } catch {}
-        showScores();
-      }
+      mastery.record(event);
       return event;
     };
   }
-  for (const node of panels) {
-    if (!node.isConnected) continue;
-    const frame = node.querySelector('iframe');
+  for (const frame of chapter.querySelectorAll(':is(details.pp-panel, .pp-ready) iframe')) {
     frame.addEventListener('load', () => watchAttempts(frame));
     watchAttempts(frame);
   }
-  if (!mastery) showScores();
 
   const drawerToggle = header.querySelector('#outline-toggle');
   const settingsToggle = header.querySelector('#settings-toggle');
@@ -391,25 +261,15 @@
   } catch {}
   applySettings();
 
-  function showView(view, scroll = true) {
-    if (view !== 'practice') restorePractice();
-    chapter.hidden = view !== 'textbook';
-    practice.hidden = view !== 'practice';
-    resources.hidden = view !== 'resources';
-    document.body.dataset.view = view === 'textbook' && focus.checked ? 'focus' : view;
-    for (const a of views) {
-      if (a.dataset.viewLink === view) a.setAttribute('aria-current', 'page');
-      else a.removeAttribute('aria-current');
-    }
-    header.querySelector('.read-progress').hidden = chapter.hidden;
-    if (scroll) window.scrollTo(0, 0);
-    if (narrow.matches || (view === 'textbook' && focus.checked)) setDrawer(false);
+  function applyFocus() {
+    document.body.dataset.view = focus.checked ? 'focus' : 'textbook';
+    if (narrow.matches || focus.checked) setDrawer(false);
     paintScroll();
   }
   function openTarget(id) {
     const target = document.getElementById(id);
     if (!target || !chapter.contains(target)) return;
-    showView('textbook', false);
+    applyFocus();
     target.tabIndex = -1;
     target.focus({preventScroll:true});
     target.scrollIntoView();
@@ -420,20 +280,17 @@
   }
   function navigate() {
     const id = location.hash.slice(1);
-    if (!id || ['textbook','practice','resources'].includes(id)) showView(id || 'textbook');
+    // Links to #practice (from the Mastery Tracker, for example) open the Progress drawer, below.
+    if (!id || ['textbook','practice','resources'].includes(id)) applyFocus();
     else openTarget(id);
   }
   addEventListener('hashchange', navigate);
-  for (const a of views) a.addEventListener('click', event => {
-    if (a.hash === location.hash) { event.preventDefault(); showView(a.dataset.viewLink); }
-  });
   drawerToggle.addEventListener('click', () => setDrawer(drawer.hidden));
   narrow.addEventListener('change', () => setDrawer(!narrow.matches && document.body.dataset.view !== 'focus'));
   setDrawer(!narrow.matches);
   settings.addEventListener('input', applySettings);
   focus.addEventListener('change', () => {
-    if (chapter.hidden) return;
-    showView('textbook', false);
+    applyFocus();
     if (!focus.checked && !narrow.matches) setDrawer(true);
   });
   for (const b of header.querySelectorAll('[data-open-dialog]')) b.addEventListener('click', () => {
@@ -728,7 +585,7 @@
   function sequence() {
     let dark = 0;
     let rest = 1;
-    if (root.dataset.hook === 'dark' && !chapter.hidden) {
+    if (root.dataset.hook === 'dark') {
       const vh = innerHeight;
       const hookTop = hook.getBoundingClientRect().top;
       const into = ease(clamp((1.2 * vh - hookTop) / (0.65 * vh))) * clamp(scrollY / (0.1 * vh));
@@ -773,7 +630,7 @@
   /* ── Outline follows the reader ──────────────────────────────────── */
   let shown = null;
   function follow() {
-    const section = chapter.hidden ? null : currentSection();
+    const section = currentSection();
     if (section === shown) return;
     shown = section;
     for (const {link} of sections) {
@@ -932,13 +789,18 @@
     if (event.key === 'Escape' && !sheet.hidden && !document.querySelector('dialog[open]')) { setSheet(false); progressButton.focus(); }
   });
 
-  function goPractice(number) {
+  const panelFor = number => [...chapter.querySelectorAll('details.pp-panel')].find(panel =>
+    Number(new URL(panel.querySelector('iframe')?.getAttribute('src') || '', location.href).searchParams.get('concept')) === Number(number));
+  function goFinish() { // the end of the chapter: the Chapter Review, then the Mastery Challenge
     setSheet(window.matchMedia('(min-width: 1280px)').matches && !sheet.hidden);
-    if (location.hash !== '#practice') location.hash = 'practice';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      document.querySelector(`.practice-list button[data-practice-concept="${number}"]`)?.click();
-    }));
+    if (location.hash === '#chapter-practice-quiz') document.getElementById('chapter-practice-quiz')?.scrollIntoView();
+    else location.hash = 'chapter-practice-quiz';
   }
+  function goPractice(number) {
+    const panel = panelFor(number);
+    if (panel) openPractice(panel);
+  }
+  document.addEventListener('etb:open-practice', event => goPractice(event.detail)); // the end-of-chapter path
 
   /* ── Reading: what's read, and marking it read yourself ─────────────
      A section counts as read after about a third of its reading time, or when the student marks it.
@@ -961,13 +823,13 @@
     }
     reading.updated = new Date().toISOString();
     write(readingKey, reading);
-    refreshReading();
+    if (latest) render(); else refreshReading(); // what's read decides what's next
   }
   function markChapter(on) {
     write(chapterReadKey, on);
     if (!on) reading.marked = {};
     write(readingKey, reading);
-    refreshReading();
+    render();
   }
   markChapterButton.addEventListener('click', () => markChapter(!chapterMarked()));
 
@@ -1034,7 +896,7 @@
   endCard.innerHTML = `<p class="read-end-kicker">End of Chapter ${chapterNumber}</p>
 <h2 id="read-end-title">Your Chapter Progress</h2>
 <div class="read-end-rings"><div data-end="practice"><span></span><span><b></b><small>Practice</small></span></div><div data-end="reading"><span></span><span><b></b><small>Sections read</small></span></div></div>
-<div class="read-end-actions"><button type="button" class="read-end-mark"></button><a class="read-end-go" href="#practice">Go to practice →</a></div>`;
+<div class="read-end-actions"><button type="button" class="read-end-mark"></button><button type="button" class="read-end-go">Go to practice →</button></div>`;
   const endPractice = makeRing(56, 6);
   const endReading = makeRing(56, 6);
   endCard.querySelector('[data-end="practice"] span').append(endPractice.svg);
@@ -1046,9 +908,16 @@
   // Chapters with the mastery model end with one path instead (chapter-mastery.js).
   if (!window.ETBChapterMastery?.active) { if (endBefore) endBefore.before(endCard); else chapter.append(endCard); }
   if (endCard.previousElementSibling?.classList.contains('after-hook')) endCard.classList.add('after-hook');
-  const quizAnchor = document.getElementById('chapter-practice-quiz');
-  if (quizAnchor) endCard.querySelector('.read-end-go').href = '#chapter-practice-quiz';
-  if (script?.dataset.next) endCard.querySelector('.read-end-actions').append(el('a', {class: 'read-end-next', href: script.dataset.next}, 'Next chapter →'));
+  endCard.querySelector('.read-end-go').addEventListener('click', () => { if (latest?.next) latest.next.go(); else setSheet(true); });
+  if (script?.dataset.next) {
+    const nextLink = el('a', {class: 'read-end-next', href: script.dataset.next}, 'Next chapter →');
+    const path = document.getElementById('chapter-practice-quiz');
+    if (window.ETBChapterMastery?.active && path) {
+      const line = el('p', {class: 'read-end-line', 'data-narrate': 'skip'});
+      line.append(nextLink);
+      path.after(line);
+    } else endCard.querySelector('.read-end-actions').append(nextLink);
+  }
 
   function readingTotals() {
     const done = sections.filter(isRead).length;
@@ -1197,7 +1066,7 @@
   const studyTips = `<h4>How to Study So It Sticks</h4><ul>
 <li><b>Answer before you look.</b> A guess made just to see the answer uses up your first try and teaches you less than a real attempt.</li>
 <li><b>When you miss one, stop.</b> Read the explanation and say to yourself why the right answer is right before you go on.</li>
-<li><b>Mix it up.</b> Once a concept feels easy, switch to another one and come back to it later. Mixing feels harder than drilling one thing, and it’s what the quiz does.</li>
+<li><b>Mix it up.</b> Once a concept feels easy, switch to another one and come back to it later. Mixing feels harder than drilling one thing, and it’s what the quiz does. The Chapter Review mixes the whole chapter for you.</li>
 <li><b>Come back another day.</b> Do a few questions tomorrow. What you can still do a day later is what you’ll be able to do on the quiz.</li></ul>`;
   const why = `<h4>Why It Works This Way</h4><p>This book does not communicate with Canvas, but you may be required to complete the homework and submit it to Canvas. Your progress here is saved on this browser, and it runs on your honor.</p>
 <p>Your quizzes in Canvas ask you to use these ideas on cases you haven’t seen before, so memorizing answers won’t get you a perfect score. Being able to think through a new case will. The practice is set up so the quickest way to finish is also the way that builds that skill.</p>
@@ -1236,7 +1105,7 @@
     for (const concept of snap.concepts) {
       const share = snap.fills[concept.level];
       total += share;
-      concepts.set(concept.number, {share, tone: levelTones[concept.level], label: snap.levels[concept.level], open: () => goPractice(concept.number)});
+      concepts.set(concept.number, {share, tone: levelTones[concept.level], label: [snap.levels[concept.level], concept.streak].filter(Boolean).join(', '), open: () => goPractice(concept.number)});
     }
     const count = snap.concepts.length || 1;
     const ready = snap.concepts.filter(concept => concept.level >= 3).length;
@@ -1251,8 +1120,15 @@
     const behind = snap.concepts.find(concept => concept.level < 3);
     const quiz = document.getElementById('chapter-practice-quiz');
     const frq = (document.querySelector('#pp-frq-wrap') || document.querySelector('.etb-frq'));
-    if (behind) next = {label: `Next up: ${behind.name} practice →`, go: () => goPractice(behind.number)};
-    else if (!allMastered && quiz) next = {label: 'Next up: the Mastery Challenge →', go: () => { setSheet(window.matchMedia('(min-width: 1280px)').matches); location.hash = 'chapter-practice-quiz'; }};
+    // Practice one concept at a time while reading; once the chapter is read, the mixed Chapter Review comes first
+    // (Benjamin, December 29, 2026).
+    const chapterRead = snap.readingOpen || conceptSections.every(isRead);
+    if (behind && chapterRead && quiz) next = {label: 'Next up: the Chapter Review →', go: goFinish};
+    else if (behind) {
+      const readyToPractice = snap.concepts.find(concept => concept.level < 3 && !lockFor(panelFor(concept.number))) || behind;
+      next = {label: `Next up: ${readyToPractice.name} practice →`, go: () => goPractice(readyToPractice.number)};
+    }
+    else if (!allMastered && quiz) next = {label: 'Next up: the Mastery Challenge →', go: goFinish};
     return {
       mode: 'mastery', share: legendary ? 1 : total / count, tone: legendary ? 'legendary' : levelTones[top], status: statusText,
       done: snap.homeworkComplete, mastered: snap.mastered, next, concepts,
@@ -1289,12 +1165,9 @@
     return practiceLoading;
   }
   function openPanelFor(frame) {
-    const name = frame?.closest('details.pp-panel, .pp-ready')?.querySelector('.pp-name')?.textContent.trim() || 'Readiness Check';
-    setSheet(window.matchMedia('(min-width: 1280px)').matches && !sheet.hidden);
-    if (location.hash !== '#practice') location.hash = 'practice';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      [...document.querySelectorAll('.practice-list button')].find(b => b.textContent.trim() === name)?.click();
-    }));
+    const panel = frame?.closest('details.pp-panel');
+    if (panel) openPractice(panel);
+    else frame?.closest('.pp-ready')?.scrollIntoView();
   }
   function practiceFromEngine() {
     const {bank, key} = practiceInfo;
@@ -1517,7 +1390,6 @@
     const show = summary?.querySelector('.pp-show');
     if (show) show.textContent = 'Practice ▸';
     summary?.addEventListener('click', event => {
-      if (chapter.hidden || !panel.closest('.etb.reader')) return; // the Practice tab keeps its own view
       event.preventDefault();
       openPractice(panel);
     });
@@ -1529,7 +1401,13 @@
     if (event.key !== 'Escape' || practiceSheet.hidden || document.querySelector('dialog[open]')) return;
     if (practiceSheet.classList.contains('expanded')) setExpanded(false); else closePractice();
   });
-  addEventListener('hashchange', () => { if (location.hash === '#practice' || location.hash === '#resources') closePractice(); });
+  // A link to #practice opens the drawer, which lists every concept's practice.
+  function practiceLink() {
+    if (location.hash !== '#practice') return;
+    closePractice();
+    setSheet(true);
+  }
+  addEventListener('hashchange', practiceLink);
   progressButton.addEventListener('click', () => { if (!practiceSheet.hidden) closePractice(); }, {capture: true});
 
   /* Active reading time: counts only while the page is visible and the reader has
@@ -1541,7 +1419,7 @@
   let ticks = 0;
   setInterval(() => {
     const listening = [...document.querySelectorAll('audio')].some(audio => !audio.paused);
-    const active = document.visibilityState === 'visible' && !chapter.hidden &&
+    const active = document.visibilityState === 'visible' &&
       (listening || Date.now() - lastActivity < 120000);
     if (!active) return;
     reading.active += 1;
@@ -1553,44 +1431,12 @@
   }, 1000);
   addEventListener('pagehide', () => { write(readingKey, reading); saveSummary(); });
 
-  /* ── Chapter pill: Previous / this chapter / Next (December 24, 2026) ──
-     Hidden while the reader scrolls down, so it never sits on the text being read. It comes back on
-     scrolling up and at the bottom of the page. It stays away from the title card, the dark opening,
-     the Practice and Resources tabs, and anything open on top. See docs/CHAPTER-NAVIGATION-STANDARD.md. */
-  const pill = el('nav', {class: 'chapter-pill', 'aria-label': 'Previous and next chapter'});
-  const {previous: previousUrl, next: nextUrl} = script?.dataset || {};
-  if (previousUrl) pill.append(el('a', {href: previousUrl, 'aria-label': 'Previous chapter'}, '‹ Previous'));
-  pill.append(el('span', {}, /^\d+$/.test(chapterNumber) ? `Chapter ${chapterNumber}` : 'Introduction'));
-  if (nextUrl) pill.append(el('a', {href: nextUrl, 'aria-label': 'Next chapter'}, 'Next ›'));
-  if (previousUrl || nextUrl) document.body.append(pill);
-  const titleCard = chapter.querySelector('.etb-title-card');
-  const smallScreen = matchMedia('(max-width: 850px)');
-  let pillY = scrollY;
-  let pillWanted = false;
-  function placePill() {
-    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 48;
-    if (atEnd || scrollY < pillY - 12) pillWanted = true;
-    else if (scrollY > pillY + 6) pillWanted = false;
-    if (Math.abs(scrollY - pillY) > 12 || (scrollY > pillY + 6)) pillY = scrollY;
-    const blocked = chapter.hidden || titleCard.getBoundingClientRect().bottom > 0
-      || 'dark' in root.dataset || 'staged' in root.dataset
-      || !sheet.hidden || !practiceSheet.hidden || header.classList.contains('more-open')
-      || (smallScreen.matches && !outline.hidden) || document.querySelector('dialog[open]');
-    // Sit just above the audio player when it is open.
-    const player = document.querySelector('.etb-ap.is-open');
-    pill.style.setProperty('--pill-lift', `${player ? player.offsetHeight : 0}px`);
-    pill.classList.toggle('is-shown', !blocked && (pillWanted || pill.contains(document.activeElement)));
-  }
-  // Opening a sheet, the outline, a dialog, or the audio player changes the page without a scroll.
-  new MutationObserver(records => { if (records.some(record => !pill.contains(record.target))) paint(); })
-    .observe(document.body, {subtree: true, attributes: true, attributeFilter: ['hidden', 'open', 'class']});
-
   /* ── Wire up ─────────────────────────────────────────────────────── */
   let pending = false;
   function paint() {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(() => { pending = false; sequence(); follow(); tuck(); placePill(); });
+    requestAnimationFrame(() => { pending = false; sequence(); follow(); tuck(); });
   }
   addEventListener('scroll', paint, {passive: true});
   addEventListener('resize', paint);
@@ -1599,4 +1445,5 @@
   placeTools();
   applyHook();
   render();
+  practiceLink();
 })();

@@ -271,25 +271,51 @@
     const tierLabel = (t) => (bank.settings && bank.settings.tier_labels && bank.settings.tier_labels[t]) || TIER_LABELS[t];
     const S = store.data;
     S.concepts = S.concepts || {};
-    const cs = S.concepts[concept.id] = S.concepts[concept.id] || { tier: null, style: {}, counts: {}, mixTurn: {}, act: {} };
+    const cs = S.concepts[concept.id] = S.concepts[concept.id] || { tier: null, style: {}, counts: {}, act: {} };
     const tiers = [1, 2, 3, 4].filter((t) => concept.activities.some((a) => a.tier === t && PP.renderers[a.type]));
     if (!tiers.includes(cs.tier)) cs.tier = tiers[0];
     /* ?activity=<id> opens that activity (a textbook callout's "Practice this" link uses it). */
     const wantId = new URLSearchParams(location.search).get("activity");
     const wanted = wantId && concept.activities.find((a) => a.id === wantId && PP.renderers[a.type]);
-    if (wanted) { cs.tier = wanted.tier; cs.style[wanted.tier] = wanted.id; }
+    /* Practice opens mixed every time (Benjamin, December 29, 2026). A student who chooses one type stays on it
+       until they go back or close the practice; it isn't saved, so nobody gets stuck on one type. Ordered steps
+       (a ladder) are different: those keep the student's place. */
+    const isLadder = (t) => (concept.ladder || []).includes(t);
+    const only = {};
+    if (wanted) { cs.tier = wanted.tier; only[wanted.tier] = wanted.id; }
+    let choosing = false;
     let cleanup = null;
     const marks = {};
 
     function activitiesFor(t) { return concept.activities.filter((a) => a.tier === t && PP.renderers[a.type]); }
 
+    /* The next type in the mix: every type comes up once, in a random order, before any repeats, and the same
+       type never comes up twice in a row. */
+    function nextInMix(list) {
+      const mix = cs.mix = cs.mix || {};
+      const m = mix[cs.tier] = mix[cs.tier] || { now: null, left: [] };
+      const ids = list.map((a) => a.id);
+      let left = m.left.filter((id) => ids.includes(id));
+      if (!left.length) {
+        left = shuffle(ids);
+        if (left.length > 1 && left[0] === m.now) left.push(left.shift());
+      }
+      m.now = left.shift();
+      m.left = left;
+    }
+    function inMix(list) {
+      const m = cs.mix && cs.mix[cs.tier];
+      if (!m || !list.some((a) => a.id === m.now)) nextInMix(list);
+      return list.find((a) => a.id === cs.mix[cs.tier].now);
+    }
+
     function current() {
       const list = activitiesFor(cs.tier);
       /* concept.ladder lists tiers whose activities are ordered steps: start on the
          first step instead of "Mix it up", and number the steps in the picker. */
-      const ladder = (concept.ladder || []).includes(cs.tier);
-      const pick = cs.style[cs.tier] || (list.length > 1 && !ladder ? "mix" : list[0].id);
-      if (pick === "mix") return { mix: true, activity: list[(cs.mixTurn[cs.tier] || 0) % list.length], list, ladder };
+      const ladder = isLadder(cs.tier);
+      const pick = only[cs.tier] || (ladder && cs.style[cs.tier]) || (list.length > 1 && !ladder ? "mix" : list[0].id);
+      if (pick === "mix") return { mix: true, activity: inMix(list), list, ladder };
       return { mix: false, activity: list.find((a) => a.id === pick) || list[0], list, ladder };
     }
 
@@ -304,12 +330,16 @@
       h += '<div class="pp-title">' + esc(concept.name) + "</div>";
       h += '<div class="pp-tiers" role="group" aria-label="Practice level">' + tiers.map((t) =>
         '<button type="button" data-tier="' + t + '" aria-pressed="' + (t === cs.tier) + '">' + '<span class="pp-tier-n">Tier ' + t + "</span>" + esc(tierLabel(t)) + "</button>").join("") + "</div>";
-      if (list.length > 1) {
-        h += '<div class="pp-controls"><label for="pp-style">Practice style</label><select id="pp-style">' +
-          (ladder ? "" : '<option value="mix"' + (pick === "mix" ? " selected" : "") + ">Mix it up</option>") +
-          list.map((a, i) => '<option value="' + esc(a.id) + '"' + (pick === a.id ? " selected" : "") + ">" + (ladder ? "Step " + (i + 1) + ": " : "") + esc(a.title) + "</option>").join("") +
-          (ladder ? '<option value="mix"' + (pick === "mix" ? " selected" : "") + ">Mix them all</option>" : "") +
-          "</select></div>";
+      if (list.length > 1 && ladder) {
+        h += '<div class="pp-controls"><label for="pp-style">Practice steps</label><select id="pp-style">' +
+          list.map((a, i) => '<option value="' + esc(a.id) + '"' + (pick === a.id ? " selected" : "") + ">Step " + (i + 1) + ": " + esc(a.title) + "</option>").join("") +
+          '<option value="mix"' + (pick === "mix" ? " selected" : "") + ">Mix them all</option></select></div>";
+      } else if (list.length > 1) {
+        h += '<p class="pp-one">' + (mix
+          ? '<button type="button" class="pp-link" id="pp-one" aria-expanded="' + choosing + '" aria-controls="pp-types">Practice one type</button>'
+          : '<span class="pp-muted">Practicing one type.</span> <button type="button" class="pp-link" data-style="mix">Back to the mix</button>') + "</p>";
+        if (mix) h += '<div class="pp-types" id="pp-types" role="group" aria-label="Practice one type"' + (choosing ? "" : " hidden") + ">" +
+          list.map((a) => '<button type="button" data-style="' + esc(a.id) + '">' + esc(a.title) + "</button>").join("") + "</div>";
       }
       h += '<p class="pp-instruction"><b>' + esc(activity.title) + (/[.?!:]$/.test(activity.title) ? "" : ".") + "</b> " + esc(activity.instructions || DEFAULT_INSTRUCTIONS[activity.type] || "") + "</p>";
       h += '<div class="pp-progress"><div class="pp-bar"><span style="width:' + Math.min(100, (done / goal) * 100) + '%"></span></div><div class="pp-tiny pp-muted">' +
@@ -330,7 +360,21 @@
 
       rootEl.querySelectorAll("[data-tier]").forEach((b) => (b.onclick = () => { cs.tier = Number(b.dataset.tier); store.save(); render(); }));
       const sel = rootEl.querySelector("#pp-style");
-      if (sel) sel.onchange = () => { cs.style[cs.tier] = sel.value; store.save(); render(); };
+      if (sel) sel.onchange = () => { delete only[cs.tier]; cs.style[cs.tier] = sel.value; store.save(); render(); };
+      const one = rootEl.querySelector("#pp-one");
+      if (one) one.onclick = () => {
+        choosing = !choosing;
+        one.setAttribute("aria-expanded", choosing);
+        rootEl.querySelector("#pp-types").hidden = !choosing;
+        PP.resized && PP.resized();
+      };
+      rootEl.querySelectorAll("[data-style]").forEach((b) => (b.onclick = () => {
+        if (b.dataset.style === "mix") delete only[cs.tier]; else only[cs.tier] = b.dataset.style;
+        choosing = false;
+        render();
+        const back = rootEl.querySelector('.pp-one button');
+        if (back) back.focus({ preventScroll: true });
+      }));
 
       const host = rootEl.querySelector("#pp-activity");
       const ast = cs.act[activity.id] = cs.act[activity.id] || {};
@@ -340,7 +384,7 @@
         count: () => { cs.counts[cs.tier] = (cs.counts[cs.tier] || 0) + 1; store.save(); updateProgress(); },
         roundDone: () => {
           if (mix) {
-            cs.mixTurn[cs.tier] = (cs.mixTurn[cs.tier] || 0) + 1; store.save(); render();
+            nextInMix(list); store.save(); render();
             PP.revealAfterResize(rootEl.querySelector(".pp-instruction"));
             return true;
           }

@@ -57,6 +57,11 @@ button:disabled { cursor: default; opacity: .55; }
 .pp-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0 4px; }
 .pp-controls label { font-weight: 650; font-size: 14px; }
 .pp-controls select { padding: 8px; border-radius: 8px; border: 1px solid var(--pp-line-strong); background: #fff; min-height: 40px; max-width: 100%; }
+.pp-one { margin: 8px 0 2px; font-size: 14px; }
+.pp-one .pp-link { font-size: 14px; }
+.pp-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 4px; }
+.pp-types[hidden] { display: none; }
+.pp-types button { font-size: 14px; }
 .pp-instruction { margin: 8px 0 12px; }
 .pp-progress { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; }
 .pp-progress .pp-bar { flex: 0 0 120px; height: 8px; border-radius: 99px; background: var(--pp-line); overflow: hidden; }

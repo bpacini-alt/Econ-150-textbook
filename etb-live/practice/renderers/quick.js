@@ -45,6 +45,8 @@
         if (timer) { clearTimeout(timer); timer = null; }
         st.last = null; st.pos++;
         if (st.pos >= st.round.length) st.done = true;
+        // In the mix, one question and then another type. The round keeps its place for next time.
+        if (ctx.mix) { if (st.done) newRound(); else ctx.save(); if (ctx.roundDone()) return; }
         ctx.save(); draw();
       }
 
@@ -59,7 +61,7 @@
         if (st.done) return summary();
         const it = activity.items[st.round[st.pos]];
         if (st.last == null) ctx.shown("prompt");
-        let h = '<div class="pp-row" style="justify-content:space-between"><span class="pp-tiny pp-muted">' + (st.pos + 1) + " of " + st.round.length + "</span>" +
+        let h = ctx.mix ? "" : '<div class="pp-row" style="justify-content:space-between"><span class="pp-tiny pp-muted">' + (st.pos + 1) + " of " + st.round.length + "</span>" +
           '<span class="pp-tiny pp-muted">' + st.right + " correct</span></div>";
         h += '<div class="pp-quick-stage"><div class="pp-prompt">' + esc(it.prompt) + "</div></div>";
         h += '<div class="pp-quick-keys ' + layout + '" role="group" aria-label="' + (four ? "Four directional answers" : "Answers") + '">' + activity.labels.map((lab, i) => {
