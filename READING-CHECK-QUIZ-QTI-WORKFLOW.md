@@ -1,7 +1,7 @@
 > **Status: Standard for both courses, set by Benjamin on November 10, 2026.**
 > This replaces the earlier five-question reading-check workflow. The first import under this format was the Econ 150 Session 17 pilot (November 10, 2026); see the pilot log at the end. The pedagogy and the ten-slot layout are settled. Re-test the Top Hat import details whenever an import fails or Top Hat changes its importer.
 
-> **December 30, 2026:** EDCOR 310 is trying a shorter, ungraded check for Winter 2027, with five questions on the day's chapter. Its instructions and questions are kept in the private repositories (`course-team` and `practice-engines`). Never put quiz questions with answers in this repository, because it's public.
+> **December 30, 2026:** For Winter 2027, EDCOR 310 uses its own ten-question mix, and it isn't graded: two vocabulary, two reading, two like the weekly quiz, three from earlier chapters, and the preparation question. Its instructions and questions are kept in the private repositories (`course-team` and `practice-engines`). Never put quiz questions with answers in this repository, because it's public.
 
 # Class Quizzes in Top Hat: Format, Workflow, and QTI Packaging
 
