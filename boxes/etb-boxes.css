@@ -28,9 +28,9 @@
 /* Key framework: a way of seeing proposed by experts. Same three questions in every box, in the same order. */
 .etb .etb-box--framework{--b:#96305f;--l:#e8c6d6;--f:#fdf6f9;--i:#36222c}
 .etb .etb-box .etb-box__asks{margin:0;padding:0}
-.etb .etb-box .etb-box__asks>div{border-top:1px solid var(--l);display:grid;gap:.15rem 1.1rem;grid-template-columns:11.25rem 1fr;padding:.7rem 0}
+.etb .etb-box .etb-box__asks>div{border-top:1px solid var(--l);display:grid;gap:.15rem 1.1rem;grid-template-columns:9.75rem 1fr;padding:.7rem 0}
 .etb .etb-box .etb-box__asks>div:last-child{padding-bottom:0}
-.etb .etb-box .etb-box__asks dt{color:var(--b);font:700 .875rem/1.5 system-ui,sans-serif;margin:0;padding-top:.1rem}
+.etb .etb-box .etb-box__asks dt{color:var(--b);font:700 .875rem/1.5 system-ui,sans-serif;margin:0;padding-top:.1rem;text-wrap:balance}
 .etb .etb-box .etb-box__asks dd{color:inherit;font:inherit;margin:0}
 @media (max-width:560px){.etb .etb-box .etb-box__asks>div{grid-template-columns:1fr}}
 /* Tables (Learning Chapter 8 style) */
