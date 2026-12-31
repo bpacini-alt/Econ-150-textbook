@@ -1,6 +1,12 @@
 # Chapter Anchor Handoff
 
-**Snapshot:** December 28, 2026. **What’s left:** six Econ opening images (Chapters 12, 14, 15, 16, 17, and 19). [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423) published the Chapter 11 opener, a Chapter 12 derived-demand section figure, and the Chapter 13 Fenway tryout opener (approved for now). Chapter 12’s opening anchor remains unresolved. Learning 16’s opening pair is live but waiting on Benjamin’s full read of that chapter.
+**Snapshot:** December 31, 2026. Econ Chapters 12, 14, 15, 16, 17 and 19 still need opening art, verified against Econ main `588c6706fa3e33be5eadee195953f980540e15c7`. Chapter 12 already has its Gold Rush figure beside derived demand. No Econ opening-art PR was open at this check.
+
+The current Learning placement queue follows. Artwork approval and publication are tracked separately.
+
+- **Learning Unit 1** — The full soft clay set, including both Chapter 1 Hercules panels, is approved and staged in [Learning #499](https://github.com/bpacini-alt/edcor-310-textbook/pull/499).
+- **Learning Units 2 and 3** — The remaining approved Chapter 14 capuchins and Chapter 16 paper-cut dogs and math drill are staged in [Learning #533](https://github.com/bpacini-alt/edcor-310-textbook/pull/533). Chapter 16’s opening worksheet and Concept 5 mastery tracker are already live in paper cut.
+- **Learning Unit 4** — The approved Hercules return and the supplied Fryer, Rubik’s Cube, curb cut, and Semmelweis pieces are staged in [Learning #505](https://github.com/bpacini-alt/edcor-310-textbook/pull/505). Chapter 23’s recruits need an opener. The Chapter 21 pass-counting and gorilla reveal still need a matched carved pair. The older Chapter 1 departure in Chapter 26 can reuse the approved clay departure when #499 publishes.
 
 **Verified Econ main commit for Chapter 9 placement:** `85f844da68cbae58dd82d3dde8740fa951e90390`. Other chapter states in this handoff require a fresh check.
 
@@ -13,7 +19,7 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 3. [Cross-book ledger and decision log](CHAPTER-MENTAL-ANCHOR-TRACKER.md).
 4. The actual chapters and approved image references linked below.
 
-**Project:** one memorable mental anchor per chapter, with an occasional purposeful pair such as a departure/return or puzzle/solution. Econ uses sparse utilitarian charcoal. Learning uses bright, lively painterly realistic cartoons. Read stories and findings first; get specific about the scene before generating.
+**Project:** one memorable mental anchor per chapter, with an occasional purposeful pair such as a departure/return or puzzle/solution. Econ uses sparse utilitarian charcoal. Learning uses soft clay in Unit 1, crochet in Unit 2, layered paper cut in Unit 3, and carved stone relief in Unit 4. Read stories and findings first; get specific about the scene before generating.
 
 ## Current publication state
 
@@ -29,7 +35,7 @@ This is enough context to resume in a new chat. Recheck current branches, chapte
 
 The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chapter inventory, with asset and PR links. This section only summarizes it. The older November inventory table was removed because the ledger now carries the same records.
 
-**Learning (published on main):** the study guide and Chapters 1–26. Chapters 4, 5, 7, and 8 were placed on December 17, 2026 ([#336](https://github.com/bpacini-alt/edcor-310-textbook/pull/336), [#333](https://github.com/bpacini-alt/edcor-310-textbook/pull/333), [#335](https://github.com/bpacini-alt/edcor-310-textbook/pull/335), [#338](https://github.com/bpacini-alt/edcor-310-textbook/pull/338)), and Chapter 6 on December 16 ([#331](https://github.com/bpacini-alt/edcor-310-textbook/pull/331)). Chapter 16's opening pair is an in-chapter preview whose final approval is still pending. The per-book index is [`docs/chapter-anchors/anchor-index.md`](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/anchor-index.md).
+**Learning publication record:** The [per-book anchor index](https://github.com/bpacini-alt/edcor-310-textbook/blob/main/docs/chapter-anchors/anchor-index.md) records placements. Use the open art PR links above for the new approvals. Chapter 14’s former café animation now lives in Chapter 13.
 
 **Learning Chapter 10:** Benjamin approved the “same water, taller glass” conservation animation on December 24, 2026. [Learning PR #437](https://github.com/bpacini-alt/edcor-310-textbook/pull/437) published it after the title card. The caption asks “Which glass has more water?” without giving the answer, and reduced-motion readers see the last frame.
 
@@ -39,7 +45,7 @@ The [cross-book ledger](CHAPTER-MENTAL-ANCHOR-TRACKER.md) is the chapter-by-chap
 
 ### Open PRs
 
-- None for chapter opening images (December 28, 2026). [Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423) and [Learning PR #478](https://github.com/bpacini-alt/edcor-310-textbook/pull/478) (paper cut openers for Learning 17–19) merged that day. Learning #387 and Econ #373 were closed on December 25; notes that still matter are under “Agreed next work” below.
+The Learning art PRs are listed in the current placement queue above. Econ [#423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423) remains the placement record for the Chapter 11 opener, Chapter 12 section image, and Chapter 13 opener.
 
 ## Decisions the next chat must preserve
 
@@ -66,9 +72,9 @@ Recent source/prompt notes are linked from each ledger row.
 
 ## Agreed next work
 
-- **Learning 16:** Benjamin's final decision on the opening pair (mastery tracker and motivational messages), placed as a preview on November 24.
+- **Learning 16:** The 70% worksheet opens the chapter and the mastery tracker appears in Concept 5. Both are live in paper cut. The two paper-cut section replacements are in #533.
 - **Learning 15:** the chalkboard version is live ([Learning #448](https://github.com/bpacini-alt/edcor-310-textbook/pull/448)). When Learning #416 replaces the chapter, carry the figure and its style block into the new page, and change the caption back to “How could one page describe everyone in the room?” The new hook tells the Forer story, so the current caption would give away its ending.
-- **Learning 14:** the image is live. When Learning #423 replaces the chapter, carry the figure and its style block into the new page, then settle the hook and where Nora’s story goes.
+- **Learning 14:** The new crochet capuchin opener is approved and staged in #533. Its former café image is now in Chapter 13.
 - **Econ 10:** Kitty Hawk is live ([#403](https://github.com/bpacini-alt/Econ-150-textbook/pull/403)). **Econ 11:** the channel-and-chain opener is live ([Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423)). **Econ 12:** the Gold Rush figure is live inside “Factor Markets and Derived Demand”; the chapter-opening anchor remains unresolved. The figure is stored in `etb-live/images/figures/` because the reader turns the first `chapter-anchors/` image on a page into the chapter opener. **Econ 13:** the Fenway tryout opener is live, approved for now ([Econ PR #423](https://github.com/bpacini-alt/Econ-150-textbook/pull/423)). **Econ 14–16 and 19:** still need concepts and images. Econ 14’s current proposal is an over-the-shoulder view of a working mother comparing a modest rise in earned income with a larger drop in total resources; use clearly illustrative figures. **Econ 17:** rethink The Deal’s Third Neighbor: on December 25 Benjamin said “The neighbor never got a vote” wasn’t intuitive. Its aphorism cards now use a restaurant smoking section and planting trees for others’ shade. Econ 0 stays without an image.
 - **Econ 18:** the image is live. The hook still tells the lake story. Claude suggested moving the hook to the pasture and keeping the lake as the second example; Benjamin hasn’t decided.
 - **How Benjamin wants to work (December 24):** Claude comes up with ideas a few at a time, he approves, then he sends the prompts to Gemini. The best images show something that looks wrong until the chapter explains it.
@@ -78,7 +84,7 @@ Recent source/prompt notes are linked from each ledger row.
 
 ## Suggested new-chat prompt
 
-> Continue Chapter Anchor Studio work for Joy of Economics and Joy of Learning. Read the current GitHub chapter-anchor workflow, this handoff, the cross-book ledger, both repositories’ AGENTS.md files, current main commits, and open PRs. Learning’s study guide and Chapters 1–26 have published anchors; Econ’s introduction and Chapters 1–11, 13, 18, and 20–26 do. Next: choose a Chapter 12 opening anchor; develop images for Econ 14–17 and 19; decide on Learning 16’s opening pair. Keep Econ’s sparse charcoal style and Learning’s bright painterly realistic-cartoon style, keep exact-image approval separate from publication, and propose specific scenes before generating anything.
+> Read the current chapter, this handoff, the cross-book ledger, and the open PRs before claiming an image. In Econ, use sparse charcoal or graphite and start with an available opener. In Learning, use the unit’s approved material and check the current Unit 4 queue. Record scene selection, exact-art approval, and publication separately.
 
 ## Keep this handoff useful
 
