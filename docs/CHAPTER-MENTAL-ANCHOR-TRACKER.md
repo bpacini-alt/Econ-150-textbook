@@ -9,9 +9,9 @@ For a new chat, read the [shared workflow](CHAPTER-ANCHOR-WORKFLOW.md) and [curr
 
 **Econ opening art still needed** · Chapters 12, 14, 15, 16, 17, and 19. Verified on main `588c6706fa3e33be5eadee195953f980540e15c7`. The Chapter 12 Gold Rush illustration already serves the derived-demand section. Chapter 14’s benefits-cliff composition is a proposal. The Chapter 17 third-neighbor concept is on hold while a clearer scene is selected.
 
-- **Learning Unit 1** — The full soft clay set, including both Chapter 1 Hercules panels, is approved and staged in [Learning #499](https://github.com/bpacini-alt/edcor-310-textbook/pull/499).
-- **Learning Units 2 and 3** — The remaining approved Chapter 14 capuchins and Chapter 16 paper-cut dogs and math drill are staged in [Learning #533](https://github.com/bpacini-alt/edcor-310-textbook/pull/533). Chapter 16’s opening worksheet and Concept 5 mastery tracker are already live in paper cut.
-- **Learning Unit 4** — The approved Hercules return and the supplied Fryer, Rubik’s Cube, curb cut, and Semmelweis pieces are staged in [Learning #505](https://github.com/bpacini-alt/edcor-310-textbook/pull/505). Chapter 23’s recruits need an opener. The Chapter 21 pass-counting and gorilla reveal still need a matched carved pair. The older Chapter 1 departure in Chapter 26 can reuse the approved clay departure when #499 publishes.
+- **Learning Unit 1** — The full soft clay set, including both Chapter 1 Hercules panels, is live, merged December 31, 2026, in [Learning #499](https://github.com/bpacini-alt/edcor-310-textbook/pull/499).
+- **Learning Units 2 and 3** — The Chapter 14 capuchins and Chapter 16 paper-cut dogs and math drill are live, merged December 31, 2026, in [Learning #533](https://github.com/bpacini-alt/edcor-310-textbook/pull/533). Chapter 16’s opening worksheet and Concept 5 mastery tracker are also live in paper cut.
+- **Learning Unit 4** — The Hercules return and the Fryer, Rubik’s Cube, curb cut, and Semmelweis pieces are live, merged December 31, 2026, in [Learning #505](https://github.com/bpacini-alt/edcor-310-textbook/pull/505). Chapter 23’s recruits need an opener. The Chapter 21 pass-counting and gorilla reveal still need a matched carved pair. The older Chapter 1 departure in Chapter 26 can now reuse the approved clay departure.
 
 Use [the current handoff](CHAPTER-ANCHOR-HANDOFF.md), current chapter files, and open PRs when deciding what to claim. The decision log below preserves earlier selections and placements.
 
