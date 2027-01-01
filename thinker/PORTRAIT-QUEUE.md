@@ -83,6 +83,14 @@ Friedman, Sowell, Bastiat, Akerlof, Stiglitz, and Acemoglu are already done.
 
 Joan Robinson (Econ Chapter 21) is still undecided; don't make her portrait yet.
 
-## For Claude: when a portrait pull request arrives
+## Claude handoff: recovered December 16 portrait batch
 
-Check each face against the person. Then crop above the name, convert it with `thinker/sketch_portrait.py <slug> --sketched` (adding `--crop` if a hat or hair is clipped), compare it with the existing set, and build the card in the next card batch. Close the loop by noting in `docs/KEY-THINKER-PROGRAM.md` which cards are built.
+The assets in this batch are ready for card preparation. The revised source sketches are Bandura, Bruner, Dweck, Haidt, Hattie, Kohlberg, Erikson, and Vygotsky; new source sketches are Baumrind, Bentham, Maslow, Skinner, Smith, and Sweller. The detailed source, rights status, and proposed credit for each are in `photo-credits.json`. The image has a printed name below it; crop that off before making the card art.
+
+1. Convert the new and revised source images with `thinker/sketch_portrait.py <slugs> --sketched`, compare them with the existing card set, and update the matching card assets.
+2. Update portrait credit lines from `photo-credits.json`. Carry through source links, creator attribution, license links, adaptation disclosure, and ShareAlike terms where applicable. Piaget's existing sketch also needs its newly documented source credit.
+3. Keep the portraits marked `no_source_recorded` accurately described; do not present these entries as third-party-photo rights clearance. The Kohlberg, Erikson, Vygotsky, and Sweller entries rely on likenesses Benjamin supplied, and the exact creation/source provenance is not recorded for all of them.
+4. In `docs/KEY-THINKER-PROGRAM.md`, update the card build status after the assets and credits are in place. The book's existing live cards are documented there; the portrait source updates still need to flow into those cards.
+5. Review the remaining Econ portrait queue and build the next batch only after the source images arrive. Joan Robinson remains undecided.
+
+
